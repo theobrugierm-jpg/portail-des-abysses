@@ -8,6 +8,9 @@ const LVMAX=[20,30,40,60,80,100];
 const GROW=[1.6,1.5,1.45,1.4,1.35,1.3];
 const HITS=[[60,40],[50,30,20],[40,30,30],[30,25,25,20],[25,25,25,25],[20,20,20,20,20]];
 const HITS_SP=[25,25,20,30];   // coup spécial : 4 coups pour tout le monde
+// Animations image par image : liste des clés de sprites (MON) et durée d'une image en ms.
+// L'attente boucle sur 4 images de 0,2 s. Images générées par outils/sprites/anim_attente.py
+const ANIM={lisa:{attente:['lisa','lisa_a1','lisa_a2','lisa_a3'],ms:200}};
 const RHEX=['#a7adb5','#4fb3ff','#b07bff','#ff5fa2','#ffc533','#7dffe0'];
 // Éléments : palette pixel (b=base, l=clair, d=ombre, a=accent) + fond des cartes
 const EL=[

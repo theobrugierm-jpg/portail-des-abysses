@@ -85,7 +85,7 @@ function chooseHero(){
 // --- Dialogues (1re traversée du Bosquet) ---
 function talk(key,then){B.talk={l:TALK[key],i:0,then,back:B.screen};B.screen='talk';B.auto=false;drawB()}
 function talkHtml(){const[w,t]=B.talk.l[B.talk.i],p=WHO[w],last=B.talk.i===B.talk.l.length-1;
-  return `<div class="talk"><div class="who ${p.side}"><img src="${p.img()}" alt=""${p.hd?' class="hd"':''}></div><div class="bub"><b>${p.n}</b>${esc(t)}</div><button class="big btn-acc" id="bTalk">${last?'Continuer':'Suite'}</button></div>`}
+  return `<div class="talk"><div class="who ${p.side}"><img src="${p.img()}" alt=""${p.hd?' class="hd"':''}${p.anim?` data-anim="${p.anim}"`:''}></div><div class="bub"><b>${p.n}</b>${esc(t)}</div><button class="big btn-acc" id="bTalk">${last?'Continuer':'Suite'}</button></div>`}
 function leaveDungeon(){$('bt').hidden=true;B=null;renderTop();render()}
 
 /* --- Affichage du combat --- */
@@ -96,7 +96,7 @@ function drawB(){
   const ft=(f,side,i)=>{
     const tg=side==='f'&&B.target===i&&f.hp>0&&B.screen==='fight';
     const cls=`ft ${side} ${f.boss?'boss':''} ${f.hp<=0?(side==='f'?'freed':'ko'):''} ${fx.a===f.id?'atk':''} ${hits.some(z=>z.t===f.id)?'hit':''}`;
-    const inner=`${tg?'<span class="mark">▼</span>':''}<img class="px spr" src="${f.img}" alt="">${num(f.id)}<span class="hpb"><i style="width:${f.hp/f.max*100}%"></i></span><small><img class="px" src="${elIcon(f.e)}" alt="">${esc(f.n)}</small>`;
+    const inner=`${tg?'<span class="mark">▼</span>':''}<span class="stand"><img class="px spr" src="${f.img}" alt=""></span>${num(f.id)}<span class="hpb"><i style="width:${f.hp/f.max*100}%"></i></span><small><img class="px" src="${elIcon(f.e)}" alt="">${esc(f.n)}</small>`;
     return side==='f'?`<button class="${cls}" data-tg="${i}" aria-label="Cibler ${esc(f.n)}">${inner}</button>`:`<div class="${cls}">${inner}</div>`;
   };
   const dots=DG.floors.map((f,i)=>`<i class="${i<B.floor?'done':i===B.floor?'on':''}"></i>`).join('');
@@ -111,11 +111,13 @@ function drawB(){
      <img class="px" src="${p.img}" alt=""><span><b>${esc(p.n)}</b><span class="hpb"><i style="width:${p.hp/p.max*100}%"></i></span><span class="gb"><i style="width:${p.g}%"></i></span>
      <em>${p.hp<=0?'KO':p.acted?'A agi':p.g>=100?'Spécial prêt !':Math.ceil(p.hp)+' PV'}</em></span></button>`).join('');
   el.innerHTML=`<div class="bhead"><b>${DG.n} · ${fl.boss?'Boss':'Étage '+(B.floor+1)}</b><span class="dots">${dots}</span><button class="linkish" id="bFlee" ${B.busy||B.screen!=='fight'?'disabled':''}>Fuir</button></div>
-   <div class="field ${fl.boss?'bossfl':''}"><div class="side">${B.team.map((p,i)=>ft(p,'p',i)).join('')}</div><div class="side">${B.foes.map((f,i)=>ft(f,'f',i)).join('')}</div>${pan}</div>
+   <div class="field ${fl.boss?'bossfl':''}"><div class="side">${B.team.map((p,i)=>ft(p,'p',i)).join('')}</div>${fl.boss?guestHtml():''}<div class="side">${B.foes.map((f,i)=>ft(f,'f',i)).join('')}</div>${pan}</div>
    <div class="blog" aria-live="polite">${esc(B.log)}</div>
    <div class="bcards">${cards}</div>
    <div class="bctl"><span class="hint">Tour ${B.turn}</span><button class="big ${B.auto?'btn-gold':'btn-dim'}" id="bAuto" ${B.screen!=='fight'?'disabled':''}>Auto ${B.auto?'activé':'désactivé'}</button></div>`;
 }
+// Lisa « couvre tes arrières » pendant le boss : elle ne joue pas, elle sert à montrer l'animation d'attente
+function guestHtml(){return `<div class="ft guest"><span class="stand"><img class="spr hd" src="${animSrc('lisa:attente')}" data-anim="lisa:attente" alt="Lisa"></span><small>Lisa</small></div>`}
 function heroScreen(){
   if(B.screen==='heroDone'){const h=HEROES[B.pick];
     return `<div class="hero-pick done"><img class="px big-h" src="${sprite(h.id)}" alt=""><h3>${h.f} rejoint ton équipe !</h3><p class="hint">${h.n} devient ton Chef d'équipe. Tu le retrouves dans Unités, et ses évolutions viendront plus tard.</p><button class="big btn-acc" id="bLeave">Continuer</button></div>`}

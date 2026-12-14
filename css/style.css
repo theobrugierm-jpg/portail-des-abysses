@@ -184,6 +184,13 @@ background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(10,18,6,.35) 
 .side{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}
 .ft{position:relative;display:flex;flex-direction:column;align-items:center;width:96px;background:none;border:0;color:inherit;padding:0}
 .ft .spr{width:60px;height:60px}
+.stand{position:relative;display:block}
+.stand::before{content:'';position:absolute;left:50%;bottom:1px;width:46px;height:9px;translate:-50% 0;border-radius:50%;background:rgba(0,0,0,.38)}  /* ombre au sol, séparée du sprite */
+.stand .spr{position:relative}
+.ft.boss .stand::before{width:130px;height:18px;bottom:6px}
+.ft.guest{position:absolute;left:2px;bottom:4px;width:auto;opacity:.95}
+.ft.guest .spr{width:64px;height:64px;image-rendering:pixelated}
+.ft.guest .stand::before{width:30px;height:6px;bottom:0}
 .ft.p .spr{transform:scaleX(-1)}
 .ft.p:nth-child(2){translate:-18px 0}
 .ft.boss{width:190px}.ft.boss .spr{width:180px;height:180px}

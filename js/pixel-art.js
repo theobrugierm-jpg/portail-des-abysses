@@ -73,3 +73,16 @@ function paintC(g,pal){
     const k=(y*w+i)*4;im.data[k]=col[0];im.data[k+1]=col[1];im.data[k+2]=col[2];im.data[k+3]=255}
   x.putImageData(im,0,0);return c.toDataURL();
 }
+
+/* --- Animations image par image ---
+   Une image <img data-anim="lisa:attente"> change toute seule d'image toutes les ANIM[..].ms.
+   On peut redessiner l'écran à tout moment : la nouvelle <img> reprend l'image en cours. */
+let animT=0;
+function animSrc(spec){
+  const[k,a]=spec.split(':'),A=ANIM[k],key=A[a][Math.floor(animT/A.ms)%A[a].length];
+  return cache[key]||(cache[key]=paintC(MON[key].g,MON[key].p));
+}
+setInterval(()=>{
+  if(document.hidden)return;animT+=100;
+  document.querySelectorAll('img[data-anim]').forEach(im=>{const src=animSrc(im.dataset.anim);if(im.src!==src)im.src=src});
+},100);
