@@ -36,7 +36,7 @@ function home(){
       <span class="mon"><img class="px" src="${sprite(u.s)}" alt=""></span><span class="ped"></span>
       <b>${esc(s.n)}</b><span class="rlabel" style="--rc:${RHEX[s.r]};font-size:12px">${stars(s.r)}</span></button>`;
   }).join('');
-  const pow=S.team.reduce((t,uid)=>{const u=uid!=null&&unit(uid);return t+(u?stats(u.s).pow:0)},0);
+  const pow=S.team.reduce((t,uid)=>{const u=uid!=null&&unit(uid);return t+(u?ustats(u).pow:0)},0);
   const canGift=S.daily!==today();
   const seen=Object.keys(S.seen).length;
   return `<section class="panel"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Équipe active</h2><span class="hint">Puissance <b style="color:var(--acc)">${pow.toLocaleString('fr-FR')}</b></span></div>
@@ -57,7 +57,7 @@ function units(){
       return `<button class="card r${s.r} ${got?'':'locked'}" style="${cardVars(s.id)}" data-sp="${s.id}" aria-label="${got?esc(s.n):'Inconnu'}"><img class="px el" src="${elIcon(s.e)}" alt=""><img class="px" src="${sprite(s.id)}" alt=""><span class="st">${stars(s.r)}</span><span class="nm">${got?esc(s.n):'???'}</span></button>`}).join('')}</div>`;
   }
   let list=S.units.filter(u=>filt<0||SPECIES[u.s].e===filt);
-  list.sort(sort==='rar'?(a,b)=>SPECIES[b.s].r-SPECIES[a.s].r||b.t-a.t:sort==='new'?(a,b)=>b.t-a.t||b.u-a.u:(a,b)=>stats(b.s).pow-stats(a.s).pow);
+  list.sort(sort==='rar'?(a,b)=>SPECIES[b.s].r-SPECIES[a.s].r||b.t-a.t:sort==='new'?(a,b)=>b.t-a.t||b.u-a.u:(a,b)=>ustats(b).pow-ustats(a).pow);
   const tools=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="hint">Touche un monstre pour le voir ou l'ajouter à l'équipe.</span>
     <select id="sort" aria-label="Trier"><option value="rar" ${sort==='rar'?'selected':''}>Rareté</option><option value="new" ${sort==='new'?'selected':''}>Plus récents</option><option value="pow" ${sort==='pow'?'selected':''}>Puissance</option></select></div>`;
   return seg+chips+tools+(list.length?`<div class="grid">${list.map(u=>card(u,{showNew:true})).join('')}</div>`:`<p class="empty-msg">Aucun monstre de cet élément pour l'instant.</p>`);
@@ -88,7 +88,8 @@ function dungeon(){
     <li class="ok"><i>1</i><span>Menu, invocations, collection et équipe</span></li>
     <li class="ok"><i>2</i><span>Combat au tour par tour et premier donjon</span></li>
     <li><i>3</i><span>Évolutions des apprentis avec objets et pièces</span></li>
-    <li><i>4</i><span>Nouveaux donjons et montée de niveau avec le mana</span></li></ol></section>`;
+    <li class="ok"><i>4</i><span>Montée de niveau avec le mana</span></li>
+    <li><i>5</i><span>Nouveaux donjons</span></li></ol></section>`;
 }
 function wheel(){
   // Cycle à 4 : Feu(haut) > Terre(droite) > Foudre(bas) > Eau(gauche) > Feu ; Lumière <> Ténèbres à droite
@@ -107,14 +108,15 @@ function wheel(){
 /* --- Fenêtre de détail d'une unité --- */
 function openUnit(uid){
   const u=unit(uid);if(!u)return;u.isNew=false;save();
-  const s=SPECIES[u.s],e=EL[s.e],st=stats(u.s),pos=S.team.indexOf(uid);
+  const s=SPECIES[u.s],e=EL[s.e],st=ustats(u),MAX=maxStats(),lv=u.lv||1,lm=lvMax(u.s),pos=S.team.indexOf(uid);
   const strong=STRONG[s.e].map(i=>EL[i].n).join(', '),weak=Object.keys(STRONG).filter(k=>STRONG[k].includes(s.e)).map(k=>EL[k].n).join(', ');
   const bar=(lab,v,m)=>`<div class="sb"><span>${lab}</span><div class="bar"><i style="width:${Math.round(v/m*100)}%"></i></div><em>${v.toLocaleString('fr-FR')}</em></div>`;
   $('sheet').innerHTML=`<button class="close" data-close aria-label="Fermer">×</button>
    <div class="det-top" style="${cardVars(u.s)}"><div class="det-art"><img class="px" src="${sprite(u.s)}" alt="${esc(s.n)}"></div>
     <div><h3>${esc(s.full||s.n)}</h3><div class="rlabel">${stars(s.r)} ${RAR[s.r].n}${s.hero?' · Héros':''}</div><div class="elline"><img class="px" src="${elIcon(s.e)}" alt="">${e.n}</div>
-    <div class="hint" style="margin-top:6px">Niveau 1 · Puissance <b style="color:var(--acc)">${st.pow.toLocaleString('fr-FR')}</b></div></div></div>
+    <div class="hint" style="margin-top:6px">Niveau ${lv} / ${lm} · Puissance <b style="color:var(--acc)">${st.pow.toLocaleString('fr-FR')}</b></div></div></div>
    <div class="sbars">${bar('PV',st.hp,MAX.hp)}${bar('Attaque',st.atk,MAX.atk)}${bar('Défense',st.def,MAX.def)}</div>
+   ${lv<lm?`<button class="big btn-gold" style="width:100%;margin-bottom:10px" data-lvup="${uid}" ${S.mana<lvCost(u)?'disabled':''}>Niveau ${lv+1} · ${lvCost(u).toLocaleString('fr-FR')} mana</button>`:'<p class="hint" style="text-align:center;margin-bottom:10px">Niveau maximum. Pour aller plus loin, il faudra évoluer.</p>'}
    <p class="matchup">Fort contre <b>${strong}</b> · Faible contre <b>${weak}</b></p>
    <p class="hint" style="margin-bottom:6px">${pos>=0?'Dans l\'équipe. Change sa place ou retire-le :':'Placer dans l\'équipe :'}</p>
    <div class="slots3">${[0,1,2].map(i=>`<button class="big ${pos===i?'btn-acc':'btn-dim'}" data-place="${i}" data-uid="${uid}">${i===0?'Chef':'Membre '+(i+1)}</button>`).join('')}</div>

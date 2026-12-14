@@ -1,11 +1,24 @@
 /* ========== 4. STATS ========== */
 function hash(n){let x=Math.sin(n*99.13+7.7)*43758.5;return x-Math.floor(x)}
-function stats(sp){
-  const r=SPECIES[sp].hero?1:SPECIES[sp].r,v=k=>0.9+hash(sp*3+k)*0.2;
-  const hp=Math.round([900,1200,1600,2200,3000,4000][r]*v(1)),atk=Math.round([300,400,520,680,880,1150][r]*v(2)),def=Math.round([250,330,430,560,720,950][r]*v(3));
+// Les stats montent en ligne droite du niveau 1 au niveau max (×GROW au max)
+function stats(sp,lv=1){
+  const s=SPECIES[sp],r=s.hero?1:s.r,v=k=>0.9+hash(sp*3+k)*0.2;
+  const g=1+(GROW[s.r]-1)*(Math.min(lv,lvMax(sp))-1)/(lvMax(sp)-1);
+  const hp=Math.round([900,1200,1600,2200,3000,4000][r]*v(1)*g),atk=Math.round([300,400,520,680,880,1150][r]*v(2)*g),def=Math.round([250,330,430,560,720,950][r]*v(3)*g);
   return {hp,atk,def,pow:Math.round(hp/5+atk+def)};
 }
-const MAX={hp:4400,atk:1265,def:1045};
+const lvMax=sp=>LVMAX[SPECIES[sp].r];
+const ustats=u=>stats(u.s,u.lv||1);
+// Prix en mana pour passer du niveau lv au niveau lv+1
+const lvCost=u=>10*(u.lv||1)*(SPECIES[u.s].r+1);
+function levelUp(uid){
+  const u=unit(uid);if(!u)return;const lv=u.lv||1;
+  if(lv>=lvMax(u.s)){toast('Niveau maximum atteint');return}
+  const c=lvCost(u);if(S.mana<c){toast('Pas assez de mana');return}
+  S.mana-=c;u.lv=lv+1;save();renderTop();openUnit(uid);
+}
+// Barres de stats : 100 % = la meilleure bête du jeu à son niveau max
+function maxStats(){const m={hp:1,atk:1,def:1};SPECIES.forEach(s=>{if(!s)return;const t=stats(s.id,lvMax(s.id));for(const k in m)m[k]=Math.max(m[k],t[k])});return m}
 
 /* ========== 5. INVOCATION (le cœur du gacha) ========== */
 function rollRarity(){

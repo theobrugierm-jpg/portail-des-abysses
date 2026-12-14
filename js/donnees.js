@@ -1,6 +1,13 @@
 /* ========== 1. DONNÉES DU JEU ========== */
 const RAR=[
  {n:'Commun',w:60,c:'var(--r0)'},{n:'Rare',w:30,c:'var(--r1)'},{n:'Très rare',w:10,c:'var(--r2)'}];
+// Progression par rareté (Commun → Mystique) :
+// LVMAX = niveau maximum ; GROW = stats au niveau max ÷ stats au niveau 1 ;
+// HITS = découpage d'une attaque normale en coups (% des dégâts)
+const LVMAX=[20,30,40,60,80,100];
+const GROW=[1.6,1.5,1.45,1.4,1.35,1.3];
+const HITS=[[60,40],[50,30,20],[40,30,30],[30,25,25,20],[25,25,25,25],[20,20,20,20,20]];
+const HITS_SP=[25,25,20,30];   // coup spécial : 4 coups pour tout le monde
 const RHEX=['#a7adb5','#4fb3ff','#b07bff','#ff5fa2','#ffc533','#7dffe0'];
 // Éléments : palette pixel (b=base, l=clair, d=ombre, a=accent) + fond des cartes
 const EL=[

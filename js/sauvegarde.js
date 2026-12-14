@@ -6,10 +6,10 @@ function fresh(){
   [0,1,2].forEach((sp,i)=>{const u=addUnit(st,sp);u.isNew=false;st.team[i]=u.u});
   return st;
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.units)){s.dg=s.dg||{};if(s.hero===undefined)s.hero=null;return s}}catch(e){}return null}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.units)){s.dg=s.dg||{};if(s.hero===undefined)s.hero=null;s.units.forEach(u=>{u.lv=u.lv||1});return s}}catch(e){}return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function addUnit(st,sp){
-  const hero=sp>=100,u={u:st.uid++,s:sp,t:Date.now(),isNew:hero||!st.seen[sp]};
+  const hero=sp>=100,u={u:st.uid++,s:sp,lv:1,t:Date.now(),isNew:hero||!st.seen[sp]};
   if(!hero)st.seen[sp]=true;st.units.push(u);return u;
 }
 let S=load()||fresh();
