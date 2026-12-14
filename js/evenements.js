@@ -19,6 +19,7 @@ document.addEventListener('click',ev=>{
     const i=+t.dataset.place,uid=+t.dataset.uid,old=S.team.indexOf(uid);
     if(old>=0)S.team[old]=S.team[i];S.team[i]=uid;
     save();closeModal();toast(i===0?'Nouveau chef d\'équipe':'Équipe mise à jour');return}
+  if(t.dataset.lvup){levelUp(+t.dataset.lvup);return}
   if(t.dataset.remove){const p=S.team.indexOf(+t.dataset.remove);if(p>=0)S.team[p]=null;save();closeModal();toast('Retiré de l\'équipe');return}
   if(t.dataset.tab){unitTab=t.dataset.tab;render();return}
   if(t.dataset.f!=null){filt=+t.dataset.f;render();return}

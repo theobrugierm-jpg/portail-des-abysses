@@ -12,7 +12,7 @@ function startDungeon(){
   const team=S.team.map(id=>id!=null&&unit(id)).filter(Boolean);
   if(!team.length){toast('Place au moins un monstre dans ton équipe');return}
   B={floor:0,turn:1,target:0,busy:false,auto:false,screen:'fight',earned:{coins:0,mana:0,keys:0},
-    team:team.map((u,i)=>{const s=SPECIES[u.s],st=stats(u.s);return {id:'p'+i,n:s.n,e:s.e,sp:u.s,img:sprite(u.s),max:st.hp,hp:st.hp,atk:st.atk,def:st.def,g:0,acted:false}})};
+    team:team.map((u,i)=>{const s=SPECIES[u.s],st=ustats(u);return {id:'p'+i,n:s.n,e:s.e,sp:u.s,hits:HITS[s.r],img:sprite(u.s),max:st.hp,hp:st.hp,atk:st.atk,def:st.def,g:0,acted:false}})};
   loadFloor();$('bt').hidden=false;drawB();
 }
 function loadFloor(){
@@ -27,10 +27,14 @@ async function act(i){
   B.busy=true;
   let t=B.foes[B.target];if(!t||t.hp<=0){t=alive(B.foes)[0];B.target=B.foes.indexOf(t)}
   const sp=p.g>=100,{dmg,em}=hitCalc(p,t,sp?2.5:1);
-  t.hp=Math.max(0,t.hp-dmg);p.acted=true;p.g=sp?0:Math.min(100,p.g+34);
-  B.fx={a:p.id,hits:[{t:t.id,n:dmg,em}]};
+  p.acted=true;p.g=sp?0:Math.min(100,p.g+34);
   B.log=(sp?p.n+' lance son coup spécial sur ':p.n+' attaque ')+t.n+effTxt(em);
-  drawB();await sleep(550);
+  // L'attaque est découpée en plusieurs coups (voir HITS dans donnees.js)
+  const parts=sp?HITS_SP:p.hits;let left=dmg;
+  for(let k=0;k<parts.length&&t.hp>0;k++){
+    const n=k===parts.length-1?left:Math.max(1,Math.round(dmg*parts[k]/100));left-=n;
+    t.hp=Math.max(0,t.hp-n);B.fx={a:p.id,hits:[{t:t.id,n,em}]};drawB();await sleep(k===parts.length-1?450:170);
+  }
   if(t.hp<=0){t.img=freeImg(t.k);B.log=t.n+(t.boss?' reprend ses esprits !':' est libéré de l\'emprise !');const nx=alive(B.foes)[0];if(nx)B.target=B.foes.indexOf(nx);B.fx=null;drawB();await sleep(300)}
   B.busy=false;
   if(!B)return;
