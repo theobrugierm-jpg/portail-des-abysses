@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandit des ténèbres : 3 versions</title>
+<meta name="claude:search" content="Planche de propositions pixel art pour un jeu gacha : une petite bandit de l'élément ténèbres aux tresses brun foncé, future combattante aux dagues, en trois versions (la chapardeuse, la voleuse masquée, la gamine des ruelles). Chaque version est montrée en grand, sur une carte du jeu et dans l'équipe des cinq apprentis.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7ead2;--mute:#c9b39a;--acc:#3fd0c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;background:repeating-linear-gradient(0deg,transparent 0 30px,#1b0c09 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#1b0c09 62px 64px),#24120f;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:64ch}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v{background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px}
+.v h2{margin:0;font-size:24px;line-height:1.1}
+.v .tag{color:var(--acc);font-size:14px}
+.stage{margin:12px 0;border-radius:8px;background:radial-gradient(circle at 50% 60%,#3e2766,#1a0f2e 70%);border:3px solid #120705;display:grid;place-items:center;aspect-ratio:1;position:relative;overflow:hidden}
+.stage canvas{width:78%;image-rendering:pixelated;animation:bob 2.4s ease-in-out infinite;position:relative;z-index:1}
+.stage::after{content:"";position:absolute;bottom:9%;width:50%;height:6%;border-radius:50%;background:rgba(0,0,0,.45)}
+@keyframes bob{50%{transform:translateY(-2%)}}
+.small{display:flex;gap:12px;align-items:end;margin-bottom:10px}
+.card{width:88px;border-radius:8px;padding:5px 4px;background:linear-gradient(160deg,#3e2766,#1a0f2e);border:3px solid #120705;box-shadow:inset 0 0 0 2px #a7adb5;text-align:center;flex:none}
+.card canvas{width:100%;image-rendering:pixelated;display:block}
+.card span{font-size:12px;display:block;line-height:1.1}
+.card b{color:#a7adb5;font-size:11px;display:block;line-height:1}
+.small p{margin:0;font-size:14px;color:var(--mute)}
+ul{margin:0;padding-left:18px;font-size:15px}
+li{margin:2px 0}
+.line{margin-top:18px;background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px 16px}
+.line h2{margin:0 0 4px;font-size:22px}
+.steps{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 0}
+.step{flex:none;text-align:center;width:120px}
+.step canvas{width:96px;image-rendering:pixelated;display:block;margin:0 auto}
+.step .q{width:96px;height:96px;margin:0 auto;border-radius:8px;border:2px dashed #5e372d;display:grid;place-items:center;font-size:34px;color:#5e372d}
+.step b{display:block;font-size:14px;line-height:1.15;margin-top:4px}
+.step span{font-size:12px;color:var(--mute)}
+.arrow{flex:none;color:var(--acc);font-size:24px}
+.ask{margin-top:18px;background:#0f3b3a;border:3px solid #061918;box-shadow:inset 0 0 0 2px #2a8a85;border-radius:10px;padding:14px 16px}
+.ask h2{margin:0 0 6px;font-size:22px}
+.ask ol{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Bandit des ténèbres : 3 versions</h1>
+<p class="lead">Palier Commun : une petite bandit aux deux tresses brun foncé nouées de rose, en tenue violette sombre. Elle tient déjà une petite lame, qui deviendra une paire de dagues. Des volutes d'ombre scintillent autour d'elle.</p>
+<div class="vs" id="vs"></div>
+<section class="line"><h2>L'équipe des apprentis</h2><p style="margin:0;color:var(--mute);font-size:15px">Les cinq apprentis côte à côte, pour vérifier que l'ensemble fonctionne.</p><div class="steps" id="steps"></div></section>
+<div class="ask"><h2>Dis-moi</h2><ol><li>La version : 1, 2 ou 3, ou un mélange (par exemple le foulard du 2 avec les deux dagues du 3)</li><li>Les retouches que tu veux</li><li>Son nom</li></ol></div>
+</div>
+<script>
+{
+const D={"V": [["................................", "........ooooooooo...............", "......oo<>><)<>><oo.............", ".....o<<><<<)<<<><<o............", "....o<<)<<<<)<<<<)<<o...........", "..o.o<<<<<<<<<<<<<<<o...........", ".o=o<<<<<<<<<<<<<<)<<o..........", "..oo<<<<<<<<<<<<<<<<<o...o......", "...o<><<<<<<<<<<<<<><o..o+o.....", "...o<<<<<<<<<<<<<<<<<o...o......", "..o><<ss))<<<<<))sS<><o.........", "..o<><sswesssswessS<<>o.........", "..o><osseesssseessSS><o.........", "..o<>osmeesssseesmSS<>oo........", "..o><oosssssSsssSSSS><oWo.o.....", "..o<>o^^sssssSSss^^o<>oWAo=o....", "..o><o^^^ooooooo^^^o><oWAoo.....", "..o<>!!!!!!!*!!!!!!!<>oWAo......", "..o><!!!!!!!!!!??!!!><oWAo......", "..o<>?!!!!!!!!!??!!!<>GGGGo.....", "..o><!!!!!!!!!!??!ss><sLLso.....", "..o**!!!LLLgLLLLL?sS**SLLSo.....", "..o)<sss!!!!?!LLL?oo)<oooo......", "...ooSSS!!!!?!lgl?o.oo..........", ".....ooo!!!!?!lll?o.............", "......o!!!!!?!!???o.............", ".......oo???o???oo..............", "........o???o???o...............", ".......ollllollllo..............", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], ["................................", "........ooooooooo...............", "......oo<>><)<>><oo.............", ".....o<<><<<)<<<><<o............", "....o<<)<<<<)<<<<)<<o...........", "..o.o<<<<<<<<<<<<<<<o...........", ".o=o<<<<<<<<<<<<<<)<<o..........", "..oo<<<<<<<<<<<<<<<<<o...o......", "...o<><<<<<<<<<<<<<><o..o+o.....", "...o<<<<<<<<<<<<<<<<<o...o......", "..o><<ss))<<<<<))sS<><oo........", "..o<><sswesssswessS<<>oWo.......", "..o><osseesssseessSS><oWAo......", "..o<>o!!!!!!!!!!!!!S<>oWAo......", "..o><o??????????????><oWAoo.....", "..o<>o?????!??????????oWAo=o....", "..o><o????????????????oWAoo.....", "..o<>!!!!!!!*!!!!!!!<>oWAo......", "..o><!!!!!!!!!!??!!!><oWAo......", "..o<>?!!!!!!!!!??!!!<>GGGGo.....", "..o><!!!!!!!!!!??!ss><sLLso.....", "..o**!!!LLLgLLLLL?sS**SLLSo.....", "..o)<sss!!!!?!!???oo)<oooo......", "...ooSSS!!!!?!!???o.oo..........", ".....ooo!!!!?!!???o.............", "......o!!!!!?!!???o.............", ".......oo???o???oo..............", "........o???o???o...............", ".......ollllollllo..............", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], [".......ooo!!!!!ooo..............", "......o!!!!!!!!!!!o.............", ".....o!!!<<<<<<<!!!o............", "....o!<<<>><<<><<<<!o...........", "...o^<<<<<<<<<<<<<<<^o..........", "..oo^<<<<<<<<<<<<<<<^o..........", ".o=!^<<<<<<<<<<<<<<<??o.........", "..o!^<<<<<<<<<<<<<<<??o..o......", "..o!^<<<<<<<<<<<<<<<??o.o+o.....", "...o!^sss<sssss<ssSS??o..o......", "..o><^ss))sssss))sSS><o.........", "..o<>^sswesssswessSS<>oo........", "..o><^sseesssseessSS><ouo.......", "..o<>^smeesssseesmSS<>ouTo......", "..o><!^sssssSsssSSSS><ouToo.....", "..o<>!!^sssssSSss???<>ouTo=o....", "..o><!!!^ooooooo????><ouToo.....", "..o<>!!!!!!!!!!??!!!<>ouTo......", "..o><!!!!!!!!!!??!!!><ouTo......", "..o<>?!!!!!!!!!??!!!<>LLLLo.....", "..o><!!!!!!!!!!??!ss><sLLso.....", "..o<>!!!LLLgLLLLL?sS<>SLLSo.....", "..o**sss!!!!?!!???oo**oooo......", "..o)<TTT!!!!?!!???oo)<o.........", "...oouto!!!!?!!???o.oo..........", "....ott!!!!!?!!???o.............", "....ottoo???o???oo..............", "....ottoo???o???o...............", "....otTollllollllo..............", "....ouooLLLLoLLLLo..............", ".....o.oLLLLoLLLLo..............", "........oooo.oooo..............."]], "T": ["......oHooHooHooHoo.............", ".....oHooHoHHHHooHHo............", "...ooHoHHHhhHHhHHHoHoo..........", "..oHooHHhhHHHHHhHHHooHo.........", "...oHHHHHhHHHHHHxHHHHyo.........", "....oHHhHHHHHHHHHxHHoo.o........", "...oHHHHHHHHHHHHHHxHHoouo.......", "...oHHHHHHHHHHHHHHxHHoutTo......", "...oHHHHHHHHHHHHHHHHHoutTo......", "...oHHHHHHHHHHHHHHHxHoutToo.....", "...oxHsssxxHHHxxsssxHouTTofo....", "...oHxsswesssswessSHxoutToo.....", "...oHHsseesssseensSHHoutTo......", "...oHHsmeessssenNnSHHoutTo......", "....oHosssssSsssnSSHooutTo......", ".....oooossssSSsoooo.ouTTo......", "....orrruooooooourrrooutTo......", "....orrruutTttTTtrrrooutTo......", "....oRrruuTTttTttrrrooutTo......", "....oRrruutTttTttrrrooutTo......", "....orrruutTttTttrrroouTTooo....", "....orrrnnnnNnnnnoorrttttttTo...", "....osssrrrrrrrRRRoooonnNooo....", "....oSSSrrrrRrrRRRoosssssso.....", ".....ooorrrrRrrRRRoosSSSSSo.....", "......orrrrrRrrRRRo.oonNNo......", ".......oonnnonnnoo...onnNo......", "........onnNonnNo....oTTTo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], "L": ["......................o.........", "........ooooooooo....ouo........", "......ooCJCjjjjCCoo.ouuuo.......", ".....oCjCJCjCCCjjCCooutto.......", "....oCjCCJCCCCCCCJCiottTo.......", "....oCCCCJCCCCCCCCJCottTo.......", "...oCCCCCCCCCCCCCCCCCnnnno......", "...oCCCCCCCCCCCCCCCJCnnnNoo.....", "...oCCCCCCCCCCCCCJJJCotToopo....", "...oJCssCCCCCCCCCssCJotTo.o.....", "...oCJsssJJsCsJJsssCCotTo.......", "...oCCsswesssswessSCCotTo.......", "....oosseesssseessSSootTo..o....", ".....osmeesssseesmSSootTo.oio...", "......osssssSsssSSSSootTo..o....", ".....oooossssSSsoooo.otTo.......", "....ovvvvoooooooVVvvootTo.......", "....ovvvvqqqqqqqVvvvootTo.......", "....oVvvvqvpqpvVVnnnootTo.......", "....onnnvqvvpvvVVsssootTo.......", "....osssvqvvvvvVVossssssso......", "....osssLLLLgLLLLosSSSSSSo......", "....osssvvvvvvipVVooootTo.......", "....oSSSvvvvVvppVVo..otTo.......", ".....ooovvvvVvvVVVo..otTo.......", "......ovvvvvVvvVVVo..otTo.......", ".......oonnnonnnoo...otTo.......", "........onnNonnNo....otTo.......", ".......ollllollllo...otTo.......", ".......oLLLLoLLLLo...otTo.......", ".......oLLLLoLLLLo....oo........", "........oooo.oooo..............."], "E": ["................................", "........ooooooooo...............", "......ooKZZZZKKKKoo.............", ".....oKKZKKKKZKKKKKo............", "....oKKZKKKKKKKKKKKEo...........", "....oKKKKKKKKKKKKKYKo......oo...", "....oKKKKKKKKKKKKKKKo...oooWWo..", "...oKKKKKKKKKKKKKKKYKoooaaaaWo..", "...oKKKKKKKKKKKKKKKKKaAAAaaaWo..", "...oKZKKKKKKKKKKKKKKKAAAAaaaWo..", "...oKKKsKKKKKKKKKsKZKAAAAaaaWo..", "...oKKKYYYssssYYYsKKKotTAAAaWo..", "...oKZKswesssswessKKYotTAAAaWo..", "..oDDDsseesssseesSSDDDtToooaao..", "..oKYKomssssSsssSmSKKKtTo..oo...", "..oKKKoosssssSSssooKYKtTo..o....", "..oKKKssOoooooooQOOKKKtTo.oFo...", "..oKKKssOOOOOOOQQOOKKKtTo..o....", "..oKKKOOOOOOOOOQQOOKKKtTo.......", "...ooOOOLLLLgLLLLOOOootTo.......", "....oOOOOOOOOOOQQQssssssso......", "..o.osssOOOOOOOQQQsSSSSSSo......", ".oFooSSSOOOOOOOQQQooootTo.......", "..o..oooOOOOOOOQQQo..otTo.......", "......oOOOOOOOOQQQo..otTo.......", "......oOOOOOOOOQQQo..otTo.......", ".......oosssoSSSoo...otTo.......", "........osssoSSSo....otTo.......", ".......ollllollllo...otTo.......", ".......oLLLLoLLLLo....oo........", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], "R": [".........o..o..o...o............", "........o1oo1oo1o.o&o.oooo......", "......oo122111221ooo.o4442o.....", "....oo1121113111211oo45444@o....", "...o1113111131111311144454o.....", "..o1o111111131111111515555o.....", "...o11111111111111111o%%oo......", "...o11111111111111111otTo.......", "...o12111111111111111otTo..o....", "...o11s11111111111S21otTo.o&o...", "...o31sss3311133ssS13otTo..o....", "....o1sswesssswessS1ootTo.......", "....o1sseesssseessS1ootTo.......", ".o..o1smeessSseesmS1ootTo.......", "o@o..o1sss33s33sSS1SootTo.......", ".o....oossss3SSssooo.otTo.......", ".....oooooosssoooooo.otTo.......", "....o777799999998877ootTo.......", "....o777777777788777ootTo.......", "...oo877777777788777ootTo.......", "..osss777777777889ssssssso......", "..osss99%%%%4%%%%8sSSSSSSo......", "..osssss7777877888ooootTo.......", "...ossss7777877888o..otTo.......", "....ooo77777877888o..otTo.......", "......o77777877888o..otTo.......", "......o77777877888o..otTo.......", "......o99999999999o..otTo.......", ".......ollllollllo...otTo.......", ".......oLLLLoLLLLo...otTo.......", ".......oLLLLoLLLLo....oo........", "........oooo.oooo..............."], "P": {"o": "#1a1012", "H": "#e2522b", "h": "#ff8a4a", "x": "#9c2a1a", "s": "#f5c9a0", "S": "#d99a74", "e": "#1a1012", "w": "#ffffff", "a": "#c9d3dc", "A": "#7d8a96", "W": "#f4f8fb", "r": "#c8352b", "R": "#7a1d18", "g": "#ffc94a", "G": "#c07a1a", "b": "#eef4fa", "B": "#9fb0c0", "f": "#ff8a2a", "y": "#ffe066", "l": "#8a5a30", "L": "#5a3a1c", "m": "#e86a6a", "t": "#b07a45", "T": "#7a4e25", "u": "#dcaa6c", "n": "#e8dcc0", "N": "#b9a88a", "k2": "#000", "C": "#7a4a2a", "j": "#a8703e", "J": "#4a2a14", "v": "#2f6fc0", "V": "#1c4a8a", "q": "#6fb0ff", "p": "#9fe0ff", "i": "#e8fbff", "K": "#2b2530", "Z": "#4e4560", "Y": "#15111a", "O": "#6f8a3a", "Q": "#4a5e24", "F": "#79c94f", "E": "#c8ec8a", "D": "#d84a5a", "M": "#f2d24a", "1": "#3e2216", "2": "#6a4128", "3": "#1f0f08", "4": "#f6c945", "5": "#c99a20", "7": "#3a3f8f", "8": "#262a60", "9": "#6ad8ff", "@": "#fff27a", "&": "#6ad8ff", "%": "#f2c418", "!": "#4a2f6e", "?": "#2a1844", "^": "#7a5aa8", "<": "#38190f", ">": "#5e3220", ")": "#1a0b06", "*": "#ff4f9a", "+": "#b07bff", "=": "#ead8ff"}};
+const VAR=[
+ {n:'1 · La chapardeuse',t:'Petit couteau · bourse dérobée · capuche baissée',l:['Sourire en coin, elle vient de faire un mauvais coup','Bourse volée accrochée à la ceinture','Une seule petite lame : beaucoup de marge pour évoluer']},
+ {n:'2 · La voleuse masquée',t:'Foulard sur le visage · vraie dague',l:['Le foulard cache le bas du visage, effet mystère','Une dague en métal, déjà plus sérieuse','Silhouette la plus « bandit »']},
+ {n:'3 · La gamine des ruelles',t:'Capuche relevée · deux dagues en bois',l:['Deux dagues d\'entraînement, une dans chaque main','Annonce directement le combat à deux dagues','Les tresses sortent de la capuche']}];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function paint(cv,g,frame,shadow){
+  const h=g.length,w=g[0].length;cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h);
+  const P=Object.assign({},D.P);if(frame){P.f=D.P.y;P.y='#ff5a1f';P.p=D.P.i;P.i='#6fb0ff';P.F=D.P.E;P.E='#79c94f';P['@']=D.P['&'];P['&']=D.P['@'];P['+']=D.P['='];P['=']=D.P['+']}
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){
+    const ch=g[y][i];if(ch==='.')continue;let c;
+    if(shadow)c=[40,22,18];
+    else if(ch==='o'){let best=null,lum=1e9;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(g[y+dy]||'')[i+dx];if(n&&n!=='.'&&n!=='o'&&P[n]){const v=hex(P[n]),l=v[0]+v[1]+v[2];if(l<lum){lum=l;best=v}}}
+      c=best?best.map(v=>Math.round(v*.42)):[26,16,18];
+    }else c=hex(P[ch]);
+    const k=(y*w+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}
+  x.putImageData(im,0,0);
+}
+document.getElementById('vs').innerHTML=VAR.map((v,i)=>'<section class="v"><h2>'+v.n+'</h2><span class="tag">'+v.t+'</span><div class="stage"><canvas data-g="'+i+'"></canvas></div><div class="small"><div class="card"><canvas data-g="'+i+'"></canvas><b>★</b><span>Bandit</span></div><p>Sur une carte du jeu, rareté Commun.</p></div><ul>'+v.l.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>').join('');
+document.getElementById('steps').innerHTML='<div class="step"><canvas data-g="T"></canvas><b>Tobie</b><span>Feu · Commun</span></div><div class="step"><canvas data-g="L"></canvas><b>Théo</b><span>Eau · Commun</span></div><div class="step"><canvas data-g="E"></canvas><b>Elo</b><span>Terre · Commun</span></div><div class="step"><canvas data-g="R"></canvas><b>Robin</b><span>Foudre · Commun</span></div>'+[0,1,2].map(i=>'<div class="step"><canvas data-g="'+i+'"></canvas><b>Version '+(i+1)+'</b><span>Ténèbres · Commun</span></div>').join('');
+const all=[...document.querySelectorAll('canvas[data-g]')];
+const draw=f=>all.forEach(c=>paint(c,c.dataset.g==='T'?D.T:c.dataset.g==='L'?D.L:c.dataset.g==='E'?D.E:c.dataset.g==='R'?D.R:D.V[+c.dataset.g],f));
+draw(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=0;setInterval(()=>draw(f^=1),220)}
+}
+</script>
+</body>
+</html>

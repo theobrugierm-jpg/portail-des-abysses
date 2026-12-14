@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lancier d'eau : 3 idées</title>
+<meta name="claude:search" content="Planche de propositions pixel art pour un jeu gacha : un jeune lancier d'eau aux cheveux châtains bien coiffés, en tenue bleue simple avec une lance en bois, en trois versions (le sérieux, le pêcheur, le garde). Chaque version est montrée en grand, sur une carte du jeu et à côté de Tobie, l'apprenti de feu.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7ead2;--mute:#c9b39a;--acc:#3fd0c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;background:repeating-linear-gradient(0deg,transparent 0 30px,#1b0c09 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#1b0c09 62px 64px),#24120f;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:64ch}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v{background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px}
+.v h2{margin:0;font-size:24px;line-height:1.1}
+.v .tag{color:var(--acc);font-size:14px}
+.stage{margin:12px 0;border-radius:8px;background:radial-gradient(circle at 50% 60%,#1b4d7d,#0d2440 70%);border:3px solid #120705;display:grid;place-items:center;aspect-ratio:1;position:relative;overflow:hidden}
+.stage canvas{width:78%;image-rendering:pixelated;animation:bob 2.4s ease-in-out infinite;position:relative;z-index:1}
+.stage::after{content:"";position:absolute;bottom:9%;width:50%;height:6%;border-radius:50%;background:rgba(0,0,0,.45)}
+@keyframes bob{50%{transform:translateY(-2%)}}
+.small{display:flex;gap:12px;align-items:end;margin-bottom:10px}
+.card{width:88px;border-radius:8px;padding:5px 4px;background:linear-gradient(160deg,#1b4d7d,#0d2440);border:3px solid #120705;box-shadow:inset 0 0 0 2px #a7adb5;text-align:center;flex:none}
+.card canvas{width:100%;image-rendering:pixelated;display:block}
+.card span{font-size:12px;display:block;line-height:1.1}
+.card b{color:#a7adb5;font-size:11px;display:block;line-height:1}
+.small p{margin:0;font-size:14px;color:var(--mute)}
+ul{margin:0;padding-left:18px;font-size:15px}
+li{margin:2px 0}
+.line{margin-top:18px;background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px 16px}
+.line h2{margin:0 0 4px;font-size:22px}
+.steps{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 0}
+.step{flex:none;text-align:center;width:120px}
+.step canvas{width:96px;image-rendering:pixelated;display:block;margin:0 auto}
+.step .q{width:96px;height:96px;margin:0 auto;border-radius:8px;border:2px dashed #5e372d;display:grid;place-items:center;font-size:34px;color:#5e372d}
+.step b{display:block;font-size:14px;line-height:1.15;margin-top:4px}
+.step span{font-size:12px;color:var(--mute)}
+.arrow{flex:none;color:var(--acc);font-size:24px}
+.ask{margin-top:18px;background:#0f3b3a;border:3px solid #061918;box-shadow:inset 0 0 0 2px #2a8a85;border-radius:10px;padding:14px 16px}
+.ask h2{margin:0 0 6px;font-size:22px}
+.ask ol{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Lancier d'eau : 3 idées</h1>
+<p class="lead">Palier Commun, dans la même veine que Tobie : cheveux châtains bien coiffés, tenue bleue simple, lance en bois. Des gouttes d'eau scintillent autour de lui, comme les braises de Tobie.</p>
+<div class="vs" id="vs"></div>
+<section class="line"><h2>À côté de Tobie</h2><p style="margin:0;color:var(--mute);font-size:15px">Pour vérifier que les deux apprentis vont bien ensemble dans une équipe.</p><div class="steps" id="steps"></div></section>
+<div class="ask"><h2>Dis-moi</h2><ol><li>L'idée : 1, 2 ou 3, ou un mélange (par exemple le fanion du 3 sur le sérieux)</li><li>Les retouches que tu veux</li><li>Son nom, pour faire « [Nom], jeune apprenti » comme Tobie</li></ol></div>
+</div>
+<script>
+{
+const D={"V": [[".....................ouo........", "........ooooooooo...ouuuo.......", "......ooCJCjjjjCCoo.outto.......", ".....oCjCJCjCCCjjCCoottTo.......", "....oCjCCJCCCCCCCJCiottTo.......", "....oCCCCJCCCCCCCCJCooTo........", "...oCCCCCCCCCCCCCCCCCotTo.......", "...oCCCCCCCCCCCCCCCJCotTo.o.....", "...oCCCCCCCCCCCCCJJJCotToopo....", "...oJCssCCCCCCCCCssCJotTo.o.....", "...oCJsssJJsCsJJsssCCotTo.......", "...oCCsswesssswessSCCotTo.......", "....oosseesssseessSSootTo..o....", ".....osmeesssseesmSSootTo.oio...", "......osssssSsssSSSSootTo..o....", ".....oooossssSSsoooo.otTo.......", "....ovvvvoooooooVVvvootTo.......", "....ovvvvqvvgvvVVvvvootTo.......", "....oVvvvqvvvvvVVvvvootTo.......", "....oVvvvqvvvvvVVvvvootTo.......", "....ovvvvqvvvvvVVossssssso......", "....ovvvLLLLgLLLLosSSSSSSo......", "....osssvvvvvvvVVVooootTo.......", "....oSSSvvvvVvvVVVo..otTo.......", ".....ooovvvvVvvVVVo..otTo.......", "......ovvvvvVvvVVVo..otTo.......", ".......oonnnonnnoo...otTo.......", "........onnNonnNo....otTo.......", ".......ollllollllo...otTo.......", ".......oLLLLoLLLLo...otTo.......", ".......oLLLLoLLLLo....oo........", "........oooo.oooo..............."], ["......................o.........", "........ooooooooo....ouo........", "......ooCJCjjjjCCoo.ouuuo.......", ".....oCjCJCjCCCjjCCooutto.......", "....oCjCCJCCCCCCCJCiottTo.......", "....oCCCCJCCCCCCCCJCottTo.......", "...oCCCCCCCCCCCCCCCCCnnnno......", "...oCCCCCCCCCCCCCCCJCnnnNoo.....", "...oCCCCCCCCCCCCCJJJCotToopo....", "...oJCssCCCCCCCCCssCJotTo.o.....", "...oCJsssJJsCsJJsssCCotTo.......", "...oCCsswesssswessSCCotTo.......", "....oosseesssseessSSootTo..o....", ".....osmeesssseesmSSootTo.oio...", "......osssssSsssSSSSootTo..o....", ".....oooossssSSsoooo.otTo.......", "....ovvvvoooooooVVvvootTo.......", "....ovvvvqqqqqqqVvvvootTo.......", "....oVvvvqvpqpvVVnnnootTo.......", "....onnnvqvvpvvVVsssootTo.......", "....osssvqvvvvvVVossssssso......", "....osssLLLLgLLLLosSSSSSSo......", "....osssvvvvvvipVVooootTo.......", "....oSSSvvvvVvppVVo..otTo.......", ".....ooovvvvVvvVVVo..otTo.......", "......ovvvvvVvvVVVo..otTo.......", ".......oonnnonnnoo...otTo.......", "........onnNonnNo....otTo.......", ".......ollllollllo...otTo.......", ".......oLLLLoLLLLo...otTo.......", ".......oLLLLoLLLLo....oo........", "........oooo.oooo..............."], ["............o........ouo........", "........ooooCoooo...ouuuo.......", "......ooCjjjjjCCCoo.outto.......", ".....oCCjCCCCCjjCCCopttTo.......", "....oCCCCCCCCCCCCCCCottTo.......", "....oCCCCCCCCCCCCCJCooToooooo...", "...oCCCCCCCCCCCCCCCCCotTqqqqqo..", "...oCCCCCCCCCCCCCCCJCotTvvvvvo..", "...oCCCJJJJJCJJJJJCCCotTvvvvVo..", "...oCCsCCCCCCCCCCCsCCotTVVVoo...", "...oJCsssJJCCCJJsssJCotTooo.....", "...oCCsswesssswessSCJotTo.......", "...oCCsseesssseessSCCotTo.......", "....oosmeesssseesmSSootTo..o....", "......osssssSsssSSSSootTo.oio...", "....ooooossssSSsoooo.otTo..o....", "...oVvvvvoooooooVVvvootTo.......", "...oVvvvvqvvnvvVVvvvootTo.......", "..oVVVvvvqvvvvvVVvvvootTo.......", "..oVVVvvvqvvvvvVVvvvootTo.......", "..oVVvvvvqvvvvvVVossssssso......", "..oVVvvvLLLLgLLLLosSSSSSSo......", "..oVVsssvvvvvvvVVVooootTo.......", "..oVVSSSvvvvVvvVVVo..otTo.......", "..ovVooovvvvVvvVVVo..otTo.......", "...oo.ovvvvvVvvVVVo..otTo.......", ".......oonnnonnnoo...otTo.......", "........onnNonnNo....otTo.......", ".......ollllollllo...otTo.......", ".......oLLLLoLLLLo...otTo.......", ".......oLLLLoLLLLo....oo........", "........oooo.oooo..............."]], "T": ["......oHooHooHooHoo.............", ".....oHooHoHHHHooHHo............", "...ooHoHHHhhHHhHHHoHoo..........", "..oHooHHhhHHHHHhHHHooHo.........", "...oHHHHHhHHHHHHxHHHHyo.........", "....oHHhHHHHHHHHHxHHoo.o........", "...oHHHHHHHHHHHHHHxHHoouo.......", "...oHHHHHHHHHHHHHHxHHoutTo......", "...oHHHHHHHHHHHHHHHHHoutTo......", "...oHHHHHHHHHHHHHHHxHoutToo.....", "...oxHsssxxHHHxxsssxHouTTofo....", "...oHxsswesssswessSHxoutToo.....", "...oHHsseesssseensSHHoutTo......", "...oHHsmeessssenNnSHHoutTo......", "....oHosssssSsssnSSHooutTo......", ".....oooossssSSsoooo.ouTTo......", "....orrruooooooourrrooutTo......", "....orrruutTttTTtrrrooutTo......", "....oRrruuTTttTttrrrooutTo......", "....oRrruutTttTttrrrooutTo......", "....orrruutTttTttrrroouTTooo....", "....orrrnnnnNnnnnoorrttttttTo...", "....osssrrrrrrrRRRoooonnNooo....", "....oSSSrrrrRrrRRRoosssssso.....", ".....ooorrrrRrrRRRoosSSSSSo.....", "......orrrrrRrrRRRo.oonNNo......", ".......oonnnonnnoo...onnNo......", "........onnNonnNo....oTTTo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], "P": {"o": "#1a1012", "H": "#e2522b", "h": "#ff8a4a", "x": "#9c2a1a", "s": "#f5c9a0", "S": "#d99a74", "e": "#1a1012", "w": "#ffffff", "a": "#c9d3dc", "A": "#7d8a96", "W": "#f4f8fb", "r": "#c8352b", "R": "#7a1d18", "g": "#ffc94a", "G": "#c07a1a", "b": "#eef4fa", "B": "#9fb0c0", "f": "#ff8a2a", "y": "#ffe066", "l": "#8a5a30", "L": "#5a3a1c", "m": "#e86a6a", "t": "#b07a45", "T": "#7a4e25", "u": "#dcaa6c", "n": "#e8dcc0", "N": "#b9a88a", "k2": "#000", "C": "#7a4a2a", "j": "#a8703e", "J": "#4a2a14", "v": "#2f6fc0", "V": "#1c4a8a", "q": "#6fb0ff", "p": "#9fe0ff", "i": "#e8fbff"}};
+const VAR=[
+ {n:'1 · Le sérieux',t:'Raie sur le côté · tunique ceinturée · lance taillée',l:['Le plus sobre, pendant direct de Tobie le bricoleur','Coiffure nette, air appliqué','Beaucoup de marge pour évoluer']},
+ {n:'2 · Le pêcheur',t:'Manches retroussées · foulard · lance ligaturée',l:['Garçon de port, à l\'aise près de l\'eau','Corde nouée sous la pointe de la lance','Petite gourde à la ceinture']},
+ {n:'3 · Le garde',t:'Coupe au bol · col blanc · fanion bleu',l:['Petite cape, allure de recrue de la garde','Le fanion bleu rend la lance très reconnaissable','Coupe au bol bien ordonnée']}];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function paint(cv,g,frame,shadow){
+  const h=g.length,w=g[0].length;cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h);
+  const P=Object.assign({},D.P);if(frame){P.f=D.P.y;P.y='#ff5a1f';P.p=D.P.i;P.i='#6fb0ff'}
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){
+    const ch=g[y][i];if(ch==='.')continue;let c;
+    if(shadow)c=[40,22,18];
+    else if(ch==='o'){let best=null,lum=1e9;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(g[y+dy]||'')[i+dx];if(n&&n!=='.'&&n!=='o'&&P[n]){const v=hex(P[n]),l=v[0]+v[1]+v[2];if(l<lum){lum=l;best=v}}}
+      c=best?best.map(v=>Math.round(v*.42)):[26,16,18];
+    }else c=hex(P[ch]);
+    const k=(y*w+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}
+  x.putImageData(im,0,0);
+}
+document.getElementById('vs').innerHTML=VAR.map((v,i)=>'<section class="v"><h2>'+v.n+'</h2><span class="tag">'+v.t+'</span><div class="stage"><canvas data-g="'+i+'"></canvas></div><div class="small"><div class="card"><canvas data-g="'+i+'"></canvas><b>★</b><span>Lancier</span></div><p>Sur une carte du jeu, rareté Commun.</p></div><ul>'+v.l.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>').join('');
+document.getElementById('steps').innerHTML='<div class="step"><canvas data-g="T"></canvas><b>Tobie</b><span>Feu · Commun</span></div>'+[0,1,2].map(i=>'<div class="step"><canvas data-g="'+i+'"></canvas><b>Idée '+(i+1)+'</b><span>Eau · Commun</span></div>').join('');
+const all=[...document.querySelectorAll('canvas[data-g]')];
+const draw=f=>all.forEach(c=>paint(c,c.dataset.g==='T'?D.T:D.V[+c.dataset.g],f));
+draw(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=0;setInterval(()=>draw(f^=1),220)}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tobie, jeune apprenti</title>
+<meta name="claude:search" content="Planche de propositions pixel art pour un jeu gacha : Tobie, un jeune apprenti chevalier de feu aux cheveux rouges, avec une épée et une armure en bois, en trois versions (bricoleur, petit écuyer, téméraire). On compare les versions en grand et sur une carte, et on voit sa lignée d'évolution jusqu'au chevalier en armure.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7ead2;--mute:#c9b39a;--acc:#3fd0c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;background:repeating-linear-gradient(0deg,transparent 0 30px,#1b0c09 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#1b0c09 62px 64px),#24120f;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:64ch}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v{background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px}
+.v h2{margin:0;font-size:24px;line-height:1.1}
+.v .tag{color:var(--acc);font-size:14px}
+.stage{margin:12px 0;border-radius:8px;background:radial-gradient(circle at 50% 60%,#6b4a2a,#2a1a0c 70%);border:3px solid #120705;display:grid;place-items:center;aspect-ratio:1;position:relative;overflow:hidden}
+.stage canvas{width:78%;image-rendering:pixelated;animation:bob 2.4s ease-in-out infinite;position:relative;z-index:1}
+.stage::after{content:"";position:absolute;bottom:9%;width:50%;height:6%;border-radius:50%;background:rgba(0,0,0,.45)}
+@keyframes bob{50%{transform:translateY(-2%)}}
+.small{display:flex;gap:12px;align-items:end;margin-bottom:10px}
+.card{width:88px;border-radius:8px;padding:5px 4px;background:linear-gradient(160deg,#7a2a18,#3a120b);border:3px solid #120705;box-shadow:inset 0 0 0 2px #a7adb5;text-align:center;flex:none}
+.card canvas{width:100%;image-rendering:pixelated;display:block}
+.card span{font-size:12px;display:block;line-height:1.1}
+.card b{color:#a7adb5;font-size:11px;display:block;line-height:1}
+.small p{margin:0;font-size:14px;color:var(--mute)}
+ul{margin:0;padding-left:18px;font-size:15px}
+li{margin:2px 0}
+.line{margin-top:18px;background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px 16px}
+.line h2{margin:0 0 4px;font-size:22px}
+.steps{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 0}
+.step{flex:none;text-align:center;width:120px}
+.step canvas{width:96px;image-rendering:pixelated;display:block;margin:0 auto}
+.step .q{width:96px;height:96px;margin:0 auto;border-radius:8px;border:2px dashed #5e372d;display:grid;place-items:center;font-size:34px;color:#5e372d}
+.step b{display:block;font-size:14px;line-height:1.15;margin-top:4px}
+.step span{font-size:12px;color:var(--mute)}
+.arrow{flex:none;color:var(--acc);font-size:24px}
+.ask{margin-top:18px;background:#0f3b3a;border:3px solid #061918;box-shadow:inset 0 0 0 2px #2a8a85;border-radius:10px;padding:14px 16px}
+.ask h2{margin:0 0 6px;font-size:22px}
+.ask ol{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Tobie, jeune apprenti</h1>
+<p class="lead">Premier palier de la lignée, rareté Commun. Épée et armure en bois, toujours en style C : contours teintés et braises qui crépitent. Trois caractères possibles pour le même gamin.</p>
+<div class="vs" id="vs"></div>
+<section class="line"><h2>La lignée de Tobie</h2><p style="margin:0;color:var(--mute);font-size:15px">Il évolue avec des objets et des pièces. Les paliers du milieu restent à dessiner ensemble.</p>
+ <div class="steps" id="steps"></div></section>
+<div class="ask"><h2>Dis-moi</h2><ol><li>La version : 1, 2 ou 3, ou un mélange (par exemple le bouclier du 2 avec l'épée trop grande du 3)</li><li>Les retouches que tu veux</li><li>Le nombre de paliers en tout (ici 5, de l'apprenti au chevalier)</li></ol></div>
+</div>
+<script>
+{
+const D={"V": [["......oHooHooHooHoo.............", ".....oHooHoHHHHooHHo............", "...ooHoHHHhhHHhHHHoHoo..........", "..oHooHHhhHHHHHhHHHooHo.........", "...oHHHHHhHHHHHHxHHHHyo.........", "....oHHhHHHHHHHHHxHHoo.o........", "...oHHHHHHHHHHHHHHxHHoouo.......", "...oHHHHHHHHHHHHHHxHHoutTo......", "...oHHHHHHHHHHHHHHHHHoutTo......", "...oHHHHHHHHHHHHHHHxHoutToo.....", "...oxHsssxxHHHxxsssxHouTTofo....", "...oHxsswesssswessSHxoutToo.....", "...oHHsseesssseensSHHoutTo......", "...oHHsmeessssenNnSHHoutTo......", "....oHosssssSsssnSSHooutTo......", ".....oooossssSSsoooo.ouTTo......", "....orrruooooooourrrooutTo......", "....orrruutTttTTtrrrooutTo......", "....oRrruuTTttTttrrrooutTo......", "....oRrruutTttTttrrrooutTo......", "....orrruutTttTttrrroouTTooo....", "....orrrnnnnNnnnnoorrttttttTo...", "....osssrrrrrrrRRRoooonnNooo....", "....oSSSrrrrRrrRRRoosssssso.....", ".....ooorrrrRrrRRRoosSSSSSo.....", "......orrrrrRrrRRRo.oonNNo......", ".......oonnnonnnoo...onnNo......", "........onnNonnNo....oTTTo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], ["......oHooHoTHooHoo.............", ".....oHootuuTuutoHHo............", "...ooHotuuttTtttttoHoo..........", "..oHootttttttttttttoyHo.........", "...oHHtttttttttttttHHo.o........", "....oHtttttttttttttHo.ouo.......", "...oHTTTTTTTTTTTTTTTHoutTo......", "...oHHHHHHHHHHHHHHxHHoutToo.....", "...oHHHHHHHHHHHHHHHHHoutTofo....", "...oHHHHHHHHHHHHHHHxHoutToo.....", "...oxHsssxxHHHxxsssxHouTTo......", "...oHxsswesssswessSHxoutTo......", "...oHHsseesssseessSHHoutTo......", "...oHHsmeesssseesmSHHoutTo......", "....oHosssssSsssSSSHooutTo......", "..ootttoossssSSsuuuuoouTTo......", ".ouTtttTtooooooottttooutTo......", ".otTtftTtutTttTTTTTTooutTo......", "outTtrtTttTTttTttrrrooutTo......", "outTrrrTtttTttTttrrrooutTo......", "outTryrTtttTttTttrrroouTTooo....", "outTtrtTttnnNnnnnoorrttttttTo...", "outTtttTttrrrrrRRRoooonnNooo....", ".otTtttTtrrrRrrRRRoosssssso.....", ".ouTtttTtrrrRrrRRRoosSSSSSo.....", "..ootttrrrrrRrrRRRo.oonNNo......", "....ooooonnnonnnoo...onnNo......", "........onnNonnNo....oTTTo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], ["......oHooHooHooHoo...ooo.......", ".....oHooHoHHHHooHHo.outto......", "...ooHoHHHhhHHhHHHoHoutttTo.....", "..oHooHHhhHHHHHhHHHooHtttTo.....", "...oHHHHHhHHHHHHxHHHfutttTo.....", "....oHHhHHHHHHHHHxHHouTttToo....", "...oRRRRRRRRrrRRRRRRRutttToyo...", "..oRHRRRRRRRRRRRRRRRHutttToo....", ".oRoHHHHHHHHHHHHHHHHHutttTo.....", "oRroHHHHHHHHHHHHHHHxHutttTfo....", ".oooxHsssxxHHHxxsssxHuTttTo.....", "...oHxsswesssswessSHxutttTo.....", "...oHHsseesssseessSHHutttTo.....", "...oHHsmeesssseesmSHHutttTo.....", "....oHosssssSsssSSSHoutttTo.....", ".....oooossssSSsuuuuouTttTo.....", "....orrruooooooottttoutttTo.....", "....orrruuLlttTTTTTToutttTo.....", "....oRrruuTLltTttrrroutttTo.....", "....oRrruutTLlTttrrroutttTo.....", "....orrruutTtLlttrrrouTttTooo...", "....orrrnnnnNnLlnoTrrtttttttTo..", "....osssrrrrrrrRRRoooonnNoooo...", "....oSSSrrrrRrrRRRoosssssso.....", ".....ooorrrrRrrRRRoosSSSSSo.....", "......orrrrrRrrRRRo.oonNNo......", ".......oonnnonnnoo...onnNo......", "........onnNonnNo....oTTTo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."]], "B": ["......oHooHooHooHoo...oWo.......", ".....oHooHoHHHHooHHo..obo.......", "...ooHoHHHhhHHhHHHoHoobbBo......", "..oHooHHhhHHHHHhHHHooHbbBAo.....", "...oHHHHHhHHHHHHxHHHHWbbBAo.....", "....oHHhHHHHHHHHHxHHoWbbBAo.....", "...oHHHHHHHHHHHHHHxHHWbfBAo.....", "...oHHHHHHHHHHHHHHxHHWbyBAo.....", "...oHHHHHHHHHHHHHHHHHWbbBAo.....", "...oHHHHHHHHHHHHHHHxHWbfBAo.....", "...oxHsssxxHHHxxsssxHWbyBAo.....", "...oHxsswesssswessSHxWbbBAo.....", "...oHHsseesssseessSHHWbfBAo.....", "...oHHsmeesssseesmSHHWbyBAo.....", "....oHosssssSsssSSSHoWbbBAo.....", "....oaWWassssSSsaaaaoWbfBAo.....", "....oaaaaAAAgAAAaaaaoWbyBAo.....", "....oaaaaWWaraaAAAAAoWbbBAo.....", "....orrraWWrrraAAorrrWbfBAo.....", "....oRrraWWaraaAAorrrWbyBAo.....", "....oRrraWWaaaaAAorrrWgggAoooo..", "....orrrggggGggggGgrrggggggggGo.", "....osssrrrrrrrRRRGGGGGGGGGGGgo.", "....oSSSrrrrRrrRRRoossssssoooo..", ".....oorrrrrRrrRRRoosSSSSSo.....", "......orrrrrRrrRRRo.oollLo......", ".......ooaaAoaaAoo...ollLo......", "........oaaaoaaao....oggGo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], "P": {"o": "#1a1012", "H": "#e2522b", "h": "#ff8a4a", "x": "#9c2a1a", "s": "#f5c9a0", "S": "#d99a74", "e": "#1a1012", "w": "#ffffff", "a": "#c9d3dc", "A": "#7d8a96", "W": "#f4f8fb", "r": "#c8352b", "R": "#7a1d18", "g": "#ffc94a", "G": "#c07a1a", "b": "#eef4fa", "B": "#9fb0c0", "f": "#ff8a2a", "y": "#ffe066", "l": "#8a5a30", "L": "#5a3a1c", "m": "#e86a6a", "t": "#b07a45", "T": "#7a4e25", "u": "#dcaa6c", "n": "#e8dcc0", "N": "#b9a88a", "k2": "#000"}};
+const VAR=[
+ {n:'1 · Le bricoleur',t:'Plastron en planches · épée d\'entraînement',l:['Pansement sur la joue : il s\'entraîne dur','Silhouette la plus simple, très « niveau 1 »','Laisse beaucoup de marge pour évoluer']},
+ {n:'2 · Le petit écuyer',t:'Casque-bol · bouclier rond · épaulette',l:['Bouclier en bois peint d\'une flamme','Casque un peu trop grand, effet attachant','Le plus « équipé » des trois']},
+ {n:'3 · Le téméraire',t:'Épée en bois trop grande · bandeau rouge',l:['Annonce déjà la grosse épée du chevalier','Bandeau qui flotte, air plus combatif','Sangle de cuir en travers du plastron']}];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function paint(cv,g,frame,shadow){
+  const h=g.length,w=g[0].length;cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h);
+  const P=Object.assign({},D.P);if(frame){P.f=D.P.y;P.y='#ff5a1f'}
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){
+    const ch=g[y][i];if(ch==='.')continue;let c;
+    if(shadow)c=[40,22,18];
+    else if(ch==='o'){let best=null,lum=1e9;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(g[y+dy]||'')[i+dx];if(n&&n!=='.'&&n!=='o'&&P[n]){const v=hex(P[n]),l=v[0]+v[1]+v[2];if(l<lum){lum=l;best=v}}}
+      c=best?best.map(v=>Math.round(v*.42)):[26,16,18];
+    }else c=hex(P[ch]);
+    const k=(y*w+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}
+  x.putImageData(im,0,0);
+}
+document.getElementById('vs').innerHTML=VAR.map((v,i)=>'<section class="v"><h2>'+v.n+'</h2><span class="tag">'+v.t+'</span><div class="stage"><canvas data-g="'+i+'"></canvas></div><div class="small"><div class="card"><canvas data-g="'+i+'"></canvas><b>★</b><span>Tobie</span></div><p>Sur une carte du jeu, rareté Commun.</p></div><ul>'+v.l.map(t=>'<li>'+t+'</li>').join('')+'</ul></section>').join('');
+document.getElementById('steps').innerHTML='<div class="step"><canvas data-g="0"></canvas><b>Jeune apprenti</b><span>★ Commun</span></div><span class="arrow">›</span>'+
+ ['Rare','Très rare','Épique'].map((r,i)=>'<div class="step"><div class="q">?</div><b>Palier '+(i+2)+'</b><span>'+r+'</span></div><span class="arrow">›</span>').join('')+
+ '<div class="step"><canvas data-g="B"></canvas><b>Chevalier de feu</b><span>Le dessin d\'avant</span></div>';
+const all=[...document.querySelectorAll('canvas[data-g]')];
+const draw=f=>all.forEach(c=>paint(c,c.dataset.g==='B'?D.B:D.V[+c.dataset.g],f));
+draw(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=0;setInterval(()=>draw(f^=1),220)}
+}
+</script>
+</body>
+</html>

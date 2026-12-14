@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail des Abysses</title>
+<meta name="claude:search" content="Petit jeu gacha en pixel art jouable dans le navigateur, pensé pour mobile en portrait. On invoque des monstres originaux de six éléments et six raretés avec des clés, on compose une équipe de trois et on l'emmène dans un donjon de forêt en combat au tour par tour, puis on choisit un héros parmi six apprentis. Ambiance donjon en briques sombres avec un portail magique turquoise, dans l'esprit des RPG gacha de collection de monstres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#24120f;--brick:#2f1814;--panel:#3a201b;--panel2:#4a2a23;--line:#5e372d;--ink:#f7ead2;--mute:#c9b39a;--acc:#3fd0c9;--acc2:#1f8f8a;--gold:#ffc94a;
+--r0:#a7adb5;--r1:#4fb3ff;--r2:#b07bff;--r3:#ff5fa2;--r4:#ffc533;--r5:#7dffe0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#140906;color:var(--ink);font:16px/1.45 "Pixelify Sans",ui-rounded,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative;
+background:
+ linear-gradient(180deg,rgba(20,9,6,.0),rgba(20,9,6,.55)),
+ repeating-linear-gradient(0deg,transparent 0 30px,#1b0c09 30px 32px),
+ repeating-linear-gradient(90deg,transparent 0 62px,#1b0c09 62px 64px),
+ var(--bg);
+box-shadow:0 0 0 2px #0c0503,0 0 60px #000}
+/* header */
+header{padding:10px 12px 8px;background:linear-gradient(#4a2a23,#331b16);border-bottom:3px solid #120705;display:flex;gap:10px;align-items:center}
+.who{flex:1}
+.who b{display:block;font-size:17px;line-height:1.1}
+.who small{color:var(--mute);font-size:13px}
+.xp{height:6px;background:#1b0c09;border-radius:3px;margin-top:4px;overflow:hidden;width:110px}
+.xp i{display:block;height:100%;background:var(--acc)}
+.cur{display:flex;flex-direction:column;gap:3px}
+.pill{display:flex;align-items:center;gap:6px;background:#1b0c09;border:2px solid #120705;border-radius:6px;padding:1px 8px 1px 3px;font-size:14px;min-width:112px;justify-content:space-between}
+.pill img{width:16px;height:16px}
+.pill span{font-weight:600}
+/* main */
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 12px 20px}
+h2{font-size:22px;margin:4px 0 10px;line-height:1.1;font-weight:700}
+.panel{background:rgba(58,32,27,.92);border:3px solid #120705;box-shadow:inset 0 0 0 2px var(--line);border-radius:8px;padding:12px;margin-bottom:14px}
+.hint{color:var(--mute);font-size:14px;margin:0}
+/* nav */
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(#3a201b,#24120f);border-top:3px solid #120705;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:8px;font-size:13px;color:var(--mute);min-height:56px}
+nav button img{width:28px;height:28px}
+nav button[aria-current=page]{background:#5a3329;color:var(--ink);box-shadow:inset 0 0 0 2px var(--acc2)}
+.badge{position:relative}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{position:relative;border-radius:8px;background:linear-gradient(#5a3329,#2b1512);border:3px solid #120705;box-shadow:inset 0 0 0 2px var(--line);padding:22px 4px 8px;text-align:center;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.slot .tag{position:absolute;top:4px;left:50%;translate:-50% 0;font-size:12px;background:#1b0c09;padding:0 8px;border-radius:4px;color:var(--mute);white-space:nowrap}
+.slot.lead .tag{color:#1b0c09;background:var(--acc)}
+.slot .mon{width:100%;max-width:104px;aspect-ratio:1;position:relative}
+.slot .mon img{width:100%;height:100%;animation:bob 2.4s ease-in-out infinite}
+.slot .ped{width:80%;height:12px;margin-top:-6px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);}
+.slot b{font-size:14px;margin-top:6px;line-height:1.1}
+.slot .el{position:absolute;top:24px;right:6px}
+.slot.empty{color:var(--mute);justify-content:center;font-size:14px;gap:6px}
+.slot.empty .plus{font-size:34px;line-height:1;color:var(--acc)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.torch{display:flex;justify-content:space-between;margin:-4px 4px 8px}
+/* portal banner */
+.portal-btn{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:linear-gradient(120deg,#0f3b3a,#174f4c 60%,#0f3b3a);border:3px solid #061918;box-shadow:inset 0 0 0 2px #2a8a85;border-radius:8px;padding:12px;margin-bottom:14px}
+.portal-btn b{font-size:22px;display:block;line-height:1.05}
+.portal-btn span{color:#bfeee9;font-size:14px}
+.vortex{width:110px;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle,#e9fffd 0 8%,#7ff3ea 18%,#1fb3aa 38%,#0b5552 62%,#061918 70%);box-shadow:0 0 0 4px #0b2b29,0 0 0 7px #8a6a3a,0 0 24px #3fd0c9}
+.vortex::before{content:"";position:absolute;inset:8%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.35) 0 10deg,transparent 10deg 30deg);animation:spin 6s linear infinite;mask:radial-gradient(circle,transparent 15%,#000 40%,#000 66%,transparent 70%);-webkit-mask:radial-gradient(circle,transparent 15%,#000 40%,#000 66%,transparent 70%)}
+@keyframes spin{to{rotate:360deg}}
+.big{font-size:18px;font-weight:700;border-radius:8px;padding:10px 16px;min-height:48px;border:3px solid #120705;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.18)}
+.btn-acc{background:var(--acc);color:#0c2a28}
+.btn-gold{background:var(--gold);color:#3a2208}
+.btn-dim{background:#5a3329;color:var(--ink)}
+.big:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gift{display:flex;align-items:center;gap:12px}
+.gift img{width:40px;height:40px}
+.gift div{flex:1}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats3 b{display:block;font-size:24px;color:var(--acc);line-height:1.1}
+.stats3 span{font-size:13px;color:var(--mute)}
+.linkish{color:var(--mute);text-decoration:underline;font-size:13px;margin-top:6px;min-height:44px}
+/* cards grid */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#1b0c09;border-radius:8px;padding:3px;margin-bottom:10px;border:2px solid #120705}
+.seg button{padding:8px;border-radius:6px;min-height:40px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#5a3329;color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chip{flex:none;display:flex;align-items:center;gap:4px;background:#1b0c09;border:2px solid #120705;border-radius:20px;padding:4px 10px 4px 6px;font-size:14px;min-height:36px;color:var(--mute)}
+.chip[aria-pressed=true]{background:#5a3329;color:var(--ink);border-color:var(--acc2)}
+.chip img{width:18px;height:18px}
+select{font:inherit;font-size:16px;background:#1b0c09;color:var(--ink);border:2px solid #120705;border-radius:6px;padding:6px 8px;min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:360px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;border-radius:8px;padding:6px 4px 5px;background:linear-gradient(160deg,var(--c1),var(--c2));border:3px solid #120705;box-shadow:inset 0 0 0 2px var(--rc);text-align:center;display:flex;flex-direction:column;align-items:center}
+.card img.px{width:100%;aspect-ratio:1}
+.card .nm{font-size:12px;line-height:1.1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-shadow:0 1px 0 #000}
+.card .st{font-size:11px;color:var(--rc);letter-spacing:-1px;line-height:1;text-shadow:0 1px 0 #000}
+.card img.el{position:absolute;top:3px;left:3px;width:16px;height:16px;aspect-ratio:auto}
+.card .in{position:absolute;top:3px;right:3px;background:var(--acc);color:#0c2a28;font-size:10px;border-radius:3px;padding:0 3px;font-weight:700}
+.card .new{position:absolute;top:-8px;right:-4px;background:#ff5f5f;color:#fff;font-size:11px;border-radius:4px;padding:0 4px;font-weight:700;border:2px solid #120705}
+.card.r4,.card.r5{animation:glow 2s ease-in-out infinite}
+.card.r5{--rc:#fff;background:linear-gradient(160deg,var(--c1),var(--c2)) padding-box,conic-gradient(#ff5f5f,#ffc533,#7dff7d,#4fb3ff,#b07bff,#ff5f5f) border-box;border-color:transparent}
+@keyframes glow{50%{box-shadow:inset 0 0 0 2px var(--rc),0 0 14px var(--rc)}}
+.card.locked img{filter:brightness(0) opacity(.45)}
+.card.locked .nm{color:var(--mute)}
+.empty-msg{text-align:center;color:var(--mute);padding:30px 10px}
+/* summon page */
+.sum-hero{display:flex;flex-direction:column;align-items:center;padding:14px 0 6px;text-align:center}
+.sum-hero .vortex{width:min(62vw,230px);margin:10px 0 18px}
+.sum-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.sum-btns .big{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.1}
+.sum-btns small{font-size:13px;font-weight:400;display:flex;align-items:center;gap:4px}
+.sum-btns small img{width:14px;height:14px}
+.rates{display:grid;gap:6px}
+.rate{display:grid;grid-template-columns:92px 1fr 52px;gap:8px;align-items:center;font-size:14px}
+.rate .bar{height:12px;background:#1b0c09;border-radius:3px;overflow:hidden}
+.rate .bar i{display:block;height:100%;min-width:3px}
+.rate em{font-style:normal;text-align:right;color:var(--mute)}
+/* overlay */
+.ov{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#0b3836,#061312 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.ov[hidden]{display:none}
+.ov .vortex{width:min(70vw,260px);transition:transform .3s}
+.ov.charge .vortex{animation:charge 1.5s ease-in forwards}
+.ov.charge .vortex::before{animation-duration:.6s}
+@keyframes charge{0%{transform:scale(.6);box-shadow:0 0 0 4px #0b2b29,0 0 0 7px #8a6a3a,0 0 20px var(--pc)}80%{transform:scale(1.1);box-shadow:0 0 0 4px #0b2b29,0 0 0 7px var(--pc),0 0 90px var(--pc)}100%{transform:scale(1.6);opacity:0}}
+.flash{position:absolute;inset:0;background:var(--pc);opacity:0;pointer-events:none}
+.ov.boom .flash{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.ov h3{font-size:24px;margin:0 0 4px;text-align:center}
+.ov .res{width:100%;max-width:440px}
+.ov .grid.one{grid-template-columns:minmax(0,180px);justify-content:center}
+.ov .grid .card{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.ov .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.skip{position:absolute;bottom:20px;right:16px;color:#bfeee9;font-size:14px;min-height:44px;padding:0 10px}
+.best{color:var(--pc);font-weight:700}
+/* modal */
+.modal{position:absolute;inset:0;z-index:30;background:rgba(10,4,3,.75);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-height:92%;overflow-y:auto;background:var(--panel);border-top:3px solid #120705;box-shadow:inset 0 2px 0 var(--line);border-radius:14px 14px 0 0;padding:14px 14px 20px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.det-top{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center}
+.det-art{border-radius:10px;padding:8px;background:radial-gradient(circle,var(--c1),var(--c2));border:3px solid #120705;box-shadow:inset 0 0 0 2px var(--rc)}
+.det-art img{width:100%;aspect-ratio:1}
+.det-top h3{font-size:26px;margin:0;line-height:1.05}
+.rlabel{color:var(--rc);font-weight:700}
+.elline{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--mute);font-size:15px}
+.elline img{width:20px;height:20px}
+.sbars{display:grid;gap:6px;margin:14px 0}
+.sb{display:grid;grid-template-columns:70px 1fr 56px;gap:8px;align-items:center;font-size:14px}
+.sb .bar{height:10px;background:#1b0c09;border-radius:3px;overflow:hidden}
+.sb .bar i{display:block;height:100%;background:var(--acc)}
+.sb em{font-style:normal;text-align:right}
+.matchup{font-size:14px;color:var(--mute);margin:0 0 12px}
+.matchup b{color:var(--ink)}
+.slots3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots3 .big{font-size:14px;padding:8px 4px}
+.close{position:absolute;right:12px;top:10px;font-size:28px;min-width:44px;min-height:44px;color:var(--mute)}
+.sheet{position:relative}
+/* toast */
+.toast{position:absolute;left:50%;bottom:90px;translate:-50% 0;z-index:40;background:#1b0c09;border:2px solid var(--acc2);padding:8px 14px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+/* donjon */
+.soon{text-align:center;padding:6px 0}
+.soon b{font-size:26px;display:block}
+.wheel{width:100%;max-width:340px;display:block;margin:6px auto}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}
+.steps li i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#1b0c09;color:var(--mute);border:2px solid var(--line)}
+.steps li.ok i{background:var(--acc);color:#0c2a28;border-color:var(--acc)}
+.door{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 4px}
+.door span{aspect-ratio:3/4;border-radius:40% 40% 4px 4px;background:#1b0c09;border:2px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.door span:first-child{border-color:var(--acc);color:var(--acc)}
+/* clé spéciale, dialogues */
+.soon{background:var(--gold,#ffc533);color:#2a1a04;font-size:12px;border-radius:4px;padding:0 8px}
+.talk{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(transparent 20%,rgba(10,5,4,.92) 60%);z-index:5}
+.talk .who{display:flex;align-items:flex-end;gap:10px}
+.talk .who img{width:104px;height:104px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+.talk .who.r{flex-direction:row-reverse}
+.talk .who.r img{transform:scaleX(-1)}
+.talk .bub{background:#f7ead2;color:#2a1610;border:3px solid #120705;border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:16px;line-height:1.35;min-height:70px}
+.talk .bub b{display:block;color:#7a4a1c;font-size:14px}
+.ft.freed{opacity:.55;filter:none}
+/* combat */
+.bt{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;background:#0f1a0b}
+.bt[hidden]{display:none}
+.bhead{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1b2a14;border-bottom:3px solid #0a1206}
+.bhead b{flex:1;font-size:16px}
+.bhead .linkish{margin:0;min-height:40px;padding:0 6px}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:#2f4a24}.dots i.on{background:var(--gold)}.dots i.done{background:#9be15d}
+.field{position:relative;flex:1;min-height:240px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6px 8px;overflow:hidden;
+background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(10,18,6,.35) 44px 52px),linear-gradient(#25401c,#1a2e13 62%,#3a2a16 62%,#2a1f10)}
+.field.bossfl{background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(10,18,6,.45) 44px 52px),linear-gradient(#1c3316,#13240e 62%,#3a2a16 62%,#2a1f10)}
+.side{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}
+.ft{position:relative;display:flex;flex-direction:column;align-items:center;width:96px;background:none;border:0;color:inherit;padding:0}
+.ft .spr{width:60px;height:60px}
+.ft.p .spr{transform:scaleX(-1)}
+.ft.p:nth-child(2){translate:-18px 0}
+.ft.boss{width:190px}.ft.boss .spr{width:180px;height:180px}
+.ft small{font-size:11px;display:flex;gap:3px;align-items:center;white-space:nowrap;text-shadow:0 1px 0 #000}
+.ft small img{width:12px;height:12px}
+.hpb{display:block;width:60px;height:6px;background:#1b0c09;border-radius:3px;overflow:hidden;border:1px solid #000}
+.hpb i{display:block;height:100%;background:#7ee06b;transition:width .3s}
+.ft.boss .hpb{width:150px;height:8px}
+.ft.ko{opacity:.3;filter:grayscale(1)}
+.ft.atk.p{animation:lp .4s}.ft.atk.f{animation:lf .4s}
+@keyframes lp{50%{transform:translateX(30px)}}@keyframes lf{50%{transform:translateX(-30px)}}
+.ft.hit .spr{animation:shake .35s}
+@keyframes shake{25%{translate:-4px 0;filter:brightness(2.2)}75%{translate:4px 0}}
+.dmg{position:absolute;top:6px;left:50%;translate:-50% 0;font-weight:700;font-size:20px;color:#fff;text-shadow:0 2px 0 #000,0 0 4px #000;animation:fl .9s ease-out forwards;pointer-events:none;white-space:nowrap}
+.dmg.up{color:#ffd84a;font-size:24px}.dmg.down{color:#c8c8c8;font-size:16px}
+@keyframes fl{to{transform:translateY(-28px);opacity:0}}
+.mark{position:absolute;top:-12px;color:var(--gold);font-size:14px;animation:bob 1s infinite}
+.blog{padding:6px 12px;background:#0a1206;font-size:14px;min-height:46px;color:#e6f0d0}
+.bcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 8px 6px;background:#1b0c09}
+.bc{display:grid;grid-template-columns:38px minmax(0,1fr);gap:5px;align-items:center;padding:5px;border-radius:8px;background:linear-gradient(160deg,var(--c1),var(--c2));border:3px solid #120705;box-shadow:inset 0 0 0 2px var(--rc);text-align:left;min-height:64px}
+.bc>img{width:38px;height:38px}
+.bc b{font-size:13px;display:block;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc .hpb{width:100%;margin-top:2px}
+.gb{display:block;height:5px;background:#1b0c09;border-radius:3px;overflow:hidden;margin-top:2px}.gb i{display:block;height:100%;background:#6ad8ff}
+.bc.full{box-shadow:inset 0 0 0 2px #6ad8ff,0 0 12px #6ad8ff}
+.bc.done{filter:brightness(.55)}.bc.ko{filter:grayscale(1) brightness(.4)}
+.bc em{font-style:normal;font-size:11px;color:#fff6c0;display:block;line-height:1.2;margin-top:1px}
+.bctl{display:flex;gap:10px;align-items:center;padding:0 8px calc(10px + env(safe-area-inset-bottom));background:#1b0c09}
+.bctl .big{flex:1;font-size:15px;padding:6px;min-height:44px}
+.res-pan{position:absolute;inset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(10,18,6,.9);border-radius:10px;padding:16px;gap:6px;z-index:3}
+.res-pan h3{font-size:24px;margin:0}.res-pan p{margin:0}
+.hero-pick{padding:16px 12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 50% 0%,#2f4a24,#0f1a0b 70%)}
+.hero-pick h3{font-size:24px;margin:0;text-align:center}
+.hero-pick>.hint{text-align:center}
+.hero-pick.done{align-items:center;justify-content:center;text-align:center}
+.big-h{width:180px;height:180px}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hc{border-radius:8px;padding:6px 4px;background:linear-gradient(160deg,var(--c1),var(--c2));border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;display:flex;flex-direction:column;align-items:center}
+.hc>img{width:100%;aspect-ratio:1}
+.hc span{font-size:12px;display:flex;gap:3px;align-items:center;color:var(--mute)}.hc span img{width:12px;height:12px}
+.hc.sel{box-shadow:inset 0 0 0 3px var(--gold),0 0 14px var(--gold)}
+.hdesc{margin:0}.hdesc .big{width:100%;margin-top:8px}
+/* donjon */
+.dg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.okb{background:var(--acc);color:#0c2a28;font-size:13px;border-radius:4px;padding:0 8px;white-space:nowrap}
+.dg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.dgs{background:#1b2a14;border:2px solid #36502a;border-radius:8px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.dgs.b{border-color:var(--gold)}
+.dgs .foes{display:flex;justify-content:center;min-height:40px;align-items:end}
+.dgs .foes img{width:34px;height:34px}
+.dgs.b .foes img{width:48px;height:48px}
+.dgs b{font-size:13px;line-height:1.1}.dgs small{font-size:11px;color:var(--mute);line-height:1.15}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="who"><b id="pname">Invocateur</b><small id="plvl">Niveau 1</small><div class="xp"><i id="pxp" style="width:0%"></i></div></div>
+    <div class="cur">
+      <div class="pill" title="Pièces"><img class="px" id="icCoin" alt="Pièces"><span id="vCoins">0</span></div>
+      <div class="pill" title="Mana"><img class="px" id="icMana" alt="Mana"><span id="vMana">0</span></div>
+      <div class="pill" title="Clés d'invocation"><img class="px" id="icKey" alt="Clés"><span id="vKeys">0</span></div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav id="nav">
+    <button data-v="home"><img class="px" alt="">Accueil</button>
+    <button data-v="units"><img class="px" alt="">Unités</button>
+    <button data-v="summon"><img class="px" alt="">Invocations</button>
+    <button data-v="dungeon"><img class="px" alt="">Donjon</button>
+  </nav>
+  <div class="ov" id="ov" hidden><div class="flash"></div><div id="ovBody"></div></div>
+  <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+  <div class="bt" id="bt" hidden></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+{
+/* ========== 1. DONNÉES DU JEU ========== */
+const RAR=[
+ {n:'Commun',w:60,c:'var(--r0)'},{n:'Rare',w:30,c:'var(--r1)'},{n:'Très rare',w:10,c:'var(--r2)'}];
+const RHEX=['#a7adb5','#4fb3ff','#b07bff','#ff5fa2','#ffc533','#7dffe0'];
+// Éléments : palette pixel (b=base, l=clair, d=ombre, a=accent) + fond des cartes
+const EL=[
+ {k:'feu',n:'Feu',b:'#e2522b',l:'#ffa24a',d:'#9c2a1a',a:'#ffd84a',c1:'#7a2a18',c2:'#3a120b'},
+ {k:'eau',n:'Eau',b:'#2f8fe0',l:'#7fd3ff',d:'#1c4f9a',a:'#e8fbff',c1:'#1b4d7d',c2:'#0d2440'},
+ {k:'terre',n:'Terre',b:'#9a7440',l:'#c9a35c',d:'#5e4321',a:'#79c94f',c1:'#5a4424',c2:'#2a1f10'},
+ {k:'foudre',n:'Foudre',b:'#f2c418',l:'#fff27a',d:'#b0820b',a:'#6ad8ff',c1:'#6e5a12',c2:'#2e2506'},
+ {k:'lumiere',n:'Lumière',b:'#efe4c6',l:'#ffffff',d:'#c4b27e',a:'#ffcf40',c1:'#7c7458',c2:'#3a3524'},
+ {k:'tenebres',n:'Ténèbres',b:'#6a47a3',l:'#9a7ade',d:'#33205a',a:'#ff4f9a',c1:'#3e2766',c2:'#1a0f2e'}];
+// Cycle : Feu > Terre > Foudre > Eau > Feu ; Lumière <> Ténèbres
+const STRONG={0:[2],2:[3],3:[1],1:[0],4:[5],5:[4]};
+// Bêtes d'Erigne invocables avec les clés basiques (raretés 1 à 3). k = sprite (version sauvage)
+const BEASTS=[
+ {k:'marmotte',n:'Siffleuse',e:2,r:0},{k:'corbeau',n:'Freux-Noir',e:5,r:0},{k:'loutre',n:'Glissonde',e:1,r:0},
+ {k:'noisetin',n:'Noisetin',e:2,r:0},{k:'piquerond',n:'Piquerond',e:2,r:0},{k:'rainette',n:'Rainette',e:1,r:0},{k:'lucicorne',n:'Lucicorne',e:3,r:0},
+ {k:'cerf',n:'Brame-Chêne',e:2,r:1},{k:'loup',n:'Croc-Gris',e:2,r:1},{k:'bouquetin',n:'Cornebrune',e:2,r:1},{k:'roussard',n:'Roussard',e:0,r:1},{k:'hulotte',n:'Hulotte',e:5,r:1},
+ {k:'aigle',n:'Serre-Orage',e:3,r:2},{k:'cerf_blanc',n:'Blanche-Ramure',e:4,r:2}];
+const SPECIES=[];
+BEASTS.forEach((b,i)=>SPECIES.push({id:i,e:b.e,r:b.r,n:b.n,k:b.k}));
+const NSP=BEASTS.length;
+
+/* ========== 2. PIXEL ART (dessiné en code) ========== */
+// o=contour, b=base, l=clair, d=ombre, a=accent, w=blanc, k=noir, .=vide
+const SHAPES=[
+[ // 0 Gelée
+"................","................","................",".......oo.......","......olbo......",".....olllbo.....","....olbbbbbo....","...olbbbbbbbo...",
+"..olbwkbbwkbbo..","..obbwkbbwkbbo..",".obbbbbbbbbbbdo.",".obabbbddbbbado.",".obbbbbbbbbbddo.","..odbbbbbbbddo..","...oodddddddo...","....oooooooo...."],
+[ // 1 Oiseau
+"................","......oooo......",".....ollllo.....","....olbbbbbo....","...olbwkbbbbo...",".aaaobbbbbbbo...","..aaobbbbbbbo...","....obbbbbbbbo..",
+"...obllllddbbbo.","..obllllldddbbo.","..obblllddbbbbdo","...obbbbbbbbdoao","....odbbbbbddoa.",".....oddddddo...","......oa..oa....",".....oaa.oaa...."],
+[ // 2 Bête
+"................","................",".o..o...........",".oaoao..........","obbbbbo.........","obwkbbbo.....oa.","obbbbbbbooooooa.","oddbbbbblllllbo.",
+".oobbbbbbbbbbbdo","...obbbbbbbbbbdo","...odbbbbbbbbddo","...oddddddddddo.","...obo.obo..obo.","...obo.obo..obo.","...oao.oao..oao.","...ooo.ooo..ooo."],
+[ // 3 Golem
+"................",".....oooooo.....","....olllllbo....","....obabbabo....","....obbddbbo....","..oooddddddooo..",".ollobbbbbbollo.",".obbobbaabbobbo.",
+".obbobbaabbobbo.",".oddobbbbbbobdo.",".oaaoddddddoaao.","..ooo.obbo.ooo..","....obbbbbbo....","....obbo.obbo...","....oddo.oddo...","....oooo.oooo..."],
+[ // 4 Dragon
+"................","......o..o......","......oaao......",".o...obbbbo...o.","olo..owbbwo..olo","ollo.obddbo.ollo","olllo.obbo.olllo","ollllobbbbollllo",
+"ollldobllbodlllo",".odd.obllbo.ddo.","..o..obllbo..o..","....obbllbbo....","....obbbbbbo....","....odo..odo....","....oao..oao....","....ooo..ooo...."],
+[ // 5 Esprit
+"......oooo......",".....oaaaao.....","......oooo......",".....olllbo.....","....olbbbbbo....","....obwkbwkbo...","....obbbbbbbo...","...olbbddbbbbo..",
+"..olbbbbbbbbbbo.",".oaolbbbbbbbbbdo",".oaoblllbbbbbbdo","..o.obbbbbbbbddo","....obbbbbbbbdo.",".....obdbbdbdo..","......obo.odo...",".......o...o...."]];
+const ICONS={
+ coin:{p:{o:'#3a2208',y:'#ffc94a',w:'#fff3b0',d:'#c07a1a'},g:["..oooo..",".oywyyo.","oywyyydo","oyyyyydo","oyyyyydo","oyyyyddo",".oyyddo.","..oooo.."]},
+ mana:{p:{o:'#0b2240',m:'#4fb3ff',w:'#e8fbff',n:'#1c5aa8'},g:["...oo...","..owmo..",".owmmmo.","owmmmmno","ommmmnno",".ommnno.","..onno..","...oo..."]},
+ key:{p:{o:'#3a2208',y:'#ffc94a',d:'#c07a1a'},g:[".ooo....","oyyyo...","oy.yo...","oyyyoooo",".ooyyyyo","...oyoyo","...o.o.o","........"]},
+ gift:{p:{o:'#120705',r:'#e2522b',y:'#ffc94a',d:'#9c2a1a'},g:["..o..o..",".oyooyo.","oooyyooo","orryyrro","orryyrro","oddyyddo","oddyyddo","oooooooo"]},
+ home:{p:{o:'#120705',r:'#e2522b',w:'#f3e2c0',d:'#9c2a1a',b:'#6a3a20'},g:["...oo...","..orro..",".orrrro.","orrrrrro",".owwwwo.",".owbbwo.",".owbbwo.",".oooooo."]},
+ units:{p:{o:'#120705',s:'#c9d3dc',d:'#7d8a96',y:'#ffc94a',b:'#6a3a20'},g:[".......o","......os","..o..osd","..yoosd.","...ysd..","..oyyo..",".ob.oo..","ob......"]},
+ summon:{p:{o:'#06302e',c:'#3fd0c9',w:'#e9fffd',d:'#1f8f8a'},g:["..oooo..",".occcco.","occwwcco","ocwddwco","ocwddwco","occwwcco",".occcco.","..oooo.."]},
+ dungeon:{p:{o:'#120705',g:'#7d6a5a',d:'#4a3b30',k:'#1b0c09',y:'#ffc94a'},g:[".oooooo.","oggggggo","oggkkggo","ogkkkkgo","ogkkkkdo","ogkkkydo","odkkkkdo","oooooooo"]}};
+const GLYPH=[
+ ["...x...","..xx...","..xxx..",".xxxxx.",".xx.xx.",".xx.xx.","..xxx.."],
+ ["...x...","..xxx..",".xxxxx.",".xxxxx.","xxxxxxx",".xxxxx.","..xxx.."],
+ [".......","...x...","..xxx..","..xxxx.",".xxxxxx","xxxxxxx","......."],
+ ["...xxx.","..xxx..",".xxx...",".xxxxx.","...xx..","..xx...",".x....."],
+ ["x..x..x",".xxxxx.",".xxxxx.","xxxxxxx",".xxxxx.",".xxxxx.","x..x..x"],
+ ["..xxx..",".xx....","xx.....","xx.....","xx.....",".xx....","..xxx.."]];
+
+function draw(grid,pal,scale=1,bg){
+  const h=grid.length,w=grid[0].length,c=document.createElement('canvas');
+  c.width=w*scale;c.height=h*scale;const x=c.getContext('2d');
+  if(bg){x.fillStyle=bg.fill;x.beginPath();x.arc(c.width/2,c.height/2,c.width/2,0,7);x.fill()}
+  grid.forEach((row,y)=>[...row].forEach((ch,i)=>{const col=pal[ch];if(col){x.fillStyle=col;x.fillRect(i*scale+(bg?bg.off:0),y*scale+(bg?bg.off:0),scale,scale)}}));
+  return c.toDataURL();
+}
+const cache={};
+function sprite(sp){
+  if(cache[sp])return cache[sp];
+  const s=SPECIES[sp],e=EL[s.e];
+  if(s.hero)return cache[sp]=paintC(XD.H[s.g]);
+  return cache[sp]=paintC(MON[s.k].g,MON[s.k].p);
+}
+function icon(k){return cache['i'+k]||(cache['i'+k]=draw(ICONS[k].g,ICONS[k].p))}
+function elIcon(i){
+  if(cache['e'+i])return cache['e'+i];
+  const g=GLYPH[i].map(r=>'.'+r+'.');g.unshift('.........');g.push('.........');
+  const col=i===4?'#7a5a10':'#ffffff';
+  return cache['e'+i]=draw(g,{x:col},4,{fill:EL[i].b,off:0});
+}
+
+/* ========== 3. SAUVEGARDE ========== */
+const KEY='portailAbysses.v2';   // v2 : nouveau bestiaire d'Erigne (les anciennes parties repartent à zéro)
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function fresh(){
+  const st={coins:5000,mana:1200,keys:30,xp:0,pulls:0,units:[],team:[null,null,null],seen:{},daily:'',uid:1,dg:{},hero:null};
+  [0,1,2].forEach((sp,i)=>{const u=addUnit(st,sp);u.isNew=false;st.team[i]=u.u});
+  return st;
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.units)){s.dg=s.dg||{};if(s.hero===undefined)s.hero=null;return s}}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function addUnit(st,sp){
+  const hero=sp>=100,u={u:st.uid++,s:sp,t:Date.now(),isNew:hero||!st.seen[sp]};
+  if(!hero)st.seen[sp]=true;st.units.push(u);return u;
+}
+let S=load()||fresh();
+
+/* ========== 4. STATS ========== */
+function hash(n){let x=Math.sin(n*99.13+7.7)*43758.5;return x-Math.floor(x)}
+function stats(sp){
+  const r=SPECIES[sp].hero?1:SPECIES[sp].r,v=k=>0.9+hash(sp*3+k)*0.2;
+  const hp=Math.round([900,1200,1600,2200,3000,4000][r]*v(1)),atk=Math.round([300,400,520,680,880,1150][r]*v(2)),def=Math.round([250,330,430,560,720,950][r]*v(3));
+  return {hp,atk,def,pow:Math.round(hp/5+atk+def)};
+}
+const MAX={hp:4400,atk:1265,def:1045};
+
+/* ========== 5. INVOCATION (le cœur du gacha) ========== */
+function rollRarity(){
+  const total=RAR.reduce((t,r)=>t+r.w,0);let x=Math.random()*total;
+  for(let i=0;i<RAR.length;i++){if((x-=RAR[i].w)<0)return i}
+  return 0;
+}
+function summon(n){
+  if(S.keys<n){toast("Pas assez de clés d'invocation");return}
+  S.keys-=n;S.pulls+=n;S.xp+=n*10;
+  const got=[];
+  for(let i=0;i<n;i++){const r=rollRarity(),pool=SPECIES.filter(s=>s&&!s.hero&&s.r===r);got.push(addUnit(S,pool[Math.floor(Math.random()*pool.length)].id))}
+  save();renderTop();showSummon(got,n);
+}
+
+/* ========== 6. INTERFACE ========== */
+const $=id=>document.getElementById(id);
+let view='home',unitTab='mine',filt=-1,sort='rar';
+const stars=r=>'★'.repeat(r+1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function unit(uid){return S.units.find(u=>u.u===uid)}
+function cardVars(sp){const s=SPECIES[sp],e=EL[s.e];return `--c1:${e.c1};--c2:${e.c2};--rc:${RHEX[s.r]}`}
+function card(u,opt={}){
+  const s=SPECIES[u.s],inTeam=S.team.indexOf(u.u);
+  return `<button class="card r${s.r}" style="${cardVars(u.s)};${opt.delay!=null?'animation-delay:'+opt.delay+'ms':''}" data-u="${u.u}" aria-label="${esc(s.n)}, ${RAR[s.r].n}, ${EL[s.e].n}">
+   <img class="px el" src="${elIcon(s.e)}" alt="">
+   ${inTeam>=0&&!opt.noTeam?`<span class="in">${inTeam===0?'Chef':'Éq.'}</span>`:''}
+   ${opt.showNew&&u.isNew?'<span class="new">Nouveau</span>':''}
+   <img class="px" src="${sprite(u.s)}" alt="">
+   <span class="st">${stars(s.r)}</span><span class="nm">${esc(s.n)}</span></button>`;
+}
+function renderTop(){
+  $('vCoins').textContent=S.coins.toLocaleString('fr-FR');
+  $('vMana').textContent=S.mana.toLocaleString('fr-FR');
+  $('vKeys').textContent=S.keys;
+  const lvl=1+Math.floor(S.xp/100);$('plvl').textContent='Niveau '+lvl;$('pxp').style.width=(S.xp%100)+'%';
+}
+
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('view').innerHTML=({home,units,summonView,dungeon})[view==='summon'?'summonView':view]();
+}
+
+function home(){
+  const slots=S.team.map((uid,i)=>{
+    const u=uid!=null&&unit(uid);
+    if(!u)return `<button class="slot empty ${i===0?'lead':''}" data-slot="${i}"><span class="tag">${i===0?'Chef':'Membre '+(i+1)}</span><span class="plus">+</span>Choisir un monstre</button>`;
+    const s=SPECIES[u.s];
+    return `<button class="slot ${i===0?'lead':''}" data-u="${u.u}" style="${cardVars(u.s)}"><span class="tag">${i===0?'Chef':'Membre '+(i+1)}</span>
+      <img class="px el" src="${elIcon(s.e)}" alt="${EL[s.e].n}" style="width:20px;height:20px">
+      <span class="mon"><img class="px" src="${sprite(u.s)}" alt=""></span><span class="ped"></span>
+      <b>${esc(s.n)}</b><span class="rlabel" style="--rc:${RHEX[s.r]};font-size:12px">${stars(s.r)}</span></button>`;
+  }).join('');
+  const pow=S.team.reduce((t,uid)=>{const u=uid!=null&&unit(uid);return t+(u?stats(u.s).pow:0)},0);
+  const canGift=S.daily!==today();
+  const seen=Object.keys(S.seen).length;
+  return `<section class="panel"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Équipe active</h2><span class="hint">Puissance <b style="color:var(--acc)">${pow.toLocaleString('fr-FR')}</b></span></div>
+    <div class="team">${slots}</div></section>
+   <button class="portal-btn" data-go="summon"><span class="vortex"></span><span><b>Portail d'invocation</b><span>Une clé, une bête d'Erigne. Jusqu'au Très rare à 10 %.</span></span></button>
+   <section class="panel gift"><img class="px" src="${icon('gift')}" alt=""><div><b>Offrande du jour</b><p class="hint">${canGift?'+10 clés d\'invocation à récupérer.':'Déjà récupérée. Reviens demain.'}</p></div>
+     <button class="big btn-gold" id="gift" ${canGift?'':'disabled'}>Prendre</button></section>
+   <section class="panel"><div class="stats3"><div><b>${S.units.length}</b><span>unités</span></div><div><b>${seen}/${NSP}</b><span>bestiaire</span></div><div><b>${S.pulls}</b><span>invocations</span></div></div></section>
+   <div style="text-align:center"><button class="linkish" id="reset">Recommencer une partie</button></div>`;
+}
+
+function units(){
+  const seg=`<div class="seg"><button data-tab="mine" aria-pressed="${unitTab==='mine'}">Mes unités (${S.units.length})</button><button data-tab="dex" aria-pressed="${unitTab==='dex'}">Bestiaire (${Object.keys(S.seen).length}/${NSP})</button></div>`;
+  const chips=`<div class="chips"><button class="chip" data-f="-1" aria-pressed="${filt===-1}">Tous</button>${EL.map((e,i)=>`<button class="chip" data-f="${i}" aria-pressed="${filt===i}"><img class="px" src="${elIcon(i)}" alt="">${e.n}</button>`).join('')}</div>`;
+  if(unitTab==='dex'){
+    const list=SPECIES.filter(s=>!s.hero&&(filt<0||s.e===filt)).sort((a,b)=>b.r-a.r||a.e-b.e);
+    return seg+chips+`<div class="grid">${list.map(s=>{const got=S.seen[s.id];
+      return `<button class="card r${s.r} ${got?'':'locked'}" style="${cardVars(s.id)}" data-sp="${s.id}" aria-label="${got?esc(s.n):'Inconnu'}"><img class="px el" src="${elIcon(s.e)}" alt=""><img class="px" src="${sprite(s.id)}" alt=""><span class="st">${stars(s.r)}</span><span class="nm">${got?esc(s.n):'???'}</span></button>`}).join('')}</div>`;
+  }
+  let list=S.units.filter(u=>filt<0||SPECIES[u.s].e===filt);
+  list.sort(sort==='rar'?(a,b)=>SPECIES[b.s].r-SPECIES[a.s].r||b.t-a.t:sort==='new'?(a,b)=>b.t-a.t||b.u-a.u:(a,b)=>stats(b.s).pow-stats(a.s).pow);
+  const tools=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="hint">Touche un monstre pour le voir ou l'ajouter à l'équipe.</span>
+    <select id="sort" aria-label="Trier"><option value="rar" ${sort==='rar'?'selected':''}>Rareté</option><option value="new" ${sort==='new'?'selected':''}>Plus récents</option><option value="pow" ${sort==='pow'?'selected':''}>Puissance</option></select></div>`;
+  return seg+chips+tools+(list.length?`<div class="grid">${list.map(u=>card(u,{showNew:true})).join('')}</div>`:`<p class="empty-msg">Aucun monstre de cet élément pour l'instant.</p>`);
+}
+
+function summonView(){
+  return `<section class="sum-hero"><h2 style="margin:0">Portail des Abysses</h2><p class="hint">Chaque clé basique tire une rareté, puis une bête d'Erigne de cette rareté.</p>
+    <span class="vortex"></span>
+    <div class="sum-btns"><button class="big btn-acc" data-sum="1" ${S.keys<1?'disabled':''}>Invoquer ×1<small><img class="px" src="${icon('key')}" alt="">1 clé</small></button>
+    <button class="big btn-gold" data-sum="10" ${S.keys<10?'disabled':''}>Invoquer ×10<small><img class="px" src="${icon('key')}" alt="">10 clés</small></button></div>
+    <p class="hint" style="margin-top:8px">Tu as <b style="color:var(--ink)">${S.keys}</b> clé${S.keys>1?'s':''}.${S.keys<10?' Récupère l\'offrande du jour dans l\'Accueil.':''}</p></section>
+   <section class="panel"><h2 style="font-size:18px">Taux d'apparition</h2><div class="rates">${RAR.map((r,i)=>`<div class="rate"><span style="color:${RHEX[i]}">${r.n}</span><div class="bar"><i style="width:${Math.max(r.w,1)}%;background:${RHEX[i]}"></i></div><em>${String(r.w).replace('.',',')} %</em></div>`).join('')}</div></section>
+   <section class="panel spec"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:18px">Clé spéciale</h2><span class="soon">Bientôt</span></div>
+    <p class="hint">Les clés spéciales feront venir les personnages importants de l'histoire. Elles arriveront quand ils seront assez nombreux.</p>
+    <button class="big btn-dim" disabled style="width:100%">Invocation spéciale</button></section>`;
+}
+
+function dungeon(){
+  const done=S.dg.bosquet||0;
+  return `<section class="panel"><div class="dg-top"><div><h2 style="margin:0">Le Bosquet</h2><p class="hint">Donjon 1 · 3 étages et un boss</p></div>${done?`<span class="okb">Terminé ×${done}</span>`:''}</div>
+   <div class="dg-steps">${DG.floors.map((f,i)=>`<div class="dgs ${f.boss?'b':''}"><span class="foes">${f.f.map(k=>`<img class="px" src="${foeImg(k)}" alt="${FOES[k].n}">`).join('')}</span><b>${f.boss?'Boss':'Étage '+(i+1)}</b><small>${f.n}</small></div>`).join('')}</div>
+   <p class="hint">Les bêtes du Bosquet sont sous l'emprise d'une ombre venue d'ailleurs : bats-les pour les libérer. Le boss est de Terre : le Feu lui fait plus de dégâts, la Foudre moins.</p>
+   <button class="big btn-acc" id="enter" style="width:100%;margin-top:10px">Entrer dans le Bosquet</button>
+   <p class="hint" style="margin-top:8px">Récompenses : 300 pièces et 50 mana par étage, puis 1 000 pièces, 200 mana et 5 clés pour le boss.${S.hero==null?' <b style="color:var(--gold)">À la première victoire, un apprenti rejoindra ton équipe.</b>':''}</p></section>
+   <section class="panel"><h2 style="font-size:18px">Forces des éléments</h2>${wheel()}
+    <p class="hint">Une flèche va du plus fort vers le plus faible : ×1,5 de dégâts dans le bon sens, ×0,67 dans le mauvais.</p></section>
+   <section class="panel"><h2 style="font-size:18px">Feuille de route</h2><ol class="steps">
+    <li class="ok"><i>1</i><span>Menu, invocations, collection et équipe</span></li>
+    <li class="ok"><i>2</i><span>Combat au tour par tour et premier donjon</span></li>
+    <li><i>3</i><span>Évolutions des apprentis avec objets et pièces</span></li>
+    <li><i>4</i><span>Nouveaux donjons et montée de niveau avec le mana</span></li></ol></section>`;
+}
+function wheel(){
+  // Cycle à 4 : Feu(haut) > Terre(droite) > Foudre(bas) > Eau(gauche) > Feu ; Lumière <> Ténèbres à droite
+  const P={0:[90,40],2:[150,100],3:[90,160],1:[30,100],4:[240,70],5:[300,70]};
+  const arr=(a,b,col)=>{const[x1,y1]=P[a],[x2,y2]=P[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    return `<line x1="${x1+ux*22}" y1="${y1+uy*22}" x2="${x2-ux*26}" y2="${y2-uy*26}" stroke="${col}" stroke-width="4" marker-end="url(#ah)"/>`};
+  const node=i=>`<image href="${elIcon(i)}" x="${P[i][0]-18}" y="${P[i][1]-18}" width="36" height="36" style="image-rendering:pixelated"/><text x="${P[i][0]}" y="${P[i][1]+(i===3||i>3?32:i===0?-24:32)}" text-anchor="middle" fill="#f7ead2" font-size="13" font-family="Pixelify Sans,sans-serif">${EL[i].n}</text>`;
+  return `<svg class="wheel" viewBox="0 0 340 200" role="img" aria-label="Feu bat Terre, Terre bat Foudre, Foudre bat Eau, Eau bat Feu. Lumière et Ténèbres se battent mutuellement.">
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f7ead2"/></marker></defs>
+   ${arr(0,2,'#e2522b')}${arr(2,3,'#9a7440')}${arr(3,1,'#f2c418')}${arr(1,0,'#2f8fe0')}
+   <path d="M${P[4][0]+20} ${P[4][1]-8}L${P[5][0]-26} ${P[5][1]-8}" stroke="#efe4c6" stroke-width="4" marker-end="url(#ah)"/>
+   <path d="M${P[5][0]-20} ${P[5][1]+8}L${P[4][0]+26} ${P[4][1]+8}" stroke="#9a7ade" stroke-width="4" marker-end="url(#ah)"/>
+   ${[0,1,2,3,4,5].map(node).join('')}</svg>`;
+}
+
+/* --- Fenêtre de détail d'une unité --- */
+function openUnit(uid){
+  const u=unit(uid);if(!u)return;u.isNew=false;save();
+  const s=SPECIES[u.s],e=EL[s.e],st=stats(u.s),pos=S.team.indexOf(uid);
+  const strong=STRONG[s.e].map(i=>EL[i].n).join(', '),weak=Object.keys(STRONG).filter(k=>STRONG[k].includes(s.e)).map(k=>EL[k].n).join(', ');
+  const bar=(lab,v,m)=>`<div class="sb"><span>${lab}</span><div class="bar"><i style="width:${Math.round(v/m*100)}%"></i></div><em>${v.toLocaleString('fr-FR')}</em></div>`;
+  $('sheet').innerHTML=`<button class="close" data-close aria-label="Fermer">×</button>
+   <div class="det-top" style="${cardVars(u.s)}"><div class="det-art"><img class="px" src="${sprite(u.s)}" alt="${esc(s.n)}"></div>
+    <div><h3>${esc(s.full||s.n)}</h3><div class="rlabel">${stars(s.r)} ${RAR[s.r].n}${s.hero?' · Héros':''}</div><div class="elline"><img class="px" src="${elIcon(s.e)}" alt="">${e.n}</div>
+    <div class="hint" style="margin-top:6px">Niveau 1 · Puissance <b style="color:var(--acc)">${st.pow.toLocaleString('fr-FR')}</b></div></div></div>
+   <div class="sbars">${bar('PV',st.hp,MAX.hp)}${bar('Attaque',st.atk,MAX.atk)}${bar('Défense',st.def,MAX.def)}</div>
+   <p class="matchup">Fort contre <b>${strong}</b> · Faible contre <b>${weak}</b></p>
+   <p class="hint" style="margin-bottom:6px">${pos>=0?'Dans l\'équipe. Change sa place ou retire-le :':'Placer dans l\'équipe :'}</p>
+   <div class="slots3">${[0,1,2].map(i=>`<button class="big ${pos===i?'btn-acc':'btn-dim'}" data-place="${i}" data-uid="${uid}">${i===0?'Chef':'Membre '+(i+1)}</button>`).join('')}</div>
+   ${pos>=0?`<button class="big btn-dim" style="width:100%;margin-top:10px" data-remove="${uid}">Retirer de l'équipe</button>`:''}`;
+  $('modal').hidden=false;
+}
+function openSpecies(sp){
+  if(!S.seen[sp]){toast('Pas encore invoqué');return}
+  const mine=S.units.filter(u=>u.s===sp).sort((a,b)=>a.t-b.t);
+  if(mine.length)openUnit(mine[0].u);
+}
+function pickFor(slot){
+  view='units';unitTab='mine';render();toast('Choisis un monstre pour l\'emplacement '+(slot+1));
+}
+function closeModal(){$('modal').hidden=true;render()}
+
+/* --- Animation d'invocation --- */
+let ovTimer;
+function showSummon(got,n){
+  const best=Math.max(...got.map(u=>SPECIES[u.s].r));
+  const ov=$('ov');ov.style.setProperty('--pc',RHEX[best]);
+  $('ovBody').innerHTML=`<span class="vortex"></span><button class="skip" id="skip">Passer ›</button>`;
+  ov.hidden=false;ov.className='ov';void ov.offsetWidth;ov.classList.add('charge');
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearTimeout(ovTimer);ovTimer=setTimeout(()=>reveal(got,n,best),fast?50:1500);
+  ov._reveal=()=>{clearTimeout(ovTimer);reveal(got,n,best)};
+}
+function reveal(got,n,best){
+  const ov=$('ov');ov.className='ov boom';ov._reveal=null;
+  const news=got.filter(u=>u.isNew).length;
+  $('ovBody').innerHTML=`<div class="res"><h3>${n===1?'Invocation réussie':'Invocation ×10'}</h3>
+    <p class="hint" style="text-align:center;margin-bottom:14px">Meilleur tirage : <span class="best">${RAR[best].n}</span>${news?` · ${news} nouvelle${news>1?'s':''} espèce${news>1?'s':''}`:''}</p>
+    <div class="grid ${n===1?'one':''}">${got.map((u,i)=>card(u,{showNew:true,noTeam:true,delay:i*90})).join('')}</div>
+    <div class="acts"><button class="big btn-dim" id="ovClose">Continuer</button><button class="big btn-acc" data-sum="${n}" ${S.keys<n?'disabled':''}>Encore ×${n}</button></div></div>`;
+}
+
+/* --- Petits utilitaires --- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+function confirmReset(){
+  $('sheet').innerHTML=`<button class="close" data-close aria-label="Fermer">×</button><h3 style="font-size:22px;margin:0 0 6px">Recommencer ?</h3>
+   <p class="hint" style="margin-bottom:14px">Tous tes monstres et tes clés seront effacés de ce navigateur.</p>
+   <div class="row"><button class="big btn-dim" data-close style="flex:1">Annuler</button><button class="big" style="flex:1;background:#ff5f5f;color:#2a0808" id="doReset">Tout effacer</button></div>`;
+  $('modal').hidden=false;
+}
+
+/* ========== 7. ÉVÉNEMENTS (un seul écouteur pour tout le jeu) ========== */
+let pendingSlot=null;
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button');if(!t)return;
+  if(t.closest('#bt')){if(B)battleClick(t);return}
+  if(t.id==='enter'){startDungeon();return}
+  if(t.closest('#nav')){pendingSlot=null;view=t.dataset.v;render();$('view').scrollTop=0;return}
+  if(t.dataset.go){view=t.dataset.go;render();return}
+  if(t.dataset.sum){$('ov').hidden=true;summon(+t.dataset.sum);return}
+  if(t.id==='skip'){$('ov')._reveal&&$('ov')._reveal();return}
+  if(t.id==='ovClose'){$('ov').hidden=true;render();return}
+  if(t.closest('#ov'))return;
+  if(t.id==='gift'){S.keys+=10;S.daily=today();save();renderTop();render();toast('+10 clés d\'invocation');return}
+  if(t.id==='reset'){confirmReset();return}
+  if(t.id==='doReset'){S=fresh();save();$('modal').hidden=true;view='home';renderTop();render();toast('Nouvelle partie');return}
+  if('close' in t.dataset){closeModal();return}
+  if(t.dataset.slot!=null){pendingSlot=+t.dataset.slot;pickFor(pendingSlot);return}
+  if(t.dataset.place!=null){
+    const i=+t.dataset.place,uid=+t.dataset.uid,old=S.team.indexOf(uid);
+    if(old>=0)S.team[old]=S.team[i];S.team[i]=uid;
+    save();closeModal();toast(i===0?'Nouveau chef d\'équipe':'Équipe mise à jour');return}
+  if(t.dataset.remove){const p=S.team.indexOf(+t.dataset.remove);if(p>=0)S.team[p]=null;save();closeModal();toast('Retiré de l\'équipe');return}
+  if(t.dataset.tab){unitTab=t.dataset.tab;render();return}
+  if(t.dataset.f!=null){filt=+t.dataset.f;render();return}
+  if(t.dataset.sp!=null){openSpecies(+t.dataset.sp);return}
+  if(t.dataset.u){
+    const uid=+t.dataset.u;
+    if(pendingSlot!=null&&view==='units'){const old=S.team.indexOf(uid);if(old>=0)S.team[old]=S.team[pendingSlot];S.team[pendingSlot]=uid;pendingSlot=null;save();view='home';render();toast('Équipe mise à jour');return}
+    openUnit(uid);return}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='sort'){sort=ev.target.value;render()}});
+$('modal').addEventListener('click',ev=>{if(ev.target.id==='modal')closeModal()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('bt').hidden){if(!$('modal').hidden)closeModal();else if(!$('ov').hidden){$('ov')._reveal?$('ov')._reveal():($('ov').hidden=true,render())}}});
+
+/* ========== 9. HÉROS, DONJONS ET COMBAT ========== */
+const MON={"cerf":{"g":[".......o..o.o...................","......oaooaoAo..................",".....oaoaoaoAo..................",".....oaoaaoAoAo.................","......oaaooAAo..................",".......oaoAoo...................",".......oaoAco...................",".....oooaocko...................","....occccccco...................","..oocccwecco....................",".onccccccccoo...................",".oncccccccccco..................",".okkkkccccccCCo.................","..ooooooocccCCoooooooooo........","........occcCCCCCCCCCCCCo.......","........occcCCccccccccccoooo....","........ocKKCCccccckcccccKKKo...","........oKKKKCcckccccckcKKKKo...","........oKKKKcccccccccccKKKKo...",".........oKKcccccccccccccKKKo...",".........occcccccccccccccKKo....","..........occcckkkkkcccccco..o..","...........ockkkkkkkkcccco..oEo.","...........occkCCkkkkccccCo..o..","...........occoCCkkkkccoCCo.....","...o.......occoCCooooccoCCo.o...","..oEo......occoCCo..occoCCooEo..","...o.......occoCCo..occoCCo.o...","...........occoCCo..occoCCo.....","...........ohhohho..ohhohho.....","............oo.oo....oo.oo......","................................"],"p":{"a":"#dccca4","o":"#1a1012","w":"#ffffff","c":"#9a6a3e","k":"#c49a6a","K":"#ecdcbc","E":"#7fc06a","h":"#3a2a20","A":"#a08a60","C":"#6e4a2a","e":"#1a1012","n":"#2a1a14"}},"loup":{"g":["................................","................................","................................","................................","................................","................................","................................","........o.......................",".......oGo.o....................","......ooGGoGo...................",".....ogGgGGGGo..................","....ogggggggoo..................","...oggJJggggggo.................","..ooggeygggggggoooooooooo.......",".oegggggggggggggGGGGGGGGGo......","oeggggggggggggggGGGGGGGoo..oo...",".ojjjjjggggggggggggggggggooggo..",".ojJJJjoogggggggggggggggggggggo.","..ooooo.oggjjjgggggggggggggggggo",".........ojjjjgggggggggggggggggo",".........ogjjjggggggggggggggggo.","..........oggggjjjjjggggggoggjo.","...........ojjjjjjjjgggggo.ojo..","..........oggjGGjjjjjgggGGo.o...","..........oggoGGjjjjoggoGGo.....","..........oggoGGoooooggoGGo.....","..........oggoGGo...oggoGGo.....","..........oggoGGo...oggoGGo.....","..........oggoGGo...oggoGGo.....",".........oJJJJJJo..oJJJJJJo.....","..........oooooo....oooooo......","................................"],"p":{"g":"#8a8a90","o":"#1a1012","y":"#e8b840","J":"#3a3a44","j":"#cfcfd4","G":"#5a5a64","e":"#1a1012"}},"bouquetin":{"g":["................................",".............ooo................","............orRro...............","...........oRrooRo..............","..........orRo..oro.............",".........oRro...oRo.............",".........orRo....oro............","........oRro.....oRo............","........orRo......o.............","......ooboo.....................",".....obbbbbo....................","....obbwebbboo..................","....obbbbbbbBBo.................","...obbbbbbbbBBoooooooooo........","..onbbbbbbbbBBBBBBBBBBBBo.......","...oiiiobbbbBBbbbbbbbbbbo..o....","....ooBoobbbBBbbbbbbbbbbbooBo...",".....oBBobbbBBbbbbbbbbbbbbBo....",".....oBo.obbBBbbbbbbbbbbbbo.....","......o..obbbbbbbbbbbbbbbbbo....","..........obbbbbbbbbbbbbbbo.....","..........obbbbiiiiiiibbbbo.....","...........obiiiiiiiiiiibo......","............oiiiiiiiiiiioo......","...........obboBBiiiibboBBo.....","...........obboBBoooobboBBo.....","...........obboBBo..obboBBo.....","...........obboBBo..obboBBo.....","...........obboBBo..obboBBo.....","........oooohhohhoooohhohhooo...",".......oppqqqqqqqqqqqqqqqqqppo..",".......opppppppppppppppppppppo.."],"p":{"b":"#a08460","R":"#4a3e30","i":"#d8c8a8","o":"#1a1012","w":"#ffffff","p":"#8c8c92","r":"#6e5e4a","h":"#3a2a20","q":"#b8b8be","B":"#74583c","e":"#1a1012","n":"#2a1a14"}},"aigle":{"g":["........o...............................o.......",".ooo...ouo.............................ouo...ooo","offfo...ouo...........................ouo...offf","ofFffo...oUo.........................oUo...offFf","offfffo.ouo...........................ouo.offfff",".offfffouo.............................ouofffffo","ooofffffo...............................offfffoo","FFFofffffo.............................offfffoFF","FlFFFfffffo...........................offfffFFFl","FFFFFFfffffo..............o..........offfffFFFFF","ouFFFFFfffffo............oUoo.......offfffFFFFuF","oouFFFFFFffffo........ooololuo.....offffFFFFFuoo","fffUFFFFFFfffo......oolllololo.....offfFFFFFUfff","fFufffFFFFFfffo....ollllllloo.....offfFFFFFffufF","fuffffffFFFFFffo..oFFFllllffo....offFFFFFfffffuf","ooufffffffFFFllfoooleUllllffo...ollFFFFffffffufo",".oouffffffffFlllyyYlllllllffo..olllFFfffffffuooo","oFFFFFfffffffffyyyylllllllffo.ollffffffffffFFFFF","oFlFFFFFFFfffllyylflllllllfflolffllffffFFFFFFFlF","oFFFFFFFFFFFFllFFllflllllllllllllllFFFFFFFFFFFFF",".oooFFFFFFFFFffffllfFolllllllllffffFFFFFFFFFFooo","...oooooFFFffffffffffFooflofffffffffffFFFooooo..","..offffffffffffffffffFffffffffffFfffffffffffffo.","..ofFffffffffFFFFFFFFfffffffFFFFFFFFffffffffFfo.","..ofufffffFFFFFFFFFFfffffffffFFFFFFFFFFfffffufo.","...oouooFFFFFFFFFFoffffflfffffoFFFFFFFFFFoouoo..",".....oUFFFFFFFFooooffffFFFffffooooFFFFFFFFUo....","....ouFlFFFFooo...offflFFFFfffo...oooFFFFlFuo...","...ouoFFFFoo......offFFFFFFFffo......ooFFFFouo..","....o.oooo.......offfFFFFlFFfffo.......oooo.o...","..................offlFFFFFFffo.................","..................offFFFFFFFffo.................","..................offFFlFFFFffo.................","..................offFFFFFlFffo.................","...................ofFFFFFFFfo..................","....................ofFFFFFfo...................","....................oFfFFFfoo...................","...................oyyfFfFFyyo..................","..................ofyyffFfFyyo..................",".................offyyffFffyyFo.................",".................offyyffFFfyyFo.................","............ooooooooyyoooooyyoooooooo...........","...........oppqqqqqFFqFqqqFFqFqqqqqppo..........","...........opppppppppppppppppppppppppo..........","...........oppppppppqppppppppppppppppo..........","..........opppppppppppppppppppppppppppo.........","...........oppppppppppppppppppqppppppo..........","...........opppppppppppppppppppppppppo.........."],"p":{"F":"#3a2414","Y":"#fff0a0","f":"#5e3c22","o":"#1a1012","y":"#e8b840","u":"#7ab0ff","p":"#8c8c92","q":"#b8b8be","U":"#d8ecff","e":"#1a1012","l":"#e0c890"}},"marmotte":{"g":["................................","................................","................................","............o.....o.............","...........oMoooooMo............","..........oMMMmmmMMMo...........","...........oMmmmmmMo............","..........ommwmmmwmmo...........","..........ommemmmemmo...........",".........ommmQmmmmmmmo..........",".........onnQQQQmmmmo...........","..........oQQQQQmmmmo...........","..........oQQQQQmmmo............","...........owwmmmmmoooo.........","...........oommmmmmmMMMo........","..........oMMMmQMMMmMMMo........","..........oMMMQQMMMmMMMo........","..........ohmQQQhQmmMMMo........","..........omQQQQQQQmMMMo........","..........omQQQQQQQmMMMo........",".........ommQQQQQQQmMMMo........","..........omQQQQQQQmMMMo........","..........omQQQQQQQmMMMo........","..........omQQQQQQQmMMMo........","..........omQQQQQQQmMMMoo.......","...........omQQQQQmmMMMMMo......","...........oomQQQmmmMMMMMMo.....","........o.oMMMMQmMMMMMMMMo......","......ooEooMMMMomMMMMoooo.......",".....oEoooEEEEEEEEEEEEoEo.......","......o...oooooooooooo.o........","................................"],"p":{"m":"#9a7450","o":"#1a1012","w":"#ffffff","E":"#7fc06a","M":"#6a4e34","h":"#3a2a20","Q":"#ccae86","e":"#1a1012","n":"#2a1a14"}},"corbeau":{"g":["................................","................................","................................","................................","................................","................................","................................",".........ooooo..................","........ovvvvvo.................",".......ovvvsvvvo................","....oooovwevvsvo................","...oxxxxvvvvvvvvoo..............","..oxVVVxvvvvvvvoovooo...........","...oVooovvvvvvvvvvVVVoo.........","....o...oVvvvvvvVVVVVVVo........",".........oVoVvvVVsVsVsVso.......","..........oVvvvVVVVVVVVVo.......","..........ovvvvVVVVVVVVVo.......","...........ovvvVsVsVsVsVooooo...","...........ovvvvVVVVVVVvvvvvvo..","............ovvvvvVVVvvvvvvvvvo.",".............ovvvvvvvovvvvvvvo..","..............oxovxoo.ooooooVo..","..............oxooxo........o...","..............oxooxo............","......ooooooooxxoxxoooooooooo...",".....oTTTTTTTTTTTTTTTTTTTTTTTo..","....oNTTTTTTTTTTTTTTTTTTTTTTo...",".....ooooooooooooooooooooooo....","................................","................................","................................"],"p":{"T":"#5a3c22","s":"#5a4a86","x":"#707088","o":"#1a1012","w":"#ffffff","V":"#3e3e56","N":"#4a2e1a","e":"#1a1012","v":"#262634"}},"loutre":{"g":["................................","................................","................................","................................","................................","................................","................................",".........o......................","........oDo.....................",".........o..........o...........","...................oDo..........",".........o..........o..o........",".....ooooto...........oDo.......","....ottttto............o........","...ottwtto..ooooooooooooo.......","..otttetttooNNNNNNNNNNNNNo......",".oottttttttttttttttttttttto.....","oeezzztttttttttttttttttttttooo..","oozzzztttttttttttttttttttttttto.","DozzzztttttzzzzzzzzzzzzzttttttNo","oDwwwoooozzzzzzzzzzzzzzzzzoooooN","dddywodddoozdddzzzdddzzzdddooodd","dddDddddddddddDddddddddddDdddddd","ddddddddDddddddddddDdddddddddDdd","dddddddddddDddddddddddDddddddddd","dddddddddddddddddddddddddddddddd","oooooooooooooooooooooooooooooooo","................................","................................","................................","................................","................................"],"p":{"z":"#c09878","d":"#3e86c4","o":"#1a1012","w":"#ffffff","y":"#e8b840","t":"#6e4628","N":"#4a2e1a","e":"#1a1012","D":"#9ccaee"}},"cerf_blanc":{"g":["....oYZoo.oYo..o..oYoooZYo......................",".....ooZYoZYo.oLo.oZoZZoo.......................","......oLZoZo...o.oYZyoo.........................",".....ooooZo.......oZoo..........................","....oYZZooZo.o...oyooLo.........................","...o.oooZZZooZoooZZZoooo........................","..oLo...ooZo.oZZoZooZZYYo.......................","...o......oyo.oyZo..oooo..o.....................","..o........oyoyZoo......ooLo....................",".oYo....ooooZoZWWHo....oLoo.....................","..o....oWWWWWWWWLWo.....o.......................","...o..oWWHZYZWWWWWo....o....................o...","..oLooWWWWyZZHWWWo....oYo..................oLo..",".onnWWWWWWWWWWWWWo...o.o..................oYo...",".onnWWWWHWWWWWWWWo..oLo....................o....","..oWWWWWWHWWWWWWWoo..o..........................","..oHHHHHHWWWWWWWWWYo............................","..oHHHHHHoWWWLWWWWoo..........o.................","...oooooooWWLWWWWWHHo........oLo................","..........oWWWWWWWHHo.......oYo.................","..........oWWLWWWWHHo.....oooooooo..............","..........oWLWWWWWHHo.ooooHHHHHHHHooo.......o...","...........oWWWWWWHHooHHHHHHHHHHHHHHHo.....oLo..","...........oLWWWWWHHoWWWWWWWWWWWWWWWoo..oooLo...","..........oLoWWWWWHHWWWWWWWWWWWWWWWWWLooLLoo....","...........ooWWWWWHHWLWWWWWWWWWWWWWLLLLLooLo....","............oWLWWWHHWWLWWWWYYWWWWWWLLLLLooLo....","............oLWWWWWWWLLWWWYWZYWWWWLLLLLLLLo.....",".............ooWWWWWLLLLWWWYWYWWWWWWWLLLLo......",".....o.........ooWLLLLLWWWWWYWWWWWWWWWLLLo......","....oLo.........oWLLLLLHHHHHHHHHWWWWWWWLo.......","...oYo...........oWLLLHHHHHHHHHHWWWWWWWLo.......","....o.............oWHHHHHHHHHHHHWWWWWWWo........",".................oWWoWHHHHHHHHHHHWWWWWHo........",".................oWWooHHWWWWWWWWWWWWWHHo........",".................oWWooHHoooooooooWWooHHo........",".................oWWooHHo.......oWWooHHo........","..o..............oWWooHHo.......oWWooHHo........",".oLo.............oHWooHHo.......oHWooHHo........","..o..............oWWooHHo.......oWWooHHo.....o..",".................oWWooHHo.......oWWooHHo....oLo.",".................oWWooHHo.......oWWooHHo.....o..",".................oWWooHHo.......oWWooHHo........",".................oWWooHHo.......oWWooHHo........",".................oZZooZZo.......oZZooZZo........",".................oZZooZZo.......oZZooZZo........","..................oo..oo.........oo..oo.........","................................................"],"p":{"Y":"#fff0a0","o":"#1a1012","y":"#e8b840","L":"#fff8d0","n":"#2a1a14","H":"#c4c8d8","Z":"#e8c860","W":"#f2f2f6"}},"noisetin":{"g":["................................","................................",".................ooooooo........","....o........o.ooaaaaaaaoo......","...oEo......oAoAoaaaaaaaaAoo....","....oFo.....ooAooaaaaaabaAAAo...",".....o.....oaaaooaoaaaaaaaAAAo..",".........oooabao.ooAaaAaaaaAAAo.","........oaaaaaao..oaaaaaaaaaAAo.",".......oAaaAaaao..oaaaaaaAaaAAo.","......oaaweaaaaaooAaaabaaaaaAAAo","......oaaeeaaaaaooaaaaaaaaaAaAAo",".....oabaaaaaaaaaoaaaaaaaaaaaAAo","....onbbbbaaaaaaooaaaaaaaaaaaAAo","...onbbbbbaaaaaaooaaaaaaaaAaaAAo","....obbbbbaaaaaaaaaaabaaaaaaaAAo",".....oobhaaaaaaaaaaaaaaaaaaaAAAo",".....ohhhhhaaaaaaaAAAaaaaaaaAAo.","......oHHAAabbbaaaAAAaaaAaaaAAo.",".....oHbHAAbbbbbaaAAAaaaaaaAAAo.","......oHHHaAbbbbaaAAAaaaaAAAAo..","......oHHHAbbbbbaaAAAAaaaAAAo...",".......oooabbbbbaaAAAooAAAoo....",".........oabbbbbaaAAAo.ooo......","..........obbbbbaaAAAo..........","...o......obbbbbaaAAAo.......o..","..oFo.....obbbbAAAaoo.......oEo.","...o......oobAAAAAAAo........o..",".........oAAAAAAAAAAo...........","..........oooooooooo............","................................","................................"],"p":{"F":"#4f8a42","a":"#b8642e","b":"#ecd2a8","E":"#7fc06a","o":"#1a1012","w":"#ffffff","h":"#8a5a2e","A":"#7e401c","H":"#c89a5a","e":"#1a1012","n":"#2a1a14"}},"noisetin_c":{"g":["................................","................................",".................ooooooo........","....o........o.ooaaaaaaaoo......","...oEo......oAoAoaaaaaaa!Aoo....","....oFo.....ooAooaaaaaaba!AAo...",".....o.....oaa!ooaoaaaaaaaAAAo..",".........oooa!ao.ooAaaAaaaaAAAo.","........oaaaa!ao..oaaaaaaaaaAAo.",".......oAa!Aa!ao..oaaaaaaAaa!Ao.","......oaa¤?aaaaaooAaaabaaaa!AAAo","......oaa??aaaaaooa!!!aaaaaA!AAo",".....oabaaa!aaaaaoaaaaaaaaaa!AAo","....onbbbbaaaaaaooaaaaaaaaaaa!Ao","...onbbbbbaa!!!aooaaaaaaaaAaaAAo","....obbbbbaaaaaaaaaaabaaaaaaaAAo",".....oobhaaaaaaaaaaaaaaaaaaaAAAo",".....ohhhhhaaaaaaaAAAaaaaaaaAAo.","......oHHAAabbbaaaAAAaaaAaaaAAo.",".....oHbHAAbbbbbaaAAAaaaaaaAAAo.","......oHHHaAbbbbaaAAAaaaaAAAAo..","......oHHHAbbbbba!AAAAaaaAAAo...",".......oooabbbbba!AAAooAAAoo....",".........oabbbbb!aAAAo.oooo!o...","..........obbbbbaaAAAo.....o....","...o......obbbbbaaAAAo.......o..","..oFo.....obbbbAAAaoo.......oEo.","...o......oobAAAAAAAo........o..",".........oAAAAAAAAAAo...........","..........oooooooooo............","................................","................................"],"p":{"F":"#475f48","a":"#88483c","b":"#a88c87","E":"#658161","o":"#120818","¤":"#ffd6ff","?":"#c45cff","!":"#2a0e3e","h":"#6c423c","A":"#643231","H":"#926957","n":"#301a2c"}},"piquerond":{"g":["................................","................................","................................","................................","................................","................................","......................o.........","....................ooFo....o...","...................oNEo....oEo..",".................ooxxxoo....o...","...............ooKxXxxxKoo......",".............ooKsoxWxxxooKoo....","............oKsoooxxxXxosooKo...","...o.......osooKsssxxxooooso.o..","..oFo.....oKosSsssSsssssooo.oKo.","...o.....osssSsssSssssssssooso..",".........ossssKsssKsssKsssKoo...","........ossssSsssSsssSsssSsso...",".....ooofsggSsssSsssSsssSssso...","....offfffffsKsssKsssKsssKsso...","...offfweffffsssSsssSsssSsssso..","..oofffeeffffssSsssSsssSsssso...",".onfffffffffffssKsssKsssKssso...","onffffffgggffssSsssSsssSsssso...",".offffggggxggsSsssSsssSsssso....","..ooofgggggggssssssssssssso.....",".....ooogggoosssssssssssooo.....","......oggoooggosssssggoooggo....","......oggo.oggooooooggo.oggo....",".......oo...oo......oo...oo.....","................................","................................"],"p":{"F":"#4f8a42","S":"#87705a","s":"#5a4434","f":"#c8a07a","g":"#9a7458","o":"#1a1012","E":"#7fc06a","w":"#ffffff","K":"#dccbb0","N":"#5a3c22","W":"#f2ece0","e":"#1a1012","n":"#2a1a14","x":"#c8352b","X":"#7a1d18"}},"piquerond_c":{"g":["................................","................o.o.............","...............o?o!o............","................o.o.............","................................","................................","......................o.........","....................ooFo....o...","...................oNEo....oEo..",".................ooxxxoo....o...","...............ooKxXxxxKoo......",".............ooKsoxWxxxooKoo....","............oKsoooxxxXxosooKo...","...oo......osooKsssxxxooooso.o..","..oF!o....oKosSsssSsssssooo.oKo.","...oo....osssSsssSssssssssooso..",".........ossssKs!!KsssKsssKoo...","........ossssSsssSsssSsss!!so...","....oooofsggSsssSsssSsssSs!so...","...o?fffffffsKss!KsssKsssKsso...","...offf¤?ffffss!!sssSsss!sssso..","..oofff??ffffssSsssSsssS!ssso...",".onfffffffffffs!KsssKsss!!sso...","onffff!fgggffssS!ssSsssSsssso...",".offffg!ggxggsSsssSsssSsssso....","..ooofggggggg!sssssssssssso.....","...o!ooogggoosssssssssssooo.....","....o.oggoooggosssssggoooggo....","......oggo.oggooooooggo.oggo....",".......oo...oo......oo...oo.....","................................","................................"],"p":{"F":"#475f48","S":"#6a4f57","s":"#4e343f","f":"#926d6b","g":"#765256","o":"#120818","E":"#658161","¤":"#ffd6ff","K":"#9e888c","?":"#c45cff","!":"#2a0e3e","N":"#4e2f34","W":"#ac9caa","n":"#301a2c","x":"#922b3a","X":"#621c2e"}},"rainette":{"g":["................................","................................","................................","................................","................................","....o...........................","...oDo..........................","....o........ooo................",".......ooo..ovvvo...........o...","......ovvvoovYeYvo.........oDo..",".....ovYeYvovYeYvo..........o...",".....ovYeYvvvvvvvo..............",".....ovvvvvvvvvvo...............",".....onvvvvvvvvvvo..............",".....ovvvvvvvvvvvoooo...........","....ovvvvvvvvvvvvvvvvoo.........","....oVvvvvvvvvvVvvvvzvvo........",".....oVVVVVVVVVvvvvvvvvvo.......","......ovvvvvvvvvvvzvvvvvvo......",".......oovvvvvvvvvvvvvvzvo......","........ovvvvyyyvvvvvvvvvvoo....","........ovvyyyyyyyyvvvvvvvvpo...","........ovvyyyyyyyyvvvvvzvppo...","........ovvyyyyyyyyvvvvvvWppo...","........ovvyyyyyyyyvvvvvvvvoo...","......ooVvVllyyyvvvvVvVvVvVddo..","oooooollllllllllllLllllllldddooo","ddddddlllLLLLLLLLLLLLLLLLLLLlddd","dddDddddlLLLLLLLLLLLLLLLLLLLdDdd","dddddddddDddddllllllldddDddddddd","ddddddddddddDddddddddddddddddddd","ddddddddddddddddddddDddddddddddd"],"p":{"Y":"#f0c040","z":"#2e5a28","d":"#3e86c4","o":"#1a1012","y":"#d8e0a0","L":"#2f6a3a","p":"#f0a0c0","V":"#3a7030","W":"#f2ece0","e":"#1a1012","n":"#2a1a14","v":"#5aa04a","l":"#4f9a52","D":"#9ccaee"}},"rainette_c":{"g":["................................","................................","................................","................................",".....o..........................","....o?o...............o..o......","...oDo...............o?oo!o.....","....o........ooo......o..o......","...o!o.ooo..ovvvo...........o...","....o.ovvvoovY?Yvo.........oDo..",".....o!Y?YvovY?Yvo..........o...",".....ov!?Yvvvvvvvo........o.....",".....o!vvvvvvvvvo........o?o....",".....onvvvvvvvvvvo........o.....",".....ovvvvvvvvvvvoooo...........","....ov!!vvvvvvvvvvvvvoo.........","....o!!vvvvvvvvVvvvvzvvo........",".....oVVVVVVVVVvv!!vvvvvo.......","......ovvvvvvvvvvv!vvvvvvo......",".......oovvvvvvvv!vvvvvzvo......","........ovvvvyyyvv!vvvvvvvoo....","........ovvyyyyyyyyvvvvvvvvpo...","........ovvyyyyyyyyvvvvvzvppo...","........ovvyyyyyyyyvvvvvvWppo...","........ovvyyyyyyyyvvvvvvvvoo...","......ooVvVllyyyvvvvVvVvVvVddo..","oooooollllllllllllLllllllldddooo","ddddddlllLLLLLLLLLLLLLLLLLLLlddd","dddDddddlLLLLLLLLLLLLLLLLLLLdDdd","dddddddddDddddllllllldddDddddddd","ddddddddddddDddddddddddddddddddd","ddddddddddddddddddddDddddddddddd"],"p":{"Y":"#ab8147","z":"#334238","d":"#3c5d99","o":"#120818","y":"#9c9582","L":"#334c43","?":"#c45cff","!":"#2a0e3e","p":"#ab6d96","V":"#3a4f3d","W":"#ac9caa","n":"#301a2c","v":"#4e6d4d","l":"#476952","D":"#7787b3"}},"lucicorne":{"g":["................................","................................","................................","................................","............oo..................","...........oUio.................","......o....oio..................",".....oko....o...................",".....omo........................","....omo.........................","...omo.........ooooo............","...omo......ooojjJjjooo.....o...","...omoo...ookkkkkkJkkkko...oio..","..ooommo.okkkkkkkkJkkjjjo...oUo.",".ouMMmmo.omjjjjjjjJkjjjjjoooio..","..oooMmmomjjjkjjjjjJjjjjjjuoo...",".....oMMmJJJjjjjjjjjJjjjjjuuo...",".....oJJUJJJJjjkjjjjJkjjjjUuuo..",".....oJeJJJJJjjjjjjjJjjjjUUUuuo.",".....oJJJJJJJjjjjjjjjJjjUUUUuuo.","......oJJJJJjjjjjjjjjjJUUUUUuuo.",".......ooJoMooojjjjjuuJUUUUuuoo.",".........ooMo.oMooouMuuuuuuuooio",".........oMo..oMo..oMuuuuuuooiUo",".........oMo..oMo...oMooooo..oo.","........oMo..oMo....oMo...o.....",".......oMMo..oMo.....oMo.oio....","........oo..oMMo....oMMo..o.....",".............oo......oo.........","................................","................................","................................"],"p":{"m":"#2c2c3a","i":"#7ab0ff","o":"#1a1012","j":"#344466","J":"#222c44","M":"#18181f","u":"#e8f060","U":"#fffcc0","k":"#6a8ac8","e":"#1a1012"}},"lucicorne_c":{"g":["................................","................................","................................",".............o..................","............o?o.................","...........oUio.................","......o....oio..................",".....oko.o..o..........o........",".....omoo!o...........o?o.......",".o..omo..o.............o........","o?oomo.........ooooo............",".o.omo......ooojjJjjooo.....o...","...omoo...ookkkkkkJkkkko...oio..","..ooommo.okkkk!kkkJkkjjjo...oUo.",".ouMMmmo.omjjjj!jjJkjjjjjoooio..","..oooMmmomjjjkjj!jjJjjjjjjuoo...",".....oMMmJJJjjjj!jjjJjjjjjuuo...",".....oJ!UJJJJjjkjjjjJkjjjjUuuo..",".....o!?JJJJJjjjjjjjJjjjjUUUuuo.",".....oJ!JJJJJjjj!jjjjJjjUUUUuuo.","......oJ!JJJjjj!!!jjjjJUUUUUuuo.",".......ooJoMooojjj!!uuJUUUUuuoo.",".........ooMo.oMooouMuuuuuuuooio",".........oMo..oMo..oMuuuuuuooiUo",".........oMo..oMoo..oMooooo..oo.","........oMo..oMoo?o.oMo...oo....",".......oMMo..oMo.o?o.oMo.oi!o...","........oo..oMMo..o.oMMo..oo....",".............oo......oo.........","................................","................................","................................"],"p":{"m":"#312543","o":"#120818","j":"#36345e","J":"#2b2549","k":"#585f9b","?":"#c45cff","!":"#2a0e3e","M":"#251932","u":"#a69f5b","U":"#b4a696","i":"#6277bd"}},"roussard":{"g":[".............................o..",".......................o....oqo.","......................oqo.o..oQo",".......................o.oQo..o.","....o...................oqoQo...","...oQo...................oqoQo..","..oqo..o...o............oWWqWo..","...o..oBo.oBo...........oWWWWo..","......oto.oto...........oWWWWo..","......ottootto....o....otWWWWoo.","......otBootBo...oqo..otttttttqo",".....oottttto.....o...ottttttto.","....oTTtttttto........ottttttto.","....oteqtttttto......otttttTttto",".oooottttttttto......ottttTTTtto","oBBtttttttttttooooooootttTTTTTto",".otttttttttttTTTTTTTTTTttTTTTTto",".otWWWWWWttttttttttttttttTTTTTto","..oWWWWWWotWWWtttttttttttTTTTTo.","...oooooooWWWWWttttttttttTTTTTo.","........otWWWWWtttttttttttTTTto.","........oWWWWWWWtttttttttttTto..",".........oWWWWWttttttttttotoo...",".........oWBBWBBttttttttBBo....o","..........oBBWBBtttttBtoBBo...oq","..........oBBoBBoooooBBoBBo....o","..........oBBoBBo...oBBoBBo.....","..........oBBoBBo...oBBoBBo.....","..........oBBoBBo...oBBoBBo.....",".........oBBBBBBo..oBBBBBBo.....","..........oooooo....oooooo......","................................"],"p":{"T":"#9a4418","o":"#1a1012","q":"#ffb040","t":"#d86a28","B":"#2a1a14","Q":"#ff6a20","e":"#1a1012","W":"#f2ece0"}},"roussard_c":{"g":[".............................o..",".o.....................o....oqo.","o!o...................oqo.o..oQo",".o.....................o.oQo..o.","....o...................oqoQo...","...oQo...................oqoQo..","..oqo..o...o............oWWqWo..","...o..oBo.oBo...........oWWWWo..","......oto.oto...........oWWWWo..","......ottootto....o....otWWWWoo.","......otBootBo...oqo..otttttttqo",".....oottttto.....o...ottttttto.","....oTTtttttto........ottttttto.","....ot?!tttttto......otttttTttto",".oooottt!!tttto......ottttTTTtto","oBBtttttt!ttttooooooootttTTTTTto",".otttttttt!ttTTTTTTTTTTttTTTTTto",".otWWWWWWttttttttttttttttTTTTTto","..oWWWWWWotWWWtttttttttttTTTTTo.","...oooooooWWWWWttttttttttTTTTTo.","........otWWWWWtttttttt!!tTTTto.",".o......oWWWWWWWt!!ttttt!ttTto..","o!o..o...oWWWWWttt!ttttttotoo...",".o..o!o..oWBBWBBt!!tttttBBo....o",".....o....oBBWBBtttttBtoBBo...oq","..........oBBoBBoooooBBoBBo....o","..........oBBoBBo...oBBoBBo.....","..........oBBoB!o...o!BoBBo.....","..........oBBo!Bo...oBBoBBo.....",".........oBBB!BBo..oBBBBBBo.....","..........oooooo....oooooo......","................................"],"p":{"T":"#76342e","o":"#120818","?":"#c45cff","!":"#2a0e3e","q":"#b47747","t":"#9c4c38","B":"#301a2c","Q":"#b44c33","W":"#ac9caa"}},"hulotte":{"g":["................................","................................",".........o.............o........","........oCo...........oCo.......",".........oCo.ooooooo.oCo........",".........oCCocccccccoCCo....o...","..........oocccccccccoo....oPo..","...o......occZcccccZcco.....oPo.","..oPo....ocZZZZZcZZZZZco.....o..","...oPo...ocZweYZcZweYZco........","....o...ocZZYeYZZZYeYZZco.......",".........ocZYeYZcZYeYZco........",".........ocZZZZZHZZZZZco........",".........ooccZcchccZccoo...o....",".....o..oCocccccccccccoCo.oPo...","....oPooCCCcccccccccccCCCo.o....",".....o.oCCCccccZZZccccCCCo......","......oCCPCCcZZZZZZZcCCCCCo.....","......oCCCCCcZCZZZZZcCCPCCo.....","......oCCCCCZZZZZCZZZCCCCCo.....","......oCCCCCZZZZZZZZZCCCCCo.....","......oCCCCCZZZCZZZZZCCCCCo.....","......oCPCCCZZZZZZCZZCCCCCo.....","......oCCCCCZZZZZZZZZCCCPCo.....",".......oCCCccZCZZZZZccCCCo......",".......oCCCocZZZZCZZcoCCCo......","...ooooooCooocHHZZHHoooCooooooo.","..oNNNNNNNNNNNHHcNHHNNNNNNNNNNNo",".oNNNNNNNNNNNNNNNNNNNNNNNNNNNNo.","..ooooooNooooooooooooooooooooo..","........o.......................","................................"],"p":{"Y":"#f0c040","P":"#4c3c6e","o":"#1a1012","w":"#ffffff","c":"#6e5e4e","N":"#5a3c22","h":"#8a5a2e","H":"#c89a5a","C":"#463a30","e":"#1a1012","Z":"#bcae94"}},"hulotte_c":{"g":["................................","................................",".........o.............o........","........oCo...........oCo.......",".........oCo.ooooooo.oCo........",".........oCCocccccccoCCo....o...","..........oocccccccccoo....oPo..","...o......occZcccccZcco.....oPo.","..oPo....ocZZZZZcZZZZZco.....o..","...oPo...ocZ¤?YZcZ¤?YZco........","....o...ocZZY?YZZZY?YZZco.......",".........ocZY?!!!ZY?YZco........",".........ocZZZZZHZZZZZco........",".........oo!cZcchccZccoo...o....",".....o..oCocccccccccccoCo.oPo...","....oPooCCCcccccccccccCCCo.o....",".....o.oCCCccccZZZ!!ccCCCo......","......oCCPCCcZZZZZZZcCCCCCo.....","......oCCCCCcZCZZZZZc!CPCCo.....","......oCCCCCZZZZZCZZZ!CCCCo.....","......oCCCCCZZZZZZZZZCCCCCo.....","......oCCCCCZZZCZZZZZCCCCCo.....","......oCPCCCZZZZZZCZZCCCCCo.....","......oCCCCCZZZZZZZZ!CCCPCo.....",".......oCCCccZCZZZZZc!CCCo......",".......oCCCocZZZZCZZco!CCo......","...oooooo!ooocHHZZHHoooCooooooo.","..oNNNNNN!NNNNHHcNHHNNN!NNNNNNNo",".oNNNNNNN!!NNNNNNNNNNNNNNNNNNNo.","..ooooooNooooooooooooooooooooo..","........o.......................","................................"],"p":{"Y":"#ab8147","P":"#452f63","o":"#120818","c":"#5a4450","¤":"#ffd6ff","?":"#c45cff","!":"#2a0e3e","N":"#4e2f34","h":"#6c423c","H":"#926957","C":"#412e3d","Z":"#8b767b"}},"groin_moussu":{"g":["................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................","................................................",".........................o......................","........................o8o...ooo...o...........",".......................o588o.o766ooo8o..........",".....................ooo588oo666765o8o..........","................o...o7665o8o.o666o5o8ooo........","...............o8o.o66675o8oooo7oo5o8766o.......","..............o588o.o66644844447445886676o......","..............o5o8oo44744884444444484666o.......","...............o5884447444444444484844744o......",".............oo112848444444444444444447444o..o..","............o2o1118444445555555555555484444oo2o.","............o2o131444555555585555555555544ooo1o.","........oooo1oo111455585555555555555555555111o..",".......o11111131113345555555555555555555oo111o..","......o1112223333333333455555555555551111oooo...",".....o111222233333333333333333333311111111o.....","....o11113ex3333333333333333333333111111111o....","...o111111333333333113333333333333311111111o....","...o111111133333331113333333333333111111111o....","..oo3I33311111311111133333333333331111111111o.o.",".o22I33333311112111113333333333331111111111o.oFo","o2n2I33333311111111113333333333311111111111o..o.","o2222I3333332111111133333333332222111111111o....","o2n22I33I331111111122222322222222222211111o.....",".o2233I33I2111111122222222222222222222211o......","..oo222I2I111111122222222222222222222222ooo.....","....oooooooo1o11111222222222222211111222222o....","............oo11111222222222222211111o22222o....",".............o11111o22222222222211111o22222o....","..o..........o11111o22222oo1oooo11111o22222o....",".oEo.........o11111o22222o.o...o11111o22222o....","..o..........o11111o22222o.....o11111o22222o....",".............o11111o22222o.....o11111o22222o....","....o........o11111o22222o.....o11111o22222oo...","...o8o.......o11111o22222o.....o11111o22222o4o..","....o........o22222o22222o..o..o22222o22222oo...",".............o22n22o22n22o.o5o.o22n22o22n22o....","..............ooooo.ooooo...o...ooooo.ooooo....."],"p":{"6":"#c8352b","F":"#4f8a42","x":"#c8352b","o":"#1a1012","E":"#7fc06a","7":"#f2eadb","3":"#806048","8":"#74b052","4":"#5e8e3c","2":"#3a281c","I":"#efe6d2","1":"#5c4232","n":"#2a1a14","e":"#1a1012","5":"#3c6a2a"}},"groin_moussu_c":{"g":["................................................","................................................","................................................","................................................","................................o...............","...............................o!o..............","................................o...............","................................................","................................................","................................................",".........................o......................","........................o!o...ooo...o...........",".......................o58!o.o766ooo8o..........",".....................ooo58!oo666765o8o..........","................o...o7665o!o.o666o5o8ooo........","...............o8o.o66675o8oooo7oo5o8766o.......","..............o588o.o66644844447445886676o......",".......o......o5o8oo447448!44444!4484666o..o....","......o?o......o588444744!!44444!84844744oo!o...",".......o.....oo1128484444!4444444444447444oo.o..","............o2o1118444445555555555555484444oo2o.","............o2o1314445555555855555555!5544ooo1o.","........oooo1oo111455585555555555555!55555111o..",".......o1!111131113345555555555555555555oo111o..","......o111222333333!!!3455555555555551111oooo...",".....o111222233333333333333333333311111111o.....","....o11113?x3333333333333333333333111111111o....","...o111111333333333113333333333333311111111o....","...o111!11133333331113333333333333111111111o....","..oo3I333111113111111333333333!!331111111111o.o.",".o22I33333311112111113333333333331111111111o.oFo","o2n2I33!!3311!!!!11113333!33333311111111111o..o.","o2222I33!33321111111333!!333332222111111111o....","o2n22I33I3311111!!!2222232222222222221111!o.....",".o2233I33I21111!1122222222222222222222211o......","..oo222I2I111111122222222222222222222222ooo.....","....oooooooo1o1111!22222222!222211111222222o....","............oo1111!222222!2!222211!11o22222o....",".............o11111o2222!!222222!!111o22222o....","..o..........o11111o22222oo1oooo1!!11o22222o....",".oEo.........o11111o22222o.o...o11111o22222o....","..o..........o11111o22222o.....o11111o22222o....",".............o11111o22!2!o.....o11111o22222o....","....o........o11111o222!2!o....o11111o22222oo...","...o8o.......o11111o222!!o.....o11111o22222?4o..","....o........o22222o22222o..o..o22222o22222oo...",".............o22n22o22n22o.o5o.o22n22o22n22o....","..............ooooo.ooooo...o...ooooo.ooooo....."],"p":{"6":"#922b3a","F":"#475f48","o":"#120818","E":"#658161","7":"#ac9ba7","?":"#c45cff","3":"#65454c","8":"#5e7752","!":"#2a0e3e","4":"#506244","2":"#3a2331","I":"#aa98a1","1":"#4f333e","n":"#301a2c","x":"#922b3a","5":"#3b4c39"}},"lisa":{"g":["................................","........ooooooooo...............","......ooXUUPPPUUPoo.............",".....oPPXPPPPPPPUPPo............","....oPPXPXPPPPPPPPPPo...........","....ooPPPPUPUPPPPPPPo...........","...oPPPPPPPPPUXPPPPPPo..........","...oPPPsssssPPPUXPPPPo..........","...oUPPssssssssPPUPPPo..........","..ooPPPXXXssssXXXsPPXo.....o....",".oTtPPPswesssswessPPPo....oFo...",".oTtUPPsezssssezsSPPPo.....o....",".oTtPXPmssssssssmSPPPo..........","oTtoPPPosssSSssSSSPPXo..........","oTtoUPPooosssSsollPUPo..........","oTtoPPPozzooooozzlPPPo..........","osss-----IIIMIII--PPPo.......o..","osss-----;;;;;----PPXo......oFo.","oSSSPPL--;;;;;----PPPo.......o..","oTtoPPPooLLLMLLL--PPPo..........","oTtoUPPozzzzzzII--PPPo..........","oTtoPPXozzzzIzIIssXPXo...o......",".oTtXPoozzzzIzIISSooo...oEo.....",".oTtonoozzzzIzIIIo.......o......",".oTtono.ossoooSSo...............","..ootno.osso.oSSo...............","...otno.osso.oSSo...............","...otno.o;;o.o;;o...............","....ouo.o--o.o--o...............",".....o..o--o.o--o...............",".......o---o.o---o..............","........ooo...ooo..............."],"p":{"s":"#f5c9a0","z":"#2f6a3a","L":"#5a3a1c","P":"#5a3420","T":"#7a4e25","o":"#1a1012","w":"#ffffff","E":"#c8ec8a",";":"#a8743e","e":"#1a1012","l":"#8a5a30","X":"#2a170d","m":"#e86a6a","S":"#d99a74","-":"#6e4a26","M":"#f2d24a","t":"#b07a45","U":"#8a5634","F":"#79c94f","u":"#dcaa6c","I":"#1b4226","n":"#e8dcc0"}}};
+const XD={"P":{"o":"#1a1012","H":"#e2522b","h":"#ff8a4a","x":"#9c2a1a","s":"#f5c9a0","S":"#d99a74","e":"#1a1012","w":"#ffffff","a":"#c9d3dc","A":"#7d8a96","W":"#f4f8fb","r":"#c8352b","R":"#7a1d18","g":"#ffc94a","G":"#c07a1a","b":"#eef4fa","B":"#9fb0c0","f":"#ff8a2a","y":"#ffe066","l":"#8a5a30","L":"#5a3a1c","m":"#e86a6a","t":"#b07a45","T":"#7a4e25","u":"#dcaa6c","n":"#e8dcc0","N":"#b9a88a","k2":"#000","C":"#7a4a2a","j":"#a8703e","J":"#4a2a14","v":"#2f6fc0","V":"#1c4a8a","q":"#6fb0ff","p":"#9fe0ff","i":"#e8fbff","K":"#2b2530","Z":"#4e4560","Y":"#15111a","O":"#6f8a3a","Q":"#4a5e24","F":"#79c94f","E":"#c8ec8a","D":"#d84a5a","M":"#f2d24a","1":"#3e2216","2":"#6a4128","3":"#1f0f08","4":"#f6c945","5":"#c99a20","7":"#3a3f8f","8":"#262a60","9":"#6ad8ff","@":"#fff27a","&":"#6ad8ff","%":"#f2c418","!":"#4a2f6e","?":"#2a1844","^":"#7a5aa8","<":"#38190f",">":"#5e3220",")":"#1a0b06","*":"#ff4f9a","+":"#b07bff","=":"#ead8ff","[":"#9c5e34","]":"#cf9158","{":"#5c3018","}":"#f3ead2","|":"#c4b27e","~":"#2a6f80","_":"#174552","`":"#fff6c0",",":"#ffd34d","c":"#c8662a","d":"#8a3e18","k":"#eea062","0":"#3fa88a","6":"#1f6a5a",":":"#9ae6c6","#":"#4a5260"},"H":{"tobie":["......oHooHooHooHoo.............",".....oHooHoHHHHooHHo............","...ooHoHHHhhHHhHHHoHoo..........","..oHooHHhhHHHHHhHHHooHo.........","...oHHHHHhHHHHHHxHHHHyo.........","....oHHhHHHHHHHHHxHHoo.o........","...oHHHHHHHHHHHHHHxHHoouo.......","...oHHHHHHHHHHHHHHxHHoutTo......","...oHHHHHHHHHHHHHHHHHoutTo......","...oHHHHHHHHHHHHHHHxHoutToo.....","...oxHsssxxHHHxxsssxHouTTofo....","...oHxsswesssswessSHxoutToo.....","...oHHsseesssseensSHHoutTo......","...oHHsmeessssenNnSHHoutTo......","....oHosssssSsssnSSHooutTo......",".....oooossssSSsoooo.ouTTo......","....orrruooooooourrrooutTo......","....orrruutTttTTtrrrooutTo......","....oRrruuTTttTttrrrooutTo......","....oRrruutTttTttrrrooutTo......","....orrruutTttTttrrroouTTooo....","....orrrnnnnNnnnnoorrttttttTo...","....osssrrrrrrrRRRoooonnNooo....","....oSSSrrrrRrrRRRoosssssso.....",".....ooorrrrRrrRRRoosSSSSSo.....","......orrrrrRrrRRRo.oonNNo......",".......oonnnonnnoo...onnNo......","........onnNonnNo....oTTTo......",".......ollllollllo....ooo.......",".......oLLLLoLLLLo..............",".......oLLLLoLLLLo..............","........oooo.oooo..............."],"theo":["......................o.........","........ooooooooo....ouo........","......ooCJCjjjjCCoo.ouuuo.......",".....oCjCJCjCCCjjCCooutto.......","....oCjCCJCCCCCCCJCiottTo.......","....oCCCCJCCCCCCCCJCottTo.......","...oCCCCCCCCCCCCCCCCCnnnno......","...oCCCCCCCCCCCCCCCJCnnnNoo.....","...oCCCCCCCCCCCCCJJJCotToopo....","...oJCssCCCCCCCCCssCJotTo.o.....","...oCJsssJJsCsJJsssCCotTo.......","...oCCsswesssswessSCCotTo.......","....oosseesssseessSSootTo..o....",".....osmeesssseesmSSootTo.oio...","......osssssSsssSSSSootTo..o....",".....oooossssSSsoooo.otTo.......","....ovvvvoooooooVVvvootTo.......","....ovvvvqqqqqqqVvvvootTo.......","....oVvvvqvpqpvVVnnnootTo.......","....onnnvqvvpvvVVsssootTo.......","....osssvqvvvvvVVossssssso......","....osssLLLLgLLLLosSSSSSSo......","....osssvvvvvvipVVooootTo.......","....oSSSvvvvVvppVVo..otTo.......",".....ooovvvvVvvVVVo..otTo.......","......ovvvvvVvvVVVo..otTo.......",".......oonnnonnnoo...otTo.......","........onnNonnNo....otTo.......",".......ollllollllo...otTo.......",".......oLLLLoLLLLo...otTo.......",".......oLLLLoLLLLo....oo........","........oooo.oooo..............."],"elo":["................................","........ooooooooo...............","......ooKZZZZKKKKoo.............",".....oKKZKKKKZKKKKKo............","....oKKZKKKKKKKKKKKEo...........","....oKKKKKKKKKKKKKYKo......oo...","....oKKKKKKKKKKKKKKKo...oooWWo..","...oKKKKKKKKKKKKKKKYKoooaaaaWo..","...oKKKKKKKKKKKKKKKKKaAAAaaaWo..","...oKZKKKKKKKKKKKKKKKAAAAaaaWo..","...oKKKsKKKKKKKKKsKZKAAAAaaaWo..","...oKKKYYYssssYYYsKKKotTAAAaWo..","...oKZKswesssswessKKYotTAAAaWo..","..oDDDsseesssseesSSDDDtToooaao..","..oKYKomssssSsssSmSKKKtTo..oo...","..oKKKoosssssSSssooKYKtTo..o....","..oKKKssOoooooooQOOKKKtTo.oFo...","..oKKKssOOOOOOOQQOOKKKtTo..o....","..oKKKOOOOOOOOOQQOOKKKtTo.......","...ooOOOLLLLgLLLLOOOootTo.......","....oOOOOOOOOOOQQQssssssso......","..o.osssOOOOOOOQQQsSSSSSSo......",".oFooSSSOOOOOOOQQQooootTo.......","..o..oooOOOOOOOQQQo..otTo.......","......oOOOOOOOOQQQo..otTo.......","......oOOOOOOOOQQQo..otTo.......",".......oosssoSSSoo...otTo.......","........osssoSSSo....otTo.......",".......ollllollllo...otTo.......",".......oLLLLoLLLLo....oo........",".......oLLLLoLLLLo..............","........oooo.oooo..............."],"robin":[".........o..o..o...o............","........o1oo1oo1o.o&o.oooo......","......oo122111221ooo.o4442o.....","....oo1121113111211oo45444@o....","...o1113111131111311144454o.....","..o1o111111131111111515555o.....","...o11111111111111111o%%oo......","...o11111111111111111otTo.......","...o12111111111111111otTo..o....","...o11s11111111111S21otTo.o&o...","...o31sss3311133ssS13otTo..o....","....o1sswesssswessS1ootTo.......","....o1sseesssseessS1ootTo.......",".o..o1smeessSseesmS1ootTo.......","o@o..o1sss33s33sSS1SootTo.......",".o....oossss3SSssooo.otTo.......",".....oooooosssoooooo.otTo.......","....o777799999998877ootTo.......","....o777777777788777ootTo.......","...oo877777777788777ootTo.......","..osss777777777889ssssssso......","..osss99%%%%4%%%%8sSSSSSSo......","..osssss7777877888ooootTo.......","...ossss7777877888o..otTo.......","....ooo77777877888o..otTo.......","......o77777877888o..otTo.......","......o77777877888o..otTo.......","......o99999999999o..otTo.......",".......ollllollllo...otTo.......",".......oLLLLoLLLLo...otTo.......",".......oLLLLoLLLLo....oo........","........oooo.oooo..............."],"lena":["................................","........ooooooooo...............","......oo<>><)<>><oo.............",".....o<<><<<)<<<><<o............","....o<<)<<<<)<<<<)<<o...........","..o.o<<<<<<<<<<<<<<<o...........",".o=o<<<<<<<<<<<<<<)<<o..........","..oo<<<<<<<<<<<<<<<<<o...o......","...o<><<<<<<<<<<<<<><o..o+o.....","...o<<<<<<<<<<<<<<<<<o...o......","..o><<ss))<<<<<))sS<><oo........","..o<><sswesssswessS<<>oWo.......","..o><osseesssseessSS><oWAo......","..o<>o!!!!!!!!!!!!!S<>oWAo......","..o><o??????????????><oWAoo.....","..o<>o?????!??????????oWAo=o....","..o><o????????????????oWAoo.....","..o<>!!!!!!!*!!!!!!!<>oWAo......","..o><!!!!!!!!!!??!!!><oWAo......","..o<>?!!!!!!!!!??!!!<>GGGGo.....","..o><!!!!!!!!!!??!ss><sLLso.....","..o**!!!LLLgLLLLL?sS**SLLSo.....","..o)<sss!!!!?!!???oo)<oooo......","...ooSSS!!!!?!!???o.oo..........",".....ooo!!!!?!!???o.............","......o!!!!!?!!???o.............",".......oo???o???oo..............","........o???o???o...............",".......ollllollllo..............",".......oLLLLoLLLLo..............",".......oLLLLoLLLLo..............","........oooo.oooo..............."],"elise":["............o...................","........oooo[oooo...............","......oo[]][[[]][oo.............",".....o[[][[[[[[[][[o............",".....o[{[[[[[[[[[{[o............","....o[[[[[[[[[[[[[[[o...........","..`.o[[[[[[[[[[[[[[[o...........","....o[[[[[[[[[[[[[[[o...........","...o[[[[[[[[[[[[[[[[[o..........","...o[][[[[[[[[[[[s[[[o..........","....o[[LLLL[[LLLLs[[o...........","....o{[LweLLLLweLs[]o...........","...o[[[LeeLssLeeLs[[[o..........","...o[][LeeLssLeeLS[{[o..........","....o[[LLLLsSLLLLm[[o...........","....o{[osssssSSsso[]o...........","...o[[[~~ooooooo~~[[[o..........","...o[][}~~~g`g~~~|[{[o..........","....o[{}_ggggggg_|{[o...........","....o[}}_~~~~~~nn||[o...........","....o}}}_~~~g~~nn|||o...........","....o}}sss~gg~~ssss|o...........",".....oosss~~g~~sssso............",".......o_~~~~~~nn|o.............",".,....o}_______nn|o.............","......o}}}}}|}}|||o.............","......o}}}}}|}}|||o.........`...","......ogggggggggggo.............",".......ollllollllo..............",".......oLLLLoLLLLo..............",".......oLLLLoLLLLo..............","........oooo.oooo..............."]},"M":{"ecu":["................................","................................","...........................o....",".......................o..oto...",".....................ootoottto..","....E.........o.....ouuuttttto..",".........o...oto...ouuuuutTtto..","........oto.ottto.otuuuuutttto..","........ootootttootuuuuuTuttto..",".......ottttttttootuuuuuuuttto..","......otttttttttootuuuuuuuttto..","......otttttttttootuuuuuuTttto..",".....otttwettttttttuuuuuuttttto.",".....ottueettttttottuuutttttto..",".....ouuuuuttttttottuTttttttto..",".....oeuuuuttttttttttuttttttto..",".....oumLuuttttttttttttttttttto.","......oLLLttttttttttttttttttto..","......oLLLotttttttttttttttttto..","......ollluuuuuttttttttttttto...","......ollluuuuuutttttoototoo....","......ollluuuuuuttttto.o.o......",".......olotuuuuuttttto..........","........oouuuuuuutttto..........","..........ouuuuutttto.......F...","..........ouuuuutttto...........","..........ouuuuuttto............","...........oTTTtTTTo............","...........oTTToTTTo............","............ooo.ooo.............","................................","................................"],"her":["................................","................................","................................","................................","................................","................................","................................",".....................oo.........","....................oTFo....F...","...................oDDDo........","................o.oDmDDDo.......","............o.ooLoLDDDDDo.......","..........ooLoLooLoDDDDDo.......","........ooLooLLLLaLLDDDLLoo.....","...E...oLooLLLLLlLLLLaLLoLLo....","........oLLLLaLLLLLLlLLLLooLo...","........oLLLlLLLLLLLLLLLLLoo....",".......oLLLLLLLLLLLLLLLLLaLo....","......ooLuLLLLLLLLLLaLLLlLLo....",".....ouuuuuuuLLaLLLlLLLLLLLo....","....ouuuweuuuulLLLLLLLLLLLLLo...","...oouuueeuuuuLLLLLLLLLLaLLo....","..oeuuuuuuuuuuuLLLLLLLLlLLLo....",".oeuuuuuuumuuuLLLLaLLLLLLLLo....","..ouuuuuuuuuuuLLLlLLLLLLLLo.....","...ooouuuuuuuLLLLLLLLLLLLo......","......ooouoLLLLLLLLLLLLLo.......",".......oTTTooTTTLLLLTTTo........",".......oTTTooTTTooooTTTo........","........ooo..ooo....ooo.........","................................","................................"],"gre":["................................","................................","................................","................................","................................","............oo..................","..........ooDwoo................",".........oFFFFFFo...............","....i..oo0FFFFFF0oo.............","......o00000oo00000o............","......o0www0000www0o.......p....",".....o00eew0000eew00o...........","......o0eew0000eew0o............",".....o0000000060000o............",".....o0000000000000o............","....o000000000000000o...........",".....o6000000000600ooo.......i..",".....o0666666666000000oo........","......o00000000000006000o.......",".......o00000000000000000o......","........o00000000000000000o.....","........o000:::::::0000600o.....",".......o000::::::::60000000o....","........o0:::::::::::00000o.....","........o:::::::::::::00000o....","....oooooo:::::::::::0000000o...","...o000000o:::::::::000000000o..","...o000000oo:::::::000000000o...","..o6666666o.ooooo0oo666666666o..","...ooooooo.......o..oooo0oooo...","........................o.......","................................"],"sca":["................................","................................","................................","................................","................................","................................","................................","................................","................................",".o..............................","o8ooo...........................",".o888o......o..ooooooo....&.....",".o888o.....oeoo8888888oo........",".o8888o...oeo88877877888o.......","..o888ooooeo887^77877^788o...@..","..o888o8888887^77787777788o.....","..o8888w988887777787777788o.....","..o88889988887777787777778o.....","...oo8888888887777877777@@@o....",".....o88888887777787777@@@@@o...",".....o8888888877778777@@@@@@@o..","......o888888888778778@@@@@@@o..",".......ooooo8888888888@@@@@@@o..","..........o.o8888888888@@@@@o...",".........oeo.ooe8888e8oo@@@o..&.","........oeo..oeooooeoo..ooo.....","........oeo..oeo..oeo...........",".........o....o....o....@.......","................................","................................","................................","................................"],"ren":["................................","................................","................................",".......................y........","...........................o.f..","..........................owo...","......o.....o............owwwo..",".....ocoo..oco...........owwwo..",".....occcooccco........oocwwwo..",".....ocecooceco.......ockcwwwo..",".....occcooccco.......occccco...",".....occcccccco......occccccco..","....occccccccco......occcccccof.","....occccccccco......occccccco..","...occcMecccccco.o...occccccco..","..ooccceeccccccoocoooccccccccco.",".occccccccccccccccccccccccccco..","oewwwwwccwwwccccccccccccccccco..",".owwwwwccwwwccccccccccccccccco..","..oooooccwwwccwcccccccccccccco..",".......ooccwwwwwwwcccccccccco...",".........owwwwwwwwwccccccccco...","........owwwwwwwwwwwccccccoo....",".........owwwwwwwwwcccccoo......","..........owwwwwwwccccooo.......",".........occooccocooccocco......",".........occooccoo.occocco......",".........occoocco..occocco......",".........oeeooeeo..oeeoeeo......","..........oo..oo....oo.oo.......","................................","................................"],"hib":["................................","................................","................................","........o...............o..+....",".......o!oo...........oo!o......","...+...o!!!o.........o!!!o......",".......o!!!o..ooooo..o!!!o......",".......o!!!ooo!!!!!ooo!!!o......",".......o!!!o!!!!!!!!!o!!!o......","........ooo===!!!!!===ooo...=...",".........o=====!!!=====o........","........o==weM==!==weM==o.......",".......oo==MeM==!==MeM==oo......","......o???=MeM==^==MeM=???o.....","......o???=====ggg=====???o.....","......o???!===^ggg^===!???o.....","......o???!!^^^^G^^^^!!???o.....","......o???!!^^?^^^^^^!!???o.....","......o???!!^^^^^^^^^!!???o.....","......o???!^^^^^^?^^^^!???o.....","......o???!!^^^^^^^^^!!???o.....","......o???!!^^^?^^^^^!!???o.....","......o???!!^?^^^^^^^!!???o..o..","....o..oooo!!^^^^^?^!!oooo..oFo.","..ooFooooooo!MM^^^MM!oooooooFo..",".ouuuuuuuuuuuMM!^!MMuuuuuuuuuuo.",".ollllllllllllllllllllllllllllo.",".oLLLLLLLLLLLLLLLLLLLLLLLLLLLLo.","..oooooooooooooooooooooooooooo..","................................","................................","................................"],"s1":["................................................","................................................","................................................","................................................","................................................","................................................","...........................o....................","..........................oFo...................","...................ooooo.oFFo..ooooo............","..................oDwDDDo.oFFooDwDDDo...........","..................oDDDwDooFFo.oDDDwDo.......F...","..................oDDDDDo.oFFooDDDDDo...........","...................oonoooooFoFooonoooo..........","..............oo..ooonFFFFFEFFFEFnFFFFooo.......","....E........o))ooFFFFEFFFFFFFFFFFFFEFFFFo......",".........o...o)))QEQQQQQQEQQQQQQQEQQQQQQEQo.....","........oLoooo))FQQQQQQQQQQQQQQQQQQQQQQQQQFo....","........oLLLLo)))QQQQQQQQQQQQQQQQQQQQQQQQQo.....","........oLSSLo)))QQQQQQQQQQQQQQQQQQQQQQQQQo.....","........oLSSLLLLLLLLLFFFFFFFFFFFFFFFFFLooo......","......ooLLSSLLLLLLLLLLLLLLLLLFLLLLLLLLLLLo......",".....oLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLo...o.","....oLLLLL)))))LLLLLLLLLLLLLLLLLLLLLLLLLLLLo.o)o","....oLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLoo)o.","...oLLLLLLLDeeLLLLLLLLLLLLLLlLLLLLLLLLLLLLLL)o..","...oLLLLLLLeeeLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLo...","...oLLLLLLLLLLLLLLLLlLLLLLLLLLLLLLLLLLLLLLLLo...","..oLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLo..",".oLLLLLLLLLLLLLLLLLLLLLLLLL)LLLLLLLlLLLLLLLLo...",".oLSSSnLLLLLLLLLLLLLLLL)))))))))))))LLLLLLLLo...",".oSSSSnnLnLLLLLLLLLLLLL))))))))l)))))))LLLLLo.F.","oSSeSennLnnLLLLLLLLLLL))l)))))))))))))))LLLo....","oSSSSSnnLnnLLLLLLLLLLL)))))))))))))))))))LLo....","oSSSSSnnnnnLLLLLLLLLL)))))))))))))))))))))o.....",".oSSSSSnnnnnLLLLLLL))))))))))))))))))))))o......",".oLSSSLnnonnLLLLL)))))))))))))))))))))))oo......","..oooooooonnLLLL))LLLL))))))))))LLLL))LLLLo.....","..........ooLLLLooLLLL))))))))))LLLLooLLLLo.....","...........oLLLLooLLLLooooo)ooooLLLLooLLLLo.....","...........oLLLLooLLLLo....o...oLLLLooLLLLo.....","...........oLLLLooLLLLo........oLLLLooLLLLo.....","...........oLLLLooLLLLo........oLLLLooLLLLo.....","...........oLLLLooLLLLo........oLLLLooLLLLo.....","...........oeeeeooeeeeo........oeeeeooeeeeo.....","...........oeeeeooeeeeo........oeeeeooeeeeo.....","............oooo..oooo..........oooo..oooo......","................................................","................................................"]}};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// Style C : contour teinté par la couleur voisine
+function paintC(g,pal){
+  const h=g.length,w=g[0].length,c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d'),im=x.createImageData(w,h),P=pal||XD.P;
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){
+    const ch=g[y][i];if(ch==='.')continue;let col;
+    if(ch==='o'){let best=null,lum=1e9;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(g[y+dy]||'')[i+dx];if(n&&n!=='.'&&n!=='o'&&P[n]){const v=hx(P[n]),l=v[0]+v[1]+v[2];if(l<lum){lum=l;best=v}}}
+      col=best?best.map(v=>Math.round(v*.42)):[26,16,18];
+    }else col=hx(P[ch]||'#ff00ff');
+    const k=(y*w+i)*4;im.data[k]=col[0];im.data[k+1]=col[1];im.data[k+2]=col[2];im.data[k+3]=255}
+  x.putImageData(im,0,0);return c.toDataURL();
+}
+// Les 6 apprentis : un seul peut être choisi, après la 1re victoire au Bosquet
+const HEROES=[
+ {id:100,e:0,n:'Tobie',f:'Tobie, jeune apprenti',g:'tobie',d:'Apprenti chevalier au caractère de feu. Il s\'entraîne avec une épée en bois et rêve d\'une vraie armure.'},
+ {id:101,e:1,n:'Théo',f:'Théo, le pêcheur',g:'theo',d:'Garçon du port, lancier patient. Sa lance en bois ne quitte jamais sa gourde.'},
+ {id:102,e:2,n:'Elo',f:'Elo, la fermière',g:'elo',d:'Fermière robuste qui manie déjà une grosse hache. Rien ne l\'arrête.'},
+ {id:103,e:3,n:'Robin',f:'Robin, le fromager',g:'robin',d:'Apprenti sorcier passionné de fromage. Son bâton crépite d\'étincelles.'},
+ {id:104,e:5,n:'Léna',f:'Léna, la brigand',g:'lena',d:'Brigand masquée, rapide et silencieuse, dague à la main.'},
+ {id:105,e:4,n:'Elise',f:'Elise, la studieuse',g:'elise',d:'Timide et studieuse, elle ne lâche jamais son grimoire. Un jour, elle invoquera.'}];
+HEROES.forEach(h=>SPECIES[h.id]={id:h.id,e:h.e,r:0,n:h.n,full:h.f,hero:true,g:h.g,d:h.d});
+
+// Monstres du Bosquet (stats = hypothèses à équilibrer)
+const FOES={
+ ecu:{m:'noisetin',n:'Noisetin',e:2,hp:560,atk:270,def:110},
+ her:{m:'piquerond',n:'Piquerond',e:2,hp:740,atk:220,def:170},
+ gre:{m:'rainette',n:'Rainette',e:1,hp:720,atk:280,def:140},
+ sca:{m:'lucicorne',n:'Lucicorne',e:3,hp:680,atk:330,def:150},
+ ren:{m:'roussard',n:'Roussard',e:0,hp:860,atk:360,def:160},
+ hib:{m:'hulotte',n:'Hulotte',e:5,hp:820,atk:340,def:170},
+ s1:{m:'groin_moussu',n:'Groin-Moussu',e:2,hp:4600,atk:400,def:200,boss:true}};
+const DG={k:'bosquet',n:'Le Bosquet',
+ floors:[{n:'L\'orée du bois',f:['ecu','her']},{n:'La mare aux fougères',f:['gre','sca']},{n:'Le sous-bois sombre',f:['ren','hib']},{n:'Le cœur du bosquet',f:['s1'],boss:1}],
+ rew:{floor:{coins:300,mana:50},boss:{coins:1000,mana:200,keys:5}}};
+const foeImg=k=>cache['m'+k]||(cache['m'+k]=paintC(MON[FOES[k].m+'_c'].g,MON[FOES[k].m+'_c'].p));   // bête sous l'emprise de l'ombre
+const freeImg=k=>cache['w'+k]||(cache['w'+k]=paintC(MON[FOES[k].m].g,MON[FOES[k].m].p));          // la même, libérée
+const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,fast?Math.min(ms,120):ms));
+const alive=a=>a.filter(f=>f.hp>0);
+let B=null;
+
+function elemMod(a,d){if(STRONG[a].includes(d))return 1.5;if(STRONG[d].includes(a))return 0.67;return 1}
+function hitCalc(a,d,mult){const em=elemMod(a.e,d.e),v=0.92+Math.random()*0.16;return {dmg:Math.max(1,Math.round(a.atk*mult*em*v*300/(300+d.def))),em}}
+const effTxt=em=>em>1?' : efficace !':em<1?' : peu efficace…':'';
+
+function startDungeon(){
+  const team=S.team.map(id=>id!=null&&unit(id)).filter(Boolean);
+  if(!team.length){toast('Place au moins un monstre dans ton équipe');return}
+  B={floor:0,turn:1,target:0,busy:false,auto:false,screen:'fight',earned:{coins:0,mana:0,keys:0},
+    team:team.map((u,i)=>{const s=SPECIES[u.s],st=stats(u.s);return {id:'p'+i,n:s.n,e:s.e,sp:u.s,img:sprite(u.s),max:st.hp,hp:st.hp,atk:st.atk,def:st.def,g:0,acted:false}})};
+  loadFloor();$('bt').hidden=false;drawB();
+}
+function loadFloor(){
+  const fl=DG.floors[B.floor];
+  B.foes=fl.f.map((k,i)=>{const f=FOES[k];return {id:'f'+i,k,n:f.n,e:f.e,img:foeImg(k),boss:!!f.boss,max:f.hp,hp:f.hp,atk:f.atk,def:f.def}});
+  B.target=0;B.turn=1;B.fx=null;B.team.forEach(p=>p.acted=false);
+  B.log=fl.boss?'Le Groin-Moussu surgit des fougères !':'Étage '+(B.floor+1)+' : '+fl.n+'. Touche un monstre de ton équipe pour attaquer.';
+}
+async function act(i){
+  if(!B||B.busy||B.screen!=='fight')return;
+  const p=B.team[i];if(!p||p.hp<=0||p.acted)return;
+  B.busy=true;
+  let t=B.foes[B.target];if(!t||t.hp<=0){t=alive(B.foes)[0];B.target=B.foes.indexOf(t)}
+  const sp=p.g>=100,{dmg,em}=hitCalc(p,t,sp?2.5:1);
+  t.hp=Math.max(0,t.hp-dmg);p.acted=true;p.g=sp?0:Math.min(100,p.g+34);
+  B.fx={a:p.id,hits:[{t:t.id,n:dmg,em}]};
+  B.log=(sp?p.n+' lance son coup spécial sur ':p.n+' attaque ')+t.n+effTxt(em);
+  drawB();await sleep(550);
+  if(t.hp<=0){t.img=freeImg(t.k);B.log=t.n+(t.boss?' reprend ses esprits !':' est libéré de l\'emprise !');const nx=alive(B.foes)[0];if(nx)B.target=B.foes.indexOf(nx);B.fx=null;drawB();await sleep(300)}
+  B.busy=false;
+  if(!B)return;
+  if(!alive(B.foes).length)return floorWon();
+  if(alive(B.team).every(q=>q.acted))return enemyPhase();
+  if(B.auto)autoStep();
+}
+async function autoStep(){
+  if(!B||!B.auto||B.busy||B.screen!=='fight')return;
+  const i=B.team.findIndex(p=>p.hp>0&&!p.acted);if(i<0)return;
+  await sleep(250);if(B&&B.auto&&!B.busy)act(i);
+}
+async function enemyPhase(){
+  B.busy=true;
+  for(const f of B.foes){
+    if(f.hp<=0||!alive(B.team).length)continue;
+    await sleep(350);if(!B)return;
+    if(f.boss&&B.turn%3===0){
+      B.fx={a:f.id,hits:alive(B.team).map(p=>{const {dmg,em}=hitCalc(f,p,1.3);p.hp=Math.max(0,p.hp-dmg);p.g=Math.min(100,p.g+20);return {t:p.id,n:dmg,em}})};
+      B.log='Charge du Groin-Moussu ! Toute l\'équipe est touchée.';
+    }else{
+      const al=alive(B.team),p=al[Math.floor(Math.random()*al.length)],{dmg,em}=hitCalc(f,p,1);
+      p.hp=Math.max(0,p.hp-dmg);p.g=Math.min(100,p.g+20);
+      B.fx={a:f.id,hits:[{t:p.id,n:dmg,em}]};B.log=f.n+' attaque '+p.n+effTxt(em);
+    }
+    drawB();await sleep(600);if(!B)return;
+  }
+  B.busy=false;B.fx=null;
+  if(!alive(B.team).length){B.screen='lose';drawB();return}
+  B.turn++;B.team.forEach(p=>p.acted=false);
+  B.log=B.foes.some(f=>f.boss&&f.hp>0)&&B.turn%3===0?'Le Groin-Moussu gratte le sol… il prépare une charge !':'Tour '+B.turn+' : à toi de jouer.';
+  drawB();if(B.auto)autoStep();
+}
+function floorWon(){
+  const fl=DG.floors[B.floor],r=fl.boss?DG.rew.boss:DG.rew.floor;
+  for(const k in r)B.earned[k]+=r[k];
+  S.coins+=r.coins||0;S.mana+=r.mana||0;S.keys+=r.keys||0;S.xp+=fl.boss?60:20;
+  if(fl.boss){S.dg.bosquet=(S.dg.bosquet||0)+1;B.screen='win'}
+  else{B.screen='floor';B.team.forEach(p=>p.hp=Math.min(p.max,p.hp+Math.round(p.max*0.3)))}
+  save();renderTop();B.fx=null;B.auto=false;drawB();
+}
+function chooseHero(){
+  const h=HEROES[B.pick];if(S.hero!=null)return;
+  const u=addUnit(S,h.id);S.hero=h.id;
+  S.team=[u.u,S.team[0],S.team[1]];   // le héros devient Chef, les autres glissent d'une place
+  save();B.screen='heroDone';drawB();
+}
+// --- Dialogues (1re traversée du Bosquet) ---
+const TALK={
+ avantBoss:[
+  ['lisa',"Hé, toi ! Tu n'aurais pas croisé une fille avec une grosse hache ? Cheveux noirs, l'air têtu ?"],
+  ['lisa',"Elle s'appelle Elodie. Je la cherche depuis l'aube… J'ai des nouvelles qui ne peuvent pas attendre."],
+  ['lisa',"Attends… tu entends ? C'est le vieux Groin-Moussu. Ses yeux brillent de violet, comme les autres bêtes d'ici."],
+  ['lisa',"Il n'est pas méchant, il est sous l'emprise de quelque chose. Libère-le, je couvre tes arrières !"]],
+ apresBoss:[
+  ['elodie',"Lisa ? Qu'est-ce que tu fais si loin de tes montagnes ?"],
+  ['lisa',"Elodie ! Enfin ! Cette nuit, des bêtes de la forêt ont attaqué les abords de mon village."],
+  ['lisa',"Et un messager blessé est arrivé de l'autre côté des monts. Il parlait d'une porte qui s'ouvre dans la forêt."],
+  ['elodie',"Une porte… Comme dans les rumeurs qu'on entend au marché ?"],
+  ['lisa',"Ce ne sont plus des rumeurs. Tu as vu le sanglier : il a retrouvé ses esprits, mais il était comme possédé."],
+  ['elodie',"Alors on ne s'en sortira pas seules. Toi, tu as su les libérer… D'autres jeunes gens sont venus voir ce qui se passe."],
+  ['elodie',"Viens, je vais te les présenter."]]};
+const WHO={lisa:{n:'Lisa',img:()=>cache.lisa||(cache.lisa=paintC(MON.lisa.g,MON.lisa.p)),side:''},elodie:{n:'Elodie',img:()=>sprite(102),side:'r'}};
+function talk(key,then){B.talk={l:TALK[key],i:0,then,back:B.screen};B.screen='talk';B.auto=false;drawB()}
+function talkHtml(){const[w,t]=B.talk.l[B.talk.i],p=WHO[w],last=B.talk.i===B.talk.l.length-1;
+  return `<div class="talk"><div class="who ${p.side}"><img src="${p.img()}" alt=""></div><div class="bub"><b>${p.n}</b>${esc(t)}</div><button class="big btn-acc" id="bTalk">${last?'Continuer':'Suite'}</button></div>`}
+function leaveDungeon(){$('bt').hidden=true;B=null;renderTop();render()}
+
+/* --- Affichage du combat --- */
+function drawB(){
+  if(!B)return;const el=$('bt'),fl=DG.floors[B.floor],fx=B.fx||{},hits=fx.hits||[];
+  if(B.screen==='hero'||B.screen==='heroDone'){el.innerHTML=heroScreen();return}
+  const num=id=>{const m=hits.find(z=>z.t===id);return m?`<span class="dmg ${m.em>1?'up':m.em<1?'down':''}">${m.n}${m.em>1?' !':''}</span>`:''};
+  const ft=(f,side,i)=>{
+    const tg=side==='f'&&B.target===i&&f.hp>0&&B.screen==='fight';
+    const cls=`ft ${side} ${f.boss?'boss':''} ${f.hp<=0?(side==='f'?'freed':'ko'):''} ${fx.a===f.id?'atk':''} ${hits.some(z=>z.t===f.id)?'hit':''}`;
+    const inner=`${tg?'<span class="mark">▼</span>':''}<img class="px spr" src="${f.img}" alt="">${num(f.id)}<span class="hpb"><i style="width:${f.hp/f.max*100}%"></i></span><small><img class="px" src="${elIcon(f.e)}" alt="">${esc(f.n)}</small>`;
+    return side==='f'?`<button class="${cls}" data-tg="${i}" aria-label="Cibler ${esc(f.n)}">${inner}</button>`:`<div class="${cls}">${inner}</div>`;
+  };
+  const dots=DG.floors.map((f,i)=>`<i class="${i<B.floor?'done':i===B.floor?'on':''}"></i>`).join('');
+  const earned=`${B.earned.coins} pièces · ${B.earned.mana} mana${B.earned.keys?' · '+B.earned.keys+' clés':''}`;
+  let pan='';
+  if(B.screen==='talk')pan=talkHtml();
+  if(B.screen==='floor')pan=`<div class="res-pan"><h3>Étage ${B.floor+1} terminé !</h3><p>+${DG.rew.floor.coins} pièces · +${DG.rew.floor.mana} mana</p><p class="hint">Ton équipe reprend son souffle : +30 % de PV, les monstres KO se relèvent.</p><button class="big btn-acc" id="bNext">${B.floor===2?'Affronter le boss':'Étage suivant'}</button></div>`;
+  if(B.screen==='win')pan=`<div class="res-pan"><h3>Le Bosquet est libéré !</h3><p>Libéré de l'emprise, le Groin-Moussu s'éloigne dans les fougères.</p><p class="hint">Gagné : ${earned}</p>${S.hero==null?`<button class="big btn-gold" id="bHero">Des apprentis t'attendent…</button>`:`<button class="big btn-acc" id="bLeave">Retour au donjon</button>`}</div>`;
+  if(B.screen==='lose')pan=`<div class="res-pan"><h3>Défaite…</h3><p class="hint">Ton équipe est KO à ${fl.boss?'l\'antre du boss':'l\'étage '+(B.floor+1)}. Tu gardes ce que tu as gagné : ${earned}.</p><div class="row" style="justify-content:center"><button class="big btn-dim" id="bLeave">Quitter</button><button class="big btn-acc" id="bRetry">Réessayer</button></div></div>`;
+  if(B.screen==='flee')pan=`<div class="res-pan"><h3>Quitter le donjon ?</h3><p class="hint">Tu gardes ce que tu as déjà gagné : ${earned}.</p><div class="row" style="justify-content:center"><button class="big btn-dim" id="bStay">Continuer</button><button class="big btn-acc" id="bLeave">Quitter</button></div></div>`;
+  const cards=B.team.map((p,i)=>`<button class="bc ${p.hp<=0?'ko':p.acted?'done':''} ${p.g>=100&&p.hp>0&&!p.acted?'full':''}" data-act="${i}" style="${cardVars(p.sp)}" ${p.hp<=0?'disabled':''}>
+     <img class="px" src="${p.img}" alt=""><span><b>${esc(p.n)}</b><span class="hpb"><i style="width:${p.hp/p.max*100}%"></i></span><span class="gb"><i style="width:${p.g}%"></i></span>
+     <em>${p.hp<=0?'KO':p.acted?'A agi':p.g>=100?'Spécial prêt !':Math.ceil(p.hp)+' PV'}</em></span></button>`).join('');
+  el.innerHTML=`<div class="bhead"><b>${DG.n} · ${fl.boss?'Boss':'Étage '+(B.floor+1)}</b><span class="dots">${dots}</span><button class="linkish" id="bFlee" ${B.busy||B.screen!=='fight'?'disabled':''}>Fuir</button></div>
+   <div class="field ${fl.boss?'bossfl':''}"><div class="side">${B.team.map((p,i)=>ft(p,'p',i)).join('')}</div><div class="side">${B.foes.map((f,i)=>ft(f,'f',i)).join('')}</div>${pan}</div>
+   <div class="blog" aria-live="polite">${esc(B.log)}</div>
+   <div class="bcards">${cards}</div>
+   <div class="bctl"><span class="hint">Tour ${B.turn}</span><button class="big ${B.auto?'btn-gold':'btn-dim'}" id="bAuto" ${B.screen!=='fight'?'disabled':''}>Auto ${B.auto?'activé':'désactivé'}</button></div>`;
+}
+function heroScreen(){
+  if(B.screen==='heroDone'){const h=HEROES[B.pick];
+    return `<div class="hero-pick done"><img class="px big-h" src="${sprite(h.id)}" alt=""><h3>${h.f} rejoint ton équipe !</h3><p class="hint">${h.n} devient ton Chef d'équipe. Tu le retrouves dans Unités, et ses évolutions viendront plus tard.</p><button class="big btn-acc" id="bLeave">Continuer</button></div>`}
+  const h=B.pick!=null?HEROES[B.pick]:null;
+  return `<div class="hero-pick"><h3>Six apprentis t'attendent</h3><p class="hint">Elodie te présente les apprentis venus voir ce qui se passe dans la forêt. Ils t'ont vu libérer le Bosquet et veulent te suivre. Un seul rejoindra ton équipe : ce choix est définitif.</p>
+   <div class="hgrid">${HEROES.map((x,i)=>`<button class="hc ${B.pick===i?'sel':''}" data-pick="${i}" style="${cardVars(x.id)}"><img class="px" src="${sprite(x.id)}" alt=""><b>${x.n}</b><span><img class="px" src="${elIcon(x.e)}" alt="">${EL[x.e].n}</span></button>`).join('')}</div>
+   ${h?`<div class="panel hdesc"><b>${h.f}</b><p class="hint">${h.d}</p><button class="big btn-gold" id="bHeroOk">${B.confirm?'Oui, je choisis '+h.n+' (définitif)':'Choisir '+h.n}</button></div>`:'<p class="hint" style="text-align:center">Touche un apprenti pour le découvrir.</p>'}</div>`;
+}
+function battleClick(t){
+  if(t.dataset.act!=null){act(+t.dataset.act);return}
+  if(t.dataset.tg!=null){const i=+t.dataset.tg;if(B.foes[i]&&B.foes[i].hp>0&&B.screen==='fight'){B.target=i;drawB()}return}
+  if(t.dataset.pick!=null){B.pick=+t.dataset.pick;B.confirm=false;drawB();return}
+  switch(t.id){
+    case 'bAuto':B.auto=!B.auto;drawB();if(B.auto)autoStep();break;
+    case 'bFlee':if(!B.busy){B.auto=false;B.screen='flee';drawB()}break;
+    case 'bStay':B.screen='fight';drawB();break;
+    case 'bNext':B.floor++;B.screen='fight';loadFloor();if(DG.floors[B.floor].boss&&!S.dg.bosquet&&S.hero==null)talk('avantBoss',()=>{B.screen='fight';drawB()});else drawB();break;
+    case 'bTalk':if(B.talk.i<B.talk.l.length-1){B.talk.i++;drawB()}else{const f=B.talk.then;B.talk=null;f()}break;
+    case 'bRetry':startDungeon();break;
+    case 'bLeave':leaveDungeon();break;
+    case 'bHero':talk('apresBoss',()=>{B.screen='hero';B.pick=null;B.confirm=false;drawB()});break;
+    case 'bHeroOk':if(!B.confirm){B.confirm=true;drawB()}else chooseHero();break;
+  }
+}
+
+/* ========== 8. DÉMARRAGE ========== */
+$('icCoin').src=icon('coin');$('icMana').src=icon('mana');$('icKey').src=icon('key');
+document.querySelectorAll('#nav button img').forEach((im,i)=>im.src=icon(['home','units','summon','dungeon'][i]));
+renderTop();render();
+}
+</script>
+</body>
+</html>

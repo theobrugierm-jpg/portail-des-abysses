@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chevalier de feu : 3 styles</title>
+<meta name="claude:search" content="Planche de comparaison de styles pixel art pour un jeu gacha : un jeune chevalier de feu aux cheveux rouges, en armure légère, avec une grande épée, dessiné en trois styles (rétro 16 pixels, chibi 32 pixels à contour noir, chibi 32 pixels à contour coloré et flammes animées). Chaque style est montré en grand et à la taille d'une carte du jeu.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7ead2;--mute:#c9b39a;--acc:#3fd0c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;background:repeating-linear-gradient(0deg,transparent 0 30px,#1b0c09 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#1b0c09 62px 64px),#24120f;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+p.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.v{background:rgba(58,32,27,.94);border:3px solid #120705;box-shadow:inset 0 0 0 2px #5e372d;border-radius:10px;padding:14px;display:flex;flex-direction:column}
+.v h2{margin:0;font-size:24px;line-height:1.1}
+.v .tag{color:var(--acc);font-size:14px}
+.stage{margin:12px 0;border-radius:8px;background:radial-gradient(circle at 50% 60%,#7a2a18,#3a120b 70%);border:3px solid #120705;display:grid;place-items:center;aspect-ratio:1;position:relative;overflow:hidden}
+.stage canvas{width:78%;image-rendering:pixelated;animation:bob 2.4s ease-in-out infinite}
+.stage::after{content:"";position:absolute;bottom:9%;width:50%;height:6%;border-radius:50%;background:rgba(0,0,0,.45)}
+@keyframes bob{50%{transform:translateY(-2%)}}
+.small{display:flex;gap:12px;align-items:end;margin-bottom:10px}
+.card{width:88px;border-radius:8px;padding:5px 4px;background:linear-gradient(160deg,#7a2a18,#3a120b);border:3px solid #120705;box-shadow:inset 0 0 0 2px #ff5fa2;text-align:center;flex:none}
+.card canvas{width:100%;image-rendering:pixelated;display:block}
+.card span{font-size:12px;display:block;line-height:1.1}
+.card b{color:#ff5fa2;font-size:11px;display:block;line-height:1}
+.small p{margin:0;font-size:14px;color:var(--mute)}
+ul{margin:0;padding-left:18px;font-size:15px}
+li{margin:2px 0}
+.ask{margin-top:18px;background:#0f3b3a;border:3px solid #061918;box-shadow:inset 0 0 0 2px #2a8a85;border-radius:10px;padding:14px 16px}
+.ask h2{margin:0 0 6px;font-size:22px}
+.ask ol{margin:0;padding-left:20px}
+small.note{display:block;color:var(--mute);margin-top:10px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Chevalier de feu : 3 styles</h1>
+<p class="lead">Le même héros dessiné trois fois : cheveux rouges, armure légère, grande épée. Choisis celui qui te parle, puis dis-moi ce qu'on ajuste. Le style choisi servira pour tout le bestiaire.</p>
+<div class="vs">
+ <section class="v"><h2>A · Rétro</h2><span class="tag">16 × 16 pixels · contour noir</span>
+  <div class="stage"><canvas id="cA"></canvas></div>
+  <div class="small"><div class="card"><canvas id="sA"></canvas><b>★★★★</b><span>Ardan</span></div><p>Taille réelle sur une carte du jeu.</p></div>
+  <ul><li>Lisible même tout petit</li><li>Rapide à dessiner : 36 monstres faisables vite</li><li>Peu d'expressions et de détails</li></ul></section>
+ <section class="v"><h2>B · Chibi</h2><span class="tag">32 × 32 pixels · contour noir</span>
+  <div class="stage"><canvas id="cB"></canvas></div>
+  <div class="small"><div class="card"><canvas id="sB"></canvas><b>★★★★</b><span>Ardan</span></div><p>Taille réelle sur une carte du jeu.</p></div>
+  <ul><li>Grosse tête, grands yeux, plus de personnalité</li><li>Place pour l'armure, l'emblème, les flammes de l'épée</li><li>Contour noir net, très « jeu mobile »</li></ul></section>
+ <section class="v"><h2>C · Chibi vivant</h2><span class="tag">32 × 32 pixels · contour coloré · flammes animées</span>
+  <div class="stage"><canvas id="cC"></canvas></div>
+  <div class="small"><div class="card"><canvas id="sC"></canvas><b>★★★★</b><span>Ardan</span></div><p>Taille réelle sur une carte du jeu.</p></div>
+  <ul><li>Même dessin que B, contour teinté par la couleur voisine</li><li>Rendu plus doux et plus « peint »</li><li>L'épée crépite : les flammes changent de couleur</li></ul></section>
+</div>
+<div class="ask"><h2>Pour la suite, dis-moi par exemple</h2>
+ <ol><li>Le style : A, B ou C</li><li>Les retouches : cheveux plus en pointes, épée encore plus large, armure plus sombre, regard plus déterminé…</li><li>Le nom et la rareté du chevalier (j'ai mis Ardan, Épique, pour l'exemple)</li></ol>
+ <small class="note">Sprites originaux dessinés en code, pixel par pixel.</small></div>
+</div>
+<script>
+{
+const D={"A": ["..oHoHooHooobo..", "..ooHhHHHHHWbBo.", ".oHHhHHHHHHWbBo.", "oHHHHHHHHxHHbBo.", ".oHHHHHHHHxHfBo.", ".oHsHHHHHHHxbBo.", ".oHssesseSSHyBo.", ".oHsmssssmSWbBo.", "..oossssssoWbBo.", "..oaaaaaAAaWbBoo", "..oraWraAArggggG", "..osggggggsslooo", "...orrrrRRsslo..", "...orrrrRRoogo..", "...oLLLoLLLoo...", "....ooo.ooo....."], "B": ["......oHooHooHooHoo...oWo.......", ".....oHooHoHHHHooHHo..obo.......", "...ooHoHHHhhHHhHHHoHoobbBo......", "..oHooHHhhHHHHHhHHHooHbbBAo.....", "...oHHHHHhHHHHHHxHHHHWbbBAo.....", "....oHHhHHHHHHHHHxHHoWbbBAo.....", "...oHHHHHHHHHHHHHHxHHWbfBAo.....", "...oHHHHHHHHHHHHHHxHHWbyBAo.....", "...oHHHHHHHHHHHHHHHHHWbbBAo.....", "...oHHHHHHHHHHHHHHHxHWbfBAo.....", "...oxHsssxxHHHxxsssxHWbyBAo.....", "...oHxsswesssswessSHxWbbBAo.....", "...oHHsseesssseessSHHWbfBAo.....", "...oHHsmeesssseesmSHHWbyBAo.....", "....oHosssssSsssSSSHoWbbBAo.....", "....oaWWassssSSsaaaaoWbfBAo.....", "....oaaaaAAAgAAAaaaaoWbyBAo.....", "....oaaaaWWaraaAAAAAoWbbBAo.....", "....orrraWWrrraAAorrrWbfBAo.....", "....oRrraWWaraaAAorrrWbyBAo.....", "....oRrraWWaaaaAAorrrWgggAoooo..", "....orrrggggGggggGgrrggggggggGo.", "....osssrrrrrrrRRRGGGGGGGGGGGgo.", "....oSSSrrrrRrrRRRoossssssoooo..", ".....oorrrrrRrrRRRoosSSSSSo.....", "......orrrrrRrrRRRo.oollLo......", ".......ooaaAoaaAoo...ollLo......", "........oaaaoaaao....oggGo......", ".......ollllollllo....ooo.......", ".......oLLLLoLLLLo..............", ".......oLLLLoLLLLo..............", "........oooo.oooo..............."], "P": {"o": "#1a1012", "H": "#e2522b", "h": "#ff8a4a", "x": "#9c2a1a", "s": "#f5c9a0", "S": "#d99a74", "e": "#1a1012", "w": "#ffffff", "a": "#c9d3dc", "A": "#7d8a96", "W": "#f4f8fb", "r": "#c8352b", "R": "#7a1d18", "g": "#ffc94a", "G": "#c07a1a", "b": "#eef4fa", "B": "#9fb0c0", "f": "#ff8a2a", "y": "#ffe066", "l": "#8a5a30", "L": "#5a3a1c", "m": "#e86a6a"}};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const OUT=hex('#1a1012');
+function paint(cv,g,colored,frame){
+  const h=g.length,w=g[0].length;cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h);
+  const P=Object.assign({},D.P);if(frame){P.f=D.P.y;P.y='#ff5a1f'}
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){
+    const ch=g[y][i];if(ch==='.')continue;let c;
+    if(ch==='o'&&colored){let best=null,lum=1e9;
+      for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(g[y+dy]||'')[i+dx];if(n&&n!=='.'&&n!=='o'&&P[n]){const v=hex(P[n]),l=v[0]+v[1]+v[2];if(l<lum){lum=l;best=v}}}
+      c=best?best.map(v=>Math.round(v*.42)):OUT;
+    }else c=hex(P[ch]);
+    const k=(y*w+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}
+  x.putImageData(im,0,0);
+}
+const set=f=>{paint(cA,D.A,false,0);paint(sA,D.A,false,0);paint(cB,D.B,false,0);paint(sB,D.B,false,0);paint(cC,D.B,true,f);paint(sC,D.B,true,f)};
+const cA=document.getElementById('cA'),sA=document.getElementById('sA'),cB=document.getElementById('cB'),sB=document.getElementById('sB'),cC=document.getElementById('cC'),sC=document.getElementById('sC');
+set(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=0;setInterval(()=>{f^=1;paint(cC,D.B,true,f);paint(sC,D.B,true,f)},220)}
+}
+</script>
+</body>
+</html>
