@@ -81,7 +81,7 @@ function chooseHero(){
 // --- Dialogues (1re traversée du Bosquet) ---
 function talk(key,then){B.talk={l:TALK[key],i:0,then,back:B.screen};B.screen='talk';B.auto=false;drawB()}
 function talkHtml(){const[w,t]=B.talk.l[B.talk.i],p=WHO[w],last=B.talk.i===B.talk.l.length-1;
-  return `<div class="talk"><div class="who ${p.side}"><img src="${p.img()}" alt=""></div><div class="bub"><b>${p.n}</b>${esc(t)}</div><button class="big btn-acc" id="bTalk">${last?'Continuer':'Suite'}</button></div>`}
+  return `<div class="talk"><div class="who ${p.side}"><img src="${p.img()}" alt=""${p.hd?' class="hd"':''}></div><div class="bub"><b>${p.n}</b>${esc(t)}</div><button class="big btn-acc" id="bTalk">${last?'Continuer':'Suite'}</button></div>`}
 function leaveDungeon(){$('bt').hidden=true;B=null;renderTop();render()}
 
 /* --- Affichage du combat --- */
