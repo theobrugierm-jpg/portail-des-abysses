@@ -12,13 +12,17 @@ def ajoute(key,im):
     im.save('/tmp/_da.png');M[key]=convert('/tmp/_da.png')
 
 # Formes d'évolution (images fixes 64x64)
-for nom in ('lisa','elodie'):
+for nom in ('lisa','elodie','tobie'):
     for f in (1,2,3,4): ajoute(f'{nom}_f{f}',Image.open(f'{D}{nom}-f{f}.png').convert('RGBA'))
 for f in (1,2): ajoute(f'ormond_f{f}',Image.open(f'{D}ormond-f{f}.png').convert('RGBA'))
 
 # Lisa : attente en 4 images (respiration)
 lisa=Image.open(D+'lisa-f1.png').convert('RGBA')
 for i,(dy,sw) in enumerate([(0,0),(1,0),(1,1),(0,1)]): ajoute('lisa' if i==0 else f'lisa_a{i}',respire(lisa,dy,sw))
+
+# Tobie : attente en 4 images (respiration), même principe que Lisa
+tob=Image.open(D+'tobie-f1.png').convert('RGBA')
+for i,(dy,sw) in enumerate([(0,0),(1,0),(1,1),(0,1)]): ajoute('tobie' if i==0 else f'tobie_a{i}',respire(tob,dy,sw))
 
 # Elodie : planche d'animation (cases de 80x64) : rangée 0 attente x4, rangées 1-2 attaque x12, rangée 3 effets x3
 P=Image.open(D+'elodie-anim.png').convert('RGBA')
