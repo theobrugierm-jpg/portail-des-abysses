@@ -245,3 +245,22 @@ background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(10,18,6,.35) 
 .dgs.b .foes img{width:48px;height:48px}
 .dgs b{font-size:13px;line-height:1.1}.dgs small{font-size:11px;color:var(--mute);line-height:1.15}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* Combat sur un écran assez haut (mobile en portrait) : sprites agrandis en multiples entiers pour rester nets
+   (bêtes 32 px ×3 et 48 px ×2 = 96 px ; nouvelle DA 64 px ×2 = 128 px ; boss 48 px ×4 = 192 px)
+   et combattants répartis sur toute la hauteur du terrain. */
+@media (min-height:640px){
+  .field{align-items:stretch;padding:10px 6px}
+  .side{justify-content:space-evenly;gap:0}
+  .ft{width:140px}
+  .ft .spr{width:96px;height:96px}
+  .ft .spr.hd{width:auto;height:128px;margin:-16px 0 -8px}   /* le personnage n'occupe pas tout son carré 64x64 */
+  .stand::before{width:70px;height:12px}
+  .ft.p:nth-child(2){translate:-26px 0}.ft.f:nth-child(2){translate:26px 0}
+  .ft.boss{width:200px}.ft.boss .spr{width:192px;height:192px}
+  .ft.boss .stand::before{width:140px;height:20px}
+  .ft.guest{left:50%;bottom:6px;translate:-50% 0}   /* Lisa au boss : entre les deux camps, au premier plan */
+  .ft.guest .spr{width:auto;height:128px;margin:-16px 0 -8px}.ft.guest .stand::before{width:56px;height:10px}
+  .hpb{width:90px;height:8px}.ft.boss .hpb{width:160px;height:10px}
+  .ft small{font-size:13px}.ft small img{width:14px;height:14px}
+  .mark{top:-14px;font-size:18px}
+}
