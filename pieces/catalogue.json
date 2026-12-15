@@ -4424,6 +4424,106 @@
    "largeur": 21,
    "hauteur": 18,
    "usage": "Jambes et bottes d'acier sombre"
+  },
+  {
+   "nom": "tobie_tete_cuivre",
+   "famille": "cheveux",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_tete_cuivre.png",
+   "largeur": 14,
+   "hauteur": 14,
+   "usage": "Tête de Tobie : cheveux orange cuivré en mèches, œil ambre (toutes les formes)"
+  },
+  {
+   "nom": "tobie_cadet_tunique",
+   "famille": "tissus",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_cadet_tunique.png",
+   "largeur": 18,
+   "hauteur": 20,
+   "usage": "Tunique rouge d'académie : col montant, manche, basque bordée d'or"
+  },
+  {
+   "nom": "tobie_cadet_cuirasse",
+   "famille": "armure",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_cadet_cuirasse.png",
+   "largeur": 9,
+   "hauteur": 13,
+   "usage": "Cuirasse légère réglementaire"
+  },
+  {
+   "nom": "tobie_epee_escrime",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_epee_escrime.png",
+   "largeur": 28,
+   "hauteur": 13,
+   "usage": "Épée d'escrime fine à garde en coquille dorée"
+  },
+  {
+   "nom": "tobie_carnet",
+   "famille": "accessoires",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_carnet.png",
+   "largeur": 4,
+   "hauteur": 6,
+   "usage": "Carnet de cuir à la ceinture (fil rouge de Tobie, à toutes les formes)"
+  },
+  {
+   "nom": "tobie_cadet_bottes",
+   "famille": "pieds",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_cadet_bottes.png",
+   "largeur": 15,
+   "hauteur": 9,
+   "usage": "Bottes noires montantes"
+  },
+  {
+   "nom": "tobie_epee_ordonnance",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "F2",
+   "fichier": "nos-sprites/tobie/tobie_epee_ordonnance.png",
+   "largeur": 14,
+   "hauteur": 27,
+   "usage": "Épée d'ordonnance tenue poing fermé, lame vers le bas (forme 2)"
+  },
+  {
+   "nom": "tobie_cape_longue_or",
+   "famille": "tissus",
+   "source": "tobie",
+   "forme": "F3",
+   "fichier": "nos-sprites/tobie/tobie_cape_longue_or.png",
+   "largeur": 15,
+   "hauteur": 45,
+   "usage": "Longue cape rouge bordée d'or (forme 3)"
+  },
+  {
+   "nom": "tobie_cendrelame",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "F4",
+   "fichier": "nos-sprites/tobie/tobie_cendrelame.png",
+   "largeur": 20,
+   "hauteur": 21,
+   "usage": "Cendrelame : lame noircie aux runes orange, flammes qui suivent la lame (forme 4)"
+  },
+  {
+   "nom": "tobie_aura_feu",
+   "famille": "effets",
+   "source": "tobie",
+   "forme": "F4",
+   "fichier": "nos-sprites/tobie/tobie_aura_feu.png",
+   "largeur": 52,
+   "hauteur": 61,
+   "usage": "Aura de feu en 2 couches transparentes (forme 4)"
   }
  ],
  "sources_nos_sprites": {

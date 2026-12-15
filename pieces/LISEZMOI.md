@@ -17,7 +17,8 @@ Règle : une pièce garde la même taille à toutes les raretés ; un personnage
 ## Pièces de nos sprites (`nos-sprites/`)
 
 36 pièces découpées dans nos propres sprites, rangées par personnage (couleurs d'origine, tournées vers la droite) :
-- `nos-sprites/tobie/` : Tobie généré par Théo sur sprite-ai.art (`outils/sprites-ia/tobie-ia.svg`), retourné pour regarder à droite.
+- `nos-sprites/tobie/` : Tobie généré par Théo sur sprite-ai.art (`outils/sprites-ia/tobie-ia.svg`), retourné pour regarder à droite,
+  puis les pièces de sa lignée validée (`tobie-f1..f4` : tête cuivrée, tunique, cuirasse, épées, carnet, cape, Cendrelame, aura).
   Compte gratuit du générateur : un usage commercial demanderait l'offre payante.
 - `nos-sprites/lisa/` et `nos-sprites/elodie/` : forme 1 découpée pièce par pièce (cheveux, visage, tunique ou robe, arme, mains, bottes) ;
   formes 2 à 4 : seulement ce que chaque forme ajoute (cape, diadème, dorures, épaulière, haches, armure, aura).

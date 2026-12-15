@@ -260,6 +260,32 @@ def definitions():
     ex('ex_feu_armure_buste', 'armure', 'Buste d\'acier sombre sur tunique rouge', a2, couper(a2, [(23, 15, 47, 33)], F['acier'] + F['rouge'] + F['peau']))
     ex('ex_feu_jupe_armure', 'tissus', 'Longue jupe d\'armure rouge fendue', a2, couper(a2, [(20, 32, 51, 56)], F['rouge']))
     ex('ex_feu_jambes_bottes', 'pieds', 'Jambes et bottes d\'acier sombre', a2, couper(a2, [(23, 42, 46, 61)], F['acier'] + ['b78b78']))
+    # ---------------- Lignée validée de Tobie (outils/sprites-ia/tobie-f1..f4.png, regardent à droite) ----------------
+    tf = [ouvre('tobie-f%d' % i) for i in (1, 2, 3, 4)]
+    ROUGE = ['4a0c18', '7a1420', 'a81c2a', 'd03238', 'ec6a5a']; OR = ['6a3a08', 'a8680e', 'e0a020', 'f8d050', 'fff4b4']
+    ACIER = ['262c38', '3e4858', '5e6c7e', '8c9cae', 'd4dee8']; BOTTE = ['120e14', '1e1a24', '2e2a36', '46404e', '6a6274']
+    CUIR = ['2d1208', '46241a', '643828', '945a34', 'c48a4c']
+    TETE = ['5a1a0c', '7c2410', 'b23e16', 'e2601e', 'f27a2a', 'ffa040', 'f8d2ae', 'c86a52', 'fff6e8', 'e88a10', '1e0e0c', '38201e']
+    lt = lambda nom, fam, usage, forme, im, pris: ajoute('tobie', nom, fam, usage, forme, im, pris)
+    lt('tobie_tete_cuivre', 'cheveux', 'Tête de Tobie : cheveux orange cuivré en mèches, œil ambre (toutes les formes)', 'F1', tf[0],
+       couper(tf[0], [(18, 6, 44, 21)], TETE[:-2]))
+    lt('tobie_cadet_tunique', 'tissus', 'Tunique rouge d\'académie : col montant, manche, basque bordée d\'or', 'F1', tf[0],
+       couper(tf[0], [(10, 19, 40, 40)], ROUGE + OR[2:4]))
+    lt('tobie_cadet_cuirasse', 'armure', 'Cuirasse légère réglementaire', 'F1', tf[0], couper(tf[0], [(29, 22, 40, 34)], ACIER))
+    lt('tobie_epee_escrime', 'armes', 'Épée d\'escrime fine à garde en coquille dorée', 'F1', tf[0],
+       couper(tf[0], [(28, 38, 60, 50)], [ACIER[2], ACIER[4]] + OR[1:4]))
+    lt('tobie_carnet', 'accessoires', 'Carnet de cuir à la ceinture (fil rouge de Tobie, à toutes les formes)', 'F1', tf[0],
+       couper(tf[0], [(36, 35, 39, 40)], CUIR + ['f0e6c8', OR[2]]))
+    lt('tobie_cadet_bottes', 'pieds', 'Bottes noires montantes', 'F1', tf[0], couper(tf[0], [(18, 52, 44, 63)], BOTTE))
+    lt('tobie_epee_ordonnance', 'armes', 'Épée d\'ordonnance tenue poing fermé, lame vers le bas (forme 2)', 'F2', tf[1],
+       couper(tf[1], [(37, 36, 53, 63)], ACIER[1:] + [CUIR[2]]))
+    lt('tobie_cape_longue_or', 'tissus', 'Longue cape rouge bordée d\'or (forme 3)', 'F3', tf[2],
+       couper(tf[2], [(0, 14, 23, 63)], ROUGE + OR))
+    p4 = tf[3].load()
+    lt('tobie_cendrelame', 'armes', 'Cendrelame : lame noircie aux runes orange, flammes qui suivent la lame (forme 4)', 'F4', tf[3],
+       {(x, y) for y in range(24, 50) for x in range(44, 64) if p4[x, y][3] == 255})
+    lt('tobie_aura_feu', 'effets', 'Aura de feu en 2 couches transparentes (forme 4)', 'F4', tf[3],
+       {(x, y) for y in range(64) for x in range(64) if 0 < p4[x, y][3] < 255})
     return P
 
 
