@@ -47,6 +47,7 @@ const cache={};
 function sprite(sp){
   if(cache[sp])return cache[sp];
   const s=SPECIES[sp],e=EL[s.e];
+  if(HD[sp])return cache[sp]=paintC(MON[HD[sp].k].g,MON[HD[sp].k].p);
   if(s.hero)return cache[sp]=paintC(XD.H[s.g]);
   return cache[sp]=paintC(MON[s.k].g,MON[s.k].p);
 }
@@ -75,14 +76,17 @@ function paintC(g,pal){
 }
 
 /* --- Animations image par image ---
-   Une image <img data-anim="lisa:attente"> change toute seule d'image toutes les ANIM[..].ms.
+   Une image <img data-anim="lisa:attente"> change toute seule d'image (voir ANIM dans donnees.js).
+   data-t0 = instant de départ (pour une animation jouée une fois, comme une attaque).
    On peut redessiner l'écran à tout moment : la nouvelle <img> reprend l'image en cours. */
 let animT=0;
-function animSrc(spec){
-  const[k,a]=spec.split(':'),A=ANIM[k],key=A[a][Math.floor(animT/A.ms)%A[a].length];
-  return cache[key]||(cache[key]=paintC(MON[key].g,MON[key].p));
+function animSrc(spec,t0){
+  const[k,a]=spec.split(':'),A=ANIM[k][a],t=animT-(+t0||0);let i;
+  if(A.d){const tot=A.d.reduce((s,v)=>s+v,0);let r=A.once?Math.min(t,tot-1):t%tot;i=0;while(i<A.d.length-1&&r>=A.d[i]){r-=A.d[i];i++}}
+  else i=Math.floor(t/A.ms)%A.k.length;
+  const key=A.k[i];return cache[key]||(cache[key]=paintC(MON[key].g,MON[key].p));
 }
 setInterval(()=>{
-  if(document.hidden)return;animT+=100;
-  document.querySelectorAll('img[data-anim]').forEach(im=>{const src=animSrc(im.dataset.anim);if(im.src!==src)im.src=src});
-},100);
+  if(document.hidden)return;animT+=33;
+  document.querySelectorAll('img[data-anim]').forEach(im=>{const src=animSrc(im.dataset.anim,im.dataset.t0);if(im.src!==src)im.src=src});
+},33);

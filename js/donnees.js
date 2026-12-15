@@ -8,9 +8,18 @@ const LVMAX=[20,30,40,60,80,100];
 const GROW=[1.6,1.5,1.45,1.4,1.35,1.3];
 const HITS=[[60,40],[50,30,20],[40,30,30],[30,25,25,20],[25,25,25,25],[20,20,20,20,20]];
 const HITS_SP=[25,25,20,30];   // coup spécial : 4 coups pour tout le monde
-// Animations image par image : liste des clés de sprites (MON) et durée d'une image en ms.
-// L'attente boucle sur 4 images de 0,2 s. Images générées par outils/sprites/anim_attente.py
-const ANIM={lisa:{attente:['lisa','lisa_a1','lisa_a2','lisa_a3'],ms:200}};
+// Animations image par image : clés de sprites (MON, voir js/sprites-da.js) et durée de chaque image.
+// ms = même durée pour toutes les images (boucle) ; d = durée de chaque image ; once = jouée une seule fois.
+// L'attente boucle sur 4 images de 0,2 s. L'attaque d'Elodie suit le rythme du genre :
+// anticipation courte, pose armée tenue, coup très rapide, impact tenu, retour.
+const ANIM={
+  lisa:{attente:{k:['lisa','lisa_a1','lisa_a2','lisa_a3'],ms:200}},
+  elo:{attente:{k:['elo_a0','elo_a1','elo_a2','elo_a3'],ms:200},
+       attaque:{k:['elo_k0','elo_k1','elo_k2','elo_k3','elo_k4','elo_k5','elo_k6','elo_k7','elo_k8','elo_k9','elo_k10','elo_k11'],
+                d:[100,67,67,300,50,33,300,100,67,67,133,200],once:true}}};
+const ATK_IMPACT=617;   // ms entre le début de l'attaque d'Elodie et l'image d'impact (6+4+4+18+3+2 /60 s)
+// Unités dessinées dans la nouvelle DA (64x64) : image fixe (MON) et animations de combat (ANIM)
+const HD={102:{k:'elodie_f1',anim:'elo'}};
 const RHEX=['#a7adb5','#4fb3ff','#b07bff','#ff5fa2','#ffc533','#7dffe0'];
 // Éléments : palette pixel (b=base, l=clair, d=ombre, a=accent) + fond des cartes
 const EL=[
