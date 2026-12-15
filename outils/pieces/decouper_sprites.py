@@ -256,7 +256,7 @@ def definitions():
     # armure de feu
     ex('ex_feu_cheveux_bandeau', 'cheveux', 'Cheveux roux et bandeau doré', a2, couper(a2, [(27, 4, 38, 14)], F['cheveux']))
     ex('ex_feu_visage', 'visage', 'Visage de trois quarts, peau rosée', a2, couper(a2, [(29, 10, 37, 17)], F['peau'] + ['070504']))
-    ex('ex_feu_main_flammes', 'effets', 'Main levée entourée de flammes', a2, couper(a2, [(6, 26, 21, 46)], exclure=set(F['rouge']))))
+    ex('ex_feu_main_flammes', 'effets', 'Main levée entourée de flammes', a2, couper(a2, [(6, 26, 21, 46)], exclure=set(F['rouge'])))
     ex('ex_feu_armure_buste', 'armure', 'Buste d\'acier sombre sur tunique rouge', a2, couper(a2, [(23, 15, 47, 33)], F['acier'] + F['rouge'] + F['peau']))
     ex('ex_feu_jupe_armure', 'tissus', 'Longue jupe d\'armure rouge fendue', a2, couper(a2, [(20, 32, 51, 56)], F['rouge']))
     ex('ex_feu_jambes_bottes', 'pieds', 'Jambes et bottes d\'acier sombre', a2, couper(a2, [(23, 42, 46, 61)], F['acier'] + ['b78b78']))

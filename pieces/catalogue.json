@@ -4341,8 +4341,8 @@
    "source": "exemples",
    "forme": "exemple",
    "fichier": "nos-sprites/exemples/ex_armure_epee_longue.png",
-   "largeur": 16,
-   "hauteur": 27,
+   "largeur": 14,
+   "hauteur": 23,
    "usage": "Épée longue tenue basse, pointe au sol"
   },
   {
@@ -4352,7 +4352,7 @@
    "forme": "exemple",
    "fichier": "nos-sprites/exemples/ex_armure_cape.png",
    "largeur": 8,
-   "hauteur": 39,
+   "hauteur": 30,
    "usage": "Cape rouge sombre tombante, derrière"
   },
   {
@@ -4391,8 +4391,8 @@
    "source": "exemples",
    "forme": "exemple",
    "fichier": "nos-sprites/exemples/ex_feu_main_flammes.png",
-   "largeur": 18,
-   "hauteur": 22,
+   "largeur": 16,
+   "hauteur": 16,
    "usage": "Main levée entourée de flammes"
   },
   {
