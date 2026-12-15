@@ -238,5 +238,3600 @@
     "KKKK"
    ]
   }
+ ],
+ "sources_externes": {
+  "lpc": {
+   "nom": "Liberated Pixel Cup (LPC), générateur universel",
+   "url": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+   "note": "Vue de profil tournée vers la droite, même échelle que nos sprites (tête ≈ 18-20 px). Contour noir et lumière venant du haut : à recolorer avec nos rampes et à passer au contour sélectif.",
+   "version": "5062450"
+  },
+  "dcss": {
+   "nom": "Dungeon Crawl Stone Soup, tuiles du personnage (export CC0 de nov. 2015)",
+   "url": "https://github.com/crawl/tiles",
+   "note": "Armes et boucliers dessinés pour une poupée de face en 32×32 : plus petits et plus simples, utiles comme formes de départ.",
+   "version": "a6ea165"
+  }
+ },
+ "externes": [
+  {
+   "nom": "lpc_beard_medium",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_beard_medium.png",
+   "largeur": 11,
+   "hauteur": 6,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_beard_trimmed",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_beard_trimmed.png",
+   "largeur": 10,
+   "hauteur": 4,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_beard_winter",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_beard_winter.png",
+   "largeur": 15,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-santa"
+   ]
+  },
+  {
+   "nom": "lpc_mustache_chevron",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_mustache_chevron.png",
+   "largeur": 5,
+   "hauteur": 3,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_mustache_handlebar",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_mustache_handlebar.png",
+   "largeur": 3,
+   "hauteur": 2,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_mustache_horseshoe",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_mustache_horseshoe.png",
+   "largeur": 5,
+   "hauteur": 4,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_mustache_lampshade",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_mustache_lampshade.png",
+   "largeur": 4,
+   "hauteur": 2,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_mustache_walrus",
+   "famille": "barbes",
+   "source": "lpc",
+   "fichier": "externes/lpc/barbes/lpc_mustache_walrus.png",
+   "largeur": 4,
+   "hauteur": 3,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_boots_revised",
+   "famille": "pieds",
+   "source": "lpc",
+   "fichier": "externes/lpc/pieds/lpc_boots_revised.png",
+   "largeur": 17,
+   "hauteur": 10,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Stephen Challener (Redshrike),Johannes Sjölund (wulax)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-socks-shoes"
+   ]
+  },
+  {
+   "nom": "lpc_shoes_revised",
+   "famille": "pieds",
+   "source": "lpc",
+   "fichier": "externes/lpc/pieds/lpc_shoes_revised.png",
+   "largeur": 17,
+   "hauteur": 7,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-socks-shoes"
+   ]
+  },
+  {
+   "nom": "lpc_afro",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_afro.png",
+   "largeur": 25,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_balding",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_balding.png",
+   "largeur": 10,
+   "hauteur": 16,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_bangs_bun",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_bangs_bun.png",
+   "largeur": 24,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_bob",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_bob.png",
+   "largeur": 23,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_bob_side_part",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_bob_side_part.png",
+   "largeur": 24,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "thecilekli,bluecarrot16,ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-pink-short-hair",
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_buzzcut",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_buzzcut.png",
+   "largeur": 19,
+   "hauteur": 16,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_cornrows",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_cornrows.png",
+   "largeur": 22,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_cowlick",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_cowlick.png",
+   "largeur": 20,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_curly_long",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_curly_long.png",
+   "largeur": 27,
+   "hauteur": 29,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_curly_short",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_curly_short.png",
+   "largeur": 24,
+   "hauteur": 22,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_curly_short2",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_curly_short2.png",
+   "largeur": 22,
+   "hauteur": 16,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_dreadlocks_long",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_dreadlocks_long.png",
+   "largeur": 23,
+   "hauteur": 26,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_dreadlocks_short",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_dreadlocks_short.png",
+   "largeur": 26,
+   "hauteur": 24,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_extensions_ties_high_bun",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_extensions_ties_high_bun.png",
+   "largeur": 14,
+   "hauteur": 12,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "JaidynReiman",
+   "liens": [
+    "https://opengameart.org/content/lpc-expanded-xlong-hair"
+   ]
+  },
+  {
+   "nom": "lpc_flat_top_fade",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_flat_top_fade.png",
+   "largeur": 21,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_flat_top_straight",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_flat_top_straight.png",
+   "largeur": 21,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_half_up",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_half_up.png",
+   "largeur": 22,
+   "hauteur": 27,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_high_ponytail",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_high_ponytail.png",
+   "largeur": 23,
+   "hauteur": 25,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "JaidynReiman,ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://opengameart.org/content/lpc-expanded-hair"
+   ]
+  },
+  {
+   "nom": "lpc_idol",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_idol.png",
+   "largeur": 23,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "thecilekli,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-korean-idol-hairstyle-male-with-12-colors",
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_lob",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_lob.png",
+   "largeur": 23,
+   "hauteur": 24,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_long_center_part",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_long_center_part.png",
+   "largeur": 24,
+   "hauteur": 23,
+   "licence": "CC0",
+   "auteurs": "thecilekli,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-long-straight-hair-with-12-colors",
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_long_straight",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_long_straight.png",
+   "largeur": 24,
+   "hauteur": 23,
+   "licence": "CC0",
+   "auteurs": "JaidynReiman,thecilekli,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-long-straight-hair-with-12-colors",
+    "https://opengameart.org/content/lpc-hair",
+    "https://opengameart.org/content/lpc-expanded-hair"
+   ]
+  },
+  {
+   "nom": "lpc_long_tied",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_long_tied.png",
+   "largeur": 29,
+   "hauteur": 38,
+   "licence": "CC0",
+   "auteurs": "JaidynReiman,thecilekli,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-long-tied-hair-with-12-colors",
+    "https://opengameart.org/content/lpc-hair",
+    "https://opengameart.org/content/lpc-expanded-hair"
+   ]
+  },
+  {
+   "nom": "lpc_natural",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_natural.png",
+   "largeur": 21,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "ElizaWy,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair",
+    "https://github.com/ElizaWy/LPC/blob/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_parted3",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_parted3.png",
+   "largeur": 21,
+   "hauteur": 16,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Hair",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_sara",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_sara.png",
+   "largeur": 29,
+   "hauteur": 38,
+   "licence": "OGA-BY 3.0,CC-BY 3.0",
+   "auteurs": "Stephen Challener (Redshrike),William.Thompsonj,Mandi Paugh,bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-sara",
+    "https://opengameart.org/content/lpc-hair",
+    "https://opengameart.org/content/lpc-expanded-xlong-hair"
+   ]
+  },
+  {
+   "nom": "lpc_spiked",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_spiked.png",
+   "largeur": 23,
+   "hauteur": 21,
+   "licence": "CC-BY 4.0",
+   "auteurs": "kcilds/Rocetti/Eredah",
+   "liens": [
+    "https://opengameart.org/content/eredah-rpg-character-base-48x64-ongoing",
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_spiked_liberty2",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_spiked_liberty2.png",
+   "largeur": 26,
+   "hauteur": 18,
+   "licence": "CC-BY 3.0",
+   "auteurs": "Cobra Hubbard (BlueVortexGames),bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/anime-lpc-hair",
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_twists_fade",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_twists_fade.png",
+   "largeur": 25,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_twists_straight",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_twists_straight.png",
+   "largeur": 25,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-hair"
+   ]
+  },
+  {
+   "nom": "lpc_xlong_wavy",
+   "famille": "cheveux",
+   "source": "lpc",
+   "fichier": "externes/lpc/cheveux/lpc_xlong_wavy.png",
+   "largeur": 23,
+   "hauteur": 46,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "JaidynReiman,Nila122",
+   "liens": [
+    "https://opengameart.org/content/lpc-expanded-xlong-hair"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_crest",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_crest.png",
+   "largeur": 22,
+   "hauteur": 13,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-helmets",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_crest_centurion",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_crest_centurion.png",
+   "largeur": 21,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16,DCSS authors",
+   "liens": [
+    "http://opengameart.org/content/dungeon-crawl-32x32-tiles",
+    "https://opengameart.org/content/cc0-headgear-icons",
+    "https://opengameart.org/content/lpc-helmets-mega-pack",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_horns_downward",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_horns_downward.png",
+   "largeur": 30,
+   "hauteur": 16,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-helmets",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_horns_short",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_horns_short.png",
+   "largeur": 23,
+   "hauteur": 12,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-helmets",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_horns_upward",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_horns_upward.png",
+   "largeur": 28,
+   "hauteur": 20,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-helmets",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_plumage_centurion",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_plumage_centurion.png",
+   "largeur": 21,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16,DCSS authors",
+   "liens": [
+    "http://opengameart.org/content/dungeon-crawl-32x32-tiles",
+    "https://opengameart.org/content/cc0-headgear-icons",
+    "https://opengameart.org/content/lpc-helmets-mega-pack",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_accessory_wings",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_accessory_wings.png",
+   "largeur": 29,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16,DCSS authors",
+   "liens": [
+    "http://opengameart.org/content/dungeon-crawl-32x32-tiles",
+    "https://opengameart.org/content/cc0-headgear-icons",
+    "https://opengameart.org/content/lpc-helmets-mega-pack",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_helmet_xeon",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_helmet_xeon.png",
+   "largeur": 21,
+   "hauteur": 24,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "Stephen Challener (Redshrike),JaidynReiman",
+   "liens": [
+    "https://opengameart.org/content/four-characters-my-lpc-entries",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_magic_celestial",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_magic_celestial.png",
+   "largeur": 32,
+   "hauteur": 25,
+   "licence": "CC-BY 3.0",
+   "auteurs": "Napsio (Vitruvian Studio),Michael Whitlock (bigbeargames),Tracy",
+   "liens": [
+    "https://opengameart.org/content/lpc-celestial-wizard-hats",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_magic_celestial_moon",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_magic_celestial_moon.png",
+   "largeur": 32,
+   "hauteur": 25,
+   "licence": "CC-BY 3.0",
+   "auteurs": "Napsio (Vitruvian Studio),Michael Whitlock (bigbeargames),Tracy",
+   "liens": [
+    "https:/opengameart.org/content/lpc-celestial-wizard-hats",
+    "https:/opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_pirate_cavalier",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_pirate_cavalier.png",
+   "largeur": 27,
+   "hauteur": 16,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,JaidynReiman",
+   "liens": [
+    "https://opengameart.org/content/lpc-pirates",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_pirate_cavalier_feather",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_pirate_cavalier_feather.png",
+   "largeur": 9,
+   "hauteur": 11,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,JaidynReiman",
+   "liens": [
+    "https://opengameart.org/content/lpc-pirates",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_pirate_tricorne_basic",
+   "famille": "coiffes",
+   "source": "lpc",
+   "fichier": "externes/lpc/coiffes/lpc_pirate_tricorne_basic.png",
+   "largeur": 23,
+   "hauteur": 15,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/lpc-pirates",
+    "https://opengameart.org/content/lpc-expanded-hats-facial-helmets"
+   ]
+  },
+  {
+   "nom": "lpc_human_elderly_small",
+   "famille": "tetes",
+   "source": "lpc",
+   "fichier": "externes/lpc/tetes/lpc_human_elderly_small.png",
+   "largeur": 18,
+   "hauteur": 19,
+   "licence": "OGA-BY 3.0,CC-BY",
+   "auteurs": "ElizaWy,Stephen Challener (Redshrike)",
+   "liens": []
+  },
+  {
+   "nom": "lpc_human_male_elderly",
+   "famille": "tetes",
+   "source": "lpc",
+   "fichier": "externes/lpc/tetes/lpc_human_male_elderly.png",
+   "largeur": 19,
+   "hauteur": 21,
+   "licence": "OGA-BY 3.0,CC-BY 3.0",
+   "auteurs": "Benjamin K. Smith (BenCreating),Eliza Wyatt (ElizaWy),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
+    "https://opengameart.org/content/lpc-revised-elders",
+    "https://opengameart.org/content/lpc-character-bases"
+   ]
+  },
+  {
+   "nom": "lpc_human_male_small",
+   "famille": "tetes",
+   "source": "lpc",
+   "fichier": "externes/lpc/tetes/lpc_human_male_small.png",
+   "largeur": 18,
+   "hauteur": 19,
+   "licence": "OGA-BY 3.0,CC-BY",
+   "auteurs": "ElizaWy,Stephen Challener (Redshrike)",
+   "liens": []
+  },
+  {
+   "nom": "lpc_elderly",
+   "famille": "tetes",
+   "source": "lpc",
+   "fichier": "externes/lpc/tetes/lpc_elderly.png",
+   "largeur": 5,
+   "hauteur": 5,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://opengameart.org/content/lpc-revised-elders"
+   ]
+  },
+  {
+   "nom": "lpc_large",
+   "famille": "tetes",
+   "source": "lpc",
+   "fichier": "externes/lpc/tetes/lpc_large.png",
+   "largeur": 5,
+   "hauteur": 5,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Head/Head%20Overlay%2001%20-%20Large%20Nose",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_cuffed",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_cuffed.png",
+   "largeur": 15,
+   "hauteur": 12,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_hose",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_hose.png",
+   "largeur": 17,
+   "hauteur": 17,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_leggings",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_leggings.png",
+   "largeur": 12,
+   "hauteur": 10,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,ElizaWy,JaidynReiman,Mandi Paugh,William.Thompsonj,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "http://opengameart.org/content/sara-wizard",
+    "https://opengameart.org/content/lpc-sara",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_leggings2",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_leggings2.png",
+   "largeur": 14,
+   "hauteur": 12,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_pants2",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_pants2.png",
+   "largeur": 15,
+   "hauteur": 12,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_shorts_short_shorts",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_shorts_short_shorts.png",
+   "largeur": 12,
+   "hauteur": 6,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_shorts_shorts",
+   "famille": "jambes",
+   "source": "lpc",
+   "fichier": "externes/lpc/jambes/lpc_shorts_shorts.png",
+   "largeur": 13,
+   "hauteur": 9,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "ElizaWy,JaidynReiman,Johannes Sjölund (wulax),Stephen Challener (Redshrike)",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+    "https://opengameart.org/content/lpc-expanded-pants"
+   ]
+  },
+  {
+   "nom": "lpc_amulet_star",
+   "famille": "bijoux",
+   "source": "lpc",
+   "fichier": "externes/lpc/bijoux/lpc_amulet_star.png",
+   "largeur": 15,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16,AntumDeluge,7Soul",
+   "liens": [
+    "https://www.deviantart.com/7soul1/art/129892453",
+    "https://opengameart.org/content/cc0-jewelry-icons",
+    "https://opengameart.org/content/lpc-jewelry"
+   ]
+  },
+  {
+   "nom": "lpc_crusader",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_crusader.png",
+   "largeur": 21,
+   "hauteur": 27,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia)",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_heater_revised_paint",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_heater_revised_paint.png",
+   "largeur": 6,
+   "hauteur": 14,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,ElizaWy,JaidynReiman",
+   "liens": [
+    "https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Shield%2001%20-%20Heater%20Shield",
+    "https://opengameart.org/content/lpc-expanded-sit-run-jump-more"
+   ]
+  },
+  {
+   "nom": "lpc_heater_revised_wood",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_heater_revised_wood.png",
+   "largeur": 6,
+   "hauteur": 14,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia),ElizaWy,JaidynReiman",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_plus",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_plus.png",
+   "largeur": 22,
+   "hauteur": 28,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia)",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_scutum_paint",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_scutum_paint.png",
+   "largeur": 22,
+   "hauteur": 31,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia)",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_scutum_trim",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_scutum_trim.png",
+   "largeur": 22,
+   "hauteur": 31,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia)",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_spartan",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_spartan.png",
+   "largeur": 22,
+   "hauteur": 22,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia)",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_two_engrailed_paint",
+   "famille": "boucliers",
+   "source": "lpc",
+   "fichier": "externes/lpc/boucliers/lpc_two_engrailed_paint.png",
+   "largeur": 22,
+   "hauteur": 27,
+   "licence": "OGA-BY 3.0",
+   "auteurs": "bluecarrot16,Sander Frenken (castelonia)",
+   "liens": [
+    "https://opengameart.org/content/lpc-shields"
+   ]
+  },
+  {
+   "nom": "lpc_magic_s",
+   "famille": "armes",
+   "source": "lpc",
+   "fichier": "externes/lpc/armes/lpc_magic_s.png",
+   "largeur": 17,
+   "hauteur": 59,
+   "licence": "CC0",
+   "auteurs": "LordNeo,Michael Whitlock (bigbeargames),bluecarrot16",
+   "liens": [
+    "https://opengameart.org/content/staff-64-x64",
+    "https://opengameart.org/content/lpc-magic-staff"
+   ]
+  },
+  {
+   "nom": "lpc_magic_simple",
+   "famille": "armes",
+   "source": "lpc",
+   "fichier": "externes/lpc/armes/lpc_magic_simple.png",
+   "largeur": 9,
+   "hauteur": 36,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16,Dr. Jamgo",
+   "liens": [
+    "https://opengameart.org/content/lpc-simple-staff"
+   ]
+  },
+  {
+   "nom": "lpc_ranged_crossbow",
+   "famille": "armes",
+   "source": "lpc",
+   "fichier": "externes/lpc/armes/lpc_ranged_crossbow.png",
+   "largeur": 20,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "bluecarrot16,drjamgo@hotmail.com",
+   "liens": [
+    "https://opengameart.org/content/lpc-crossbow-final"
+   ]
+  },
+  {
+   "nom": "dcss_aragorn",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_aragorn.png",
+   "largeur": 5,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_arbalest",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_arbalest.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_arbalest_four",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_arbalest_four.png",
+   "largeur": 11,
+   "hauteur": 12,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_arbalest_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_arbalest_three.png",
+   "largeur": 13,
+   "hauteur": 12,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_arbalest_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_arbalest_two.png",
+   "largeur": 14,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_arwen",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_arwen.png",
+   "largeur": 7,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_axe_blood",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_axe_blood.png",
+   "largeur": 8,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_axe_double",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_axe_double.png",
+   "largeur": 10,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_axe_executioner",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_axe_executioner.png",
+   "largeur": 13,
+   "hauteur": 27,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_axe_executioner2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_axe_executioner2.png",
+   "largeur": 13,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_axe_short",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_axe_short.png",
+   "largeur": 6,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_axe_small",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_axe_small.png",
+   "largeur": 6,
+   "hauteur": 11,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_battleaxe",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_battleaxe.png",
+   "largeur": 12,
+   "hauteur": 27,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_battleaxe2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_battleaxe2.png",
+   "largeur": 12,
+   "hauteur": 27,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_black_sword",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_black_sword.png",
+   "largeur": 6,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_black_whip",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_black_whip.png",
+   "largeur": 8,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_blowgun",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_blowgun.png",
+   "largeur": 3,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_boromir",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_boromir.png",
+   "largeur": 6,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_bow",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_bow.png",
+   "largeur": 6,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_bow_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_bow_three.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_bow_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_bow_two.png",
+   "largeur": 5,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_broad_axe",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_broad_axe.png",
+   "largeur": 11,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_broadsword",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_broadsword.png",
+   "largeur": 10,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_club",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_club.png",
+   "largeur": 5,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_club_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_club_slant.png",
+   "largeur": 8,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_club_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_club_three.png",
+   "largeur": 6,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_club_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_club_two.png",
+   "largeur": 4,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_d_glaive",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_d_glaive.png",
+   "largeur": 5,
+   "hauteur": 30,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_dagger",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_dagger.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_dagger_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_dagger_slant.png",
+   "largeur": 7,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_dagger_slant2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_dagger_slant2.png",
+   "largeur": 7,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_dart",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_dart.png",
+   "largeur": 5,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_double_sword",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_double_sword.png",
+   "largeur": 9,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_double_sword2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_double_sword2.png",
+   "largeur": 9,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_double_sword3",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_double_sword3.png",
+   "largeur": 11,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_enchantress_dagger",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_enchantress_dagger.png",
+   "largeur": 8,
+   "hauteur": 12,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_eveningstar",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_eveningstar.png",
+   "largeur": 9,
+   "hauteur": 23,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_eveningstar2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_eveningstar2.png",
+   "largeur": 9,
+   "hauteur": 24,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_falchion",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_falchion.png",
+   "largeur": 9,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_falchion2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_falchion2.png",
+   "largeur": 9,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_ball",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_ball.png",
+   "largeur": 11,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_ball2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_ball2.png",
+   "largeur": 12,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_ball_four",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_ball_four.png",
+   "largeur": 9,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_ball_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_ball_three.png",
+   "largeur": 7,
+   "hauteur": 27,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_ball_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_ball_two.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_balls",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_balls.png",
+   "largeur": 11,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_great",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_great.png",
+   "largeur": 10,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_great2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_great2.png",
+   "largeur": 11,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_stick",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_stick.png",
+   "largeur": 5,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_flail_stick_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_flail_stick_slant.png",
+   "largeur": 9,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_fork",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_fork.png",
+   "largeur": 7,
+   "hauteur": 26,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_frodo",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_frodo.png",
+   "largeur": 5,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_gandalf",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_gandalf.png",
+   "largeur": 5,
+   "hauteur": 30,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_giant_club",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_giant_club.png",
+   "largeur": 8,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_giant_club_plain",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_giant_club_plain.png",
+   "largeur": 8,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_giant_club_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_giant_club_slant.png",
+   "largeur": 10,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_giant_club_spike",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_giant_club_spike.png",
+   "largeur": 9,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_giant_club_spike_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_giant_club_spike_slant.png",
+   "largeur": 11,
+   "hauteur": 24,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_gimli",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_gimli.png",
+   "largeur": 11,
+   "hauteur": 26,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_glaive",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_glaive.png",
+   "largeur": 8,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_glaive_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_glaive_three.png",
+   "largeur": 9,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_glaive_three2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_glaive_three2.png",
+   "largeur": 9,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_glaive_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_glaive_two.png",
+   "largeur": 8,
+   "hauteur": 26,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_great_bow",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_great_bow.png",
+   "largeur": 7,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_great_mace",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_great_mace.png",
+   "largeur": 7,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_great_mace2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_great_mace2.png",
+   "largeur": 7,
+   "hauteur": 27,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_great_staff",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_great_staff.png",
+   "largeur": 9,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_great_sword_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_great_sword_slant.png",
+   "largeur": 7,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_great_sword_slant2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_great_sword_slant2.png",
+   "largeur": 9,
+   "hauteur": 26,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_greatsling",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_greatsling.png",
+   "largeur": 9,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_halberd",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_halberd.png",
+   "largeur": 10,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_hand_axe",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_hand_axe.png",
+   "largeur": 7,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_hand_axe2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_hand_axe2.png",
+   "largeur": 8,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_hand_crossbow",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_hand_crossbow.png",
+   "largeur": 10,
+   "hauteur": 8,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_heavy_sword",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_heavy_sword.png",
+   "largeur": 7,
+   "hauteur": 23,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_hook",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_hook.png",
+   "largeur": 5,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_katana_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_katana_slant.png",
+   "largeur": 8,
+   "hauteur": 24,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_knife",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_knife.png",
+   "largeur": 5,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lance",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_lance.png",
+   "largeur": 7,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lance_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_lance_two.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_large_mace",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_large_mace.png",
+   "largeur": 7,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_legolas",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_legolas.png",
+   "largeur": 5,
+   "hauteur": 27,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_long_sword_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_long_sword_slant.png",
+   "largeur": 9,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_long_sword_slant2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_long_sword_slant2.png",
+   "largeur": 9,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_mace",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_mace.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_mace2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_mace2.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_mace_ruby",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_mace_ruby.png",
+   "largeur": 7,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_mace_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_mace_two.png",
+   "largeur": 7,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_morningstar",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_morningstar.png",
+   "largeur": 9,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_morningstar2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_morningstar2.png",
+   "largeur": 9,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_morningstar_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_morningstar_two.png",
+   "largeur": 9,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_nunchaku",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_nunchaku.png",
+   "largeur": 6,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_pick_axe",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_pick_axe.png",
+   "largeur": 14,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_pike",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_pike.png",
+   "largeur": 7,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_pole_forked",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_pole_forked.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_quarterstaff",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_quarterstaff.png",
+   "largeur": 3,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_quarterstaff2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_quarterstaff2.png",
+   "largeur": 5,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_quarterstaff_four",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_quarterstaff_four.png",
+   "largeur": 7,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_quarterstaff_jester",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_quarterstaff_jester.png",
+   "largeur": 8,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_quarterstaff_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_quarterstaff_three.png",
+   "largeur": 3,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_quarterstaff_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_quarterstaff_two.png",
+   "largeur": 3,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rapier",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rapier.png",
+   "largeur": 7,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rapier2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rapier2.png",
+   "largeur": 7,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_aries",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_aries.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_blue",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_blue.png",
+   "largeur": 7,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_brown",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_brown.png",
+   "largeur": 7,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_emerald",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_emerald.png",
+   "largeur": 5,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_forked",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_forked.png",
+   "largeur": 7,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_hammer",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_hammer.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_magenta",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_magenta.png",
+   "largeur": 7,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_moon",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_moon.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_ruby",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_ruby.png",
+   "largeur": 5,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_rod_thick",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_rod_thick.png",
+   "largeur": 5,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sacred_scourge_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sacred_scourge_two.png",
+   "largeur": 8,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_saruman",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_saruman.png",
+   "largeur": 5,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sceptre",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sceptre.png",
+   "largeur": 5,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_scimitar",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_scimitar.png",
+   "largeur": 9,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_scythe",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_scythe.png",
+   "largeur": 9,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_scythe2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_scythe2.png",
+   "largeur": 9,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_scythe_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_scythe_slant.png",
+   "largeur": 15,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_short_sword",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_short_sword.png",
+   "largeur": 3,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_short_sword_slant",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_short_sword_slant.png",
+   "largeur": 7,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_short_sword_slant2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_short_sword_slant2.png",
+   "largeur": 7,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_short_sword_slant3",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_short_sword_slant3.png",
+   "largeur": 7,
+   "hauteur": 16,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_short_sword_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_short_sword_two.png",
+   "largeur": 5,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sickle",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sickle.png",
+   "largeur": 9,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sling",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sling.png",
+   "largeur": 5,
+   "hauteur": 10,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_spear",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_spear.png",
+   "largeur": 5,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_spear2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_spear2.png",
+   "largeur": 7,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_spear_five",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_spear_five.png",
+   "largeur": 3,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_spear_four",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_spear_four.png",
+   "largeur": 7,
+   "hauteur": 30,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_spear_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_spear_three.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_spear_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_spear_two.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_evil",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_evil.png",
+   "largeur": 9,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_fancy",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_fancy.png",
+   "largeur": 9,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_fork",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_fork.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_large",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_large.png",
+   "largeur": 9,
+   "hauteur": 30,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_mage",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_mage.png",
+   "largeur": 5,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_mage_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_mage_two.png",
+   "largeur": 7,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_mummy",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_mummy.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_organic",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_organic.png",
+   "largeur": 10,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_plain",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_plain.png",
+   "largeur": 5,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_ring_blue",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_ring_blue.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_ruby",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_ruby.png",
+   "largeur": 11,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_sceptre",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_sceptre.png",
+   "largeur": 9,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_staff_skull",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_staff_skull.png",
+   "largeur": 7,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_stick",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_stick.png",
+   "largeur": 3,
+   "hauteur": 12,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_storm_bow",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_storm_bow.png",
+   "largeur": 6,
+   "hauteur": 23,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_black",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_black.png",
+   "largeur": 7,
+   "hauteur": 23,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_breaker",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_breaker.png",
+   "largeur": 7,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_jag",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_jag.png",
+   "largeur": 5,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_thief",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_thief.png",
+   "largeur": 7,
+   "hauteur": 13,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_three.png",
+   "largeur": 5,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_twist",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_twist.png",
+   "largeur": 5,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_sword_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_sword_two.png",
+   "largeur": 6,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_trident",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_trident.png",
+   "largeur": 7,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_trident_demon",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_trident_demon.png",
+   "largeur": 9,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_trident_elec",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_trident_elec.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_trident_three",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_trident_three.png",
+   "largeur": 7,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_trident_two",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_trident_two.png",
+   "largeur": 9,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_trident_two2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_trident_two2.png",
+   "largeur": 9,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_triple_sword",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_triple_sword.png",
+   "largeur": 7,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_triple_sword2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_triple_sword2.png",
+   "largeur": 9,
+   "hauteur": 26,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_war_axe",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_war_axe.png",
+   "largeur": 10,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_whip",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_whip.png",
+   "largeur": 8,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_whip2",
+   "famille": "armes",
+   "source": "dcss",
+   "fichier": "externes/dcss/armes/dcss_whip2.png",
+   "largeur": 8,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_green",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_green.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_rb",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_rb.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_round",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_round.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_round2",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_round2.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_round3",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_round3.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_spiral",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_spiral.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_buckler_spriggan",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_buckler_spriggan.png",
+   "largeur": 11,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_gold",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_gold.png",
+   "largeur": 11,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_green",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_green.png",
+   "largeur": 11,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_long_red",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_long_red.png",
+   "largeur": 11,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_louise",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_louise.png",
+   "largeur": 12,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_of_ignorance",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_of_ignorance.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_quartered",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_quartered.png",
+   "largeur": 11,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_spiral",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_spiral.png",
+   "largeur": 11,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_lshield_teal",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_lshield_teal.png",
+   "largeur": 11,
+   "hauteur": 20,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_bullseye",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_bullseye.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_donald",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_donald.png",
+   "largeur": 8,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_kite1",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_kite1.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_kite2",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_kite2.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_kite3",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_kite3.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_kite4",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_kite4.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_knight_blue",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_knight_blue.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_knight_gray",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_knight_gray.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_knight_rw",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_knight_rw.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  },
+  {
+   "nom": "dcss_shield_of_resistance",
+   "famille": "boucliers",
+   "source": "dcss",
+   "fichier": "externes/dcss/boucliers/dcss_shield_of_resistance.png",
+   "largeur": 12,
+   "hauteur": 15,
+   "licence": "CC0",
+   "auteurs": "Artistes de Dungeon Crawl Stone Soup (voir ARTISTS.md)",
+   "liens": [
+    "https://github.com/crawl/tiles"
+   ]
+  }
  ]
 }

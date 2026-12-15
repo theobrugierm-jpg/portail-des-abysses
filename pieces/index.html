@@ -21,6 +21,8 @@
   .reel { margin-left: 6px; vertical-align: middle; }
   .regles { font-size: 13px; color: #b8b0c8; padding: 0 20px 20px; }
   .regles li { margin: 2px 0; }
+  .source-note { font-size: 13px; color: #b8b0c8; margin: 0 0 6px; max-width: 760px; }
+  .lic { font-size: 11px; color: #8fd0a0; margin-top: 3px; word-break: break-word; }
 </style>
 </head>
 <body>
@@ -28,13 +30,17 @@
   <h1>Bibliothèque de pièces</h1>
   <p>Nos pièces de pixel art réutilisables (visages, mèches, mains, bottes, plaques). Chacune est dessinée à la main ;
      on les colle pour monter un personnage. Toutes regardent vers la droite.</p>
+  <p>Plus bas : des pièces externes sous licence libre (CC0, CC-BY, OGA-BY), avec leurs auteurs.
+     Choisir une matière les recolore avec nos rampes pour voir si elles s'accordent. Crédits complets : <a href="CREDITS.md" style="color:#ffc870">CREDITS.md</a>.</p>
 </header>
 <div class="outils">
   <label>Matière : <select id="mat"><option value="">couleur d'origine</option></select></label>
   <label>Zoom : <select id="zoom"><option>6</option><option selected>8</option><option>12</option></select></label>
   <button id="flip">Retourner (gauche)</button>
+  <label>Pièces externes : <select id="src"><option value="">toutes les sources</option><option value="aucune">masquer</option></select></label>
 </div>
 <div id="liste"></div>
+<div id="externes"></div>
 <div class="regles"><h2 style="font-size:15px;color:#ffc870">Règles</h2><ul id="regles"></ul></div>
 <script>
 let CAT = null, FLIP = false;
@@ -71,6 +77,61 @@ function afficher() {
     liste.append(sec);
   });
 }
+// --- Pièces externes (images PNG sous licence libre) ---
+const IMGS = {};
+function lum(r, g, b) { return 0.299 * r + 0.587 * g + 0.114 * b; }
+// Recolore une image avec une rampe de 5 tons : pixels très sombres -> ton 0 (contour),
+// les autres classés par luminosité en 4 groupes -> tons 1 à 4.
+function recolorer(data, rampe) {
+  const rgb = rampe.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const lums = new Set();
+  for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 0) { const L = lum(data[i], data[i + 1], data[i + 2]); if (L >= 45) lums.add(Math.round(L)); }
+  const tri = [...lums].sort((a, b) => a - b);
+  const rang = L => tri.length < 2 ? 2 : 1 + Math.min(3, Math.floor(4 * tri.indexOf(Math.round(L)) / tri.length));
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] === 0) continue;
+    const L = lum(data[i], data[i + 1], data[i + 2]);
+    const c = rgb[L < 45 ? 0 : rang(L)];
+    data[i] = c[0]; data[i + 1] = c[1]; data[i + 2] = c[2];
+  }
+}
+function dessinerImage(cv, p, zoom, mat) {
+  const img = IMGS[p.nom], w = p.largeur, h = p.hauteur;
+  const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
+  const t = tmp.getContext('2d');
+  if (FLIP) { t.translate(w, 0); t.scale(-1, 1); }
+  t.drawImage(img, 0, 0);
+  if (mat) { const d = t.getImageData(0, 0, w, h); recolorer(d.data, CAT.rampes[mat]); t.putImageData(d, 0, 0); }
+  cv.width = w * zoom; cv.height = h * zoom;
+  const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(tmp, 0, 0, w * zoom, h * zoom);
+}
+function afficherExternes() {
+  const zone = document.getElementById('externes'); zone.innerHTML = '';
+  if (!CAT.externes) return;
+  const src = document.getElementById('src').value; if (src === 'aucune') return;
+  const zmax = +document.getElementById('zoom').value, mat = document.getElementById('mat').value;
+  Object.entries(CAT.sources_externes).forEach(([cle, info]) => {
+    if (src && src !== cle) return;
+    const lst = CAT.externes.filter(p => p.source === cle);
+    [...new Set(lst.map(p => p.famille))].forEach(f => {
+      const sec = document.createElement('div'); sec.className = 'famille';
+      sec.innerHTML = `<h2>${f} · ${info.nom}</h2><p class="source-note">${info.note}</p><div class="grille"></div>`;
+      lst.filter(p => p.famille === f).forEach(p => {
+        const c = document.createElement('div'); c.className = 'carte';
+        const big = document.createElement('canvas'), small = document.createElement('canvas');
+        c.append(big);
+        const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom.replace(/^(lpc|dcss)_/, ''); small.className = 'reel'; t.append(small); c.append(t);
+        c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px</div><div class="lic">${p.licence} · ${p.auteurs}</div>`);
+        sec.querySelector('.grille').append(c);
+        const zoom = Math.max(2, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
+        const go = () => { dessinerImage(big, p, zoom, mat); dessinerImage(small, p, 1, mat); };
+        if (IMGS[p.nom]) go(); else { const im = new Image(); im.onload = () => { IMGS[p.nom] = im; go(); }; im.src = p.fichier; }
+      });
+      zone.append(sec);
+    });
+  });
+}
 fetch('catalogue.json').then(r => r.json()).then(c => {
   CAT = c;
   const sel = document.getElementById('mat');
@@ -78,11 +139,15 @@ fetch('catalogue.json').then(r => r.json()).then(c => {
   const ul = document.getElementById('regles'), R = c.regles;
   [R.tons, R.sens, R.taille].forEach(t => ul.insertAdjacentHTML('beforeend', `<li>${t}</li>`));
   ul.insertAdjacentHTML('beforeend', '<li>Repères d\'un commun : ' + Object.entries(R.reperes_commun).map(([k, v]) => `${k} : ${v}`).join(' · ') + '</li>');
-  afficher();
+  const ss = document.getElementById('src');
+  Object.entries(c.sources_externes || {}).forEach(([k, v]) => ss.insertAdjacentHTML('beforeend', `<option value="${k}">${v.nom}</option>`));
+  tout();
 });
-document.getElementById('zoom').onchange = afficher;
-document.getElementById('mat').onchange = afficher;
-document.getElementById('flip').onclick = () => { FLIP = !FLIP; afficher(); };
+function tout() { afficher(); afficherExternes(); }
+document.getElementById('zoom').onchange = tout;
+document.getElementById('mat').onchange = tout;
+document.getElementById('src').onchange = afficherExternes;
+document.getElementById('flip').onclick = () => { FLIP = !FLIP; tout(); };
 </script>
 </body>
 </html>
