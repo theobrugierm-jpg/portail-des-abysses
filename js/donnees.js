@@ -14,12 +14,13 @@ const HITS_SP=[25,25,20,30];   // coup spécial : 4 coups pour tout le monde
 // anticipation courte, pose armée tenue, coup très rapide, impact tenu, retour.
 const ANIM={
   lisa:{attente:{k:['lisa','lisa_a1','lisa_a2','lisa_a3'],ms:200}},
+  tob:{attente:{k:['tobie','tobie_a1','tobie_a2','tobie_a3'],ms:200}},
   elo:{attente:{k:['elo_a0','elo_a1','elo_a2','elo_a3'],ms:200},
        attaque:{k:['elo_k0','elo_k1','elo_k2','elo_k3','elo_k4','elo_k5','elo_k6','elo_k7','elo_k8','elo_k9','elo_k10','elo_k11'],
                 d:[100,67,67,300,50,33,300,100,67,67,133,200],once:true}}};
 const ATK_IMPACT=617;   // ms entre le début de l'attaque d'Elodie et l'image d'impact (6+4+4+18+3+2 /60 s)
 // Unités dessinées dans la nouvelle DA (64x64) : image fixe (MON) et animations de combat (ANIM)
-const HD={102:{k:'elodie_f1',anim:'elo'}};
+const HD={100:{k:'tobie_f1',anim:'tob'},102:{k:'elodie_f1',anim:'elo'}};
 const RHEX=['#a7adb5','#4fb3ff','#b07bff','#ff5fa2','#ffc533','#7dffe0'];
 // Éléments : palette pixel (b=base, l=clair, d=ombre, a=accent) + fond des cartes
 const EL=[
