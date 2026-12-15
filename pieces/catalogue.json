@@ -3833,5 +3833,381 @@
     "https://github.com/crawl/tiles"
    ]
   }
- ]
+ ],
+ "nos_sprites": [
+  {
+   "nom": "tobie_cheveux_pointes",
+   "famille": "cheveux",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_cheveux_pointes.png",
+   "largeur": 15,
+   "hauteur": 12,
+   "usage": "Cheveux rouges en pointes, mèches vers l'arrière"
+  },
+  {
+   "nom": "tobie_visage",
+   "famille": "visage",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_visage.png",
+   "largeur": 11,
+   "hauteur": 9,
+   "usage": "Visage de trois quarts, yeux sous la frange, sans bouche"
+  },
+  {
+   "nom": "tobie_echarpe_col",
+   "famille": "tissus",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_echarpe_col.png",
+   "largeur": 13,
+   "hauteur": 6,
+   "usage": "Écharpe orange nouée au cou"
+  },
+  {
+   "nom": "tobie_echarpe_pan",
+   "famille": "tissus",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_echarpe_pan.png",
+   "largeur": 7,
+   "hauteur": 14,
+   "usage": "Pan d'écharpe flottant derrière la hanche"
+  },
+  {
+   "nom": "tobie_plastron_planches",
+   "famille": "armure",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_plastron_planches.png",
+   "largeur": 16,
+   "hauteur": 17,
+   "usage": "Plastron de planches et de lin, clous et cordes"
+  },
+  {
+   "nom": "tobie_epee_bois_braise",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_epee_bois_braise.png",
+   "largeur": 15,
+   "hauteur": 14,
+   "usage": "Épée d'entraînement en bois, braises au bout"
+  },
+  {
+   "nom": "tobie_main",
+   "famille": "mains",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_main.png",
+   "largeur": 4,
+   "hauteur": 6,
+   "usage": "Main nue serrée (poing)"
+  },
+  {
+   "nom": "tobie_ceinture_marteau",
+   "famille": "accessoires",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_ceinture_marteau.png",
+   "largeur": 16,
+   "hauteur": 7,
+   "usage": "Ceinture et maillet accroché à la hanche"
+  },
+  {
+   "nom": "tobie_jambes",
+   "famille": "jambes",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_jambes.png",
+   "largeur": 12,
+   "hauteur": 16,
+   "usage": "Pantalon sombre, jambes écartées en garde"
+  },
+  {
+   "nom": "tobie_bottes",
+   "famille": "pieds",
+   "source": "tobie",
+   "forme": "base",
+   "fichier": "nos-sprites/tobie/tobie_bottes.png",
+   "largeur": 14,
+   "hauteur": 10,
+   "usage": "Paire de bottes de cuir (avant et arrière)"
+  },
+  {
+   "nom": "lisa_cheveux_longs",
+   "famille": "cheveux",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_cheveux_longs.png",
+   "largeur": 34,
+   "hauteur": 33,
+   "usage": "Longs cheveux châtains lâchés, grande masse vers l'arrière"
+  },
+  {
+   "nom": "lisa_visage",
+   "famille": "visage",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_visage.png",
+   "largeur": 12,
+   "hauteur": 10,
+   "usage": "Visage de trois quarts, grands yeux verts, sans bouche"
+  },
+  {
+   "nom": "lisa_plume",
+   "famille": "coiffes",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_plume.png",
+   "largeur": 10,
+   "hauteur": 10,
+   "usage": "Plume verte plantée dans les cheveux"
+  },
+  {
+   "nom": "lisa_tunique",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_tunique.png",
+   "largeur": 17,
+   "hauteur": 26,
+   "usage": "Tunique verte ceinturée de chasseuse"
+  },
+  {
+   "nom": "lisa_arc",
+   "famille": "armes",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_arc.png",
+   "largeur": 9,
+   "hauteur": 25,
+   "usage": "Arc court en bois tenu bras tendu"
+  },
+  {
+   "nom": "lisa_bottes",
+   "famille": "pieds",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_bottes.png",
+   "largeur": 19,
+   "hauteur": 10,
+   "usage": "Paire de bottes de cuir hautes"
+  },
+  {
+   "nom": "lisa_grande_cape",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_grande_cape.png",
+   "largeur": 21,
+   "hauteur": 25,
+   "usage": "Grande cape verte qui tombe derrière (ajout de la forme 2)"
+  },
+  {
+   "nom": "lisa_diademe",
+   "famille": "coiffes",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_diademe.png",
+   "largeur": 14,
+   "hauteur": 4,
+   "usage": "Diadème doré à feuilles (ajout de la forme 3)"
+  },
+  {
+   "nom": "lisa_dorures",
+   "famille": "or",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_dorures.png",
+   "largeur": 43,
+   "hauteur": 34,
+   "usage": "Dorures : fermoir, liseré de cape, boucles, revers (forme 3)"
+  },
+  {
+   "nom": "lisa_aura_verte",
+   "famille": "effets",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_aura_verte.png",
+   "largeur": 57,
+   "hauteur": 62,
+   "usage": "Aura verte en halo et feuilles d'énergie (forme 4)"
+  },
+  {
+   "nom": "lisa_ornements_f4",
+   "famille": "or",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_ornements_f4.png",
+   "largeur": 59,
+   "hauteur": 54,
+   "usage": "Ornements de la forme 4 : couronne de feuilles, broderies dorées de la cape"
+  },
+  {
+   "nom": "elodie_cheveux_carre",
+   "famille": "cheveux",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_cheveux_carre.png",
+   "largeur": 23,
+   "hauteur": 20,
+   "usage": "Cheveux noirs aux épaules, frange, couette nouée"
+  },
+  {
+   "nom": "elodie_visage",
+   "famille": "visage",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_visage.png",
+   "largeur": 13,
+   "hauteur": 11,
+   "usage": "Visage rond de trois quarts, yeux bruns, sans bouche"
+  },
+  {
+   "nom": "elodie_robe",
+   "famille": "tissus",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_robe.png",
+   "largeur": 22,
+   "hauteur": 26,
+   "usage": "Robe verte ceinturée aux genoux"
+  },
+  {
+   "nom": "elodie_ceinture_bandouliere",
+   "famille": "accessoires",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_ceinture_bandouliere.png",
+   "largeur": 16,
+   "hauteur": 16,
+   "usage": "Bandoulière et ceinture de cuir à boucle dorée"
+  },
+  {
+   "nom": "elodie_hachette",
+   "famille": "armes",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_hachette.png",
+   "largeur": 10,
+   "hauteur": 21,
+   "usage": "Hachette de fermière tenue main basse"
+  },
+  {
+   "nom": "elodie_bras_mains",
+   "famille": "mains",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_bras_mains.png",
+   "largeur": 23,
+   "hauteur": 16,
+   "usage": "Bras nus et mains (avant et arrière)"
+  },
+  {
+   "nom": "elodie_bottes",
+   "famille": "pieds",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_bottes.png",
+   "largeur": 20,
+   "hauteur": 9,
+   "usage": "Paire de bottes de cuir trapues"
+  },
+  {
+   "nom": "elodie_epauliere_cuir",
+   "famille": "armure",
+   "source": "elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/elodie/elodie_epauliere_cuir.png",
+   "largeur": 8,
+   "hauteur": 9,
+   "usage": "Épaulière de cuir à rivets (forme 2)"
+  },
+  {
+   "nom": "elodie_hache_fendage",
+   "famille": "armes",
+   "source": "elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/elodie/elodie_hache_fendage.png",
+   "largeur": 13,
+   "hauteur": 29,
+   "usage": "Hache de fendage, fer large (forme 2)"
+  },
+  {
+   "nom": "elodie_armure_acier",
+   "famille": "armure",
+   "source": "elodie",
+   "forme": "F3",
+   "fichier": "nos-sprites/elodie/elodie_armure_acier.png",
+   "largeur": 21,
+   "hauteur": 33,
+   "usage": "Plastron d'acier à arête, épaulière, tassettes, genouillères, dorures (forme 3)"
+  },
+  {
+   "nom": "elodie_hache_lame_montagne",
+   "famille": "armes",
+   "source": "elodie",
+   "forme": "F3",
+   "fichier": "nos-sprites/elodie/elodie_hache_lame_montagne.png",
+   "largeur": 17,
+   "hauteur": 60,
+   "usage": "Grande hache « lame-montagne » à manche cerclé d'or (formes 3-4)"
+  },
+  {
+   "nom": "elodie_aura_terre",
+   "famille": "effets",
+   "source": "elodie",
+   "forme": "F4",
+   "fichier": "nos-sprites/elodie/elodie_aura_terre.png",
+   "largeur": 58,
+   "hauteur": 64,
+   "usage": "Aura de Terre dorée (forme 4)"
+  },
+  {
+   "nom": "elodie_hache_pierre",
+   "famille": "armes",
+   "source": "elodie",
+   "forme": "F4",
+   "fichier": "nos-sprites/elodie/elodie_hache_pierre.png",
+   "largeur": 17,
+   "hauteur": 60,
+   "usage": "Grande hache de pierre aux runes d'ambre (forme 4)"
+  },
+  {
+   "nom": "elodie_armure_bronze",
+   "famille": "armure",
+   "source": "elodie",
+   "forme": "F4",
+   "fichier": "nos-sprites/elodie/elodie_armure_bronze.png",
+   "largeur": 18,
+   "hauteur": 29,
+   "usage": "Plastron de bronze sombre, gemme d'ambre et filigrane (forme 4)"
+  },
+  {
+   "nom": "elodie_pierres_flottantes",
+   "famille": "effets",
+   "source": "elodie",
+   "forme": "F4",
+   "fichier": "nos-sprites/elodie/elodie_pierres_flottantes.png",
+   "largeur": 56,
+   "hauteur": 35,
+   "usage": "Pierres flottantes autour du personnage (forme 4)"
+  }
+ ],
+ "sources_nos_sprites": {
+  "tobie": {
+   "nom": "Tobie, jeune apprenti (généré par Théo)",
+   "note": "Généré par Théo sur sprite-ai.art puis découpé. Retourné pour regarder à droite. Compte gratuit : un usage commercial demanderait l'offre payante du générateur."
+  },
+  "lisa": {
+   "nom": "Lisa, formes 1 à 4 (sprites validés)",
+   "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
+  },
+  "elodie": {
+   "nom": "Elodie, formes 1 à 4 (sprites validés)",
+   "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
+  }
+ }
 }
