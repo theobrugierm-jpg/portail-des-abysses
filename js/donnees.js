@@ -25,7 +25,7 @@ const RHEX=['#a7adb5','#4fb3ff','#b07bff','#ff5fa2','#ffc533','#7dffe0'];
 const EL=[
  {k:'feu',n:'Feu',b:'#e2522b',l:'#ffa24a',d:'#9c2a1a',a:'#ffd84a',c1:'#7a2a18',c2:'#3a120b'},
  {k:'eau',n:'Eau',b:'#2f8fe0',l:'#7fd3ff',d:'#1c4f9a',a:'#e8fbff',c1:'#1b4d7d',c2:'#0d2440'},
- {k:'terre',n:'Terre',b:'#9a7440',l:'#c9a35c',d:'#5e4321',a:'#79c94f',c1:'#5a4424',c2:'#2a1f10'},
+ {k:'terre',n:'Terre',b:'#4f9a3a',l:'#8fd060',d:'#2c5e22',a:'#e0b84a',c1:'#2f5a24',c2:'#12240e'},
  {k:'foudre',n:'Foudre',b:'#f2c418',l:'#fff27a',d:'#b0820b',a:'#6ad8ff',c1:'#6e5a12',c2:'#2e2506'},
  {k:'lumiere',n:'Lumière',b:'#efe4c6',l:'#ffffff',d:'#c4b27e',a:'#ffcf40',c1:'#7c7458',c2:'#3a3524'},
  {k:'tenebres',n:'Ténèbres',b:'#6a47a3',l:'#9a7ade',d:'#33205a',a:'#ff4f9a',c1:'#3e2766',c2:'#1a0f2e'}];

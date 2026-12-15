@@ -47,7 +47,7 @@ const cache={};
 function sprite(sp){
   if(cache[sp])return cache[sp];
   const s=SPECIES[sp],e=EL[s.e];
-  if(HD[sp])return cache[sp]=paintC(MON[HD[sp].k].g,MON[HD[sp].k].p);
+  if(HD[sp]){const m=MON[HD[sp].k];return cache[sp]=paintC(fitGrid(m.g),m.p)}
   if(s.hero)return cache[sp]=paintC(XD.H[s.g]);
   return cache[sp]=paintC(MON[s.k].g,MON[s.k].p);
 }
@@ -62,6 +62,15 @@ function elIcon(i){
 
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 // Style C : contour teinté par la couleur voisine
+// Recadre un sprite 64x64 sur le personnage (carré, pieds en bas, centré) pour qu'il remplisse
+// les cartes et vignettes comme les anciens sprites 32x32. Le combat garde le cadre 64x64 entier.
+function fitGrid(g){
+  let x0=1e9,x1=-1,y0=1e9,y1=-1;
+  g.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(r[x]!=='.'){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});
+  const w=x1-x0+1,h=y1-y0+1,n=Math.max(w,h)+4,ox=x0-Math.floor((n-w)/2),oy=y1+2-n+1;
+  const out=[];for(let y=oy;y<oy+n;y++){let r='';for(let x=ox;x<ox+n;x++)r+=(g[y]&&g[y][x])||'.';out.push(r)}
+  return out;
+}
 function paintC(g,pal){
   const h=g.length,w=g[0].length,c=document.createElement('canvas');c.width=w;c.height=h;
   const x=c.getContext('2d'),im=x.createImageData(w,h),P=pal||XD.P;
