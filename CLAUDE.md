@@ -22,6 +22,7 @@ Théo débute en code : avancer par petites étapes et expliquer simplement ce q
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
+| `pieces/` | Bibliothèque de pièces de pixel art (visages, mèches, mains, bottes, plaques) : `catalogue.json` = source, `png/` généré par `outils/pieces/generer.py`, `index.html` = page pour la parcourir |
 
 Les scripts sont chargés dans l'ordre de `index.html` et partagent les mêmes variables globales
 (`S` = sauvegarde, `B` = combat en cours, `SPECIES`, `MON`, `XD`…). Un nouveau fichier JS doit y être ajouté au bon endroit.
