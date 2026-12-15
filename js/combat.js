@@ -31,9 +31,12 @@ async function act(i){
   B.log=(sp?p.n+' lance son coup spécial sur ':p.n+' attaque ')+t.n+effTxt(em);
   // L'attaque est découpée en plusieurs coups (voir HITS dans donnees.js)
   const parts=sp?HITS_SP:p.hits;let left=dmg;
+  // Unité animée (nouvelle DA) : on joue l'attaque, les dégâts tombent à l'image d'impact
+  const anim=HD[p.sp]&&ANIM[HD[p.sp].anim].attaque;
+  if(anim){B.fx={a:p.id,hits:[],t0:animT};drawB();await sleep(ATK_IMPACT)}
   for(let k=0;k<parts.length&&t.hp>0;k++){
     const n=k===parts.length-1?left:Math.max(1,Math.round(dmg*parts[k]/100));left-=n;
-    t.hp=Math.max(0,t.hp-n);B.fx={a:p.id,hits:[{t:t.id,n,em}]};drawB();await sleep(k===parts.length-1?450:170);
+    t.hp=Math.max(0,t.hp-n);B.fx={a:p.id,hits:[{t:t.id,n,em}],t0:anim?B.fx.t0:null};drawB();await sleep(k===parts.length-1?450:170);
   }
   if(t.hp<=0){t.img=freeImg(t.k);B.log=t.n+(t.boss?' reprend ses esprits !':' est libéré de l\'emprise !');const nx=alive(B.foes)[0];if(nx)B.target=B.foes.indexOf(nx);B.fx=null;drawB();await sleep(300)}
   B.busy=false;
@@ -96,7 +99,9 @@ function drawB(){
   const ft=(f,side,i)=>{
     const tg=side==='f'&&B.target===i&&f.hp>0&&B.screen==='fight';
     const cls=`ft ${side} ${f.boss?'boss':''} ${f.hp<=0?(side==='f'?'freed':'ko'):''} ${fx.a===f.id?'atk':''} ${hits.some(z=>z.t===f.id)?'hit':''}`;
-    const inner=`${tg?'<span class="mark">▼</span>':''}<span class="stand"><img class="px spr" src="${f.img}" alt=""></span>${num(f.id)}<span class="hpb"><i style="width:${f.hp/f.max*100}%"></i></span><small><img class="px" src="${elIcon(f.e)}" alt="">${esc(f.n)}</small>`;
+    const hd=side==='p'&&HD[f.sp],atk=hd&&fx.a===f.id&&fx.t0!=null,an=hd&&HD[f.sp].anim+(atk?':attaque':':attente');
+    const im=hd?`<img class="px spr hd" src="${animSrc(an,atk?fx.t0:0)}" data-anim="${an}"${atk?` data-t0="${fx.t0}"`:''} alt="">`:`<img class="px spr" src="${f.img}" alt="">`;
+    const inner=`${tg?'<span class="mark">▼</span>':''}<span class="stand">${im}</span>${num(f.id)}<span class="hpb"><i style="width:${f.hp/f.max*100}%"></i></span><small><img class="px" src="${elIcon(f.e)}" alt="">${esc(f.n)}</small>`;
     return side==='f'?`<button class="${cls}" data-tg="${i}" aria-label="Cibler ${esc(f.n)}">${inner}</button>`:`<div class="${cls}">${inner}</div>`;
   };
   const dots=DG.floors.map((f,i)=>`<i class="${i<B.floor?'done':i===B.floor?'on':''}"></i>`).join('');

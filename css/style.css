@@ -165,7 +165,7 @@ select{font:inherit;font-size:16px;background:#1b0c09;color:var(--ink);border:2p
 .talk{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:linear-gradient(transparent 20%,rgba(10,5,4,.92) 60%);z-index:5}
 .talk .who{display:flex;align-items:flex-end;gap:10px}
 .talk .who img{width:104px;height:104px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
-.talk .who img.hd{width:128px;height:128px}   /* sprites 64x64 : affichés ×2 pour rester nets */
+.talk .who img.hd{width:auto;height:128px}   /* sprites 64x64 : affichés ×2 pour rester nets */
 .talk .who.r{flex-direction:row-reverse}
 .talk .who.r img{transform:scaleX(-1)}
 .talk .bub{background:#f7ead2;color:#2a1610;border:3px solid #120705;border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:16px;line-height:1.35;min-height:70px}
@@ -192,6 +192,7 @@ background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(10,18,6,.35) 
 .ft.guest .spr{width:64px;height:64px;image-rendering:pixelated}
 .ft.guest .stand::before{width:30px;height:6px;bottom:0}
 .ft.p .spr{transform:scaleX(-1)}
+.ft .spr.hd{width:auto;height:64px}.ft.p .spr.hd{transform:none}   /* nouvelle DA : déjà tournée vers la droite, affichée ×1 pour rester nette */
 .ft.p:nth-child(2){translate:-18px 0}
 .ft.boss{width:190px}.ft.boss .spr{width:180px;height:180px}
 .ft small{font-size:11px;display:flex;gap:3px;align-items:center;white-space:nowrap;text-shadow:0 1px 0 #000}

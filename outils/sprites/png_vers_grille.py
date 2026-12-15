@@ -1,9 +1,9 @@
 # Convertit un sprite PNG (par ex. généré sur sprite-ai.art puis retouché) en grille + palette
 # au format du jeu, et l'écrit dans js/sprites-betes.js sous la clé donnée.
-# Usage : python3 outils/sprites/png_vers_grille.py outils/sprites-ia/lisa.png lisa
+# Usage : python3 outils/sprites/png_vers_grille.py outils/sprites-ia/lisa-f1.png lisa
 import sys,json
 from PIL import Image
-CHARS='abcdefghijklmnpqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?#$%&*+-=:;<>@^_~'  # ni '.' (vide) ni 'o' (contour teinté)
+CHARS='abcdefghijklmnpqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?#$%&*+-=:;<>@^_~'+''.join(chr(c) for c in range(0xC0,0x250))  # ni '.' (vide) ni 'o' (contour teinté)
 def convert(path):
     im=Image.open(path).convert('RGBA');w,h=im.size;px=im.load();pal={};rows=[]
     for y in range(h):

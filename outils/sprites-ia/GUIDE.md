@@ -1,13 +1,13 @@
 # Guide de style des sprites (nouvelle direction artistique)
 
 Tous les personnages et créatures sont générés sur sprite-ai.art, puis retouchés et convertis pour le jeu.
-Référence : `lisa.png` (validée par Théo le 14/12/2026).
+Référence : `lisa-f1.png` à `lisa-f4.png` et `elodie-f1.png` à `elodie-f4.png` (validées par Théo). Règles chiffrées : `GUIDE-STYLE.md`.
 
 ## Réglages du site
 
 - Taille **64×64**, fond **transparent**.
 - Personnages et alliés : **tournés vers la droite**. Ennemis : **tournés vers la gauche** (on peut retourner l'image après coup).
-- Si le site accepte une image de référence ou des « variations », partir de `lisa.png` pour garder le même style.
+- Si le site accepte une image de référence ou des « variations », partir de `lisa-f1.png` pour garder le même style.
 
 ## Prompt type (en anglais)
 

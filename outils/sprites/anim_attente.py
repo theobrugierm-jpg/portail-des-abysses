@@ -1,7 +1,7 @@
 # Fabrique 4 images d'attente (respiration) à partir d'un sprite PNG 64x64,
 # les ajoute dans js/sprites-betes.js (clés <nom>, <nom>_a1, <nom>_a2, <nom>_a3)
 # et enregistre une bande de contrôle <png>_attente.png.
-# Usage : python3 outils/sprites/anim_attente.py outils/sprites-ia/lisa.png lisa
+# Usage : python3 outils/sprites/anim_attente.py outils/sprites-ia/lisa-f1.png lisa
 #
 # Principe : les jambes ne bougent pas. Au-dessus de la couture (milieu de la jupe),
 # le buste et la tête descendent d'1 px (expiration). Les cheveux et la cape, à l'arrière

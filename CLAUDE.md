@@ -18,9 +18,9 @@ Théo débute en code : avancer par petites étapes et expliquer simplement ce q
 | `js/donjon-bosquet.js` | Donjon 1 : ennemis, étages, récompenses, dialogues de Lisa et Elodie |
 | `js/combat.js` | Moteur de combat au tour par tour et son affichage |
 | `js/demarrage.js` | Lancement du jeu |
-| `js/sprites-betes.js`, `js/sprites-heros.js` | Données de sprites générées : ne pas lire ni modifier à la main |
-| `outils/sprites/` | Scripts Python des anciens sprites (style C) et `png_vers_grille.py` (PNG → données de sprite) |
-| `outils/sprites-ia/` | Sprites générés et retouchés (nouvelle DA) + `GUIDE.md` |
+| `js/sprites-betes.js`, `js/sprites-heros.js`, `js/sprites-da.js` | Données de sprites générées : ne pas lire ni modifier à la main (`sprites-da.js` = nouvelle DA, produit par `outils/sprites/integrer_da.py`) |
+| `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `js/sprites-da.js`) |
+| `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 
 Les scripts sont chargés dans l'ordre de `index.html` et partagent les mêmes variables globales
@@ -41,15 +41,19 @@ Pas d'outil de build : on ouvre `index.html` et ça marche. Garder le jeu sans d
 
 ## Style graphique
 
-**Nouvelle direction artistique (décidée par Théo le 14/12/2026)** : sprites en pied 64×64, proportions réalistes,
-palette courte (3-4 tons par matière), ombres froides, contours sombres sélectifs. Générés sur sprite-ai.art puis
-retouchés : voir `outils/sprites-ia/GUIDE.md` (prompt type et étapes). Référence : `outils/sprites-ia/lisa.png`.
+**Nouvelle direction artistique (décidée par Théo le 14-15/12/2026)** : sprites de combat 64×64, environ 2,5 à 3 têtes,
+visage minuscule sans bouche, une couleur dominante par personnage + or en accent, contours colorés par matière,
+poses penchées vers l'avant. Règles chiffrées : `outils/sprites-ia/GUIDE-STYLE.md` ; contrôle : `verif_style.py`.
+Références validées : Lisa et Elodie (4 formes chacune), Ormond (base + évolué).
 
 - Héros et alliés tournés vers la droite, ennemis vers la gauche.
-- Les sprites 64×64 s'affichent à 128 px (×2) pour rester nets.
+- En combat, les sprites 64×64 s'affichent ×1 (64 px) ; dans les dialogues ×2 (128 px).
+- Chaque forme d'évolution garde la silhouette et le visage et ajoute une couche (cape, or, coiffe, puis aura).
+- Animations : table `ANIM` (donnees.js) ; attente 4 images × 0,2 s, attaque ~12 images avec impact tenu.
+  Les unités de la nouvelle DA sont listées dans `HD` (donnees.js).
+- Ajouter un sprite validé : déposer le PNG dans `outils/sprites-ia/`, l'ajouter à `integrer_da.py`, relancer le script.
 - Ne jamais copier le visuel d'un jeu existant : s'inspirer du genre seulement.
-- Transition en cours : les autres sprites sont encore dans l'ancien style C (chibi 32×32, dessinés par les scripts
-  de `outils/sprites/`) et seront remplacés un par un.
+- Transition en cours : les bêtes et les 5 autres apprentis sont encore dans l'ancien style C (chibi 32×32).
 
 ## Lore
 
