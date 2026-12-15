@@ -28,4 +28,4 @@ const TALK={
   ['lisa',"Ce ne sont plus des rumeurs. Tu as vu le sanglier : il a retrouvé ses esprits, mais il était comme possédé."],
   ['elodie',"Alors on ne s'en sortira pas seules. Toi, tu as su les libérer… D'autres jeunes gens sont venus voir ce qui se passe."],
   ['elodie',"Viens, je vais te les présenter."]]};
-const WHO={lisa:{n:'Lisa',img:()=>cache.lisa||(cache.lisa=paintC(MON.lisa.g,MON.lisa.p)),side:''},elodie:{n:'Elodie',img:()=>sprite(102),side:'r'}};
+const WHO={lisa:{n:'Lisa',img:()=>animSrc('lisa:attente'),anim:'lisa:attente',side:'',hd:true},elodie:{n:'Elodie',img:()=>sprite(102),side:'r'}};

@@ -19,7 +19,8 @@ Théo débute en code : avancer par petites étapes et expliquer simplement ce q
 | `js/combat.js` | Moteur de combat au tour par tour et son affichage |
 | `js/demarrage.js` | Lancement du jeu |
 | `js/sprites-betes.js`, `js/sprites-heros.js` | Données de sprites générées : ne pas lire ni modifier à la main |
-| `outils/sprites/` | Scripts Python qui génèrent les sprites (`eng.py` moteur, `faune.py` bêtes, un fichier par personnage) |
+| `outils/sprites/` | Scripts Python des anciens sprites (style C) et `png_vers_grille.py` (PNG → données de sprite) |
+| `outils/sprites-ia/` | Sprites générés et retouchés (nouvelle DA) + `GUIDE.md` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 
 Les scripts sont chargés dans l'ordre de `index.html` et partagent les mêmes variables globales
@@ -40,10 +41,15 @@ Pas d'outil de build : on ouvre `index.html` et ça marche. Garder le jeu sans d
 
 ## Style graphique
 
-- Style C « chibi vivant », contours teintés par la couleur voisine, particules animées.
-- 32×32 pour héros et monstres ; 48×48 pour les boss et les créatures majeures.
-- Ne jamais copier le visuel d'un jeu existant (Brave Frontier, Summoners War…) : s'en inspirer pour le genre seulement.
-- Nouveau sprite : le dessiner dans `outils/sprites/`, faire valider une planche, puis régénérer les données de sprites.
+**Nouvelle direction artistique (décidée par Théo le 14/12/2026)** : sprites en pied 64×64, proportions réalistes,
+palette courte (3-4 tons par matière), ombres froides, contours sombres sélectifs. Générés sur sprite-ai.art puis
+retouchés : voir `outils/sprites-ia/GUIDE.md` (prompt type et étapes). Référence : `outils/sprites-ia/lisa.png`.
+
+- Héros et alliés tournés vers la droite, ennemis vers la gauche.
+- Les sprites 64×64 s'affichent à 128 px (×2) pour rester nets.
+- Ne jamais copier le visuel d'un jeu existant : s'inspirer du genre seulement.
+- Transition en cours : les autres sprites sont encore dans l'ancien style C (chibi 32×32, dessinés par les scripts
+  de `outils/sprites/`) et seront remplacés un par un.
 
 ## Lore
 
