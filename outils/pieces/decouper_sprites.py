@@ -22,7 +22,7 @@ SPR = os.path.join(RACINE, 'outils', 'sprites-ia')
 SORTIE = os.path.join(RACINE, 'pieces', 'nos-sprites')
 
 # Couleurs de contour / encre : gardées seulement si elles touchent un pixel gardé de la pièce.
-ENCRES = {'290f25', '44212c', '1e0e0c', '180c10', '140909', '041a18', '060608', '16141c', '101a08',
+ENCRES = {'0b0907', '0f0d0c', '0b0705', '070504', '1c1a1d', '26232a', '3d030c', '290f25', '44212c', '1e0e0c', '180c10', '140909', '041a18', '060608', '16141c', '101a08',
           '1c0e08', '0e141c', '141c26', '120a08', '1e1610', '2a2634', '2d1208', '38201e'}
 
 # --- Matières de chaque sprite (couleurs hexadécimales) -----------------------------
@@ -46,6 +46,19 @@ E = {  # Elodie (F1 à F4)
     'vert': ['263c12', '6c9634', '44661e', 'acd060', '172d03', '1a2d08', '101a08'],
     'cuir': ['643828', '945a34', '3e1d11', '7a4a24', '5a3018', 'c88a48', 'c48a4c', '2d1208'],
 }
+
+
+def charger_svg(svg, png=None):
+    """SVG de sprite-ai.art (rectangles 1 px) -> image 64x64 (et PNG à côté si `png`)."""
+    import re
+    im = Image.new('RGBA', (64, 64)); p = im.load()
+    for x, y, w, h, f in re.findall(r'<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="#([0-9A-Fa-f]{6})"',
+                                    open(svg, encoding='utf-8').read()):
+        for i in range(int(w)):
+            for j in range(int(h)):
+                p[int(x) + i, int(y) + j] = tuple(int(f[k:k + 2], 16) for k in (0, 2, 4)) + (255,)
+    if png: im.save(png)
+    return im
 
 
 def charger_tobie():
@@ -207,6 +220,46 @@ def definitions():
     ajoute('elodie', 'elodie_armure_bronze', 'armure', 'Plastron de bronze sombre, gemme d\'ambre et filigrane (forme 4)', 'F4', elo[3], hors_aura((26, 26, 45, 63)))
     ajoute('elodie', 'elodie_pierres_flottantes', 'effets', 'Pierres flottantes autour du personnage (forme 4)', 'F4', elo[3],
            {q for q in hors_aura((0, 0, 63, 63)) if q[0] < 26 or (q[0] > 53 and q[1] > 29)})
+    # ---------------- 3 exemples générés par Théo (regardent à gauche : retournés) ----------------
+    EX = os.path.join(SPR, 'exemples')
+    co = charger_svg(os.path.join(EX, 'jeune-homme-combat.svg'), os.path.join(EX, 'jeune-homme-combat.png'))
+    a1 = charger_svg(os.path.join(EX, 'jeune-homme-armure.svg'), os.path.join(EX, 'jeune-homme-armure.png'))
+    a2 = charger_svg(os.path.join(EX, 'jeune-homme-armure-feu.svg'), os.path.join(EX, 'jeune-homme-armure-feu.png'))
+    C = {'cheveux': ['5b2d04', 'a7561a', '864203'], 'peau': ['f6d7be', 'c47e5a', 'da9775'],
+         'rouge': ['4d0311', '7e061b'], 'or': ['c78507'], 'acier': ['8a878f', '474343', 'f2f2fa', '786059', '2e252a']}
+    A = {'cheveux': ['ad6211', 'da8734', '5f311d', '8e4d07', '70412a', '995e42'], 'peau': ['f3ddca', 'd0b9b0'],
+         'rouge': ['3f061b', '961039'], 'or': ['da8734', 'ad6211', '8e4d07'],
+         'acier': ['272a35', '676b71', '4a4c51', '3a3e46', '868686', 'd0b9b0']}
+    F = {'cheveux': ['8a4e10', 'f5ba19', 'e5620b'], 'peau': ['e2c0b7', 'b78b78', '483b39'],
+         'rouge': ['650c1d', 'b64450', '8f1f31', '3d030c'], 'acier': ['504f59', '2e292e', '26232a', '1c1a1d', '6a696f'],
+         'feu': ['e5620b', 'f5ba19']}
+    ex = lambda nom, fam, usage, im, pris: ajoute('exemples', nom, fam, usage, 'exemple', im, pris, True)
+    # combat
+    ex('ex_combat_cheveux', 'cheveux', 'Cheveux roux en mèches, frange sur les yeux', co, couper(co, [(22, 1, 42, 16)], C['cheveux']))
+    ex('ex_combat_visage', 'visage', 'Visage de trois quarts sous la frange', co, couper(co, [(25, 8, 38, 17)], C['peau'] + ['0b0907', 'f2f2fa']))
+    ex('ex_combat_plastron', 'armure', 'Plastron d\'acier sur veste sombre, col rouge', co, couper(co, [(29, 16, 42, 32)], C['acier'] + C['rouge']))
+    ex('ex_combat_epauliere', 'armure', 'Épaulière d\'acier arrondie', co, couper(co, [(24, 18, 30, 24)], C['acier']))
+    ex('ex_combat_bras_poing', 'mains', 'Bras gainé d\'acier et poing nu', co, couper(co, [(19, 24, 30, 44)], C['acier'] + C['peau']))
+    ex('ex_combat_tunique', 'tissus', 'Pan de tunique rouge bordé d\'or', co, couper(co, [(27, 32, 40, 52)], C['rouge'] + C['or']))
+    ex('ex_combat_cape', 'tissus', 'Pan de cape rouge étroit, derrière', co, couper(co, [(41, 26, 47, 52)], C['rouge']))
+    ex('ex_combat_bottes', 'pieds', 'Paire de bottes sombres, appui large', co, couper(co, [(19, 52, 42, 63)], ['2e252a', '474343', '786059']))
+    # armure
+    ex('ex_armure_cheveux', 'cheveux', 'Cheveux roux courts, mèches claires', a1, couper(a1, [(28, 1, 41, 12)], A['cheveux']))
+    ex('ex_armure_visage', 'visage', 'Visage de trois quarts, menton fin', a1, couper(a1, [(30, 6, 39, 14)], A['peau'] + ['0b0705', '5f311d']))
+    ex('ex_armure_plastron', 'armure', 'Plastron d\'acier et col rouge', a1, couper(a1, [(28, 13, 40, 28)], A['acier'] + A['rouge']))
+    ex('ex_armure_epauliere_or', 'armure', 'Épaulière d\'acier à liseré cuivré', a1, couper(a1, [(39, 14, 48, 30)], A['acier'] + A['or']))
+    ex('ex_armure_tassettes', 'armure', 'Tunique rouge, ceinture et tassettes cuivrées', a1, couper(a1, [(28, 28, 44, 42)], A['rouge'] + A['or'] + ['70412a', '5f311d']))
+    ex('ex_armure_genouilleres', 'armure', 'Jambières d\'acier et genouillères cuivrées', a1, couper(a1, [(26, 40, 45, 60)], A['acier'] + A['or']))
+    ex('ex_armure_epee_longue', 'armes', 'Épée longue tenue basse, pointe au sol', a1, couper(a1, [(11, 36, 25, 58)], A['acier'] + ['d0b9b0', 'da8734', 'ad6211']))
+    ex('ex_armure_cape', 'tissus', 'Cape rouge sombre tombante, derrière', a1, couper(a1, [(42, 26, 49, 60)], A['rouge']))
+    ex('ex_armure_bottes', 'pieds', 'Paire de bottes d\'acier', a1, couper(a1, [(23, 56, 44, 63)], A['acier'] + ['d0b9b0', 'f3ddca']))
+    # armure de feu
+    ex('ex_feu_cheveux_bandeau', 'cheveux', 'Cheveux roux et bandeau doré', a2, couper(a2, [(27, 4, 38, 14)], F['cheveux']))
+    ex('ex_feu_visage', 'visage', 'Visage de trois quarts, peau rosée', a2, couper(a2, [(29, 10, 37, 17)], F['peau'] + ['070504']))
+    ex('ex_feu_main_flammes', 'effets', 'Main levée entourée de flammes', a2, couper(a2, [(6, 26, 21, 46)], exclure=set(F['rouge'])))
+    ex('ex_feu_armure_buste', 'armure', 'Buste d\'acier sombre sur tunique rouge', a2, couper(a2, [(23, 15, 47, 33)], F['acier'] + F['rouge'] + F['peau']))
+    ex('ex_feu_jupe_armure', 'tissus', 'Longue jupe d\'armure rouge fendue', a2, couper(a2, [(20, 32, 51, 56)], F['rouge']))
+    ex('ex_feu_jambes_bottes', 'pieds', 'Jambes et bottes d\'acier sombre', a2, couper(a2, [(23, 42, 46, 61)], F['acier'] + ['b78b78']))
     return P
 
 
@@ -231,6 +284,9 @@ def main():
                           'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'lisa': {'nom': 'Lisa, formes 1 à 4 (sprites validés)',
                  'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
+        'exemples': {'nom': 'Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)',
+                     'note': 'Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. '
+                             'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
     }

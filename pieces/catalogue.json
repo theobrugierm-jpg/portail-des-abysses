@@ -4194,6 +4194,236 @@
    "largeur": 56,
    "hauteur": 35,
    "usage": "Pierres flottantes autour du personnage (forme 4)"
+  },
+  {
+   "nom": "ex_combat_cheveux",
+   "famille": "cheveux",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_cheveux.png",
+   "largeur": 18,
+   "hauteur": 16,
+   "usage": "Cheveux roux en mèches, frange sur les yeux"
+  },
+  {
+   "nom": "ex_combat_visage",
+   "famille": "visage",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_visage.png",
+   "largeur": 11,
+   "hauteur": 10,
+   "usage": "Visage de trois quarts sous la frange"
+  },
+  {
+   "nom": "ex_combat_plastron",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_plastron.png",
+   "largeur": 14,
+   "hauteur": 17,
+   "usage": "Plastron d'acier sur veste sombre, col rouge"
+  },
+  {
+   "nom": "ex_combat_epauliere",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_epauliere.png",
+   "largeur": 7,
+   "hauteur": 7,
+   "usage": "Épaulière d'acier arrondie"
+  },
+  {
+   "nom": "ex_combat_bras_poing",
+   "famille": "mains",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_bras_poing.png",
+   "largeur": 12,
+   "hauteur": 21,
+   "usage": "Bras gainé d'acier et poing nu"
+  },
+  {
+   "nom": "ex_combat_tunique",
+   "famille": "tissus",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_tunique.png",
+   "largeur": 14,
+   "hauteur": 19,
+   "usage": "Pan de tunique rouge bordé d'or"
+  },
+  {
+   "nom": "ex_combat_cape",
+   "famille": "tissus",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_cape.png",
+   "largeur": 6,
+   "hauteur": 27,
+   "usage": "Pan de cape rouge étroit, derrière"
+  },
+  {
+   "nom": "ex_combat_bottes",
+   "famille": "pieds",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_combat_bottes.png",
+   "largeur": 24,
+   "hauteur": 11,
+   "usage": "Paire de bottes sombres, appui large"
+  },
+  {
+   "nom": "ex_armure_cheveux",
+   "famille": "cheveux",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_cheveux.png",
+   "largeur": 13,
+   "hauteur": 11,
+   "usage": "Cheveux roux courts, mèches claires"
+  },
+  {
+   "nom": "ex_armure_visage",
+   "famille": "visage",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_visage.png",
+   "largeur": 10,
+   "hauteur": 9,
+   "usage": "Visage de trois quarts, menton fin"
+  },
+  {
+   "nom": "ex_armure_plastron",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_plastron.png",
+   "largeur": 13,
+   "hauteur": 16,
+   "usage": "Plastron d'acier et col rouge"
+  },
+  {
+   "nom": "ex_armure_epauliere_or",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_epauliere_or.png",
+   "largeur": 9,
+   "hauteur": 17,
+   "usage": "Épaulière d'acier à liseré cuivré"
+  },
+  {
+   "nom": "ex_armure_tassettes",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_tassettes.png",
+   "largeur": 17,
+   "hauteur": 15,
+   "usage": "Tunique rouge, ceinture et tassettes cuivrées"
+  },
+  {
+   "nom": "ex_armure_genouilleres",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_genouilleres.png",
+   "largeur": 20,
+   "hauteur": 21,
+   "usage": "Jambières d'acier et genouillères cuivrées"
+  },
+  {
+   "nom": "ex_armure_epee_longue",
+   "famille": "armes",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_epee_longue.png",
+   "largeur": 14,
+   "hauteur": 23,
+   "usage": "Épée longue tenue basse, pointe au sol"
+  },
+  {
+   "nom": "ex_armure_cape",
+   "famille": "tissus",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_cape.png",
+   "largeur": 8,
+   "hauteur": 30,
+   "usage": "Cape rouge sombre tombante, derrière"
+  },
+  {
+   "nom": "ex_armure_bottes",
+   "famille": "pieds",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_armure_bottes.png",
+   "largeur": 22,
+   "hauteur": 8,
+   "usage": "Paire de bottes d'acier"
+  },
+  {
+   "nom": "ex_feu_cheveux_bandeau",
+   "famille": "cheveux",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_feu_cheveux_bandeau.png",
+   "largeur": 9,
+   "hauteur": 10,
+   "usage": "Cheveux roux et bandeau doré"
+  },
+  {
+   "nom": "ex_feu_visage",
+   "famille": "visage",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_feu_visage.png",
+   "largeur": 8,
+   "hauteur": 7,
+   "usage": "Visage de trois quarts, peau rosée"
+  },
+  {
+   "nom": "ex_feu_main_flammes",
+   "famille": "effets",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_feu_main_flammes.png",
+   "largeur": 16,
+   "hauteur": 16,
+   "usage": "Main levée entourée de flammes"
+  },
+  {
+   "nom": "ex_feu_armure_buste",
+   "famille": "armure",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_feu_armure_buste.png",
+   "largeur": 22,
+   "hauteur": 19,
+   "usage": "Buste d'acier sombre sur tunique rouge"
+  },
+  {
+   "nom": "ex_feu_jupe_armure",
+   "famille": "tissus",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_feu_jupe_armure.png",
+   "largeur": 29,
+   "hauteur": 25,
+   "usage": "Longue jupe d'armure rouge fendue"
+  },
+  {
+   "nom": "ex_feu_jambes_bottes",
+   "famille": "pieds",
+   "source": "exemples",
+   "forme": "exemple",
+   "fichier": "nos-sprites/exemples/ex_feu_jambes_bottes.png",
+   "largeur": 21,
+   "hauteur": 18,
+   "usage": "Jambes et bottes d'acier sombre"
   }
  ],
  "sources_nos_sprites": {
@@ -4204,6 +4434,10 @@
   "lisa": {
    "nom": "Lisa, formes 1 à 4 (sprites validés)",
    "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
+  },
+  "exemples": {
+   "nom": "Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)",
+   "note": "Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. Compte gratuit : un usage commercial demanderait l'offre payante du générateur."
   },
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",
