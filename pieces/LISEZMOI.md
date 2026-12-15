@@ -1,7 +1,8 @@
 # Bibliothèque de pièces
 
 Pièces de pixel art réutilisables pour monter les sprites de combat (64×64) : visages, mèches, mains, bottes, plaques.
-Toutes sont dessinées par nous et regardent vers la droite.
+Les pièces du catalogue sont dessinées par nous et regardent vers la droite.
+Le dossier `externes/` ajoute des pièces libres de droits trouvées en ligne (voir plus bas).
 
 - `catalogue.json` : la source de vérité. Pour chaque pièce : nom, famille, matière par défaut, usage, rareté, taille et grille.
   Grille en tons : `K` contour, `1` ombre, `2` base, `3` clair, `4` reflet, `E` pupille, `W` reflet blanc, `I` iris, `.` vide.
@@ -12,3 +13,18 @@ Toutes sont dessinées par nous et regardent vers la droite.
 
 Ajouter une pièce : l'ajouter dans `catalogue.json`, relancer `generer.py`, ouvrir une PR.
 Règle : une pièce garde la même taille à toutes les raretés ; un personnage plus rare gagne des pièces, pas des pièces plus grosses.
+
+## Pièces externes (`externes/`)
+
+269 pièces sous licence libre, rangées par source puis par famille (cheveux, barbes, coiffes, boucliers, armes…) :
+- `externes/lpc/` : Liberated Pixel Cup, vue de profil tournée vers la droite, à la même échelle que nos sprites
+  (tête ≈ 18-20 px). Licences CC0, CC-BY ou OGA-BY (rien en CC-BY-SA ni GPL).
+- `externes/dcss/` : armes et boucliers de Dungeon Crawl Stone Soup, en CC0, plus petits (poupée 32×32 de face).
+
+Elles sont listées dans `catalogue.json` (clé `externes`, avec licence et auteurs) et regroupées dans `CREDITS.md`.
+Elles ne sont pas encore à notre style : contour noir et lumière du haut. Pour s'en servir, les recolorer avec nos
+rampes (la page le montre en choisissant une matière) puis passer `style64.py appliquer` pour le contour sélectif.
+**Toute pièce CC-BY ou OGA-BY utilisée dans le jeu oblige à citer ses auteurs dans un écran « Crédits ».**
+
+Réimporter ou modifier la sélection : `python3 outils/pieces/importer_externes.py <clone LPC> <clone crawl/tiles>`.
+Refusé : tout pack qui interdit la redistribution (la plupart des packs itch.io « gratuits »), tout ce qui vient d'un jeu commercial.
