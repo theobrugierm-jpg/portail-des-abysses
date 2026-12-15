@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliothèque de pièces — Portail des Abysses</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #24222e; color: #ece4d0; }
+  header { padding: 16px 20px 8px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 4px 0; color: #b8b0c8; font-size: 14px; max-width: 720px; }
+  .outils { display: flex; gap: 12px; flex-wrap: wrap; padding: 8px 20px; align-items: center; font-size: 14px; }
+  select, button { background: #36334a; color: #ece4d0; border: 1px solid #55507a; border-radius: 6px; padding: 6px 10px; font: inherit; }
+  .famille { padding: 4px 20px 12px; }
+  .famille h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: #ffc870; margin: 14px 0 8px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .carte { background: #302d40; border-radius: 10px; padding: 12px; }
+  .carte canvas { image-rendering: pixelated; background: #3c3a4c; border-radius: 6px; display: block; margin-bottom: 8px; }
+  .nom { font-weight: 600; font-size: 14px; }
+  .info { font-size: 12px; color: #b8b0c8; margin-top: 3px; }
+  .reel { margin-left: 6px; vertical-align: middle; }
+  .regles { font-size: 13px; color: #b8b0c8; padding: 0 20px 20px; }
+  .regles li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bibliothèque de pièces</h1>
+  <p>Nos pièces de pixel art réutilisables (visages, mèches, mains, bottes, plaques). Chacune est dessinée à la main ;
+     on les colle pour monter un personnage. Toutes regardent vers la droite.</p>
+</header>
+<div class="outils">
+  <label>Matière : <select id="mat"><option value="">couleur d'origine</option></select></label>
+  <label>Zoom : <select id="zoom"><option>6</option><option selected>8</option><option>12</option></select></label>
+  <button id="flip">Retourner (gauche)</button>
+</div>
+<div id="liste"></div>
+<div class="regles"><h2 style="font-size:15px;color:#ffc870">Règles</h2><ul id="regles"></ul></div>
+<script>
+let CAT = null, FLIP = false;
+const hx = v => v;
+function dessiner(cv, p, zoom, mat) {
+  const w = p.largeur, h = p.hauteur, ctx = cv.getContext('2d');
+  cv.width = w * zoom; cv.height = h * zoom; ctx.clearRect(0, 0, cv.width, cv.height);
+  const r = CAT.rampes[mat || p.matiere];
+  p.grille.forEach((row, y) => {
+    const s = FLIP ? row.split('').reverse().join('') : row;
+    [...s].forEach((c, x) => {
+      if (c === '.') return;
+      ctx.fillStyle = c === 'K' || c === 'E' ? '#160a08' : c === 'W' ? '#fffaf0' : c === 'I' ? '#e88a10' : r[+c];
+      ctx.fillRect(x * zoom, y * zoom, zoom, zoom);
+    });
+  });
+}
+function afficher() {
+  const zoom = +document.getElementById('zoom').value, mat = document.getElementById('mat').value;
+  const liste = document.getElementById('liste'); liste.innerHTML = '';
+  const fams = [...new Set(CAT.pieces.map(p => p.famille))];
+  fams.forEach(f => {
+    const sec = document.createElement('div'); sec.className = 'famille';
+    sec.innerHTML = `<h2>${f}</h2><div class="grille"></div>`;
+    CAT.pieces.filter(p => p.famille === f).forEach(p => {
+      const c = document.createElement('div'); c.className = 'carte';
+      const big = document.createElement('canvas'), small = document.createElement('canvas');
+      dessiner(big, p, zoom, mat); dessiner(small, p, 1, mat); small.className = 'reel';
+      c.append(big);
+      const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom; t.append(small); c.append(t);
+      c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px · ${p.matiere} · ${p.rarete}</div><div class="info">${p.usage}</div>`);
+      sec.querySelector('.grille').append(c);
+    });
+    liste.append(sec);
+  });
+}
+fetch('catalogue.json').then(r => r.json()).then(c => {
+  CAT = c;
+  const sel = document.getElementById('mat');
+  Object.keys(c.rampes).forEach(k => sel.insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`));
+  const ul = document.getElementById('regles'), R = c.regles;
+  [R.tons, R.sens, R.taille].forEach(t => ul.insertAdjacentHTML('beforeend', `<li>${t}</li>`));
+  ul.insertAdjacentHTML('beforeend', '<li>Repères d\'un commun : ' + Object.entries(R.reperes_commun).map(([k, v]) => `${k} : ${v}`).join(' · ') + '</li>');
+  afficher();
+});
+document.getElementById('zoom').onchange = afficher;
+document.getElementById('mat').onchange = afficher;
+document.getElementById('flip').onclick = () => { FLIP = !FLIP; afficher(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "regles": {
+  "tons": "K contour (encre), 1 ombre, 2 base, 3 clair, 4 reflet, E pupille, W reflet blanc, I iris, . transparent",
+  "sens": "Toutes les pièces regardent vers la droite ; les retourner pour la gauche.",
+  "taille": "Les pièces gardent la même taille à toutes les raretés : un personnage plus rare gagne des pièces, pas des pièces plus grosses.",
+  "reperes_commun": {
+   "hauteur": "43-50 px",
+   "tête": "33-39 % de la hauteur",
+   "œil": "2 × 3 px",
+   "main": "4-5 × 3 px",
+   "botte": "7-8 px de haut",
+   "jambe": "5-6 px d'épaisseur",
+   "contour noir": "environ 1/3 du tour (bas et arrière)"
+  }
+ },
+ "rampes": {
+  "skin": [
+   "#5e2c1e",
+   "#c0704e",
+   "#eca47a",
+   "#fbcca2",
+   "#fde4c8"
+  ],
+  "hair": [
+   "#4a0c0a",
+   "#981c14",
+   "#d23a22",
+   "#f4682e",
+   "#ffb070"
+  ],
+  "leather": [
+   "#24140a",
+   "#46281a",
+   "#6a4028",
+   "#8e5c38",
+   "#b6845a"
+  ],
+  "plank": [
+   "#30200e",
+   "#5c3a18",
+   "#86582a",
+   "#ae7c3c",
+   "#d6a660"
+  ],
+  "iron": [
+   "#141c26",
+   "#34414e",
+   "#62717e",
+   "#9eabb6",
+   "#f0f8ff"
+  ],
+  "gold": [
+   "#3a1c00",
+   "#8c4a00",
+   "#d88000",
+   "#ffc818",
+   "#fff4b4"
+  ],
+  "green": [
+   "#0d220c",
+   "#1d3e1a",
+   "#2f5a2a",
+   "#477a3e",
+   "#76ab69"
+  ],
+  "blue": [
+   "#0b1630",
+   "#1c3260",
+   "#2c5290",
+   "#4478b8",
+   "#6aa6dc"
+  ]
+ },
+ "pieces": [
+  {
+   "nom": "visage_7x9",
+   "famille": "visage",
+   "matiere": "skin",
+   "usage": "Visage de garçon : menton pointu vers l'avant, 2 yeux (arrière 1 colonne, avant pupille + reflet blanc)",
+   "rarete": "toutes",
+   "largeur": 7,
+   "hauteur": 9,
+   "grille": [
+    "2333333",
+    "1K33KK3",
+    "1E33EW3",
+    "1E33EI3",
+    "1233334",
+    ".223333",
+    ".122333",
+    "..1223.",
+    "...12.."
+   ]
+  },
+  {
+   "nom": "visage_6x10",
+   "famille": "visage",
+   "matiere": "skin",
+   "usage": "Visage de fille : plus haut, grand œil de 2 colonnes avec reflet",
+   "rarete": "toutes",
+   "largeur": 6,
+   "hauteur": 10,
+   "grille": [
+    "233333",
+    "1K3KKK",
+    "1E3EEW",
+    "1E3EEI",
+    "123333",
+    "123334",
+    ".12333",
+    ".12233",
+    "..123.",
+    "...1.."
+   ]
+  },
+  {
+   "nom": "meche_arriere",
+   "famille": "cheveux",
+   "matiere": "hair",
+   "usage": "Pointe épaisse tournée vers l'arrière (crinière au vent)",
+   "rarete": "toutes",
+   "largeur": 7,
+   "hauteur": 4,
+   "grille": [
+    "...KKK.",
+    "KK3322K",
+    ".KK2221",
+    "...KK11"
+   ]
+  },
+  {
+   "nom": "meche_haut",
+   "famille": "cheveux",
+   "matiere": "hair",
+   "usage": "Pointe qui monte au sommet du crâne (1 à 2 sur un commun)",
+   "rarete": "toutes",
+   "largeur": 4,
+   "hauteur": 6,
+   "grille": [
+    ".K..",
+    ".3K.",
+    "K32K",
+    "K322",
+    "3221",
+    "2211"
+   ]
+  },
+  {
+   "nom": "meche_frange",
+   "famille": "cheveux",
+   "matiere": "hair",
+   "usage": "Pointe de frange qui tombe sur le front, à poser après le visage",
+   "rarete": "toutes",
+   "largeur": 3,
+   "hauteur": 4,
+   "grille": [
+    "221",
+    "K21",
+    ".K1",
+    ".K."
+   ]
+  },
+  {
+   "nom": "poing_4x4",
+   "famille": "mains",
+   "matiere": "skin",
+   "usage": "Poing fermé, vu de côté",
+   "rarete": "toutes",
+   "largeur": 4,
+   "hauteur": 4,
+   "grille": [
+    "K33K",
+    "3332",
+    "2221",
+    "K11K"
+   ]
+  },
+  {
+   "nom": "main_poignee_4x3",
+   "famille": "mains",
+   "matiere": "skin",
+   "usage": "Main fermée sur une poignée verticale (épée, hache, lance)",
+   "rarete": "toutes",
+   "largeur": 4,
+   "hauteur": 3,
+   "grille": [
+    "3332",
+    "2K21",
+    "1111"
+   ]
+  },
+  {
+   "nom": "botte_9x6",
+   "famille": "pieds",
+   "matiere": "leather",
+   "usage": "Botte à revers clair et semelle sombre, pointe vers l'avant",
+   "rarete": "Commun-Rare (hauteur 7-8 px)",
+   "largeur": 9,
+   "hauteur": 6,
+   "grille": [
+    "K33333K..",
+    "K22222K..",
+    "K122222KK",
+    "K12222223",
+    "K11122222",
+    "KKKKKKKKK"
+   ]
+  },
+  {
+   "nom": "plaque_3x5",
+   "famille": "armure",
+   "matiere": "plank",
+   "usage": "Plaque verticale (planche, lamelle) : arête claire en haut, joint sombre en bas",
+   "rarete": "toutes",
+   "largeur": 3,
+   "hauteur": 5,
+   "grille": [
+    "343",
+    "232",
+    "222",
+    "121",
+    "KKK"
+   ]
+  },
+  {
+   "nom": "plaque_4x4",
+   "famille": "armure",
+   "matiere": "plank",
+   "usage": "Plaque carrée : rangée basse d'un plastron, tassette",
+   "rarete": "toutes",
+   "largeur": 4,
+   "hauteur": 4,
+   "grille": [
+    "3443",
+    "2332",
+    "1221",
+    "KKKK"
+   ]
+  }
+ ]
+}
