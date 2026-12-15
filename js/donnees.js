@@ -44,7 +44,7 @@ const NSP=BEASTS.length;
 
 // Les 6 apprentis : un seul peut être choisi, après la 1re victoire au Bosquet
 const HEROES=[
- {id:100,e:0,n:'Tobie',f:'Tobie, jeune apprenti',g:'tobie',d:'Apprenti chevalier au caractère de feu. Il s\'entraîne avec une épée en bois et rêve d\'une vraie armure.'},
+ {id:100,e:0,n:'Tobie',f:'Tobie, cadet d\'Ardance',g:'tobie',d:'Cadet de l\'académie d\'Ardance, escrimeur brillant malgré lui. Il aurait préféré les livres : un carnet ne quitte jamais sa ceinture.'},
  {id:101,e:1,n:'Théo',f:'Théo, le pêcheur',g:'theo',d:'Garçon du port, lancier patient. Sa lance en bois ne quitte jamais sa gourde.'},
  {id:102,e:2,n:'Elo',f:'Elo, la fermière',g:'elo',d:'Fermière robuste qui manie déjà une grosse hache. Rien ne l\'arrête.'},
  {id:103,e:3,n:'Robin',f:'Robin, le fromager',g:'robin',d:'Apprenti sorcier passionné de fromage. Son bâton crépite d\'étincelles.'},
