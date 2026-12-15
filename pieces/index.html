@@ -30,6 +30,8 @@
   <h1>Bibliothèque de pièces</h1>
   <p>Nos pièces de pixel art réutilisables (visages, mèches, mains, bottes, plaques). Chacune est dessinée à la main ;
      on les colle pour monter un personnage. Toutes regardent vers la droite.</p>
+  <p>Ensuite : les pièces découpées dans nos propres sprites (Tobie généré par Théo, Lisa et Elodie formes 1 à 4).
+     Pour les formes 2 à 4, seulement ce que la forme ajoute (cape, or, armure, armes, aura).</p>
   <p>Plus bas : des pièces externes sous licence libre (CC0, CC-BY, OGA-BY), avec leurs auteurs.
      Choisir une matière les recolore avec nos rampes pour voir si elles s'accordent. Crédits complets : <a href="CREDITS.md" style="color:#ffc870">CREDITS.md</a>.</p>
 </header>
@@ -40,6 +42,7 @@
   <label>Pièces externes : <select id="src"><option value="">toutes les sources</option><option value="aucune">masquer</option></select></label>
 </div>
 <div id="liste"></div>
+<div id="nos"></div>
 <div id="externes"></div>
 <div class="regles"><h2 style="font-size:15px;color:#ffc870">Règles</h2><ul id="regles"></ul></div>
 <script>
@@ -106,14 +109,13 @@ function dessinerImage(cv, p, zoom, mat) {
   const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, 0, 0, w * zoom, h * zoom);
 }
-function afficherExternes() {
-  const zone = document.getElementById('externes'); zone.innerHTML = '';
-  if (!CAT.externes) return;
-  const src = document.getElementById('src').value; if (src === 'aucune') return;
+function afficherImages(zoneId, liste, sources, filtre) {
+  const zone = document.getElementById(zoneId); zone.innerHTML = '';
+  if (!liste || filtre === 'aucune') return;
   const zmax = +document.getElementById('zoom').value, mat = document.getElementById('mat').value;
-  Object.entries(CAT.sources_externes).forEach(([cle, info]) => {
-    if (src && src !== cle) return;
-    const lst = CAT.externes.filter(p => p.source === cle);
+  Object.entries(sources).forEach(([cle, info]) => {
+    if (filtre && filtre !== cle) return;
+    const lst = liste.filter(p => p.source === cle);
     [...new Set(lst.map(p => p.famille))].forEach(f => {
       const sec = document.createElement('div'); sec.className = 'famille';
       sec.innerHTML = `<h2>${f} · ${info.nom}</h2><p class="source-note">${info.note}</p><div class="grille"></div>`;
@@ -122,7 +124,8 @@ function afficherExternes() {
         const big = document.createElement('canvas'), small = document.createElement('canvas');
         c.append(big);
         const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom.replace(/^(lpc|dcss)_/, ''); small.className = 'reel'; t.append(small); c.append(t);
-        c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px</div><div class="lic">${p.licence} · ${p.auteurs}</div>`);
+        const bas = p.licence ? `<div class="lic">${p.licence} · ${p.auteurs}</div>` : `<div class="info">${p.forme} · ${p.usage}</div>`;
+        c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px</div>${bas}`);
         sec.querySelector('.grille').append(c);
         const zoom = Math.max(2, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
         const go = () => { dessinerImage(big, p, zoom, mat); dessinerImage(small, p, 1, mat); };
@@ -132,6 +135,8 @@ function afficherExternes() {
     });
   });
 }
+function afficherExternes() { afficherImages('externes', CAT.externes, CAT.sources_externes || {}, document.getElementById('src').value); }
+function afficherNos() { afficherImages('nos', CAT.nos_sprites, CAT.sources_nos_sprites || {}, ''); }
 fetch('catalogue.json').then(r => r.json()).then(c => {
   CAT = c;
   const sel = document.getElementById('mat');
@@ -143,7 +148,7 @@ fetch('catalogue.json').then(r => r.json()).then(c => {
   Object.entries(c.sources_externes || {}).forEach(([k, v]) => ss.insertAdjacentHTML('beforeend', `<option value="${k}">${v.nom}</option>`));
   tout();
 });
-function tout() { afficher(); afficherExternes(); }
+function tout() { afficher(); afficherNos(); afficherExternes(); }
 document.getElementById('zoom').onchange = tout;
 document.getElementById('mat').onchange = tout;
 document.getElementById('src').onchange = afficherExternes;

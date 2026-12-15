@@ -1,0 +1,254 @@
+"""Découpe nos propres sprites (nouvelle DA) en pièces réutilisables pour la bibliothèque.
+
+Sources (nos assets) :
+  - Tobie : généré par Théo sur sprite-ai.art (SVG 64×64), déposé en PNG dans outils/sprites-ia/tobie-ia.png
+  - Lisa et Elodie : sprites validés outils/sprites-ia/{lisa,elodie}-f1..f4.png (générés puis retouchés par nous)
+
+Méthode :
+  - forme de base (F1, ou Tobie) : découpe à la main, pièce par pièce (rectangles + couleurs gardées) ;
+  - formes 2 à 4 : on ne garde que ce qui CHANGE par rapport à la forme précédente
+    (cape, dorures, diadème, épaulière, haches, armure, aura), car une forme plus rare ajoute des pièces.
+Toutes les pièces sont enregistrées tournées vers la droite (Tobie regarde à gauche : il est retourné).
+
+Écrit pieces/nos-sprites/<perso>/<nom>.png, la liste « nos_sprites » de pieces/catalogue.json
+et la planche de contrôle pieces/nos-sprites/planche.png.
+Usage (depuis la racine du dépôt) : python3 outils/pieces/decouper_sprites.py
+"""
+import json, os
+from PIL import Image, ImageDraw
+
+RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SPR = os.path.join(RACINE, 'outils', 'sprites-ia')
+SORTIE = os.path.join(RACINE, 'pieces', 'nos-sprites')
+
+# Couleurs de contour / encre : gardées seulement si elles touchent un pixel gardé de la pièce.
+ENCRES = {'290f25', '44212c', '1e0e0c', '180c10', '140909', '041a18', '060608', '16141c', '101a08',
+          '1c0e08', '0e141c', '141c26', '120a08', '1e1610', '2a2634', '2d1208', '38201e'}
+
+# --- Matières de chaque sprite (couleurs hexadécimales) -----------------------------
+T = {  # Tobie
+    'cheveux': ['c22949', '991f37', '7a1b30'],
+    'peau': ['f8c39c', 'aa6d4b'],
+    'echarpe': ['c33e06', 'e57d14', 'f5ad2d'],
+    'lin': ['ded2bf', '9a8469'],
+    'bois': ['6b482d', '8c613d', '523425'],
+    'pantalon': ['623f4a'],
+}
+L = {  # Lisa (F1 à F4)
+    'cheveux': ['46241a', '74442a', '643828', '945a34', 'a46c3c', 'd8a464', 'c48a4c'],
+    'peau': ['fde4cc', 'f4a07c', 'c86a52', '7a3428'],
+    'yeux': ['8ef05a', '66bc58', '08362a', 'f4fff0'],
+    'vert': ['26884a', '105c3c', '08362a', '3c9a4a', '0e6a3a', '66bc58'],
+}
+E = {  # Elodie (F1 à F4)
+    'cheveux': ['16141c', '2a2634', '3f3953', '6e6686', '463e54', '221e2d', '1f192d', '211c30'],
+    'peau': ['f8d2ae', 'fde4cc', 'f4a07c', 'c86a52', '7a3428'],
+    'vert': ['263c12', '6c9634', '44661e', 'acd060', '172d03', '1a2d08', '101a08'],
+    'cuir': ['643828', '945a34', '3e1d11', '7a4a24', '5a3018', 'c88a48', 'c48a4c', '2d1208'],
+}
+
+
+def charger_tobie():
+    """Tobie : PNG tiré du SVG de Théo (rectangles 1 px)."""
+    import re
+    svg = os.path.join(SPR, 'tobie-ia.svg')
+    im = Image.new('RGBA', (64, 64)); p = im.load()
+    for x, y, w, h, f in re.findall(r'<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="#([0-9A-Fa-f]{6})"',
+                                    open(svg, encoding='utf-8').read()):
+        for i in range(int(w)):
+            for j in range(int(h)):
+                p[int(x) + i, int(y) + j] = tuple(int(f[k:k + 2], 16) for k in (0, 2, 4)) + (255,)
+    im.save(os.path.join(SPR, 'tobie-ia.png'))
+    return im
+
+
+def hexa(px):
+    return '%02x%02x%02x' % px[:3]
+
+
+def couper(im, rects, garder=None, exclure=None, encre=True):
+    """Pièce = pixels dans les rectangles (x0, y0, x1, y1 inclus), filtrés par couleur.
+    garder : couleurs autorisées (None = toutes) ; exclure : couleurs refusées ;
+    encre : ajoute les pixels de contour qui touchent la pièce (dans les rectangles)."""
+    W, H = im.size; p = im.load(); pris = set()
+    dans = lambda x, y: any(r[0] <= x <= r[2] and r[1] <= y <= r[3] for r in rects)
+    for (x0, y0, x1, y1) in rects:
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if not (0 <= x < W and 0 <= y < H) or p[x, y][3] == 0: continue
+                c = hexa(p[x, y])
+                if exclure and c in exclure: continue
+                if garder is None or c in garder: pris.add((x, y))
+    if encre and garder is not None:
+        for (x0, y0, x1, y1) in rects:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if (x, y) in pris or not (0 <= x < W and 0 <= y < H) or p[x, y][3] == 0: continue
+                    if hexa(p[x, y]) in ENCRES and any((x + dx, y + dy) in pris for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        pris.add((x, y))
+    return pris
+
+
+def difference(im, avant, rect=(0, 0, 63, 63)):
+    """Pixels qui changent entre la forme précédente et celle-ci (= ce que la forme ajoute)."""
+    a, b = avant.load(), im.load(); pris = set()
+    for y in range(rect[1], rect[3] + 1):
+        for x in range(rect[0], rect[2] + 1):
+            if b[x, y][3] and b[x, y] != a[x, y]: pris.add((x, y))
+    return pris
+
+
+def image_de(im, pris, flip=False):
+    xs = [x for x, _ in pris]; ys = [y for _, y in pris]
+    x0, y0 = min(xs), min(ys); w, h = max(xs) - x0 + 1, max(ys) - y0 + 1
+    out = Image.new('RGBA', (w, h)); p = im.load(); o = out.load()
+    for x, y in pris: o[x - x0, y - y0] = p[x, y]
+    return out.transpose(Image.FLIP_LEFT_RIGHT) if flip else out, (x0, y0)
+
+
+def u(*grp):
+    s = set()
+    for g in grp: s |= set(g)
+    return s
+
+
+def definitions():
+    tob = charger_tobie()
+    ouvre = lambda n: Image.open(os.path.join(SPR, n + '.png')).convert('RGBA')
+    lisa = [ouvre('lisa-f%d' % i) for i in (1, 2, 3, 4)]
+    elo = [ouvre('elodie-f%d' % i) for i in (1, 2, 3, 4)]
+    P = []  # (perso, nom, famille, usage, forme, image source, pixels, retourner)
+
+    def ajoute(perso, nom, famille, usage, forme, im, pris, flip=False):
+        if pris: P.append((perso, nom, famille, usage, forme, im, pris, flip))
+
+    # ---------------- Tobie (regarde à gauche : retourné) ----------------
+    ajoute('tobie', 'tobie_cheveux_pointes', 'cheveux', 'Cheveux rouges en pointes, mèches vers l\'arrière', 'base', tob,
+           couper(tob, [(23, 2, 43, 14)], T['cheveux']), True)
+    ajoute('tobie', 'tobie_visage', 'visage', 'Visage de trois quarts, yeux sous la frange, sans bouche', 'base', tob,
+           couper(tob, [(27, 10, 37, 19)], exclure=set(T['cheveux']) | set(T['echarpe'])), True)
+    ajoute('tobie', 'tobie_echarpe_col', 'tissus', 'Écharpe orange nouée au cou', 'base', tob,
+           couper(tob, [(27, 17, 42, 25)], T['echarpe']), True)
+    ajoute('tobie', 'tobie_echarpe_pan', 'tissus', 'Pan d\'écharpe flottant derrière la hanche', 'base', tob,
+           couper(tob, [(40, 32, 49, 48)], T['echarpe']), True)
+    ajoute('tobie', 'tobie_plastron_planches', 'armure', 'Plastron de planches et de lin, clous et cordes', 'base', tob,
+           couper(tob, [(26, 20, 43, 36)], u(T['lin'], T['bois'])), True)
+    ajoute('tobie', 'tobie_epee_bois_braise', 'armes', 'Épée d\'entraînement en bois, braises au bout', 'base', tob,
+           couper(tob, [(14, 34, 28, 47)], exclure={'623f4a'}), True)
+    ajoute('tobie', 'tobie_main', 'mains', 'Main nue serrée (poing)', 'base', tob,
+           couper(tob, [(35, 35, 40, 40)], T['peau']), True)
+    ajoute('tobie', 'tobie_ceinture_marteau', 'accessoires', 'Ceinture et maillet accroché à la hanche', 'base', tob,
+           couper(tob, [(26, 33, 42, 39)], u(T['lin'], T['bois'], ['f5ad2d'])), True)
+    ajoute('tobie', 'tobie_jambes', 'jambes', 'Pantalon sombre, jambes écartées en garde', 'base', tob,
+           couper(tob, [(28, 38, 42, 53)], T['pantalon']), True)
+    ajoute('tobie', 'tobie_bottes', 'pieds', 'Paire de bottes de cuir (avant et arrière)', 'base', tob,
+           couper(tob, [(25, 52, 42, 63)], u(T['bois'], T['lin'], T['pantalon'])), True)
+
+    # ---------------- Lisa F1 (regarde à droite) ----------------
+    l1 = lisa[0]
+    ajoute('lisa', 'lisa_cheveux_longs', 'cheveux', 'Longs cheveux châtains lâchés, grande masse vers l\'arrière', 'F1', l1,
+           couper(l1, [(12, 10, 46, 22), (12, 23, 33, 42)], L['cheveux']))
+    ajoute('lisa', 'lisa_visage', 'visage', 'Visage de trois quarts, grands yeux verts, sans bouche', 'F1', l1,
+           couper(l1, [(34, 17, 45, 26)], u(L['peau'], L['yeux'])))
+    ajoute('lisa', 'lisa_plume', 'coiffes', 'Plume verte plantée dans les cheveux', 'F1', l1,
+           couper(l1, [(24, 5, 33, 14)]))
+    ajoute('lisa', 'lisa_tunique', 'tissus', 'Tunique verte ceinturée de chasseuse', 'F1', l1,
+           couper(l1, [(30, 27, 46, 52)], L['vert']))
+    ajoute('lisa', 'lisa_arc', 'armes', 'Arc court en bois tenu bras tendu', 'F1', l1,
+           couper(l1, [(44, 25, 54, 52)], exclure=set(L['vert'])))
+    ajoute('lisa', 'lisa_bottes', 'pieds', 'Paire de bottes de cuir hautes', 'F1', l1,
+           couper(l1, [(26, 50, 47, 61)], exclure=set(L['vert']) | {'fde4cc', 'f4a07c'}))
+    # Ajouts des formes suivantes
+    ajoute('lisa', 'lisa_grande_cape', 'tissus', 'Grande cape verte qui tombe derrière (ajout de la forme 2)', 'F2', lisa[1],
+           difference(lisa[1], lisa[0]))
+    ajoute('lisa', 'lisa_diademe', 'coiffes', 'Diadème doré à feuilles (ajout de la forme 3)', 'F3', lisa[2],
+           difference(lisa[2], lisa[1], (30, 10, 48, 17)))
+    ajoute('lisa', 'lisa_dorures', 'or', 'Dorures : fermoir, liseré de cape, boucles, revers (forme 3)', 'F3', lisa[2],
+           difference(lisa[2], lisa[1], (0, 18, 63, 63)))
+    aura_l = {'d8ffb0', '8cff7a', '5aff7a', '7cff6a', 'b4ff8c', '9ad87a', 'f0ffd8', 'd4ffb0'}
+    d4 = difference(lisa[3], lisa[2]); p4 = lisa[3].load()
+    ajoute('lisa', 'lisa_aura_verte', 'effets', 'Aura verte en halo et feuilles d\'énergie (forme 4)', 'F4', lisa[3],
+           {q for q in d4 if hexa(p4[q]) in aura_l})
+    ajoute('lisa', 'lisa_ornements_f4', 'or', 'Ornements de la forme 4 : couronne de feuilles, broderies dorées de la cape', 'F4', lisa[3],
+           {q for q in d4 if hexa(p4[q]) not in aura_l})
+
+    # ---------------- Elodie F1 (regarde à droite) ----------------
+    e1 = elo[0]
+    ajoute('elodie', 'elodie_cheveux_carre', 'cheveux', 'Cheveux noirs aux épaules, frange, couette nouée', 'F1', e1,
+           couper(e1, [(22, 14, 46, 36)], E['cheveux'] + ['060608', '8c4a00', 'ffc818', 'fff4b4', 'd88000']))
+    ajoute('elodie', 'elodie_visage', 'visage', 'Visage rond de trois quarts, yeux bruns, sans bouche', 'F1', e1,
+           couper(e1, [(32, 18, 44, 28)], E['peau'] + ['2d1208', '3e1d11', '643828', '945a34', 'c48a4c']))
+    ajoute('elodie', 'elodie_robe', 'tissus', 'Robe verte ceinturée aux genoux', 'F1', e1,
+           couper(e1, [(26, 29, 47, 54)], E['vert']))
+    ajoute('elodie', 'elodie_ceinture_bandouliere', 'accessoires', 'Bandoulière et ceinture de cuir à boucle dorée', 'F1', e1,
+           couper(e1, [(33, 30, 48, 45)], E['cuir'] + ['ffc818', 'fff4b4', '8c4a00', 'd88000']))
+    ajoute('elodie', 'elodie_hachette', 'armes', 'Hachette de fermière tenue main basse', 'F1', e1,
+           couper(e1, [(47, 30, 58, 52)], exclure=set(E['vert'])))
+    ajoute('elodie', 'elodie_bras_mains', 'mains', 'Bras nus et mains (avant et arrière)', 'F1', e1,
+           couper(e1, [(28, 37, 50, 52)], E['peau']))
+    ajoute('elodie', 'elodie_bottes', 'pieds', 'Paire de bottes de cuir trapues', 'F1', e1,
+           couper(e1, [(26, 52, 46, 61)], E['cuir'] + ['38201e', '180c10']))
+    # Ajouts des formes suivantes
+    ajoute('elodie', 'elodie_epauliere_cuir', 'armure', 'Épaulière de cuir à rivets (forme 2)', 'F2', elo[1],
+           difference(elo[1], elo[0], (38, 26, 48, 34)))
+    ajoute('elodie', 'elodie_hache_fendage', 'armes', 'Hache de fendage, fer large (forme 2)', 'F2', elo[1],
+           difference(elo[1], elo[0], (46, 22, 63, 52)))
+    ajoute('elodie', 'elodie_armure_acier', 'armure', 'Plastron d\'acier à arête, épaulière, tassettes, genouillères, dorures (forme 3)', 'F3', elo[2],
+           difference(elo[2], elo[1], (26, 26, 48, 63)))
+    ajoute('elodie', 'elodie_hache_lame_montagne', 'armes', 'Grande hache « lame-montagne » à manche cerclé d\'or (formes 3-4)', 'F3', elo[2],
+           difference(elo[2], elo[1], (46, 0, 63, 63)))
+    aura_e = {'fff0b0', 'ffbe50', 'ff9a30', 'ffb040', 'ffc848', 'e88a10'}
+    d4 = difference(elo[3], elo[2]); p4 = elo[3].load()
+    hors_aura = lambda r: {q for q in d4 if hexa(p4[q]) not in aura_e and r[0] <= q[0] <= r[2] and r[1] <= q[1] <= r[3]}
+    ajoute('elodie', 'elodie_aura_terre', 'effets', 'Aura de Terre dorée (forme 4)', 'F4', elo[3],
+           {q for q in d4 if hexa(p4[q]) in aura_e})
+    ajoute('elodie', 'elodie_hache_pierre', 'armes', 'Grande hache de pierre aux runes d\'ambre (forme 4)', 'F4', elo[3],
+           hors_aura((46, 0, 63, 29)) | hors_aura((46, 30, 53, 63)))
+    ajoute('elodie', 'elodie_armure_bronze', 'armure', 'Plastron de bronze sombre, gemme d\'ambre et filigrane (forme 4)', 'F4', elo[3], hors_aura((26, 26, 45, 63)))
+    ajoute('elodie', 'elodie_pierres_flottantes', 'effets', 'Pierres flottantes autour du personnage (forme 4)', 'F4', elo[3],
+           {q for q in hors_aura((0, 0, 63, 63)) if q[0] < 26 or (q[0] > 53 and q[1] > 29)})
+    return P
+
+
+def main():
+    P = definitions()
+    os.makedirs(SORTIE, exist_ok=True)
+    cat_path = os.path.join(RACINE, 'pieces', 'catalogue.json')
+    cat = json.load(open(cat_path, encoding='utf-8'))
+    liste, vignettes = [], []
+    for perso, nom, fam, usage, forme, im, pris, flip in P:
+        img, _ = image_de(im, pris, flip)
+        d = os.path.join(SORTIE, perso); os.makedirs(d, exist_ok=True)
+        img.save(os.path.join(d, nom + '.png'))
+        liste.append({'nom': nom, 'famille': fam, 'source': perso, 'forme': forme,
+                      'fichier': 'nos-sprites/%s/%s.png' % (perso, nom),
+                      'largeur': img.width, 'hauteur': img.height, 'usage': usage})
+        vignettes.append((nom, img))
+    cat['nos_sprites'] = liste
+    cat['sources_nos_sprites'] = {
+        'tobie': {'nom': 'Tobie, jeune apprenti (généré par Théo)',
+                  'note': 'Généré par Théo sur sprite-ai.art puis découpé. Retourné pour regarder à droite. '
+                          'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
+        'lisa': {'nom': 'Lisa, formes 1 à 4 (sprites validés)',
+                 'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
+        'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
+                   'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
+    }
+    json.dump(cat, open(cat_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # Planche de contrôle : chaque pièce ×6, rangées par personnage
+    z, marge, larg = 6, 14, 1400
+    pos, x, y, haut = [], marge, 18, 0
+    for nom, img in vignettes:
+        w, h = img.width * z, img.height * z
+        if x + w > larg: x, y, haut = marge, y + haut + 34, 0
+        pos.append((x, y)); x += max(w, 7 * len(nom)) + marge; haut = max(haut, h)
+    pl = Image.new('RGB', (larg, y + haut + 30), (40, 36, 48)); d = ImageDraw.Draw(pl)
+    for (nom, img), (x, y) in zip(vignettes, pos):
+        b = img.resize((img.width * z, img.height * z), Image.NEAREST)
+        d.text((x, y - 13), nom, fill=(255, 220, 160)); pl.paste(b, (x, y), b)
+    pl.save(os.path.join(SORTIE, 'planche.png'))
+    print(len(liste), 'pièces écrites dans pieces/nos-sprites/')
+
+
+if __name__ == '__main__':
+    main()
