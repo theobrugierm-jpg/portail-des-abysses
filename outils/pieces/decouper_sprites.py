@@ -383,7 +383,7 @@ def definitions():
     G_TOMME = ['5a4a30', '8a7650', 'b8a070', 'd8c498', 'f0e4c0']
     G_ECL = ['fff6a0', 'b8e0ff', 'ffffff']
     gl = [ouvre('robin-golem-%d' % i) for i in (1, 2, 3)]
-    for i, (nom, usage) in enumerate((('golem_petit_complet', 'Petit golem de fromage, compagnon de Robin (32×32)'),
+    for i, (nom, usage) in enumerate((('crouti_complet', 'Crouti, le petit golem de fromage compagnon de Robin, qui a sa propre volonté (32×32)'),
                                       ('golem_moyen_complet', 'Golem moyen : tomme qui marche, part de fromage sur la tête (48×48)'),
                                       ('golem_gros_complet', 'Gros golem : meules empilées, bras de bleu, cœur d\'éclair (64×64)'))):
         ajoute('robin', nom, 'creatures', usage, 'golem', gl[i], tout(gl[i], gl[i].load()))

@@ -5066,14 +5066,14 @@
    "usage": "Diadème d'or à pointes et pierre lumineuse (forme 4)"
   },
   {
-   "nom": "golem_petit_complet",
+   "nom": "crouti_complet",
    "famille": "creatures",
    "source": "robin",
    "forme": "golem",
-   "fichier": "nos-sprites/robin/golem_petit_complet.png",
+   "fichier": "nos-sprites/robin/crouti_complet.png",
    "largeur": 16,
    "hauteur": 16,
-   "usage": "Petit golem de fromage, compagnon de Robin (32×32)"
+   "usage": "Crouti, le petit golem de fromage compagnon de Robin, qui a sa propre volonté (32×32)"
   },
   {
    "nom": "golem_moyen_complet",
