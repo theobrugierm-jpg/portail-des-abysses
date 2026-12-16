@@ -4512,8 +4512,8 @@
    "forme": "F4",
    "fichier": "nos-sprites/tobie/tobie_cendrelame.png",
    "largeur": 20,
-   "hauteur": 21,
-   "usage": "Cendrelame : lame noircie aux runes orange, flammes qui suivent la lame (forme 4)"
+   "hauteur": 22,
+   "usage": "Cendrelame version C tenue en main : lame noircie qui rougeoie vers la pointe, garde dorée, flammes (forme 4)"
   },
   {
    "nom": "tobie_aura_feu",
@@ -4524,6 +4524,226 @@
    "largeur": 52,
    "hauteur": 61,
    "usage": "Aura de feu en 2 couches transparentes (forme 4)"
+  },
+  {
+   "nom": "cendrelame_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet",
+   "fichier": "nos-sprites/tobie/cendrelame_endormie.png",
+   "largeur": 41,
+   "hauteur": 41,
+   "usage": "Cendrelame 1re version (non retenue) endormie : runes qui couvent comme des braises (objet 48×48)"
+  },
+  {
+   "nom": "cendrelame_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet",
+   "fichier": "nos-sprites/tobie/cendrelame_embrasee.png",
+   "largeur": 43,
+   "hauteur": 48,
+   "usage": "Cendrelame 1re version (non retenue) embrasée : flammes et halo de chaleur (objet 48×48)"
+  },
+  {
+   "nom": "cendrelame64_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame64_endormie.png",
+   "largeur": 53,
+   "hauteur": 55,
+   "usage": "Cendrelame 64×64 1re version (non retenue) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d'or"
+  },
+  {
+   "nom": "cendrelame64_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame64_embrasee.png",
+   "largeur": 57,
+   "hauteur": 63,
+   "usage": "Cendrelame 64×64 1re version (non retenue) embrasée : flammes hautes et halo de chaleur"
+  },
+  {
+   "nom": "cendrelame_c_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 RETENUE : lame fine noircie à la garde qui rougeoie vers la pointe, garde en ailes dorées (endormie)"
+  },
+  {
+   "nom": "cendrelame_c_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 RETENUE : lame fine noircie à la garde qui rougeoie vers la pointe, garde en ailes dorées (embrasée)"
+  },
+  {
+   "nom": "cendrelame_a_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_a_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante A « lame d'escrimeur » : acier poli étroit, gouttière noircie, quillons recourbés et anneau (endormie)"
+  },
+  {
+   "nom": "cendrelame_a_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_a_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante A « lame d'escrimeur » : acier poli étroit, gouttière noircie, quillons recourbés et anneau (embrasée)"
+  },
+  {
+   "nom": "cendrelame_b_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_b_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante B « acier ondé » : acier forgé en couches, tranchants miroir, ligne de runes continue (endormie)"
+  },
+  {
+   "nom": "cendrelame_b_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_b_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante B « acier ondé » : acier forgé en couches, tranchants miroir, ligne de runes continue (embrasée)"
+  },
+  {
+   "nom": "cendrelame_c1_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c1_endormie.png",
+   "largeur": 51,
+   "hauteur": 51,
+   "usage": "Cendrelame 64×64 variante C1 « fil de braise » : lame droite très fine, fil incandescent au cœur (endormie)"
+  },
+  {
+   "nom": "cendrelame_c1_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c1_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante C1 « fil de braise » : lame droite très fine, fil incandescent au cœur (embrasée)"
+  },
+  {
+   "nom": "cendrelame_c2_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c2_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante C2 « braise veinée » : veines de lave ramifiées, croissant doré à la garde (endormie)"
+  },
+  {
+   "nom": "cendrelame_c2_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c2_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante C2 « braise veinée » : veines de lave ramifiées, croissant doré à la garde (embrasée)"
+  },
+  {
+   "nom": "cendrelame_c3_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c3_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante C3 « flamme figée » : tranchant ondulé, grandes ailes et bague dorée (endormie)"
+  },
+  {
+   "nom": "cendrelame_c3_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c3_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante C3 « flamme figée » : tranchant ondulé, grandes ailes et bague dorée (embrasée)"
+  },
+  {
+   "nom": "lance_trident_endormie",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_trident_endormie.png",
+   "largeur": 45,
+   "hauteur": 45,
+   "usage": "Lance-trident de Salvène endormie : pointe en feuille, 2 dents à barbillon, hampe de bois flotté (objet 48×48)"
+  },
+  {
+   "nom": "lance_trident_eveillee",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_trident_eveillee.png",
+   "largeur": 47,
+   "hauteur": 47,
+   "usage": "Lance-trident éveillée : runes cyan, ruban d'eau et gouttes (objet 48×48)"
+  },
+  {
+   "nom": "lance_theo_endormie",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo_endormie.png",
+   "largeur": 47,
+   "hauteur": 46,
+   "usage": "Lance de Théo (retenue) endormie : longue pointe en feuille, 2 ailerons à barbillon, hampe sculptée, poignée de cuir bleu, gland et coquillage (objet 48×48)"
+  },
+  {
+   "nom": "lance_theo_eveillee",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo_eveillee.png",
+   "largeur": 48,
+   "hauteur": 46,
+   "usage": "Lance de Théo (retenue) éveillée : rainure de la hampe en runes cyan, ruban d'eau, gouttes (objet 48×48)"
+  },
+  {
+   "nom": "lance_theo64_endormie",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo64_endormie.png",
+   "largeur": 63,
+   "hauteur": 62,
+   "usage": "Lance de Théo 64×64 (sprite original) endormie : arête, glyphes gravés, 3 bagues de nacre, perle, 2 coquillages"
+  },
+  {
+   "nom": "lance_theo64_eveillee",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo64_eveillee.png",
+   "largeur": 63,
+   "hauteur": 64,
+   "usage": "Lance de Théo 64×64 (sprite original) éveillée : hampe et runes cyan, eau en spirale"
   }
  ],
  "sources_nos_sprites": {
@@ -4538,6 +4758,10 @@
   "exemples": {
    "nom": "Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)",
    "note": "Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. Compte gratuit : un usage commercial demanderait l'offre payante du générateur."
+  },
+  "theo": {
+   "nom": "Théo, le pêcheur : sa lance inrunée de Salvène",
+   "note": "Sprites d'objet 48×48 dessinés à la main (script de dessin hors dépôt)."
   },
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",
