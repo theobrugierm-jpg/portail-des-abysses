@@ -23,7 +23,7 @@ SORTIE = os.path.join(RACINE, 'pieces', 'nos-sprites')
 
 # Couleurs de contour / encre : gardées seulement si elles touchent un pixel gardé de la pièce.
 ENCRES = {'0b0907', '0f0d0c', '0b0705', '070504', '1c1a1d', '26232a', '3d030c', '290f25', '44212c', '1e0e0c', '180c10', '140909', '041a18', '060608', '16141c', '101a08',
-          '1c0e08', '0e141c', '141c26', '120a08', '1e1610', '2a2634', '2d1208', '38201e'}
+          '1c0e08', '0e141c', '141c26', '120a08', '1e1610', '2a2634', '2d1208', '38201e', '2a1a08', '5a3a10'}
 
 # --- Matières de chaque sprite (couleurs hexadécimales) -----------------------------
 T = {  # Tobie
@@ -377,6 +377,31 @@ def definitions():
            {q for q in d4 if p4[q][3] < 255})
     ajoute('robin', 'robin_diademe_pointes', 'coiffes', 'Diadème d\'or à pointes et pierre lumineuse (forme 4)', 'F4', rbs[3],
            couper(rbs[3], [(24, 8, 37, 14)], ['6a3a08', 'a8680e', 'e0a020', 'f8d050', 'fff4b4', 'b8e0ff', '4a7cc8', 'ffffff']))
+    # Golems de fromage de Robin (16/12) : sprites entiers + pièces (tournés vers la droite)
+    G_PATE = ['8a6410', 'c8961c', 'f0c840', 'ffe070', 'fff6c0']
+    G_CROUTE = ['6a4410', 'a87018', 'd89a28', 'f0b840', 'f8d070']
+    G_TOMME = ['5a4a30', '8a7650', 'b8a070', 'd8c498', 'f0e4c0']
+    G_ECL = ['fff6a0', 'b8e0ff', 'ffffff']
+    gl = [ouvre('robin-golem-%d' % i) for i in (1, 2, 3)]
+    for i, (nom, usage) in enumerate((('golem_petit_complet', 'Petit golem de fromage, compagnon de Robin (32×32)'),
+                                      ('golem_moyen_complet', 'Golem moyen : tomme qui marche, part de fromage sur la tête (48×48)'),
+                                      ('golem_gros_complet', 'Gros golem : meules empilées, bras de bleu, cœur d\'éclair (64×64)'))):
+        ajoute('robin', nom, 'creatures', usage, 'golem', gl[i], tout(gl[i], gl[i].load()))
+    g2, g3 = gl[1], gl[2]
+    ajoute('robin', 'golem_moyen_corps_tomme', 'creatures', 'Corps de golem : tomme à croûte grise, pâte en ventre, yeux d\'orage', 'golem', g2,
+           couper(g2, [(13, 14, 37, 40)], G_TOMME + G_PATE + G_ECL + ['2a1a08', '5a3a10']))
+    ajoute('robin', 'golem_moyen_part_tete', 'creatures', 'Part de fromage posée sur la tête', 'golem', g2, couper(g2, [(16, 9, 33, 19)], G_PATE))
+    ajoute('robin', 'golem_moyen_bras', 'creatures', 'Bras en rondelles de tomme (avant et arrière)', 'golem', g2, couper(g2, [(6, 21, 13, 33), (32, 26, 42, 36)], G_TOMME))
+    ajoute('robin', 'golem_moyen_jambes', 'creatures', 'Jambes en petites meules orangées', 'golem', g2, couper(g2, [(13, 35, 34, 47)], G_CROUTE))
+    ajoute('robin', 'golem_gros_torse_meule', 'creatures', 'Torse : grande meule entamée, cœur d\'éclair dans l\'entaille', 'golem', g3,
+           couper(g3, [(10, 15, 50, 51)], G_CROUTE + G_PATE + G_ECL + ['3a2a10', '5a4010', '8a6418', 'a87a20', 'c89430']))
+    ajoute('robin', 'golem_gros_tete_part', 'creatures', 'Tête : grosse part de fromage aux yeux d\'orage', 'golem', g3,
+           couper(g3, [(18, 2, 45, 20)], G_PATE + G_ECL + ['5a3a10']))
+    ajoute('robin', 'golem_gros_bras_bleu', 'creatures', 'Bras de bleu d\'Erigne veiné, poing en petite meule', 'golem', g3,
+           couper(g3, [(45, 25, 61, 57)], ['2e3e60', 'c8c4b0', 'e4e0d0', 'f4f2e8', 'ffffff', '4a6a98'] + G_CROUTE))
+    ajoute('robin', 'golem_gros_bras_tomme', 'creatures', 'Bras en bloc de tomme, poing en petite meule', 'golem', g3,
+           couper(g3, [(3, 21, 16, 53)], G_TOMME + G_CROUTE))
+    ajoute('robin', 'golem_gros_jambes', 'creatures', 'Jambes en blocs de tomme', 'golem', g3, couper(g3, [(15, 47, 46, 63)], G_TOMME))
     ajoute('robin', 'robin_baton_meule', 'armes', 'Bâton de Robin tenu en main : meule en volume entamée, virole de fer, étincelles', 'F1', rb,
            {(x, y) for y in range(0, 62) for x in range(40, 56) if pr[x, y][3]})
     for v, usage in (('V1b', 'Bâton-fromage RETENU : meule en volume dans l\'axe du bâton, virole de fer, poignée de cuir'),
@@ -414,7 +439,7 @@ def main():
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'theo': {'nom': 'Théo, le pêcheur : sa lance inrunée de Salvène',
                  'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
-        'robin': {'nom': 'Robin, le fromager : formes 1 à 4 et bâtons',
+        'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},

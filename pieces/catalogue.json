@@ -5066,6 +5066,126 @@
    "usage": "Diadème d'or à pointes et pierre lumineuse (forme 4)"
   },
   {
+   "nom": "golem_petit_complet",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_petit_complet.png",
+   "largeur": 16,
+   "hauteur": 16,
+   "usage": "Petit golem de fromage, compagnon de Robin (32×32)"
+  },
+  {
+   "nom": "golem_moyen_complet",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_moyen_complet.png",
+   "largeur": 36,
+   "hauteur": 40,
+   "usage": "Golem moyen : tomme qui marche, part de fromage sur la tête (48×48)"
+  },
+  {
+   "nom": "golem_gros_complet",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_gros_complet.png",
+   "largeur": 61,
+   "hauteur": 61,
+   "usage": "Gros golem : meules empilées, bras de bleu, cœur d'éclair (64×64)"
+  },
+  {
+   "nom": "golem_moyen_corps_tomme",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_moyen_corps_tomme.png",
+   "largeur": 25,
+   "hauteur": 27,
+   "usage": "Corps de golem : tomme à croûte grise, pâte en ventre, yeux d'orage"
+  },
+  {
+   "nom": "golem_moyen_part_tete",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_moyen_part_tete.png",
+   "largeur": 17,
+   "hauteur": 8,
+   "usage": "Part de fromage posée sur la tête"
+  },
+  {
+   "nom": "golem_moyen_bras",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_moyen_bras.png",
+   "largeur": 36,
+   "hauteur": 16,
+   "usage": "Bras en rondelles de tomme (avant et arrière)"
+  },
+  {
+   "nom": "golem_moyen_jambes",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_moyen_jambes.png",
+   "largeur": 21,
+   "hauteur": 12,
+   "usage": "Jambes en petites meules orangées"
+  },
+  {
+   "nom": "golem_gros_torse_meule",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_gros_torse_meule.png",
+   "largeur": 41,
+   "hauteur": 37,
+   "usage": "Torse : grande meule entamée, cœur d'éclair dans l'entaille"
+  },
+  {
+   "nom": "golem_gros_tete_part",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_gros_tete_part.png",
+   "largeur": 27,
+   "hauteur": 19,
+   "usage": "Tête : grosse part de fromage aux yeux d'orage"
+  },
+  {
+   "nom": "golem_gros_bras_bleu",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_gros_bras_bleu.png",
+   "largeur": 16,
+   "hauteur": 32,
+   "usage": "Bras de bleu d'Erigne veiné, poing en petite meule"
+  },
+  {
+   "nom": "golem_gros_bras_tomme",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_gros_bras_tomme.png",
+   "largeur": 14,
+   "hauteur": 32,
+   "usage": "Bras en bloc de tomme, poing en petite meule"
+  },
+  {
+   "nom": "golem_gros_jambes",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "golem",
+   "fichier": "nos-sprites/robin/golem_gros_jambes.png",
+   "largeur": 31,
+   "hauteur": 16,
+   "usage": "Jambes en blocs de tomme"
+  },
+  {
    "nom": "robin_baton_meule",
    "famille": "armes",
    "source": "robin",
@@ -5134,7 +5254,7 @@
    "note": "Sprites d'objet 48×48 dessinés à la main (script de dessin hors dépôt)."
   },
   "robin": {
-   "nom": "Robin, le fromager : formes 1 à 4 et bâtons",
+   "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
    "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
   },
   "elodie": {
