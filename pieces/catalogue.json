@@ -4564,6 +4564,26 @@
    "largeur": 47,
    "hauteur": 47,
    "usage": "Lance-trident éveillée : runes cyan, ruban d'eau et gouttes (objet 48×48)"
+  },
+  {
+   "nom": "lance_theo_endormie",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo_endormie.png",
+   "largeur": 47,
+   "hauteur": 46,
+   "usage": "Lance de Théo (retenue) endormie : longue pointe en feuille, 2 ailerons à barbillon, hampe sculptée, poignée de cuir bleu, gland et coquillage (objet 48×48)"
+  },
+  {
+   "nom": "lance_theo_eveillee",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo_eveillee.png",
+   "largeur": 48,
+   "hauteur": 46,
+   "usage": "Lance de Théo (retenue) éveillée : rainure de la hampe en runes cyan, ruban d'eau, gouttes (objet 48×48)"
   }
  ],
  "sources_nos_sprites": {

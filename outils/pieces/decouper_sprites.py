@@ -294,7 +294,9 @@ def definitions():
     # ---------------- Lance inrunée de Théo le pêcheur (Salvène), objet 48x48 (outils/sprites-ia/lance-theo-*.png) ----------------
     for fich, nom, usage in (
             ('lance-theo-trident-endormie', 'lance_trident_endormie', 'Lance-trident de Salvène endormie : pointe en feuille, 2 dents à barbillon, hampe de bois flotté (objet 48×48)'),
-            ('lance-theo-trident-eveillee', 'lance_trident_eveillee', 'Lance-trident éveillée : runes cyan, ruban d\'eau et gouttes (objet 48×48)')):
+            ('lance-theo-trident-eveillee', 'lance_trident_eveillee', 'Lance-trident éveillée : runes cyan, ruban d\'eau et gouttes (objet 48×48)'),
+            ('lance-theo-endormie', 'lance_theo_endormie', 'Lance de Théo (retenue) endormie : longue pointe en feuille, 2 ailerons à barbillon, hampe sculptée, poignée de cuir bleu, gland et coquillage (objet 48×48)'),
+            ('lance-theo-eveillee', 'lance_theo_eveillee', 'Lance de Théo (retenue) éveillée : rainure de la hampe en runes cyan, ruban d\'eau, gouttes (objet 48×48)')):
         c = ouvre(fich); pc = c.load()
         ajoute('theo', nom, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     return P
