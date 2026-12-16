@@ -291,12 +291,18 @@ def definitions():
                         ('embrasee', 'Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)')):
         c = ouvre('cendrelame-' + etat); pc = c.load()
         lt('cendrelame_' + etat, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
+    for etat, usage in (('endormie', 'Cendrelame 64×64 (sprite original) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d\'or'),
+                        ('embrasee', 'Cendrelame 64×64 (sprite original) embrasée : flammes hautes et halo de chaleur')):
+        c = ouvre('cendrelame-64-' + etat); pc = c.load()
+        lt('cendrelame64_' + etat, 'armes', usage, 'objet 64', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     # ---------------- Lance inrunée de Théo le pêcheur (Salvène), objet 48x48 (outils/sprites-ia/lance-theo-*.png) ----------------
     for fich, nom, usage in (
             ('lance-theo-trident-endormie', 'lance_trident_endormie', 'Lance-trident de Salvène endormie : pointe en feuille, 2 dents à barbillon, hampe de bois flotté (objet 48×48)'),
             ('lance-theo-trident-eveillee', 'lance_trident_eveillee', 'Lance-trident éveillée : runes cyan, ruban d\'eau et gouttes (objet 48×48)'),
             ('lance-theo-endormie', 'lance_theo_endormie', 'Lance de Théo (retenue) endormie : longue pointe en feuille, 2 ailerons à barbillon, hampe sculptée, poignée de cuir bleu, gland et coquillage (objet 48×48)'),
-            ('lance-theo-eveillee', 'lance_theo_eveillee', 'Lance de Théo (retenue) éveillée : rainure de la hampe en runes cyan, ruban d\'eau, gouttes (objet 48×48)')):
+            ('lance-theo-eveillee', 'lance_theo_eveillee', 'Lance de Théo (retenue) éveillée : rainure de la hampe en runes cyan, ruban d\'eau, gouttes (objet 48×48)'),
+            ('lance-theo-64-endormie', 'lance_theo64_endormie', 'Lance de Théo 64×64 (sprite original) endormie : arête, glyphes gravés, 3 bagues de nacre, perle, 2 coquillages'),
+            ('lance-theo-64-eveillee', 'lance_theo64_eveillee', 'Lance de Théo 64×64 (sprite original) éveillée : hampe et runes cyan, eau en spirale')):
         c = ouvre(fich); pc = c.load()
         ajoute('theo', nom, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     return P

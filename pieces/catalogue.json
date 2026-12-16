@@ -4546,6 +4546,26 @@
    "usage": "Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)"
   },
   {
+   "nom": "cendrelame64_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame64_endormie.png",
+   "largeur": 53,
+   "hauteur": 55,
+   "usage": "Cendrelame 64×64 (sprite original) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d'or"
+  },
+  {
+   "nom": "cendrelame64_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame64_embrasee.png",
+   "largeur": 57,
+   "hauteur": 63,
+   "usage": "Cendrelame 64×64 (sprite original) embrasée : flammes hautes et halo de chaleur"
+  },
+  {
    "nom": "lance_trident_endormie",
    "famille": "armes",
    "source": "theo",
@@ -4584,6 +4604,26 @@
    "largeur": 48,
    "hauteur": 46,
    "usage": "Lance de Théo (retenue) éveillée : rainure de la hampe en runes cyan, ruban d'eau, gouttes (objet 48×48)"
+  },
+  {
+   "nom": "lance_theo64_endormie",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo64_endormie.png",
+   "largeur": 63,
+   "hauteur": 62,
+   "usage": "Lance de Théo 64×64 (sprite original) endormie : arête, glyphes gravés, 3 bagues de nacre, perle, 2 coquillages"
+  },
+  {
+   "nom": "lance_theo64_eveillee",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo64_eveillee.png",
+   "largeur": 63,
+   "hauteur": 64,
+   "usage": "Lance de Théo 64×64 (sprite original) éveillée : hampe et runes cyan, eau en spirale"
   }
  ],
  "sources_nos_sprites": {
