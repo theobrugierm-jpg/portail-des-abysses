@@ -4544,6 +4544,26 @@
    "largeur": 43,
    "hauteur": 48,
    "usage": "Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)"
+  },
+  {
+   "nom": "lance_trident_endormie",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_trident_endormie.png",
+   "largeur": 45,
+   "hauteur": 45,
+   "usage": "Lance-trident de Salvène endormie : pointe en feuille, 2 dents à barbillon, hampe de bois flotté (objet 48×48)"
+  },
+  {
+   "nom": "lance_trident_eveillee",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_trident_eveillee.png",
+   "largeur": 47,
+   "hauteur": 47,
+   "usage": "Lance-trident éveillée : runes cyan, ruban d'eau et gouttes (objet 48×48)"
   }
  ],
  "sources_nos_sprites": {
@@ -4558,6 +4578,10 @@
   "exemples": {
    "nom": "Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)",
    "note": "Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. Compte gratuit : un usage commercial demanderait l'offre payante du générateur."
+  },
+  "theo": {
+   "nom": "Théo, le pêcheur : sa lance inrunée de Salvène",
+   "note": "Sprites d'objet 48×48 dessinés à la main (script de dessin hors dépôt)."
   },
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",

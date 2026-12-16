@@ -291,6 +291,12 @@ def definitions():
                         ('embrasee', 'Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)')):
         c = ouvre('cendrelame-' + etat); pc = c.load()
         lt('cendrelame_' + etat, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
+    # ---------------- Lance inrunée de Théo le pêcheur (Salvène), objet 48x48 (outils/sprites-ia/lance-theo-*.png) ----------------
+    for fich, nom, usage in (
+            ('lance-theo-trident-endormie', 'lance_trident_endormie', 'Lance-trident de Salvène endormie : pointe en feuille, 2 dents à barbillon, hampe de bois flotté (objet 48×48)'),
+            ('lance-theo-trident-eveillee', 'lance_trident_eveillee', 'Lance-trident éveillée : runes cyan, ruban d\'eau et gouttes (objet 48×48)')):
+        c = ouvre(fich); pc = c.load()
+        ajoute('theo', nom, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     return P
 
 
@@ -318,6 +324,8 @@ def main():
         'exemples': {'nom': 'Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)',
                      'note': 'Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. '
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
+        'theo': {'nom': 'Théo, le pêcheur : sa lance inrunée de Salvène',
+                 'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
     }
