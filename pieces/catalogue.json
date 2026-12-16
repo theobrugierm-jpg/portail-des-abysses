@@ -4512,8 +4512,8 @@
    "forme": "F4",
    "fichier": "nos-sprites/tobie/tobie_cendrelame.png",
    "largeur": 20,
-   "hauteur": 21,
-   "usage": "Cendrelame : lame noircie aux runes orange, flammes qui suivent la lame (forme 4)"
+   "hauteur": 22,
+   "usage": "Cendrelame version C tenue en main : lame noircie qui rougeoie vers la pointe, garde dorée, flammes (forme 4)"
   },
   {
    "nom": "tobie_aura_feu",
@@ -4533,7 +4533,7 @@
    "fichier": "nos-sprites/tobie/cendrelame_endormie.png",
    "largeur": 41,
    "hauteur": 41,
-   "usage": "Cendrelame endormie : runes qui couvent comme des braises (objet 48×48)"
+   "usage": "Cendrelame 1re version (non retenue) endormie : runes qui couvent comme des braises (objet 48×48)"
   },
   {
    "nom": "cendrelame_embrasee",
@@ -4543,7 +4543,7 @@
    "fichier": "nos-sprites/tobie/cendrelame_embrasee.png",
    "largeur": 43,
    "hauteur": 48,
-   "usage": "Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)"
+   "usage": "Cendrelame 1re version (non retenue) embrasée : flammes et halo de chaleur (objet 48×48)"
   },
   {
    "nom": "cendrelame64_endormie",
@@ -4553,7 +4553,7 @@
    "fichier": "nos-sprites/tobie/cendrelame64_endormie.png",
    "largeur": 53,
    "hauteur": 55,
-   "usage": "Cendrelame 64×64 (sprite original) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d'or"
+   "usage": "Cendrelame 64×64 1re version (non retenue) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d'or"
   },
   {
    "nom": "cendrelame64_embrasee",
@@ -4563,7 +4563,127 @@
    "fichier": "nos-sprites/tobie/cendrelame64_embrasee.png",
    "largeur": 57,
    "hauteur": 63,
-   "usage": "Cendrelame 64×64 (sprite original) embrasée : flammes hautes et halo de chaleur"
+   "usage": "Cendrelame 64×64 1re version (non retenue) embrasée : flammes hautes et halo de chaleur"
+  },
+  {
+   "nom": "cendrelame_c_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 RETENUE : lame fine noircie à la garde qui rougeoie vers la pointe, garde en ailes dorées (endormie)"
+  },
+  {
+   "nom": "cendrelame_c_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 RETENUE : lame fine noircie à la garde qui rougeoie vers la pointe, garde en ailes dorées (embrasée)"
+  },
+  {
+   "nom": "cendrelame_a_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_a_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante A « lame d'escrimeur » : acier poli étroit, gouttière noircie, quillons recourbés et anneau (endormie)"
+  },
+  {
+   "nom": "cendrelame_a_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_a_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante A « lame d'escrimeur » : acier poli étroit, gouttière noircie, quillons recourbés et anneau (embrasée)"
+  },
+  {
+   "nom": "cendrelame_b_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_b_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante B « acier ondé » : acier forgé en couches, tranchants miroir, ligne de runes continue (endormie)"
+  },
+  {
+   "nom": "cendrelame_b_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_b_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante B « acier ondé » : acier forgé en couches, tranchants miroir, ligne de runes continue (embrasée)"
+  },
+  {
+   "nom": "cendrelame_c1_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c1_endormie.png",
+   "largeur": 51,
+   "hauteur": 51,
+   "usage": "Cendrelame 64×64 variante C1 « fil de braise » : lame droite très fine, fil incandescent au cœur (endormie)"
+  },
+  {
+   "nom": "cendrelame_c1_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c1_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante C1 « fil de braise » : lame droite très fine, fil incandescent au cœur (embrasée)"
+  },
+  {
+   "nom": "cendrelame_c2_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c2_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante C2 « braise veinée » : veines de lave ramifiées, croissant doré à la garde (endormie)"
+  },
+  {
+   "nom": "cendrelame_c2_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c2_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante C2 « braise veinée » : veines de lave ramifiées, croissant doré à la garde (embrasée)"
+  },
+  {
+   "nom": "cendrelame_c3_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c3_endormie.png",
+   "largeur": 51,
+   "hauteur": 52,
+   "usage": "Cendrelame 64×64 variante C3 « flamme figée » : tranchant ondulé, grandes ailes et bague dorée (endormie)"
+  },
+  {
+   "nom": "cendrelame_c3_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/tobie/cendrelame_c3_embrasee.png",
+   "largeur": 53,
+   "hauteur": 59,
+   "usage": "Cendrelame 64×64 variante C3 « flamme figée » : tranchant ondulé, grandes ailes et bague dorée (embrasée)"
   },
   {
    "nom": "lance_trident_endormie",

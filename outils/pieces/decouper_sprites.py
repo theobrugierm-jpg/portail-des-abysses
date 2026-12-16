@@ -282,19 +282,31 @@ def definitions():
     lt('tobie_cape_longue_or', 'tissus', 'Longue cape rouge bordée d\'or (forme 3)', 'F3', tf[2],
        couper(tf[2], [(0, 14, 23, 63)], ROUGE + OR))
     p4 = tf[3].load()
-    lt('tobie_cendrelame', 'armes', 'Cendrelame : lame noircie aux runes orange, flammes qui suivent la lame (forme 4)', 'F4', tf[3],
+    lt('tobie_cendrelame', 'armes', 'Cendrelame version C tenue en main : lame noircie qui rougeoie vers la pointe, garde dorée, flammes (forme 4)', 'F4', tf[3],
        {(x, y) for y in range(24, 50) for x in range(44, 64) if p4[x, y][3] == 255})
     lt('tobie_aura_feu', 'effets', 'Aura de feu en 2 couches transparentes (forme 4)', 'F4', tf[3],
        {(x, y) for y in range(64) for x in range(64) if 0 < p4[x, y][3] < 255})
     # ---------------- Cendrelame en objet 48x48 (dessinée d'après la forme 4, outils/sprites-ia/cendrelame-*.png) ----------------
-    for etat, usage in (('endormie', 'Cendrelame endormie : runes qui couvent comme des braises (objet 48×48)'),
-                        ('embrasee', 'Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)')):
+    for etat, usage in (('endormie', 'Cendrelame 1re version (non retenue) endormie : runes qui couvent comme des braises (objet 48×48)'),
+                        ('embrasee', 'Cendrelame 1re version (non retenue) embrasée : flammes et halo de chaleur (objet 48×48)')):
         c = ouvre('cendrelame-' + etat); pc = c.load()
         lt('cendrelame_' + etat, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
-    for etat, usage in (('endormie', 'Cendrelame 64×64 (sprite original) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d\'or'),
-                        ('embrasee', 'Cendrelame 64×64 (sprite original) embrasée : flammes hautes et halo de chaleur')):
+    for etat, usage in (('endormie', 'Cendrelame 64×64 1re version (non retenue) endormie : 4 glyphes runiques, garde à embouts recourbés, fil d\'or'),
+                        ('embrasee', 'Cendrelame 64×64 1re version (non retenue) embrasée : flammes hautes et halo de chaleur')):
         c = ouvre('cendrelame-64-' + etat); pc = c.load()
         lt('cendrelame64_' + etat, 'armes', usage, 'objet 64', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
+    # Cendrelame : 6 versions fines en 64x64 (outils/sprites-ia/cendrelame-variantes/), C = version RETENUE par Théo
+    VAR = {'C': 'RETENUE : lame fine noircie à la garde qui rougeoie vers la pointe, garde en ailes dorées',
+           'A': 'variante A « lame d\'escrimeur » : acier poli étroit, gouttière noircie, quillons recourbés et anneau',
+           'B': 'variante B « acier ondé » : acier forgé en couches, tranchants miroir, ligne de runes continue',
+           'C1': 'variante C1 « fil de braise » : lame droite très fine, fil incandescent au cœur',
+           'C2': 'variante C2 « braise veinée » : veines de lave ramifiées, croissant doré à la garde',
+           'C3': 'variante C3 « flamme figée » : tranchant ondulé, grandes ailes et bague dorée'}
+    for ver, txt in VAR.items():
+        for etat in ('endormie', 'embrasee'):
+            c = ouvre('cendrelame-variantes/%s-%s' % (ver, etat)); pc = c.load()
+            lt('cendrelame_%s_%s' % (ver.lower(), etat), 'armes', 'Cendrelame 64×64 %s (%s)' % (txt, 'endormie' if etat == 'endormie' else 'embrasée'),
+               'objet 64', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     # ---------------- Lance inrunée de Théo le pêcheur (Salvène), objet 48x48 (outils/sprites-ia/lance-theo-*.png) ----------------
     for fich, nom, usage in (
             ('lance-theo-trident-endormie', 'lance_trident_endormie', 'Lance-trident de Salvène endormie : pointe en feuille, 2 dents à barbillon, hampe de bois flotté (objet 48×48)'),
