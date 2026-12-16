@@ -4866,6 +4866,156 @@
    "usage": "Tobie, porteur de Cendrelame (sprite entier, forme 4)"
   },
   {
+   "nom": "ormond_f1_complet",
+   "famille": "personnages",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_f1_complet.png",
+   "largeur": 34,
+   "hauteur": 64,
+   "usage": "Ormond de Haute-Roche (forme de base), sprite entier"
+  },
+  {
+   "nom": "ormond_f2_complet",
+   "famille": "personnages",
+   "source": "ormond",
+   "forme": "F2",
+   "fichier": "nos-sprites/ormond/ormond_f2_complet.png",
+   "largeur": 49,
+   "hauteur": 64,
+   "usage": "Ormond, Seigneur des Cimes (forme évoluée), sprite entier"
+  },
+  {
+   "nom": "ormond_tete_chauve_barbe",
+   "famille": "visage",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_tete_chauve_barbe.png",
+   "largeur": 15,
+   "hauteur": 15,
+   "usage": "Tête chauve, couronne grise, barbe courte, moustache tombante, cicatrice"
+  },
+  {
+   "nom": "ormond_col_fourrure",
+   "famille": "tissus",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_col_fourrure.png",
+   "largeur": 11,
+   "hauteur": 5,
+   "usage": "Large col de fourrure de seigneur"
+  },
+  {
+   "nom": "ormond_manteau_bleu",
+   "famille": "tissus",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_manteau_bleu.png",
+   "largeur": 31,
+   "hauteur": 47,
+   "usage": "Manteau bleu ardoise à galons d'or, long pan derrière"
+  },
+  {
+   "nom": "ormond_epauliere_pierre",
+   "famille": "armure",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_epauliere_pierre.png",
+   "largeur": 10,
+   "hauteur": 9,
+   "usage": "Épaulière de pierre fissurée, liseré d'or"
+  },
+  {
+   "nom": "ormond_epauliere_arriere",
+   "famille": "armure",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_epauliere_arriere.png",
+   "largeur": 7,
+   "hauteur": 11,
+   "usage": "Épaulière arrière en pierre ronde"
+  },
+  {
+   "nom": "ormond_marteau_dos",
+   "famille": "armes",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_marteau_dos.png",
+   "largeur": 14,
+   "hauteur": 13,
+   "usage": "Marteau de pierre cerclé de fer porté dans le dos"
+  },
+  {
+   "nom": "ormond_chaine_pendentif",
+   "famille": "accessoires",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_chaine_pendentif.png",
+   "largeur": 11,
+   "hauteur": 8,
+   "usage": "Chaîne de charge en V et pendentif vert de la Montagne"
+  },
+  {
+   "nom": "ormond_pourpoint_cuir",
+   "famille": "armure",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_pourpoint_cuir.png",
+   "largeur": 11,
+   "hauteur": 11,
+   "usage": "Pourpoint de cuir sous le manteau"
+  },
+  {
+   "nom": "ormond_avant_bras_poing",
+   "famille": "mains",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_avant_bras_poing.png",
+   "largeur": 6,
+   "hauteur": 15,
+   "usage": "Avant-bras nu et puissant, manche retroussée, poing serré"
+  },
+  {
+   "nom": "ormond_jambes_bottes",
+   "famille": "pieds",
+   "source": "ormond",
+   "forme": "F1",
+   "fichier": "nos-sprites/ormond/ormond_jambes_bottes.png",
+   "largeur": 22,
+   "hauteur": 24,
+   "usage": "Pantalon sombre et hautes bottes de cuir"
+  },
+  {
+   "nom": "ormond_runes_ambre",
+   "famille": "effets",
+   "source": "ormond",
+   "forme": "F2",
+   "fichier": "nos-sprites/ormond/ormond_runes_ambre.png",
+   "largeur": 27,
+   "hauteur": 17,
+   "usage": "Runes d'ambre : épaulière, marteau, pendentif (forme évoluée)"
+  },
+  {
+   "nom": "ormond_aura_terre",
+   "famille": "effets",
+   "source": "ormond",
+   "forme": "F2",
+   "fichier": "nos-sprites/ormond/ormond_aura_terre.png",
+   "largeur": 49,
+   "hauteur": 61,
+   "usage": "Aura de terre et cailloux flottants à liseré d'ambre (forme évoluée)"
+  },
+  {
+   "nom": "ormond_galons_or",
+   "famille": "or",
+   "source": "ormond",
+   "forme": "F2",
+   "fichier": "nos-sprites/ormond/ormond_galons_or.png",
+   "largeur": 11,
+   "hauteur": 10,
+   "usage": "Galons d'or sur le devant du manteau (forme évoluée)"
+  },
+  {
    "nom": "robin_f1_complet",
    "famille": "personnages",
    "source": "robin",
@@ -5256,6 +5406,10 @@
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
    "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
+  },
+  "ormond": {
+   "nom": "Ormond de Haute-Roche v5 : base et évolué",
+   "note": "Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12."
   },
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",

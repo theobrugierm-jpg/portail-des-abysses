@@ -326,6 +326,42 @@ def definitions():
     for i, n in enumerate(('cadet d\'Ardance', 'soldat de ligne', 'officier', 'porteur de Cendrelame'), 1):
         c = ouvre('tobie-f%d' % i)
         ajoute('tobie', 'tobie_f%d_complet' % i, 'personnages', 'Tobie, %s (sprite entier, forme %d)' % (n, i), 'F%d' % i, c, tout(c, c.load()))
+    # ---------------- Ormond de Haute-Roche v5 (16/12, refait sur la base de Tobie F3), regarde à droite ----------------
+    o1, o2 = ouvre('ormond-f1'), ouvre('ormond-f2')
+    O_BLEU = ['1a2234', '28344c', '3a4a68', '566a8c', '8296b4']
+    O_FOUR = ['3a3028', '5e5040', '847260', 'a8967e', 'cabca4']
+    O_PIERRE = ['2e2c2a', '4a4640', '6a645a', '8e8676', 'b4ac98']
+    O_BARBE = ['3a3a42', '5e5e68', '8a8a94', 'b4b4bc', 'dcdce2']
+    O_PEAU = ['fde6cc', 'f8d2ae', 'e0a880', 'c86a52', 'f3ddca', 'b8604a', '6a7e98', '38201e']
+    O_CUIR = ['2d1208', '46241a', '643828', '945a34', 'c48a4c']
+    O_OR = ['6a3a08', 'a8680e', 'e0a020', 'f8d050', 'fff4b4']
+    O_PANT = ['1e1a20', '2e2830', '423a44', '5a5060']
+    ajoute('ormond', 'ormond_f1_complet', 'personnages', 'Ormond de Haute-Roche (forme de base), sprite entier', 'F1', o1, tout(o1, o1.load()))
+    ajoute('ormond', 'ormond_f2_complet', 'personnages', 'Ormond, Seigneur des Cimes (forme évoluée), sprite entier', 'F2', o2, tout(o2, o2.load()))
+    ajoute('ormond', 'ormond_tete_chauve_barbe', 'visage', 'Tête chauve, couronne grise, barbe courte, moustache tombante, cicatrice', 'F1', o1,
+           couper(o1, [(18, 0, 34, 14)], O_PEAU + O_BARBE))
+    ajoute('ormond', 'ormond_col_fourrure', 'tissus', 'Large col de fourrure de seigneur', 'F1', o1, couper(o1, [(19, 12, 33, 16)], O_FOUR))
+    ajoute('ormond', 'ormond_manteau_bleu', 'tissus', 'Manteau bleu ardoise à galons d\'or, long pan derrière', 'F1', o1,
+           couper(o1, [(10, 14, 42, 60)], O_BLEU + ['e0a020', 'a8680e', 'fff4b4', 'f8d050']))
+    ajoute('ormond', 'ormond_epauliere_pierre', 'armure', 'Épaulière de pierre fissurée, liseré d\'or', 'F1', o1,
+           couper(o1, [(31, 12, 41, 20)], O_PIERRE + ['e0a020']))
+    ajoute('ormond', 'ormond_epauliere_arriere', 'armure', 'Épaulière arrière en pierre ronde', 'F1', o1, couper(o1, [(15, 13, 24, 23)], O_PIERRE))
+    ajoute('ormond', 'ormond_marteau_dos', 'armes', 'Marteau de pierre cerclé de fer porté dans le dos', 'F1', o1,
+           couper(o1, [(10, 2, 21, 12), (16, 9, 24, 14)], O_PIERRE + O_CUIR + ['4a4c51', '868686', 'e0a020']))
+    ajoute('ormond', 'ormond_chaine_pendentif', 'accessoires', 'Chaîne de charge en V et pendentif vert de la Montagne', 'F1', o1,
+           couper(o1, [(24, 15, 34, 23)], ['e0a020', 'f8d050', 'a8680e', '4a7a5a', '6aa078', '2e5a40']))
+    ajoute('ormond', 'ormond_pourpoint_cuir', 'armure', 'Pourpoint de cuir sous le manteau', 'F1', o1, couper(o1, [(24, 16, 34, 27)], O_CUIR))
+    ajoute('ormond', 'ormond_avant_bras_poing', 'mains', 'Avant-bras nu et puissant, manche retroussée, poing serré', 'F1', o1,
+           couper(o1, [(35, 28, 41, 42)], O_PEAU + ['8296b4', '566a8c']))
+    ajoute('ormond', 'ormond_jambes_bottes', 'pieds', 'Pantalon sombre et hautes bottes de cuir', 'F1', o1, couper(o1, [(17, 40, 41, 63)], O_PANT + O_CUIR))
+    d2 = difference(o2, o1); q2 = o2.load()
+    AMB = {'8a4a08', 'e08a18', 'ffc040', 'fff0a0'}
+    ajoute('ormond', 'ormond_runes_ambre', 'effets', 'Runes d\'ambre : épaulière, marteau, pendentif (forme évoluée)', 'F2', o2,
+           {q for q in d2 if q2[q][3] == 255 and hexa(q2[q]) in AMB and q[1] < 25})
+    ajoute('ormond', 'ormond_aura_terre', 'effets', 'Aura de terre et cailloux flottants à liseré d\'ambre (forme évoluée)', 'F2', o2,
+           {q for q in d2 if q2[q][3] < 255 or (hexa(q2[q]) in set(O_PIERRE) | AMB | {'1e0e0c'} and (q[0] < 10 or q[0] > 46))})
+    ajoute('ormond', 'ormond_galons_or', 'or', 'Galons d\'or sur le devant du manteau (forme évoluée)', 'F2', o2,
+           {q for q in d2 if q2[q][3] == 255 and hexa(q2[q]) in ('e0a020', 'f8d050') and q[1] >= 28})
     # ---------------- Robin, le fromager : forme de base 64x64 et bâtons-fromage (outils/sprites-ia/robin-*.png) ----------------
     rb = ouvre('robin-f1'); pr = rb.load()
     tout = lambda c, q: {(x, y) for y in range(c.height) for x in range(c.width) if q[x, y][3]}
@@ -441,6 +477,8 @@ def main():
                  'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
+        'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
+                   'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
     }
