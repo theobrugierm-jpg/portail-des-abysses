@@ -4746,6 +4746,126 @@
    "usage": "Lance de Théo 64×64 (sprite original) éveillée : hampe et runes cyan, eau en spirale"
   },
   {
+   "nom": "lisa_f1_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_f1_complet.png",
+   "largeur": 41,
+   "hauteur": 55,
+   "usage": "Lisa, chasseuse (sprite entier, forme 1)"
+  },
+  {
+   "nom": "lisa_f2_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_f2_complet.png",
+   "largeur": 43,
+   "hauteur": 55,
+   "usage": "Lisa, pisteuse (sprite entier, forme 2)"
+  },
+  {
+   "nom": "lisa_f3_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_complet.png",
+   "largeur": 43,
+   "hauteur": 55,
+   "usage": "Lisa, archère sylvaine (sprite entier, forme 3)"
+  },
+  {
+   "nom": "lisa_f4_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_complet.png",
+   "largeur": 59,
+   "hauteur": 62,
+   "usage": "Lisa, Flèche d'Erigne (sprite entier, forme 4)"
+  },
+  {
+   "nom": "elodie_f1_complet",
+   "famille": "personnages",
+   "source": "elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/elodie/elodie_f1_complet.png",
+   "largeur": 35,
+   "hauteur": 48,
+   "usage": "Elodie, fermière (sprite entier, forme 1)"
+  },
+  {
+   "nom": "elodie_f2_complet",
+   "famille": "personnages",
+   "source": "elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/elodie/elodie_f2_complet.png",
+   "largeur": 37,
+   "hauteur": 48,
+   "usage": "Elodie, bûcheronne (sprite entier, forme 2)"
+  },
+  {
+   "nom": "elodie_f3_complet",
+   "famille": "personnages",
+   "source": "elodie",
+   "forme": "F3",
+   "fichier": "nos-sprites/elodie/elodie_f3_complet.png",
+   "largeur": 41,
+   "hauteur": 61,
+   "usage": "Elodie, gardienne du Bosquet (sprite entier, forme 3)"
+  },
+  {
+   "nom": "elodie_f4_complet",
+   "famille": "personnages",
+   "source": "elodie",
+   "forme": "F4",
+   "fichier": "nos-sprites/elodie/elodie_f4_complet.png",
+   "largeur": 58,
+   "hauteur": 64,
+   "usage": "Elodie, Cœur-de-Roc (sprite entier, forme 4)"
+  },
+  {
+   "nom": "tobie_f1_complet",
+   "famille": "personnages",
+   "source": "tobie",
+   "forme": "F1",
+   "fichier": "nos-sprites/tobie/tobie_f1_complet.png",
+   "largeur": 36,
+   "hauteur": 54,
+   "usage": "Tobie, cadet d'Ardance (sprite entier, forme 1)"
+  },
+  {
+   "nom": "tobie_f2_complet",
+   "famille": "personnages",
+   "source": "tobie",
+   "forme": "F2",
+   "fichier": "nos-sprites/tobie/tobie_f2_complet.png",
+   "largeur": 35,
+   "hauteur": 61,
+   "usage": "Tobie, soldat de ligne (sprite entier, forme 2)"
+  },
+  {
+   "nom": "tobie_f3_complet",
+   "famille": "personnages",
+   "source": "tobie",
+   "forme": "F3",
+   "fichier": "nos-sprites/tobie/tobie_f3_complet.png",
+   "largeur": 43,
+   "hauteur": 64,
+   "usage": "Tobie, officier (sprite entier, forme 3)"
+  },
+  {
+   "nom": "tobie_f4_complet",
+   "famille": "personnages",
+   "source": "tobie",
+   "forme": "F4",
+   "fichier": "nos-sprites/tobie/tobie_f4_complet.png",
+   "largeur": 52,
+   "hauteur": 61,
+   "usage": "Tobie, porteur de Cendrelame (sprite entier, forme 4)"
+  },
+  {
    "nom": "robin_f1_complet",
    "famille": "personnages",
    "source": "robin",
@@ -4754,6 +4874,196 @@
    "largeur": 41,
    "hauteur": 61,
    "usage": "Robin, le fromager (forme de base) : gilet violet, foulard jaune, tablier, bâton-fromage"
+  },
+  {
+   "nom": "robin_cheveux_volume",
+   "famille": "cheveux",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_cheveux_volume.png",
+   "largeur": 13,
+   "hauteur": 12,
+   "usage": "Cheveux bruns courts avec du volume sur le dessus"
+  },
+  {
+   "nom": "robin_visage_moustache",
+   "famille": "visage",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_visage_moustache.png",
+   "largeur": 9,
+   "hauteur": 10,
+   "usage": "Visage de trois quarts, fine moustache brune, sans bouche"
+  },
+  {
+   "nom": "robin_foulard_jaune",
+   "famille": "tissus",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_foulard_jaune.png",
+   "largeur": 20,
+   "hauteur": 28,
+   "usage": "Foulard jaune (Foudre) noué au cou, pan qui tombe derrière"
+  },
+  {
+   "nom": "robin_gilet_violet",
+   "famille": "tissus",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_gilet_violet.png",
+   "largeur": 10,
+   "hauteur": 12,
+   "usage": "Gilet violet sur chemise de lin, ceinture dorée"
+  },
+  {
+   "nom": "robin_chemise_bras",
+   "famille": "tissus",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_chemise_bras.png",
+   "largeur": 17,
+   "hauteur": 11,
+   "usage": "Chemise de lin : manches, bras avant plié en avant"
+  },
+  {
+   "nom": "robin_main_poing",
+   "famille": "mains",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_main_poing.png",
+   "largeur": 6,
+   "hauteur": 6,
+   "usage": "Poing serré autour d'un bâton"
+  },
+  {
+   "nom": "robin_tablier",
+   "famille": "tissus",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_tablier.png",
+   "largeur": 17,
+   "hauteur": 15,
+   "usage": "Tablier de fromager en lin, ourlet violet, cordon"
+  },
+  {
+   "nom": "robin_jambes_bottes",
+   "famille": "pieds",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_jambes_bottes.png",
+   "largeur": 16,
+   "hauteur": 11,
+   "usage": "Pantalon brun et bottes de cuir"
+  },
+  {
+   "nom": "robin_f2_complet",
+   "famille": "personnages",
+   "source": "robin",
+   "forme": "F2",
+   "fichier": "nos-sprites/robin/robin_f2_complet.png",
+   "largeur": 41,
+   "hauteur": 61,
+   "usage": "Robin « Maître Croûtard » (Rare) : pèlerine violette, besace, boutons d'or"
+  },
+  {
+   "nom": "robin_f3_complet",
+   "famille": "personnages",
+   "source": "robin",
+   "forme": "F3",
+   "fichier": "nos-sprites/robin/robin_f3_complet.png",
+   "largeur": 46,
+   "hauteur": 62,
+   "usage": "Robin « affineur d'orages » (Très rare) : diadème, longue cape, bâton-orbe gravé d'or"
+  },
+  {
+   "nom": "robin_f4_complet",
+   "famille": "personnages",
+   "source": "robin",
+   "forme": "F4",
+   "fichier": "nos-sprites/robin/robin_f4_complet.png",
+   "largeur": 62,
+   "hauteur": 62,
+   "usage": "Robin « le Grand Fromager » (Épique) : aura d'orage, orbe chargé, golem de fromage"
+  },
+  {
+   "nom": "robin_pelerine",
+   "famille": "tissus",
+   "source": "robin",
+   "forme": "F2",
+   "fichier": "nos-sprites/robin/robin_pelerine.png",
+   "largeur": 10,
+   "hauteur": 13,
+   "usage": "Pèlerine violette arrondie sur l'épaule, galon d'or (forme 2)"
+  },
+  {
+   "nom": "robin_besace_fromage",
+   "famille": "accessoires",
+   "source": "robin",
+   "forme": "F2",
+   "fichier": "nos-sprites/robin/robin_besace_fromage.png",
+   "largeur": 8,
+   "hauteur": 12,
+   "usage": "Besace de cuir à la hanche, part de fromage qui dépasse (forme 2)"
+  },
+  {
+   "nom": "robin_diademe_orage",
+   "famille": "coiffes",
+   "source": "robin",
+   "forme": "F3",
+   "fichier": "nos-sprites/robin/robin_diademe_orage.png",
+   "largeur": 12,
+   "hauteur": 6,
+   "usage": "Diadème d'or fin à pierre d'orage bleu-blanche (forme 3)"
+  },
+  {
+   "nom": "robin_cape_longue_or",
+   "famille": "tissus",
+   "source": "robin",
+   "forme": "F3",
+   "fichier": "nos-sprites/robin/robin_cape_longue_or.png",
+   "largeur": 17,
+   "hauteur": 28,
+   "usage": "Longue cape violette bordée d'or (forme 3)"
+  },
+  {
+   "nom": "robin_baton_orbe",
+   "famille": "armes",
+   "source": "robin",
+   "forme": "F3",
+   "fichier": "nos-sprites/robin/robin_baton_orbe.png",
+   "largeur": 23,
+   "hauteur": 62,
+   "usage": "Bâton-orbe : meule entière dressée, griffes d'or, manche gravé d'or, halo (forme 3)"
+  },
+  {
+   "nom": "robin_golem_fromage",
+   "famille": "creatures",
+   "source": "robin",
+   "forme": "F4",
+   "fichier": "nos-sprites/robin/robin_golem_fromage.png",
+   "largeur": 16,
+   "hauteur": 16,
+   "usage": "Petit golem de fromage, familier de Robin (forme 4)"
+  },
+  {
+   "nom": "robin_aura_orage",
+   "famille": "effets",
+   "source": "robin",
+   "forme": "F4",
+   "fichier": "nos-sprites/robin/robin_aura_orage.png",
+   "largeur": 61,
+   "hauteur": 60,
+   "usage": "Aura d'orage jaune et bleue en halo, éclairs (forme 4)"
+  },
+  {
+   "nom": "robin_diademe_pointes",
+   "famille": "coiffes",
+   "source": "robin",
+   "forme": "F4",
+   "fichier": "nos-sprites/robin/robin_diademe_pointes.png",
+   "largeur": 11,
+   "hauteur": 7,
+   "usage": "Diadème d'or à pointes et pierre lumineuse (forme 4)"
   },
   {
    "nom": "robin_baton_meule",
@@ -4824,7 +5134,7 @@
    "note": "Sprites d'objet 48×48 dessinés à la main (script de dessin hors dépôt)."
   },
   "robin": {
-   "nom": "Robin, le fromager : forme de base et bâtons-fromage",
+   "nom": "Robin, le fromager : formes 1 à 4 et bâtons",
    "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
   },
   "elodie": {

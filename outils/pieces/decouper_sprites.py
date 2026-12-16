@@ -317,10 +317,66 @@ def definitions():
             ('lance-theo-64-eveillee', 'lance_theo64_eveillee', 'Lance de Théo 64×64 (sprite original) éveillée : hampe et runes cyan, eau en spirale')):
         c = ouvre(fich); pc = c.load()
         ajoute('theo', nom, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
+    # ---------------- Sprites entiers (toutes les formes) de Lisa, Elodie et Tobie ----------------
+    tout = lambda c, q: {(x, y) for y in range(c.height) for x in range(c.width) if q[x, y][3]}
+    for perso, imgs, noms in (('lisa', lisa, ('chasseuse', 'pisteuse', 'archère sylvaine', 'Flèche d\'Erigne')),
+                              ('elodie', elo, ('fermière', 'bûcheronne', 'gardienne du Bosquet', 'Cœur-de-Roc'))):
+        for i, (c, n) in enumerate(zip(imgs, noms), 1):
+            ajoute(perso, '%s_f%d_complet' % (perso, i), 'personnages', '%s, %s (sprite entier, forme %d)' % (perso.capitalize(), n, i), 'F%d' % i, c, tout(c, c.load()))
+    for i, n in enumerate(('cadet d\'Ardance', 'soldat de ligne', 'officier', 'porteur de Cendrelame'), 1):
+        c = ouvre('tobie-f%d' % i)
+        ajoute('tobie', 'tobie_f%d_complet' % i, 'personnages', 'Tobie, %s (sprite entier, forme %d)' % (n, i), 'F%d' % i, c, tout(c, c.load()))
     # ---------------- Robin, le fromager : forme de base 64x64 et bâtons-fromage (outils/sprites-ia/robin-*.png) ----------------
     rb = ouvre('robin-f1'); pr = rb.load()
     tout = lambda c, q: {(x, y) for y in range(c.height) for x in range(c.width) if q[x, y][3]}
     ajoute('robin', 'robin_f1_complet', 'personnages', 'Robin, le fromager (forme de base) : gilet violet, foulard jaune, tablier, bâton-fromage', 'F1', rb, tout(rb, pr))
+    # Robin F1 découpé pièce par pièce (regarde à droite)
+    MEULE = {'8a6410', 'c8961c', 'f0c840', 'ffe070', 'fff6c0', 'e0a830', 'fff6a0', 'b8e0ff', 'ffffff'}
+    R_CHEV = ['3a2416', '5a3a22', '7e5232', '9a6a40', 'b8864e']
+    R_PEAU = ['f8d2ae', 'c86a52', 'a8503c']
+    R_LIN = ['8a7e66', 'b8ac90', 'ded2bf', 'f2ead8']
+    R_VIOLET = ['22163a', '342456', '4c3878', '6a54a0', '9080c8']
+    ajoute('robin', 'robin_cheveux_volume', 'cheveux', 'Cheveux bruns courts avec du volume sur le dessus', 'F1', rb,
+           couper(rb, [(24, 7, 37, 18)], R_CHEV, exclure=MEULE))
+    ajoute('robin', 'robin_visage_moustache', 'visage', 'Visage de trois quarts, fine moustache brune, sans bouche', 'F1', rb,
+           couper(rb, [(29, 13, 37, 22)], exclure=MEULE))
+    ajoute('robin', 'robin_foulard_jaune', 'tissus', 'Foulard jaune (Foudre) noué au cou, pan qui tombe derrière', 'F1', rb,
+           couper(rb, [(16, 18, 40, 28), (10, 28, 26, 50)], ['b08a10', 'e0b828', 'fff070']))
+    ajoute('robin', 'robin_gilet_violet', 'tissus', 'Gilet violet sur chemise de lin, ceinture dorée', 'F1', rb,
+           couper(rb, [(28, 24, 41, 37)], R_VIOLET + ['e0a020', 'f8d050']))
+    ajoute('robin', 'robin_chemise_bras', 'tissus', 'Chemise de lin : manches, bras avant plié en avant', 'F1', rb,
+           couper(rb, [(12, 20, 42, 36)], R_LIN))
+    ajoute('robin', 'robin_main_poing', 'mains', 'Poing serré autour d\'un bâton', 'F1', rb,
+           couper(rb, [(41, 37, 46, 42)], R_PEAU))
+    ajoute('robin', 'robin_tablier', 'tissus', 'Tablier de fromager en lin, ourlet violet, cordon', 'F1', rb,
+           couper(rb, [(21, 37, 39, 51)], R_LIN + R_VIOLET + ['e0a020']))
+    ajoute('robin', 'robin_jambes_bottes', 'pieds', 'Pantalon brun et bottes de cuir', 'F1', rb,
+           couper(rb, [(20, 51, 41, 63)], exclure={'3a2416', '5a3a20', '7a5230', '9a6a3c'}))
+    # Formes 2 à 4 (lignée validée le 16/12) : sprite entier + ce que chaque forme ajoute
+    rbs = [rb] + [ouvre('robin-f%d' % i) for i in (2, 3, 4)]
+    for i, (nom, usage) in enumerate((('robin_f2_complet', 'Robin « Maître Croûtard » (Rare) : pèlerine violette, besace, boutons d\'or'),
+                                      ('robin_f3_complet', 'Robin « affineur d\'orages » (Très rare) : diadème, longue cape, bâton-orbe gravé d\'or'),
+                                      ('robin_f4_complet', 'Robin « le Grand Fromager » (Épique) : aura d\'orage, orbe chargé, golem de fromage')), 2):
+        ajoute('robin', nom, 'personnages', usage, 'F%d' % i, rbs[i - 1], tout(rbs[i - 1], rbs[i - 1].load()))
+    d2 = difference(rbs[1], rbs[0]); p2 = rbs[1].load()
+    ajoute('robin', 'robin_pelerine', 'tissus', 'Pèlerine violette arrondie sur l\'épaule, galon d\'or (forme 2)', 'F2', rbs[1],
+           {q for q in d2 if q[1] <= 32 and q[0] <= 27})
+    ajoute('robin', 'robin_besace_fromage', 'accessoires', 'Besace de cuir à la hanche, part de fromage qui dépasse (forme 2)', 'F2', rbs[1],
+           {q for q in d2 if q[1] > 32 and q[0] <= 28})
+    d3 = difference(rbs[2], rbs[1]); p3 = rbs[2].load()
+    ajoute('robin', 'robin_diademe_orage', 'coiffes', 'Diadème d\'or fin à pierre d\'orage bleu-blanche (forme 3)', 'F3', rbs[2],
+           {q for q in d3 if 9 <= q[1] <= 14 and 24 <= q[0] <= 37})
+    ajoute('robin', 'robin_cape_longue_or', 'tissus', 'Longue cape violette bordée d\'or (forme 3)', 'F3', rbs[2],
+           {q for q in d3 if q[1] >= 22 and q[0] <= 27})
+    ajoute('robin', 'robin_baton_orbe', 'armes', 'Bâton-orbe : meule entière dressée, griffes d\'or, manche gravé d\'or, halo (forme 3)', 'F3', rbs[2],
+           {(x, y) for y in range(0, 62) for x in range(34, 60) if p3[x, y][3] and not (y > 12 and x < 42)})
+    d4 = difference(rbs[3], rbs[2]); p4 = rbs[3].load()
+    ajoute('robin', 'robin_golem_fromage', 'creatures', 'Petit golem de fromage, familier de Robin (forme 4)', 'F4', rbs[3],
+           couper(rbs[3], [(0, 42, 16, 63)], ['8a6410', 'c8961c', 'f0c840', 'ffe070', 'fff6c0', 'fff6a0', 'b8e0ff']))
+    ajoute('robin', 'robin_aura_orage', 'effets', 'Aura d\'orage jaune et bleue en halo, éclairs (forme 4)', 'F4', rbs[3],
+           {q for q in d4 if p4[q][3] < 255})
+    ajoute('robin', 'robin_diademe_pointes', 'coiffes', 'Diadème d\'or à pointes et pierre lumineuse (forme 4)', 'F4', rbs[3],
+           couper(rbs[3], [(24, 8, 37, 14)], ['6a3a08', 'a8680e', 'e0a020', 'f8d050', 'fff4b4', 'b8e0ff', '4a7cc8', 'ffffff']))
     ajoute('robin', 'robin_baton_meule', 'armes', 'Bâton de Robin tenu en main : meule en volume entamée, virole de fer, étincelles', 'F1', rb,
            {(x, y) for y in range(0, 62) for x in range(40, 56) if pr[x, y][3]})
     for v, usage in (('V1b', 'Bâton-fromage RETENU : meule en volume dans l\'axe du bâton, virole de fer, poignée de cuir'),
@@ -358,7 +414,7 @@ def main():
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'theo': {'nom': 'Théo, le pêcheur : sa lance inrunée de Salvène',
                  'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
-        'robin': {'nom': 'Robin, le fromager : forme de base et bâtons-fromage',
+        'robin': {'nom': 'Robin, le fromager : formes 1 à 4 et bâtons',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
