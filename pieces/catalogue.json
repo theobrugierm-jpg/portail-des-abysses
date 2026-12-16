@@ -4524,6 +4524,26 @@
    "largeur": 52,
    "hauteur": 61,
    "usage": "Aura de feu en 2 couches transparentes (forme 4)"
+  },
+  {
+   "nom": "cendrelame_endormie",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet",
+   "fichier": "nos-sprites/tobie/cendrelame_endormie.png",
+   "largeur": 41,
+   "hauteur": 41,
+   "usage": "Cendrelame endormie : runes qui couvent comme des braises (objet 48×48)"
+  },
+  {
+   "nom": "cendrelame_embrasee",
+   "famille": "armes",
+   "source": "tobie",
+   "forme": "objet",
+   "fichier": "nos-sprites/tobie/cendrelame_embrasee.png",
+   "largeur": 43,
+   "hauteur": 48,
+   "usage": "Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)"
   }
  ],
  "sources_nos_sprites": {

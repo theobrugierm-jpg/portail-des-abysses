@@ -286,6 +286,11 @@ def definitions():
        {(x, y) for y in range(24, 50) for x in range(44, 64) if p4[x, y][3] == 255})
     lt('tobie_aura_feu', 'effets', 'Aura de feu en 2 couches transparentes (forme 4)', 'F4', tf[3],
        {(x, y) for y in range(64) for x in range(64) if 0 < p4[x, y][3] < 255})
+    # ---------------- Cendrelame en objet 48x48 (dessinée d'après la forme 4, outils/sprites-ia/cendrelame-*.png) ----------------
+    for etat, usage in (('endormie', 'Cendrelame endormie : runes qui couvent comme des braises (objet 48×48)'),
+                        ('embrasee', 'Cendrelame embrasée : flammes le long du tranchant et halo de chaleur (objet 48×48)')):
+        c = ouvre('cendrelame-' + etat); pc = c.load()
+        lt('cendrelame_' + etat, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     return P
 
 
