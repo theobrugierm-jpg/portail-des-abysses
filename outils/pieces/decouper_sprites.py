@@ -317,6 +317,18 @@ def definitions():
             ('lance-theo-64-eveillee', 'lance_theo64_eveillee', 'Lance de Théo 64×64 (sprite original) éveillée : hampe et runes cyan, eau en spirale')):
         c = ouvre(fich); pc = c.load()
         ajoute('theo', nom, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
+    # ---------------- Robin, le fromager : forme de base 64x64 et bâtons-fromage (outils/sprites-ia/robin-*.png) ----------------
+    rb = ouvre('robin-f1'); pr = rb.load()
+    tout = lambda c, q: {(x, y) for y in range(c.height) for x in range(c.width) if q[x, y][3]}
+    ajoute('robin', 'robin_f1_complet', 'personnages', 'Robin, le fromager (forme de base) : gilet violet, foulard jaune, tablier, bâton-fromage', 'F1', rb, tout(rb, pr))
+    ajoute('robin', 'robin_baton_meule', 'armes', 'Bâton de Robin tenu en main : meule en volume entamée, virole de fer, étincelles', 'F1', rb,
+           {(x, y) for y in range(0, 62) for x in range(40, 56) if pr[x, y][3]})
+    for v, usage in (('V1b', 'Bâton-fromage RETENU : meule en volume dans l\'axe du bâton, virole de fer, poignée de cuir'),
+                     ('V1', 'Bâton-fromage V1 : meule entamée en haut d\'un bâton noueux'),
+                     ('V2', 'Bâton-fromage V2 « couteau de cave » : lame de couteau à fromage trouée qui embroche une part'),
+                     ('V3', 'Bâton-fromage V3 « sceptre de la laiterie » : bâton violet à bagues de laiton, cage autour d\'une tomme qui crépite')):
+        c = ouvre('robin-baton-' + v); pc = c.load()
+        ajoute('robin', 'baton_fromage_' + v.lower(), 'armes', usage + ' (objet 64×64)', 'objet 64', c, tout(c, pc))
     return P
 
 
@@ -346,6 +358,8 @@ def main():
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'theo': {'nom': 'Théo, le pêcheur : sa lance inrunée de Salvène',
                  'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
+        'robin': {'nom': 'Robin, le fromager : forme de base et bâtons-fromage',
+                  'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
     }
