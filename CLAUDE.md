@@ -21,6 +21,7 @@ Théo débute en code : avancer par petites étapes et expliquer simplement ce q
 | `js/sprites-betes.js`, `js/sprites-heros.js`, `js/sprites-da.js` | Données de sprites générées : ne pas lire ni modifier à la main (`sprites-da.js` = nouvelle DA, produit par `outils/sprites/integrer_da.py`) |
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
+| `outils/carte/` | Carte de Varennes v5 (`carte_v5.py`, positions des lieux `lieux-v5.json`) ; images et décor dans `pieces/nos-sprites/carte/` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 | `pieces/` | Bibliothèque de pièces de pixel art (visages, mèches, mains, bottes, plaques) : `catalogue.json` = source, `png/` généré par `outils/pieces/generer.py`, `index.html` = page pour la parcourir. `externes/` = pièces libres (LPC, DCSS) importées par `outils/pieces/importer_externes.py`, auteurs dans `CREDITS.md`. `nos-sprites/` = pièces découpées dans Tobie (généré par Théo), Lisa et Elodie par `outils/pieces/decouper_sprites.py` |
 

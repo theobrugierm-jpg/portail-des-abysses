@@ -5384,6 +5384,446 @@
    "largeur": 51,
    "hauteur": 61,
    "usage": "Bâton-fromage V3 « sceptre de la laiterie » : bâton violet à bagues de laiton, cage autour d'une tomme qui crépite (objet 64×64)"
+  },
+  {
+   "nom": "carte_varennes_v5",
+   "famille": "carte entière",
+   "source": "carte",
+   "forme": "carte",
+   "fichier": "nos-sprites/carte/carte_varennes_v5.png",
+   "largeur": 1440,
+   "hauteur": 1020,
+   "usage": "Carte de Varennes v5 avec les noms (atlas validé le 20/12/2026)"
+  },
+  {
+   "nom": "carte_varennes_v5_sans_noms",
+   "famille": "carte entière",
+   "source": "carte",
+   "forme": "carte",
+   "fichier": "nos-sprites/carte/carte_varennes_v5_sans_noms.png",
+   "largeur": 1440,
+   "hauteur": 1020,
+   "usage": "Même carte sans les noms : fond de la future carte cliquable"
+  },
+  {
+   "nom": "carte_capitale_erigne",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_erigne.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Capitale d'Erigne (Sylvemont) : château, toits verts"
+  },
+  {
+   "nom": "carte_capitale_salvene",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_salvene.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Capitale de Salvène (Port-Salvène) : château blanc, toits bleus"
+  },
+  {
+   "nom": "carte_capitale_ardance",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_ardance.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Capitale d'Ardance (Hautbrasier) : pierre ocre, toits rouges"
+  },
+  {
+   "nom": "carte_capitale_lumen",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_lumen.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Cité de Lumen : pierre blanche, toits dorés"
+  },
+  {
+   "nom": "carte_citadelle",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_citadelle.png",
+   "largeur": 36,
+   "hauteur": 38,
+   "usage": "Citadelle dans la montagne (Haute-Roche)"
+  },
+  {
+   "nom": "carte_forteresse",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_forteresse.png",
+   "largeur": 25,
+   "hauteur": 27,
+   "usage": "Forteresse (Garde des Cimes, Rougecol)"
+  },
+  {
+   "nom": "carte_ville_ardance",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_ville_ardance.png",
+   "largeur": 31,
+   "hauteur": 29,
+   "usage": "Ville de forge (Fondebraise) avec cheminée"
+  },
+  {
+   "nom": "carte_ville_cote",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_ville_cote.png",
+   "largeur": 31,
+   "hauteur": 28,
+   "usage": "Ville côtière (Bouche-d'Orbe)"
+  },
+  {
+   "nom": "carte_village",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_village.png",
+   "largeur": 24,
+   "hauteur": 18,
+   "usage": "Village d'Erigne : colombages, toits rouges"
+  },
+  {
+   "nom": "carte_village_lumen",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_village_lumen.png",
+   "largeur": 24,
+   "hauteur": 18,
+   "usage": "Village de Lumen : toits dorés"
+  },
+  {
+   "nom": "carte_village_salvene",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_village_salvene.png",
+   "largeur": 24,
+   "hauteur": 18,
+   "usage": "Village blanc de Salvène"
+  },
+  {
+   "nom": "carte_ranch",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_ranch.png",
+   "largeur": 26,
+   "hauteur": 12,
+   "usage": "Ranch de la mère d'Elodie : maison, enclos, bêtes"
+  },
+  {
+   "nom": "carte_faille",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_faille.png",
+   "largeur": 19,
+   "hauteur": 19,
+   "usage": "Faille / donjon (le Bosquet)"
+  },
+  {
+   "nom": "carte_tour_lumen",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_tour_lumen.png",
+   "largeur": 11,
+   "hauteur": 32,
+   "usage": "Tour blanche (Observatoire de l'Aube)"
+  },
+  {
+   "nom": "carte_phare",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_phare.png",
+   "largeur": 13,
+   "hauteur": 25,
+   "usage": "Phare (Phare des Brumes)"
+  },
+  {
+   "nom": "carte_academie",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_academie.png",
+   "largeur": 23,
+   "hauteur": 21,
+   "usage": "Académie des Cadets d'Ardance"
+  },
+  {
+   "nom": "carte_atelier",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_atelier.png",
+   "largeur": 14,
+   "hauteur": 12,
+   "usage": "Atelier des Marées"
+  },
+  {
+   "nom": "carte_pont",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_pont.png",
+   "largeur": 19,
+   "hauteur": 7,
+   "usage": "Pont de pierre (Pont-de-l'Aube)"
+  },
+  {
+   "nom": "carte_lac",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_lac.png",
+   "largeur": 23,
+   "hauteur": 11,
+   "usage": "Lac (Lac Miroir)"
+  },
+  {
+   "nom": "carte_chene_premier",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_chene_premier.png",
+   "largeur": 18,
+   "hauteur": 23,
+   "usage": "Chêne-Premier, arbre sacré"
+  },
+  {
+   "nom": "carte_menhirs",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_menhirs.png",
+   "largeur": 19,
+   "hauteur": 12,
+   "usage": "Pierres-Levées (menhirs)"
+  },
+  {
+   "nom": "carte_salines",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_salines.png",
+   "largeur": 23,
+   "hauteur": 15,
+   "usage": "Marais salants (les Salines)"
+  },
+  {
+   "nom": "carte_mine",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_mine.png",
+   "largeur": 23,
+   "hauteur": 15,
+   "usage": "Entrée de mine (Mines d'Orage)"
+  },
+  {
+   "nom": "carte_memorial",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_memorial.png",
+   "largeur": 14,
+   "hauteur": 11,
+   "usage": "Mémorial de pierres levées (Col du Levant)"
+  },
+  {
+   "nom": "carte_col",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_col.png",
+   "largeur": 6,
+   "hauteur": 10,
+   "usage": "Col (drapeau sur un passage)"
+  },
+  {
+   "nom": "carte_camp",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_camp.png",
+   "largeur": 20,
+   "hauteur": 6,
+   "usage": "Camp de tentes (Camp des Exilés)"
+  },
+  {
+   "nom": "carte_repaire",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_repaire.png",
+   "largeur": 13,
+   "hauteur": 8,
+   "usage": "Repaire de contrebandiers"
+  },
+  {
+   "nom": "carte_portail",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_portail.png",
+   "largeur": 46,
+   "hauteur": 31,
+   "usage": "Portail des Abysses"
+  },
+  {
+   "nom": "carte_volcan",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_volcan.png",
+   "largeur": 63,
+   "hauteur": 64,
+   "usage": "Mont Ardent : volcan, lave et fumée"
+  },
+  {
+   "nom": "carte_montagne_cimes",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_cimes.png",
+   "largeur": 30,
+   "hauteur": 26,
+   "usage": "Montagne enneigée (Cimes-Grises)"
+  },
+  {
+   "nom": "carte_montagne_echine",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_echine.png",
+   "largeur": 32,
+   "hauteur": 30,
+   "usage": "Montagne de granit (l'Échine)"
+  },
+  {
+   "nom": "carte_montagne_levant",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_levant.png",
+   "largeur": 26,
+   "hauteur": 19,
+   "usage": "Colline rocheuse (Monts du Levant)"
+  },
+  {
+   "nom": "carte_montagne_solaire",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_solaire.png",
+   "largeur": 25,
+   "hauteur": 22,
+   "usage": "Pic doré (Monts Solaires)"
+  },
+  {
+   "nom": "carte_montagne_ardance",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_ardance.png",
+   "largeur": 24,
+   "hauteur": 14,
+   "usage": "Colline ocre d'Ardance"
+  },
+  {
+   "nom": "carte_montagne_morne",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_morne.png",
+   "largeur": 26,
+   "hauteur": 18,
+   "usage": "Montagne de Morne"
+  },
+  {
+   "nom": "carte_arbre_erigne",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_arbre_erigne.png",
+   "largeur": 7,
+   "hauteur": 8,
+   "usage": "Arbre rond (forêts d'Erigne)"
+  },
+  {
+   "nom": "carte_arbre_vervaille",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_arbre_vervaille.png",
+   "largeur": 7,
+   "hauteur": 8,
+   "usage": "Arbre sombre (Vervaille)"
+  },
+  {
+   "nom": "carte_sapin",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_sapin.png",
+   "largeur": 15,
+   "hauteur": 13,
+   "usage": "Sapin de montagne"
+  },
+  {
+   "nom": "carte_sapin_brumes",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_sapin_brumes.png",
+   "largeur": 13,
+   "hauteur": 12,
+   "usage": "Sapin du Pays des Brumes"
+  },
+  {
+   "nom": "carte_olivier",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_olivier.png",
+   "largeur": 5,
+   "hauteur": 6,
+   "usage": "Olivier (Côte Dorée)"
+  },
+  {
+   "nom": "carte_verger",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_verger.png",
+   "largeur": 5,
+   "hauteur": 6,
+   "usage": "Arbre fruitier (Lumen)"
+  },
+  {
+   "nom": "carte_arbre_mort",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_arbre_mort.png",
+   "largeur": 6,
+   "hauteur": 9,
+   "usage": "Arbre mort (Morne)"
   }
  ],
  "sources_nos_sprites": {
@@ -5414,6 +5854,10 @@
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",
    "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
+  },
+  "carte": {
+   "nom": "Carte de Varennes (v5)",
+   "note": "Carte du continent dessinée par script (outils/carte/carte_v5.py), entière puis découpée en éléments de décor (bâtiments, montagnes, arbres). Fond transparent, taille réelle de la carte."
   }
  }
 }

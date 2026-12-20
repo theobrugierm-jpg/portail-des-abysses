@@ -463,8 +463,12 @@ def main():
                       'fichier': 'nos-sprites/%s/%s.png' % (perso, nom),
                       'largeur': img.width, 'hauteur': img.height, 'usage': usage})
         vignettes.append((nom, img))
-    cat['nos_sprites'] = liste
-    cat['sources_nos_sprites'] = {
+    # on garde les pièces écrites par d'autres scripts (ex. « carte » : outils/carte/carte_v5.py)
+    faites = {e['source'] for e in liste}
+    autres = [e for e in cat.get('nos_sprites', []) if e.get('source') not in faites]
+    cat['nos_sprites'] = liste + autres
+    sources = dict(cat.get('sources_nos_sprites', {}))
+    sources.update({
         'tobie': {'nom': 'Tobie, jeune apprenti (généré par Théo)',
                   'note': 'Généré par Théo sur sprite-ai.art puis découpé. Retourné pour regarder à droite. '
                           'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
@@ -481,7 +485,8 @@ def main():
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
-    }
+    })
+    cat['sources_nos_sprites'] = sources
     json.dump(cat, open(cat_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # Planche de contrôle : chaque pièce ×6, rangées par personnage
     z, marge, larg = 6, 14, 1400
