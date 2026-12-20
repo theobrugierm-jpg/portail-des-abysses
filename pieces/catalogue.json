@@ -7253,14 +7253,6 @@
    "nom": "Théo, le pêcheur : sa lance inrunée de Salvène",
    "note": "Sprites d'objet 48×48 dessinés à la main (script de dessin hors dépôt)."
   },
-  "robin": {
-   "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
-   "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
-  },
-  "ormond": {
-   "nom": "Ormond de Haute-Roche v5 : base et évolué",
-   "note": "Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12."
-  },
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",
    "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
@@ -7272,6 +7264,14 @@
   "village": {
    "nom": "Village de Champirault (4 styles)",
    "note": "Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables. Plus la planche de bâtiments générée par Théo sur sprite-ai.art (compte gratuit : un usage commercial demanderait l'offre payante), découpée avec notre contour et une version enneigée."
+  },
+  "robin": {
+   "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
+   "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
+  },
+  "ormond": {
+   "nom": "Ormond de Haute-Roche v5 : base et évolué",
+   "note": "Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12."
   }
  }
 }
