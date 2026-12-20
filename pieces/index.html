@@ -127,7 +127,9 @@ function afficherImages(zoneId, liste, sources, filtre) {
         const bas = p.licence ? `<div class="lic">${p.licence} · ${p.auteurs}</div>` : `<div class="info">${p.forme} · ${p.usage}</div>`;
         c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px</div>${bas}`);
         sec.querySelector('.grille').append(c);
-        const zoom = Math.max(2, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
+        const grande = Math.max(p.largeur, p.hauteur) > 168;   // carte entière : taille réelle, réduite à la largeur de la case
+        const zoom = grande ? 1 : Math.max(2, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
+        if (grande) { c.style.gridColumn = '1 / -1'; big.style.width = '100%'; big.style.maxWidth = '100%'; big.style.height = 'auto'; c.style.minWidth = '0'; small.style.display = 'none'; big.style.cursor = 'zoom-in'; big.title = 'Ouvrir en grand'; big.onclick = () => window.open(p.fichier); }
         const go = () => { dessinerImage(big, p, zoom, mat); dessinerImage(small, p, 1, mat); };
         if (IMGS[p.nom]) go(); else { const im = new Image(); im.onload = () => { IMGS[p.nom] = im; go(); }; im.src = p.fichier; }
       });

@@ -26,6 +26,13 @@ Règle : une pièce garde la même taille à toutes les raretés ; un personnage
 Elles sont listées dans `catalogue.json` (clé `nos_sprites`) et visibles sur la page. Planche de contrôle : `nos-sprites/planche.png`.
 Refaire la découpe (ou ajouter un personnage) : modifier puis relancer `python3 outils/pieces/decouper_sprites.py`.
 
+## Carte de Varennes (`nos-sprites/carte/`)
+
+La carte du continent (v5, atlas validé par Théo le 20/12/2026), entière avec et sans les noms (1440×1020),
+puis découpée en 42 éléments de décor à fond transparent : capitales des 4 royaumes, citadelle, forteresse, villes,
+villages, phare, tour, académie, pont, lac, menhirs, salines, mine, faille, portail, volcan, montagnes de chaque massif,
+arbres et sapins. Tout est dessiné par `outils/carte/carte_v5.py` (voir `outils/carte/LISEZMOI.md`).
+
 ## Pièces externes (`externes/`)
 
 269 pièces sous licence libre, rangées par source puis par famille (cheveux, barbes, coiffes, boucliers, armes…) :
