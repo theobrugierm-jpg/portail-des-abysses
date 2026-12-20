@@ -819,11 +819,16 @@ big.save(os.path.join(OUT, 'champirault-v2.png'))
 print('ok', len(OBJ), 'objets')
 
 # ---------------- planche des bâtiments réutilisables ----------------
-pieces = [('Taverne', taverne()), ("Atelier de mage", atelier_mage()), ('École', ecole()), ('Entrée de mine', entree_mine()),
-          ('Baraque de mine', baraque_mine()), ('Maison longue', maison(w=20, seed=2)), ('Maison à pignon', maison(w=18, forme='pignon', toit='chaume', fen=(True, True), seed=1)),
-          ('Maison de pierre', maison(w=18, forme='pignon', mur='pierre', seed=3)), ('Maison de bois', maison(w=18, forme='long', toit='bardeau', mur='bois', seed=5)),
-          ('Mât de fête', mat_fete()), ('Puits', puits()), ('Sapin', sapin(13, 1)), ('Arbre nu', arbre_nu(12, 2)),
-          ('Lanterne', lanterne_poteau()), ('Bûches', tas_bois()), ('Wagonnet', chariot()), ('Bonhomme', bonhomme_neige())]
+pieces = [('Taverne', taverne()), ("Atelier de mage", atelier_mage()), ('École', ecole()), ('Forge', forge_h()), ('Moulin à eau', moulin_eau()),
+          ('Grange', grange_h()), ('Entrée de mine', entree_mine()), ('Baraque de mine', baraque_mine()),
+          ('Maison à étage', maison2(w=22, forme='long', toit='bardeau', mur='bois', fen=(False, True), seed=10, etages=2, lucarne=True)),
+          ('Maison à volets', maison2(w=20, forme='long', toit='tuile', fen=(True, False), seed=2, etages=2, volets=3)),
+          ('Maison et appentis', maison2(w=20, forme='pignon', toit='chaume', fen=(True, True), seed=1, volets=0, appentis='g')),
+          ('Maison de pierre', maison2(w=22, forme='long', toit='tuile', mur='pierre', fen=(True, True), seed=11, volets=2, appentis='d')),
+          ('Maison de bois', maison2(w=18, forme='pignon', toit='bardeau', mur='bois', fen=(False, True), seed=13)),
+          ('Étal rouge', etal((180, 60, 60))), ('Étal bleu', etal((70, 110, 170))), ('Mât de fête', mat_fete()), ('Poteau de guirlande', poteau_guirlande()),
+          ('Puits', puits()), ('Lanterne', lanterne_poteau()), ('Muret', muret(14)), ('Charrette', charrette()), ('Traîneau', traineau()),
+          ('Wagonnet', chariot()), ('Bûches', tas_bois()), ('Bonhomme', bonhomme_neige()), ('Sapin', sapin(13, 1)), ('Arbre nu', arbre_nu(12, 2))]
 Z, CW, CH, COLS = 3, 84, 78, 5
 rows = (len(pieces) + COLS - 1) // COLS
 pl = Image.new('RGB', (COLS * CW * Z, rows * CH * Z), (200, 208, 236))
@@ -834,7 +839,7 @@ for i, (nom, sp) in enumerate(pieces):
     cx, cy = (i % COLS) * CW, (i // COLS) * CH
     im = sp.img(); bb = im.getbbox(); im = im.crop(bb)
     nf = unicodedata.normalize('NFKD', nom.lower()).encode('ascii', 'ignore').decode().replace(' ', '_').replace("'", '')
-    im.save(os.path.join(OUT, 'pieces', 'hiver_' + nf + '.png'))
+    im.save(os.path.join(OUT, 'pieces', 'hiver2_' + nf + '.png'))
     big_ = im.resize((im.width * Z, im.height * Z), Image.NEAREST)
     px = cx * Z + (CW * Z - big_.width) // 2; py = (cy + CH - 16) * Z - big_.height
     pl.paste(big_, (px, py), big_)

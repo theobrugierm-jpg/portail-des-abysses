@@ -21,9 +21,11 @@ def ajoute(nom, famille, usage, fichier_src=None, sp=None):
 
 # 1. scènes complètes
 tmp = tempfile.mkdtemp()
-for script in ['champirault_hiver', 'champirault_rpg', 'champirault_diorama', 'champirault_bourg']:
+for script in ['champirault_hiver', 'champirault_hiver_v2', 'champirault_rpg', 'champirault_diorama', 'champirault_bourg']:
     subprocess.run([sys.executable, os.path.join(ICI, script + '.py'), tmp, FONTS], check=True, stdout=subprocess.DEVNULL)
-SCENES = [('champirault-sans-noms.png', 'champirault_hiver', 'Style hiver : village enneigé en fin de journée'),
+SCENES = [('champirault-v2-sans-noms.png', 'champirault_hiver_v2', 'Style hiver, VERSION RETENUE (v2, 20/12/2026) : plus grand et plus détaillé'),
+          ('champirault-v2.png', 'champirault_hiver_v2_noms', 'Version retenue (v2), avec les noms des lieux'),
+          ('champirault-sans-noms.png', 'champirault_hiver', 'Style hiver : village enneigé en fin de journée'),
           ('champirault.png', 'champirault_hiver_noms', 'Style hiver, avec les noms des lieux'),
           ('champirault-rpg-sans-noms.png', 'champirault_rpg', 'Style RPG verdoyant : chemins de terre, grands arbres ronds'),
           ('champirault-rpg.png', 'champirault_rpg_noms', 'Style RPG verdoyant, avec les noms'),
@@ -34,7 +36,7 @@ for f, nom, usage in SCENES: ajoute(nom, 'village entier', usage, os.path.join(t
 
 # 2. style hiver (pièces produites par champirault_hiver.py)
 for f in sorted(os.listdir(os.path.join(tmp, 'pieces'))):
-    ajoute(f[:-4], 'style hiver', 'Bâtiment ou décor enneigé (vue de dessus 3/4)', os.path.join(tmp, 'pieces', f))
+    ajoute(f[:-4], 'style hiver v2 (retenu)' if f.startswith('hiver2_') else 'style hiver v1', 'Bâtiment ou décor enneigé (vue de dessus 3/4)', os.path.join(tmp, 'pieces', f))
 
 # 3. styles RPG et diorama (mêmes fonctions, deux palettes)
 VERT = ((34, 62, 38), (52, 98, 46), (84, 140, 56), (142, 186, 80))
