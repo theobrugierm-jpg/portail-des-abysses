@@ -19,14 +19,15 @@ const ROYAUME_PLUS = {
   morne:   { element: 'Ténèbres', couleur: '#a77ed8' }
 };
 
-// Portraits (sprites validés). Clé = nom tel qu'il apparaît dans l'atlas.
+// Portraits (dernières versions validées : formes 1, Ormond v5, Crouti = golem de fromage 32 px). Clé = nom tel qu'il apparaît dans l'atlas.
 const PERSOS = {
   'Elodie':   { img: 'plateforme/img/persos/elodie.png' },
   'Lisa':     { img: 'plateforme/img/persos/lisa.png' },
   'Ormond':   { img: 'plateforme/img/persos/ormond.png' },
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
   'Tobie':    { img: 'plateforme/img/persos/tobie.png' },
-  'Robin':    { img: 'plateforme/img/persos/robin.png' }
+  'Robin':    { img: 'plateforme/img/persos/robin.png' },
+  'Crouti':   { img: 'plateforme/img/persos/crouti.png' }
 };
 
 // Lieux qui ont leur propre image : on y entre en cliquant sur leur icône.

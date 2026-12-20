@@ -12,7 +12,7 @@ Le Reliquaire des Cinq occupait l'ancienne forge de Fondebraise. Le village n'é
 
 Maître Fondebraise avait forgé cinq armes au cours de sa vie. Quatre avaient trouvé un porteur. Cendrelame était la seule à dormir encore sous verre. On disait que ces armes choisissaient elles-mêmes la main qui les porterait, et qu'aucun guerrier de l'Empire, depuis des générations, n'avait su plaire à celle-ci.
 
-[[image: plateforme/img/objets/cendrelame-64-endormie.png | Cendrelame, endormie sous le verre | objet]]
+[[image: plateforme/img/objets/cendrelame-endormie.png | Cendrelame, endormie sous le verre | objet]]
 
 Tobie connaissait chaque recoin du Reliquaire. Il y venait dès qu'une permission le lui permettait, pour le silence, pour les vieux registres de forge qu'on le laissait feuilleter, et parce que c'était l'un des rares endroits où personne ne lui parlait de son frère. Ce qui était presque drôle, puisque son frère portait justement l'une des quatre autres.
 
@@ -90,7 +90,7 @@ Il fit trois pas vers la sortie, puis s'arrêta, sans se retourner.
 
 Le temps que Tobie comprenne de quoi il parlait, l'étranger avait disparu dans la foule du vestibule. Tobie se retourna vers le socle. Sous le verre, les runes de Cendrelame luisaient d'un orange un peu plus vif que tout à l'heure. Un reflet du soleil, sans doute.
 
-[[image: plateforme/img/objets/cendrelame-64-embrasee.png | Les runes de Cendrelame s’éveillent | objet]]
+[[image: plateforme/img/objets/cendrelame-embrasee.png | Les runes de Cendrelame s’éveillent | objet]]
 
 Il ouvrit son carnet et nota, d'une écriture qui tremblait à peine : *Égarés du souffle. Chercher d'où vient ce mot.*
 
