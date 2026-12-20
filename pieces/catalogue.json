@@ -6594,6 +6594,66 @@
    "largeur": 26,
    "hauteur": 28,
    "usage": "Étal de marché, sous la neige"
+  },
+  {
+   "nom": "robin_f1_complet",
+   "famille": "personnages",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_f1_complet.png",
+   "largeur": 41,
+   "hauteur": 61,
+   "usage": "Robin, le fromager (forme de base) : gilet violet, foulard jaune, tablier, bâton-fromage"
+  },
+  {
+   "nom": "robin_baton_meule",
+   "famille": "armes",
+   "source": "robin",
+   "forme": "F1",
+   "fichier": "nos-sprites/robin/robin_baton_meule.png",
+   "largeur": 16,
+   "hauteur": 60,
+   "usage": "Bâton de Robin tenu en main : meule en volume entamée, virole de fer, étincelles"
+  },
+  {
+   "nom": "baton_fromage_v1b",
+   "famille": "armes",
+   "source": "robin",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/robin/baton_fromage_v1b.png",
+   "largeur": 56,
+   "hauteur": 61,
+   "usage": "Bâton-fromage RETENU : meule en volume dans l'axe du bâton, virole de fer, poignée de cuir (objet 64×64)"
+  },
+  {
+   "nom": "baton_fromage_v1",
+   "famille": "armes",
+   "source": "robin",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/robin/baton_fromage_v1.png",
+   "largeur": 55,
+   "hauteur": 60,
+   "usage": "Bâton-fromage V1 : meule entamée en haut d'un bâton noueux (objet 64×64)"
+  },
+  {
+   "nom": "baton_fromage_v2",
+   "famille": "armes",
+   "source": "robin",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/robin/baton_fromage_v2.png",
+   "largeur": 58,
+   "hauteur": 63,
+   "usage": "Bâton-fromage V2 « couteau de cave » : lame de couteau à fromage trouée qui embroche une part (objet 64×64)"
+  },
+  {
+   "nom": "baton_fromage_v3",
+   "famille": "armes",
+   "source": "robin",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/robin/baton_fromage_v3.png",
+   "largeur": 51,
+   "hauteur": 61,
+   "usage": "Bâton-fromage V3 « sceptre de la laiterie » : bâton violet à bagues de laiton, cage autour d'une tomme qui crépite (objet 64×64)"
   }
  ],
  "sources_nos_sprites": {
@@ -6624,6 +6684,10 @@
   "village": {
    "nom": "Village de Champirault (4 styles)",
    "note": "Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables. Plus la planche de bâtiments générée par Théo sur sprite-ai.art (compte gratuit : un usage commercial demanderait l'offre payante), découpée avec notre contour et une version enneigée."
+  },
+  "robin": {
+   "nom": "Robin, le fromager : forme de base et bâtons-fromage",
+   "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
   }
  }
 }
