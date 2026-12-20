@@ -37,7 +37,7 @@ T = {  # Tobie
 L = {  # Lisa (F1 à F4)
     'cheveux': ['46241a', '74442a', '643828', '945a34', 'a46c3c', 'd8a464', 'c48a4c'],
     'peau': ['fde4cc', 'f4a07c', 'c86a52', '7a3428'],
-    'yeux': ['8ef05a', '66bc58', '08362a', 'f4fff0'],
+    'yeux': ['2a1610', '5e3818', 'c08a3c'],  # noisette (20/12/2026)
     'vert': ['26884a', '105c3c', '08362a', '3c9a4a', '0e6a3a', '66bc58'],
 }
 E = {  # Elodie (F1 à F4)
@@ -159,12 +159,13 @@ def definitions():
 
     # ---------------- Lisa F1 (regarde à droite) ----------------
     l1 = lisa[0]
-    ajoute('lisa', 'lisa_cheveux_longs', 'cheveux', 'Longs cheveux châtains lâchés, grande masse vers l\'arrière', 'F1', l1,
+    ajoute('lisa', 'lisa_cheveux_longs', 'cheveux', 'Longs cheveux châtains lâchés, mèches qui retombent vers l\'arrière', 'F1', l1,
            couper(l1, [(12, 10, 46, 22), (12, 23, 33, 42)], L['cheveux']))
-    ajoute('lisa', 'lisa_visage', 'visage', 'Visage de trois quarts, grands yeux verts, sans bouche', 'F1', l1,
+    ajoute('lisa', 'lisa_visage', 'visage', 'Visage de trois quarts, yeux noisette, sans bouche', 'F1', l1,
            couper(l1, [(34, 17, 45, 26)], u(L['peau'], L['yeux'])))
-    ajoute('lisa', 'lisa_plume', 'coiffes', 'Plume verte plantée dans les cheveux', 'F1', l1,
-           couper(l1, [(24, 5, 33, 14)]))
+    # Depuis le 20/12/2026, la forme 1 n'a plus de plume : on la prend sur la forme 2.
+    ajoute('lisa', 'lisa_plume', 'coiffes', 'Plume verte plantée dans les cheveux (formes 2 à 4)', 'F2', lisa[1],
+           couper(lisa[1], [(24, 5, 33, 13)], L['vert'] + ['f4fff0']))
     ajoute('lisa', 'lisa_tunique', 'tissus', 'Tunique verte ceinturée de chasseuse', 'F1', l1,
            couper(l1, [(30, 27, 46, 52)], L['vert']))
     ajoute('lisa', 'lisa_arc', 'armes', 'Arc court en bois tenu bras tendu', 'F1', l1,
@@ -172,8 +173,11 @@ def definitions():
     ajoute('lisa', 'lisa_bottes', 'pieds', 'Paire de bottes de cuir hautes', 'F1', l1,
            couper(l1, [(26, 50, 47, 61)], exclure=set(L['vert']) | {'fde4cc', 'f4a07c'}))
     # Ajouts des formes suivantes
+    # La forme 1 a des cheveux retouchés (20/12/2026) : on ne garde de la différence que le tissu vert hors tête.
+    p2 = lisa[1].load()
     ajoute('lisa', 'lisa_grande_cape', 'tissus', 'Grande cape verte qui tombe derrière (ajout de la forme 2)', 'F2', lisa[1],
-           difference(lisa[1], lisa[0]))
+           {(x, y) for (x, y) in difference(lisa[1], lisa[0], (0, 24, 63, 63))
+            if '%02x%02x%02x' % p2[x, y][:3] in set(L['vert'] + ['041a18'])})
     ajoute('lisa', 'lisa_diademe', 'coiffes', 'Diadème doré à feuilles (ajout de la forme 3)', 'F3', lisa[2],
            difference(lisa[2], lisa[1], (30, 10, 48, 17)))
     ajoute('lisa', 'lisa_dorures', 'or', 'Dorures : fermoir, liseré de cape, boucles, revers (forme 3)', 'F3', lisa[2],
