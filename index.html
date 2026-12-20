@@ -3,45 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portail des Abysses</title>
-<meta name="claude:search" content="Petit jeu gacha en pixel art jouable dans le navigateur, pensé pour mobile en portrait. On invoque des monstres originaux de six éléments et six raretés avec des clés, on compose une équipe de trois et on l'emmène dans un donjon de forêt en combat au tour par tour, puis on choisit un héros parmi six apprentis. Ambiance donjon en briques sombres avec un portail magique turquoise, dans l'esprit des RPG gacha de collection de monstres.">
+<title>Varennes : carte interactive</title>
+<meta name="claude:search" content="Carte interactive en pixel art d’un continent de fantasy : on zoome sur un royaume, une région, puis un lieu. Un village enneigé s'ouvre en grand avec ses bâtiments cliquables, et les scènes de l'histoire se lisent dans un livre à double page. Atlas illustré façon carte de monde de RPG.">
+<meta name="description" content="Carte interactive du continent de Varennes : royaumes, régions, lieux et histoires.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plateforme/style.css">
 </head>
 <body>
-<div id="app">
-  <header>
-    <div class="who"><b id="pname">Invocateur</b><small id="plvl">Niveau 1</small><div class="xp"><i id="pxp" style="width:0%"></i></div></div>
-    <div class="cur">
-      <div class="pill" title="Pièces"><img class="px" id="icCoin" alt="Pièces"><span id="vCoins">0</span></div>
-      <div class="pill" title="Mana"><img class="px" id="icMana" alt="Mana"><span id="vMana">0</span></div>
-      <div class="pill" title="Clés d'invocation"><img class="px" id="icKey" alt="Clés"><span id="vKeys">0</span></div>
+<header class="barre">
+  <a class="marque" href="#/">Varennes</a>
+  <nav class="fil" id="fil" aria-label="Où suis-je"></nav>
+  <a class="archive" href="jeu/index.html" title="L'ancien jeu gacha, gardé en archive">Jeu (archive)</a>
+</header>
+
+<main class="atlas" id="atlas">
+  <section class="vue" id="vue" aria-label="Carte">
+    <div class="monde" id="monde">
+      <img class="fond" src="plateforme/img/carte-varennes.png" alt="Carte du continent de Varennes" draggable="false">
+      <canvas class="zones" id="zones" width="240" height="170"></canvas>
+      <div class="etiquettes" id="etiquettes"></div>
     </div>
-  </header>
-  <main id="view"></main>
-  <nav id="nav">
-    <button data-v="home"><img class="px" alt="">Accueil</button>
-    <button data-v="units"><img class="px" alt="">Unités</button>
-    <button data-v="summon"><img class="px" alt="">Invocations</button>
-    <button data-v="dungeon"><img class="px" alt="">Donjon</button>
-  </nav>
-  <div class="ov" id="ov" hidden><div class="flash"></div><div id="ovBody"></div></div>
-  <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
-  <div class="bt" id="bt" hidden></div>
-  <div class="toast" id="toast"></div>
+    <div class="infobulle" id="infobulle" hidden></div>
+    <button class="retour" id="retour" hidden>← Revenir</button>
+  </section>
+  <aside class="panneau" id="panneau"></aside>
+</main>
+
+<section class="scene" id="scene" hidden>
+  <div class="scene-vue" id="sceneVue">
+    <div class="scene-image" id="sceneImage"></div>
+  </div>
+  <aside class="panneau" id="scenePanneau"></aside>
+</section>
+
+<div class="livre-fond" id="livre" hidden>
+  <div class="livre" role="dialog" aria-modal="true" aria-labelledby="livreTitre">
+    <button class="livre-fermer" id="livreFermer" aria-label="Fermer le livre">✕</button>
+    <div class="livre-pages" id="livrePages"><div class="livre-texte" id="livreTexte"></div></div>
+    <div class="livre-pied">
+      <button id="livrePrec" aria-label="Page précédente">‹</button>
+      <span id="livreNum"></span>
+      <button id="livreSuiv" aria-label="Page suivante">›</button>
+    </div>
+  </div>
 </div>
-<script src="js/donnees.js"></script>
-<script src="js/sprites-betes.js"></script>
-<script src="js/sprites-da.js"></script>
-<script src="js/sprites-heros.js"></script>
-<script src="js/pixel-art.js"></script>
-<script src="js/sauvegarde.js"></script>
-<script src="js/invocation.js"></script>
-<script src="js/interface.js"></script>
-<script src="js/evenements.js"></script>
-<script src="js/donjon-bosquet.js"></script>
-<script src="js/combat.js"></script>
-<script src="js/demarrage.js"></script>
+
+<!-- données -->
+<script src="plateforme/donnees/atlas.js"></script>
+<script src="plateforme/donnees/lieux.js"></script>
+<script src="plateforme/js/livre.js"></script>
+<!-- textes (un fichier par scène) -->
+<script src="plateforme/textes/champirault-abel.js"></script>
+<script src="plateforme/textes/tobie-et-x.js"></script>
+<!-- interface -->
+<script src="plateforme/js/carte.js"></script>
+<script src="plateforme/js/lieu.js"></script>
+<script src="plateforme/js/app.js"></script>
 </body>
 </html>
