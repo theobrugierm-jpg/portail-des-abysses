@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail des Abysses</title>
+<meta name="claude:search" content="Petit jeu gacha en pixel art jouable dans le navigateur, pensé pour mobile en portrait. On invoque des monstres originaux de six éléments et six raretés avec des clés, on compose une équipe de trois et on l'emmène dans un donjon de forêt en combat au tour par tour, puis on choisit un héros parmi six apprentis. Ambiance donjon en briques sombres avec un portail magique turquoise, dans l'esprit des RPG gacha de collection de monstres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="who"><b id="pname">Invocateur</b><small id="plvl">Niveau 1</small><div class="xp"><i id="pxp" style="width:0%"></i></div></div>
+    <div class="cur">
+      <div class="pill" title="Pièces"><img class="px" id="icCoin" alt="Pièces"><span id="vCoins">0</span></div>
+      <div class="pill" title="Mana"><img class="px" id="icMana" alt="Mana"><span id="vMana">0</span></div>
+      <div class="pill" title="Clés d'invocation"><img class="px" id="icKey" alt="Clés"><span id="vKeys">0</span></div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav id="nav">
+    <button data-v="home"><img class="px" alt="">Accueil</button>
+    <button data-v="units"><img class="px" alt="">Unités</button>
+    <button data-v="summon"><img class="px" alt="">Invocations</button>
+    <button data-v="dungeon"><img class="px" alt="">Donjon</button>
+  </nav>
+  <div class="ov" id="ov" hidden><div class="flash"></div><div id="ovBody"></div></div>
+  <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+  <div class="bt" id="bt" hidden></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="js/donnees.js"></script>
+<script src="js/sprites-betes.js"></script>
+<script src="js/sprites-da.js"></script>
+<script src="js/sprites-heros.js"></script>
+<script src="js/pixel-art.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/invocation.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/evenements.js"></script>
+<script src="js/donjon-bosquet.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/demarrage.js"></script>
+</body>
+</html>

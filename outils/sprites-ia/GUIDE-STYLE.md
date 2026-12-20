@@ -83,4 +83,4 @@ Les écarts ne sont pas des fautes : ils signalent ce qui s'éloigne du genre (e
 ## 10. Outils
 - `style64.py` : rampes, contour sélectif, attente, ombre, gabarit d'attaque, export GIF.
 - `verif_style.py` : contrôle chiffré d'un sprite.
-- `../sprites/integrer_da.py` : convertit les sprites validés en données de jeu (`js/sprites-da.js`).
+- `../sprites/integrer_da.py` : convertit les sprites validés en données de jeu (`jeu/js/sprites-da.js`).

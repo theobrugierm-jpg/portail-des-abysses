@@ -29,5 +29,5 @@ Pour une créature : remplacer « standing idle pose » par « standing idle pos
 ## Intégration
 
 1. Retoucher les couleurs si besoin, enregistrer le PNG ici (`outils/sprites-ia/<nom>.png`).
-2. `python3 outils/sprites/png_vers_grille.py outils/sprites-ia/<nom>.png <clé>` écrit le sprite dans `js/sprites-betes.js`.
+2. `python3 outils/sprites/png_vers_grille.py outils/sprites-ia/<nom>.png <clé>` écrit le sprite dans `jeu/js/sprites-betes.js`.
 3. Afficher les sprites 64×64 à 128 px (×2) pour qu'ils restent nets.
