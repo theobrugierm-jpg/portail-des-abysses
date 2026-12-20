@@ -6,6 +6,7 @@ Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans
 |---|---|
 | `lib_village.py` | Outils communs : sprite RGBA (`Spr`), bruit, distance aux chemins, ombres portées, fumée, étiquettes |
 | `champirault_hiver.py` | Style hiver (1re version) : neige, fin de journée, fenêtres allumées ; ses propres bâtiments enneigés |
+| `champirault_hiver_v2.py` | Style hiver, version 2 à l'essai : village plus grand et plus détaillé (forge, moulin à eau, grange, fête) |
 | `batiments_rpg.py` | Bâtiments, arbres et accessoires des styles RPG et diorama (`PAL_RPG`, `PAL_DIORAMA`) |
 | `champirault_rpg.py` | Style RPG verdoyant |
 | `champirault_diorama.py` | Style diorama : un lieu par socle |
