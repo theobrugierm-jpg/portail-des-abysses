@@ -305,6 +305,7 @@ L_('col-couronne', 'Col de la Couronne', 'Erigne', "L'Échine", 'col', *COL_COUR
 L_('val-caille', 'Val-Caillé', 'Erigne', 'Les Alpages', 'village', 160, 68)
 L_('pont-aube', "Pont-de-l'Aube", 'Erigne', 'Les Alpages', 'pont', 186, 78)
 L_('pre-foudres', 'Pré des Foudres', 'Erigne', 'Les Alpages', 'remarquable', 168, 56)
+L_('champirault', 'Champirault', 'Erigne', 'Les Alpages', 'village', 150, 90)
 L_('sylvemont', 'Sylvemont', 'Erigne', "Le Val de l'Orbe", 'capitale', 119, 72)
 L_('loge-ordre', "Loge de l'Ordre", 'Erigne', "Le Val de l'Orbe", 'dans-ville', 119, 72)
 L_('gue-orbe', "Gué-l'Orbe", 'Erigne', "Le Val de l'Orbe", 'village', 86, 60)
@@ -610,7 +611,7 @@ bandeau(136, 164, "EMPIRE D'ARDANCE")
 bandeau(214, 116, 'LUMEN')
 bandeau(150, 8, 'MORNE', ink=(60, 30, 80), fond=(214, 196, 230))
 REL = (232, 234, 244)
-for (x, y, t, f, c) in [(76, 51, 'Cimes-Grises', fG, REL), (151, 90, "L'Échine", fG, REL), (110, 122, 'Monts du Levant', fG, REL),
+for (x, y, t, f, c) in [(76, 51, 'Cimes-Grises', fG, REL), (146, 98, "L'Échine", fG, REL), (110, 122, 'Monts du Levant', fG, REL),
                          (166, 61, 'Les Alpages', fG, (236, 246, 200)), (76, 123, 'Forêt de Vervaille', fG, (200, 244, 180)),
                          (64, 63, "l'Orbe", fP, (176, 220, 255)), (62, 108, 'la Vervonne', fP, (176, 220, 255)),
                          (38, 41, 'Pays des Brumes', fG, (220, 226, 240)), (40, 141, 'Côte Dorée', fG, (255, 236, 160)),
@@ -623,7 +624,7 @@ for (x, y, t, f, c) in [(76, 51, 'Cimes-Grises', fG, REL), (151, 90, "L'Échine"
 OFF = {  # décalage du nom par rapport à l'icône (en unités v3) et ancrage
     'garde-des-cimes': (5, -3, 'lm'), 'mines-orage': (0, 3, 'mt'), 'col-des-orages': (3, -3, 'lm'),
     'haute-roche': (5, -3, 'lm'), 'lac-miroir': (-5, 2, 'rm'), 'col-couronne': (2, -6, 'mb'),
-    'val-caille': (0, 3, 'mt'), 'pont-aube': (0, 2, 'mt'), 'pre-foudres': (0, -6, 'mb'),
+    'val-caille': (0, 3, 'mt'), 'champirault': (5, -2, 'lm'), 'pont-aube': (0, 2, 'mt'), 'pre-foudres': (0, -6, 'mb'),
     'sylvemont': (-5, 2, 'rt'), 'gue-orbe': (0, 3, 'mt'), 'combe': (0, 3, 'mt'), 'ranch': (4, -2, 'lm'),
     'bosquet': (4, -2, 'lm'), 'chene-premier': (4, -4, 'lm'), 'roc-aux-cerfs': (-4, 2, 'rt'), 'col-levant': (4, -1, 'lm'),
     'port-salvene': (4, 2, 'lt'), 'anse-mouettes': (4, 1, 'lm'), 'atelier-marees': (4, -1, 'lm'), 'salines': (5, -2, 'lm'),

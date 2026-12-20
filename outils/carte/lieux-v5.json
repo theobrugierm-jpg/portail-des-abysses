@@ -108,6 +108,18 @@
   "y_pct": 32.94
  },
  {
+  "id": "champirault",
+  "nom": "Champirault",
+  "royaume": "Erigne",
+  "region": "Les Alpages",
+  "type": "village",
+  "x": 150,
+  "y": 90,
+  "visible": true,
+  "x_pct": 62.5,
+  "y_pct": 52.94
+ },
+ {
   "id": "sylvemont",
   "nom": "Sylvemont",
   "royaume": "Erigne",
