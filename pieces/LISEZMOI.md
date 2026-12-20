@@ -33,6 +33,15 @@ puis découpée en 42 éléments de décor à fond transparent : capitales des 4
 villages, phare, tour, académie, pont, lac, menhirs, salines, mine, faille, portail, volcan, montagnes de chaque massif,
 arbres et sapins. Tout est dessiné par `outils/carte/carte_v5.py` (voir `outils/carte/LISEZMOI.md`).
 
+## Village de Champirault (`nos-sprites/village/`)
+
+Le village de l'histoire d'Abel et Robin (Erigne, Les Alpages, au pied de l'Échine), redessiné dans 4 styles pour comparer :
+hiver (fin de journée enneigée), RPG verdoyant, diorama (chaque lieu sur son socle) et bourg serré (vue aérienne lointaine).
+Pour chaque style : la scène entière (avec et sans noms) puis ses bâtiments et décors à fond transparent (taverne, atelier de mage,
+école, entrée et puits de mine, forge, scierie, moulin, grange, maisons, arbres, accessoires).
+Les modèles envoyés par Théo n'ont servi que d'inspiration : aucune de leurs images n'est découpée ni copiée.
+Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/exporter_bibliotheque.py` pour tout regénérer.
+
 ## Pièces externes (`externes/`)
 
 269 pièces sous licence libre, rangées par source puis par famille (cheveux, barbes, coiffes, boucliers, armes…) :

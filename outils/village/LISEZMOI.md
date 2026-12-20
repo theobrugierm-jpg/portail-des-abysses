@@ -1,0 +1,17 @@
+# Scènes de village
+
+Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans 4 styles, sans dépendance autre que Pillow et NumPy.
+
+| Fichier | Rôle |
+|---|---|
+| `lib_village.py` | Outils communs : sprite RGBA (`Spr`), bruit, distance aux chemins, ombres portées, fumée, étiquettes |
+| `champirault_hiver.py` | Style hiver (1re version) : neige, fin de journée, fenêtres allumées ; ses propres bâtiments enneigés |
+| `batiments_rpg.py` | Bâtiments, arbres et accessoires des styles RPG et diorama (`PAL_RPG`, `PAL_DIORAMA`) |
+| `champirault_rpg.py` | Style RPG verdoyant |
+| `champirault_diorama.py` | Style diorama : un lieu par socle |
+| `batiments_bourg.py` / `champirault_bourg.py` | Style bourg serré : petites maisons vues de loin le long de rues courbes |
+| `exporter_bibliotheque.py` | Lance les 4 scènes et range scènes + pièces dans `pieces/nos-sprites/village/` (et `catalogue.json`) |
+
+Chaque fonction de bâtiment renvoie un sprite dont l'origine est le pied de la façade : pour un autre village,
+on réutilise les fonctions et on change la palette, les chemins et les positions.
+Police des noms : Pixelify Sans (paquet npm `@fontsource/pixelify-sans`), fichiers `p400.woff` et `p700.woff` à passer en dossier.
