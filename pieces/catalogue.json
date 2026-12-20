@@ -6074,6 +6074,236 @@
    "largeur": 11,
    "hauteur": 11,
    "usage": "Arbre de jardin"
+  },
+  {
+   "nom": "ia_planche_batiments",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_planche_batiments.png",
+   "largeur": 256,
+   "hauteur": 256,
+   "usage": "Planche d'origine générée par Théo sur sprite-ai.art (vue isométrique)"
+  },
+  {
+   "nom": "ia_maison_colombage",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_colombage.png",
+   "largeur": 51,
+   "hauteur": 58,
+   "usage": "Maison à colombages, tuiles (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_colombage_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_colombage_neige.png",
+   "largeur": 51,
+   "hauteur": 58,
+   "usage": "Maison à colombages, tuiles, sous la neige"
+  },
+  {
+   "nom": "ia_auberge",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_auberge.png",
+   "largeur": 48,
+   "hauteur": 59,
+   "usage": "Auberge à toit d'ardoise et enseigne (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_auberge_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_auberge_neige.png",
+   "largeur": 48,
+   "hauteur": 59,
+   "usage": "Auberge à toit d'ardoise et enseigne, sous la neige"
+  },
+  {
+   "nom": "ia_maison_auvents",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_auvents.png",
+   "largeur": 64,
+   "hauteur": 59,
+   "usage": "Grande maison avec auvents (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_auvents_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_auvents_neige.png",
+   "largeur": 64,
+   "hauteur": 59,
+   "usage": "Grande maison avec auvents, sous la neige"
+  },
+  {
+   "nom": "ia_clocher",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_clocher.png",
+   "largeur": 29,
+   "hauteur": 65,
+   "usage": "Clocher (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_clocher_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_clocher_neige.png",
+   "largeur": 29,
+   "hauteur": 65,
+   "usage": "Clocher, sous la neige"
+  },
+  {
+   "nom": "ia_tour_de_guet",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_tour_de_guet.png",
+   "largeur": 54,
+   "hauteur": 59,
+   "usage": "Tour de guet et annexe (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_tour_de_guet_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_tour_de_guet_neige.png",
+   "largeur": 54,
+   "hauteur": 59,
+   "usage": "Tour de guet et annexe, sous la neige"
+  },
+  {
+   "nom": "ia_grande_auberge",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_grande_auberge.png",
+   "largeur": 55,
+   "hauteur": 57,
+   "usage": "Grande auberge avec aile (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_grande_auberge_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_grande_auberge_neige.png",
+   "largeur": 55,
+   "hauteur": 57,
+   "usage": "Grande auberge avec aile, sous la neige"
+  },
+  {
+   "nom": "ia_maison_de_pierre",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_de_pierre.png",
+   "largeur": 44,
+   "hauteur": 51,
+   "usage": "Maison blanche à toit de tuiles (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_de_pierre_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_de_pierre_neige.png",
+   "largeur": 44,
+   "hauteur": 51,
+   "usage": "Maison blanche à toit de tuiles, sous la neige"
+  },
+  {
+   "nom": "ia_atelier_potence",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_atelier_potence.png",
+   "largeur": 41,
+   "hauteur": 57,
+   "usage": "Atelier avec potence (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_atelier_potence_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_atelier_potence_neige.png",
+   "largeur": 41,
+   "hauteur": 57,
+   "usage": "Atelier avec potence, sous la neige"
+  },
+  {
+   "nom": "ia_lanterne",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_lanterne.png",
+   "largeur": 13,
+   "hauteur": 39,
+   "usage": "Poteau de lanterne (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_lanterne_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_lanterne_neige.png",
+   "largeur": 13,
+   "hauteur": 39,
+   "usage": "Poteau de lanterne, sous la neige"
+  },
+  {
+   "nom": "ia_maison_blanche",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_blanche.png",
+   "largeur": 36,
+   "hauteur": 49,
+   "usage": "Maison étroite à pignon (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_blanche_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_blanche_neige.png",
+   "largeur": 36,
+   "hauteur": 49,
+   "usage": "Maison étroite à pignon, sous la neige"
+  },
+  {
+   "nom": "ia_etal_marche",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_etal_marche.png",
+   "largeur": 26,
+   "hauteur": 28,
+   "usage": "Étal de marché (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_etal_marche_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_etal_marche_neige.png",
+   "largeur": 26,
+   "hauteur": 28,
+   "usage": "Étal de marché, sous la neige"
   }
  ],
  "sources_nos_sprites": {
@@ -6103,7 +6333,7 @@
   },
   "village": {
    "nom": "Village de Champirault (4 styles)",
-   "note": "Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables."
+   "note": "Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables. Plus la planche de bâtiments générée par Théo sur sprite-ai.art (compte gratuit : un usage commercial demanderait l'offre payante), découpée avec notre contour et une version enneigée."
   }
  }
 }

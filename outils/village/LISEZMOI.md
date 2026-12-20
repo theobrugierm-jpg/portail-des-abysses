@@ -10,6 +10,7 @@ Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans
 | `champirault_rpg.py` | Style RPG verdoyant |
 | `champirault_diorama.py` | Style diorama : un lieu par socle |
 | `batiments_bourg.py` / `champirault_bourg.py` | Style bourg serré : petites maisons vues de loin le long de rues courbes |
+| `decouper_planche_ia.py` | Découpe `ia/planche-batiments.svg` (générée par Théo sur sprite-ai.art) : un PNG par bâtiment + version enneigée |
 | `exporter_bibliotheque.py` | Lance les 4 scènes et range scènes + pièces dans `pieces/nos-sprites/village/` (et `catalogue.json`) |
 
 Chaque fonction de bâtiment renvoie un sprite dont l'origine est le pied de la façade : pour un autre village,

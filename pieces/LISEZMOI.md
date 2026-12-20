@@ -40,6 +40,8 @@ hiver (fin de journée enneigée), RPG verdoyant, diorama (chaque lieu sur son s
 Pour chaque style : la scène entière (avec et sans noms) puis ses bâtiments et décors à fond transparent (taverne, atelier de mage,
 école, entrée et puits de mine, forge, scierie, moulin, grange, maisons, arbres, accessoires).
 Les modèles envoyés par Théo n'ont servi que d'inspiration : aucune de leurs images n'est découpée ni copiée.
+S'y ajoute la planche de 11 bâtiments générée par Théo sur sprite-ai.art (vue isométrique, `ia_*`), découpée avec notre contour
+d'encre, chaque bâtiment aussi en version enneigée (`ia_*_neige`). Compte gratuit du générateur : un usage commercial demanderait l'offre payante.
 Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/exporter_bibliotheque.py` pour tout regénérer.
 
 ## Pièces externes (`externes/`)

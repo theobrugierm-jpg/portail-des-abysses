@@ -72,13 +72,22 @@ L = [('maison_longue', BB.petite_maison(10, 7, 3, 'long', 0, 1), 'Petite maison 
      ('ecole', BB.ecole_b(), 'École vue de loin')]
 for i, pal in enumerate(BB.ARBRES): L.append(('arbre_%d' % (i + 1), BB.arbre_b(4, pal), 'Arbre de jardin'))
 for nom, sp, usage in L: ajoute('bourg_' + nom, 'style bourg serré', usage, sp=sp)
+# 5. planche de bâtiments générée par Théo (sprite-ai.art), découpée et harmonisée
+ia = os.path.join(tmp, 'ia'); subprocess.run([sys.executable, os.path.join(ICI, 'decouper_planche_ia.py'), ia], check=True)
+NOMS_IA = dict(maison_colombage='Maison à colombages, tuiles', auberge='Auberge à toit d\'ardoise et enseigne', maison_auvents='Grande maison avec auvents',
+               clocher='Clocher', tour_de_guet='Tour de guet et annexe', grande_auberge='Grande auberge avec aile', maison_de_pierre='Maison blanche à toit de tuiles',
+               atelier_potence='Atelier avec potence', lanterne='Poteau de lanterne', maison_blanche='Maison étroite à pignon', etal_marche='Étal de marché')
+ajoute('ia_planche_batiments', 'planche IA de Théo', 'Planche d\'origine générée par Théo sur sprite-ai.art (vue isométrique)', os.path.join(ia, 'ia_planche_batiments.png'))
+for k, v in NOMS_IA.items():
+    ajoute('ia_' + k, 'planche IA de Théo', v + ' (contour d\'encre ajouté)', os.path.join(ia, 'ia_' + k + '.png'))
+    ajoute('ia_' + k + '_neige', 'planche IA de Théo', v + ', sous la neige', os.path.join(ia, 'ia_' + k + '_neige.png'))
 shutil.rmtree(tmp)
 
-# 5. catalogue
+# 6. catalogue
 cat_p = os.path.join(RACINE, 'pieces', 'catalogue.json')
 cat = json.load(open(cat_p, encoding='utf-8'))
 cat['nos_sprites'] = [p for p in cat['nos_sprites'] if p.get('source') != 'village'] + entrees
 cat['sources_nos_sprites']['village'] = dict(nom='Village de Champirault (4 styles)',
-    note="Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables.")
+    note="Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables. Plus la planche de bâtiments générée par Théo sur sprite-ai.art (compte gratuit : un usage commercial demanderait l'offre payante), découpée avec notre contour et une version enneigée.")
 json.dump(cat, open(cat_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(entrees), 'pièces')
