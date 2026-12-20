@@ -1,0 +1,212 @@
+/* Plateforme de Varennes : carte, fiches, lieux et livres */
+:root {
+  --mer: #1c3a57; --nuit: #141a2b; --encre: #3a2418; --encre2: #6b4a32;
+  --parchemin: #f3e6c6; --parchemin2: #e8d6ab; --or: #e8b84a; --or-clair: #ffe9a8;
+  --barre: 52px;
+  --titre: 'Pixelify Sans', system-ui, sans-serif; --texte: 'Crimson Pro', Georgia, serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--nuit); color: var(--encre); font-family: var(--texte); font-size: 18px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- barre du haut ---------- */
+.barre {
+  height: var(--barre); display: flex; align-items: center; gap: 18px; padding: 0 18px;
+  background: #241812; border-bottom: 3px solid #120b08; color: var(--parchemin); font-family: var(--titre);
+}
+.marque { font-size: 24px; font-weight: 700; color: var(--or-clair); text-decoration: none; letter-spacing: 1px; }
+.fil { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; min-width: 0; }
+.fil a { color: var(--parchemin2); text-decoration: none; }
+.fil a:hover { color: var(--or-clair); text-decoration: underline; }
+.fil span[aria-current] { color: #fff; }
+.fil .sep { color: #9b7b5a; }
+.archive { font-size: 13px; color: #b79a77; text-decoration: none; white-space: nowrap; }
+.archive:hover { color: var(--or-clair); }
+
+/* ---------- carte ---------- */
+.atlas { display: flex; height: calc(100dvh - var(--barre)); }
+.vue { position: relative; flex: 1; overflow: hidden; background: var(--mer); touch-action: manipulation; }
+.vue.cliquable { cursor: pointer; }
+.monde {
+  position: absolute; left: 0; top: 0; width: 1440px; height: 1020px; transform-origin: 0 0;
+  transition: transform .85s cubic-bezier(.65, 0, .35, 1); --inv: 1;
+}
+.monde.sans-anim { transition: none; }
+.fond, .zones { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; }
+.zones { pointer-events: none; }
+.etiquettes { position: absolute; inset: 0; pointer-events: none; }
+.etq { position: absolute; pointer-events: auto; border: 0; background: none; padding: 0; white-space: nowrap; }
+
+.etq-royaume {
+  transform: translate(-50%, -50%) scale(var(--inv)); font-family: var(--titre); font-weight: 700; font-size: 22px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--encre); background: var(--parchemin);
+  padding: 6px 16px; border: 3px solid #3a2418; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); transition: background .15s;
+}
+.etq-royaume:hover { background: var(--or-clair); }
+.etq-royaume.morne { background: #d9c8ee; }
+
+.etq-region {
+  transform: translate(-50%, -50%) scale(var(--inv)); font-family: var(--titre); font-weight: 600; font-size: 17px;
+  color: #fff8e4; padding: 3px 10px; background: rgba(20, 16, 24, .62); border: 2px solid rgba(255, 240, 200, .55);
+  text-shadow: 0 2px 0 #000;
+}
+.etq-region:hover { background: rgba(60, 40, 20, .85); border-color: var(--or-clair); }
+
+.etq-lieu {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transform: translate(-50%, -9px) scale(var(--inv)); transform-origin: 50% 9px;
+}
+.etq-lieu .pastille {
+  width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff8e4; background: rgba(58, 36, 24, .55);
+  box-shadow: 0 0 0 2px #3a2418;
+}
+.etq-lieu span {
+  font-family: var(--titre); font-size: 14px; color: var(--encre); background: var(--parchemin);
+  border: 2px solid #3a2418; padding: 1px 7px;
+}
+.etq-lieu span em { font-style: normal; color: #9b3d14; font-weight: 700; }
+.etq-lieu:hover span, .etq-lieu.choisi span { background: var(--or-clair); }
+.etq-lieu.choisi .pastille { background: var(--or); }
+.etq-lieu.a-scene .pastille { background: var(--or); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 2px #3a2418, 0 0 14px 6px rgba(255, 220, 120, .8); } }
+
+.infobulle {
+  position: absolute; pointer-events: none; font-family: var(--titre); font-size: 15px; padding: 3px 9px;
+  background: var(--parchemin); border: 2px solid #3a2418; z-index: 3;
+}
+.retour {
+  position: absolute; left: 14px; bottom: 14px; z-index: 3; font-family: var(--titre); font-size: 15px;
+  background: var(--parchemin); border: 3px solid #3a2418; padding: 6px 12px; box-shadow: 0 3px 0 rgba(0, 0, 0, .4);
+}
+.retour:hover { background: var(--or-clair); }
+
+/* ---------- panneau (fiches) ---------- */
+.panneau {
+  width: 390px; flex: none; overflow-y: auto; padding: 22px 24px 40px; background: var(--parchemin);
+  border-left: 4px solid #3a2418; line-height: 1.45;
+}
+.panneau h1 { font-family: var(--titre); font-size: 28px; margin: 2px 0 4px; line-height: 1.15; }
+.panneau h3 {
+  font-family: var(--titre); font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--encre2);
+  margin: 22px 0 8px; border-bottom: 2px solid var(--parchemin2); padding-bottom: 3px;
+}
+.panneau p { margin: 8px 0; }
+.sur-titre { font-family: var(--titre); font-size: 13px; color: var(--encre2); text-transform: uppercase; letter-spacing: 1px; }
+.sous { font-style: italic; color: var(--encre2); margin-bottom: 8px; }
+.discret { color: var(--encre2); font-size: 16px; }
+.astuce { font-size: 15px; color: #8a6a4a; font-style: italic; }
+.lien-liste {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin: 5px 0; padding: 7px 10px;
+  background: #fbf3dd; border: 2px solid #c9ae7c; transition: background .12s, border-color .12s;
+}
+.lien-liste:hover { background: #fff; border-color: #3a2418; }
+.lien-liste span { display: flex; flex-direction: column; }
+.lien-liste b { font-family: var(--titre); font-weight: 600; font-size: 16px; }
+.lien-liste small { font-size: 14px; color: var(--encre2); }
+.lien-liste.retrait { margin-left: 18px; width: calc(100% - 18px); }
+.lien-liste.en-ligne { display: inline; width: auto; padding: 0 4px; margin: 0; border-width: 0 0 2px; background: none; }
+.lien-liste.entrer { background: #3a2418; color: var(--or-clair); border-color: #3a2418; margin-top: 12px; }
+.lien-liste.entrer small { color: var(--parchemin2); }
+.lien-liste.entrer:hover { background: #5a3a24; }
+.puce { width: 14px; height: 14px; flex: none; border: 2px solid #3a2418; }
+.badge { font-style: normal; font-size: 12px; background: var(--or); padding: 0 5px; margin-left: 4px; }
+.persos { display: flex; flex-wrap: wrap; gap: 8px; }
+.perso {
+  display: flex; flex-direction: column; align-items: center; font-family: var(--titre); font-size: 13px;
+  width: 84px; text-align: center; line-height: 1.15;
+}
+.perso img { width: 72px; height: 72px; object-fit: contain; image-rendering: pixelated; background: var(--parchemin2); border: 2px solid #c9ae7c; }
+.perso .sans-portrait {
+  display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; font-style: normal;
+  font-size: 30px; color: #b89a6a; background: var(--parchemin2); border: 2px dashed #c9ae7c;
+}
+.carte-livre {
+  display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px;
+  background: linear-gradient(#6b2f1d, #4d1f13); color: var(--parchemin); border: 3px solid #2a120a;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .3);
+}
+.carte-livre:hover { background: linear-gradient(#83402a, #5d2919); }
+.carte-livre .ico-livre { font-size: 26px; }
+.carte-livre span { display: flex; flex-direction: column; }
+.carte-livre b { font-family: var(--titre); font-size: 17px; color: var(--or-clair); }
+.carte-livre small { font-size: 14px; color: var(--parchemin2); }
+
+/* ---------- lieu avec image (Champirault…) ---------- */
+.scene { display: flex; height: calc(100dvh - var(--barre)); }
+.scene-vue { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 12px; background: #1b1d33; }
+.scene-image { position: relative; height: calc(100dvh - var(--barre) - 24px); max-width: 100%; flex: none; }
+.scene-image img { display: block; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; }
+.bat {
+  position: absolute; background: transparent; border: 2px dashed rgba(255, 233, 168, 0); padding: 0;
+  transition: background .12s, border-color .12s;
+}
+.bat:hover, .bat:focus-visible { background: rgba(255, 240, 200, .16); border-color: var(--or-clair); outline: none; }
+.bat.choisi { border: 3px solid var(--or); background: rgba(255, 220, 120, .18); }
+.bat-nom {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px); white-space: nowrap;
+  font-family: var(--titre); font-size: 13px; background: var(--parchemin); border: 2px solid #3a2418; padding: 0 6px;
+  opacity: .9; pointer-events: none;
+}
+.bat:hover .bat-nom, .bat.choisi .bat-nom { background: var(--or-clair); opacity: 1; }
+
+/* ---------- livre ---------- */
+.livre-fond {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 12, 20, .78); padding: 2vh 2vw;
+}
+.livre {
+  position: relative; display: flex; flex-direction: column; width: min(1120px, 96vw); height: min(760px, 94dvh);
+  padding: 44px 60px 16px; color: #2e1c12; border: 4px solid #3a2418;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0) calc(50% - 40px), rgba(90, 60, 30, .22) 50%, rgba(0, 0, 0, 0) calc(50% + 40px)),
+    radial-gradient(ellipse at center, #f7ecd0 55%, #e9d3a5 100%);
+  box-shadow: 0 0 0 6px #6b2f1d, 0 0 0 10px #2a120a, 0 20px 60px rgba(0, 0, 0, .6);
+}
+.livre-fermer {
+  position: absolute; right: 10px; top: 8px; width: 38px; height: 38px; border: 2px solid #3a2418;
+  background: var(--parchemin); font-size: 18px;
+}
+.livre-fermer:hover { background: var(--or-clair); }
+.livre-pages { flex: 1; overflow: hidden; }
+.livre-texte {
+  height: 100%; column-count: 2; column-gap: 100px; column-fill: auto;
+  font-size: 19px; line-height: 1.55; text-align: justify; hyphens: auto;
+}
+.livre-texte p { margin: 0 0 .7em; text-indent: 1.2em; }
+.livre-texte hr { border: 0; text-align: center; margin: 1em 0; }
+.livre-texte hr::after { content: '✦  ✦  ✦'; color: #8a5a3a; }
+.livre-texte h3 { font-family: var(--titre); }
+.livre-entete { text-align: center; margin-bottom: 1.2em; break-inside: avoid; }
+.livre-entete h2 { font-family: var(--titre); font-size: 32px; margin: 4px 0; line-height: 1.1; }
+.livre-statut { font-family: var(--titre); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #9b3d14; }
+.livre-sous { font-style: italic; color: #6b4a32; }
+.livre-auteur { font-size: 15px; color: #8a6a4a; margin-top: 4px; }
+.livre-texte figure { break-inside: avoid; margin: .4em 0 1em; text-align: center; }
+.livre-texte figure img { image-rendering: pixelated; max-width: 100%; border: 3px solid #3a2418; background: #1b1d33; }
+.livre-texte .fig-scene img { max-height: 240px; }
+.livre-texte .fig-objet img, .livre-texte .fig-perso img { width: 168px; height: 168px; object-fit: contain; border: 0; background: none; }
+.livre-texte figcaption { font-size: 15px; font-style: italic; color: #6b4a32; margin-top: 4px; text-align: center; }
+.livre-pied { display: flex; align-items: center; justify-content: center; gap: 18px; padding-top: 8px; font-family: var(--titre); font-size: 14px; color: #6b4a32; }
+.livre-pied button { width: 44px; height: 34px; border: 2px solid #3a2418; background: var(--parchemin); font-size: 22px; line-height: 1; }
+.livre-pied button:hover:not(:disabled) { background: var(--or-clair); }
+.livre-pied button:disabled { opacity: .35; cursor: default; }
+
+/* ---------- téléphone ---------- */
+@media (max-width: 899px) {
+  .livre { padding: 40px 22px 12px; background: radial-gradient(ellipse at center, #f7ecd0 55%, #e9d3a5 100%); }
+  .livre-texte { column-count: 1; column-gap: 40px; font-size: 18px; }
+}
+@media (max-width: 800px) {
+  .barre { gap: 10px; padding: 0 10px; }
+  .marque { font-size: 19px; }
+  .fil { font-size: 13px; overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; }
+  .archive { display: none; }
+  .atlas, .scene { flex-direction: column; height: auto; }
+  .vue { flex: none; height: 62dvh; }
+  .panneau { width: auto; border-left: 0; border-top: 4px solid #3a2418; overflow: visible; }
+  .scene-vue { padding: 0; }
+  .scene-image { height: auto; width: 100%; }
+  .bat-nom { font-size: 10px; }
+}

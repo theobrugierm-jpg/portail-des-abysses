@@ -1,5 +1,5 @@
 # Fabrique 4 images d'attente (respiration) à partir d'un sprite PNG 64x64,
-# les ajoute dans js/sprites-betes.js (clés <nom>, <nom>_a1, <nom>_a2, <nom>_a3)
+# les ajoute dans jeu/js/sprites-betes.js (clés <nom>, <nom>_a1, <nom>_a2, <nom>_a3)
 # et enregistre une bande de contrôle <png>_attente.png.
 # Usage : python3 outils/sprites/anim_attente.py outils/sprites-ia/lisa-f1.png lisa
 #
@@ -27,7 +27,7 @@ def pose(src,dy,sway):
 if __name__=='__main__':
     png,key=sys.argv[1],sys.argv[2]
     src=Image.open(png).convert('RGBA');frames=[pose(src,dy,sw) for dy,sw in POSES]
-    f='js/sprites-betes.js';s=open(f,encoding='utf-8').read();head,body=s.split('const MON=',1)
+    f='jeu/js/sprites-betes.js';s=open(f,encoding='utf-8').read();head,body=s.split('const MON=',1)
     M=json.loads(body.rstrip().rstrip(';'))
     for i,im in enumerate(frames):
         tmp='/tmp/_pose.png';im.save(tmp);M[key if i==0 else f'{key}_a{i}']=convert(tmp)
