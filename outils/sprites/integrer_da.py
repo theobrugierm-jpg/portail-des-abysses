@@ -1,5 +1,5 @@
 # Convertit les sprites validés de la nouvelle DA (outils/sprites-ia/*.png) en données de jeu
-# et les écrit dans js/sprites-da.js (ajoutés à MON). À relancer après chaque nouveau sprite validé.
+# et les écrit dans jeu/js/sprites-da.js (ajoutés à MON). À relancer après chaque nouveau sprite validé.
 # Usage : python3 outils/sprites/integrer_da.py
 import sys,os,json
 sys.path.insert(0,os.path.dirname(__file__))
@@ -42,7 +42,7 @@ for i in range(12):
     im=case(1+i//6,i%6)
     ajoute(f'elo_k{i}',additif(im,FX[i]) if i in FX else im)
 
-open('js/sprites-da.js','w',encoding='utf-8').write(
+open('jeu/js/sprites-da.js','w',encoding='utf-8').write(
  '/* Sprites de la nouvelle DA (64x64, attente et attaque). Généré par outils/sprites/integrer_da.py : ne pas modifier à la main. */\n'
  'Object.assign(MON,'+json.dumps(M,separators=(',',':'),ensure_ascii=False)+');\n')
-print(len(M),'sprites ->',os.path.getsize('js/sprites-da.js')//1024,'Ko')
+print(len(M),'sprites ->',os.path.getsize('jeu/js/sprites-da.js')//1024,'Ko')

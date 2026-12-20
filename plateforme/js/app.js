@@ -1,0 +1,170 @@
+// Navigation de la plateforme : l'adresse (#/royaume/région/lieu/bâtiment?livre=…) décide de ce qui s'affiche,
+// ce qui fait marcher le bouton « précédent » du navigateur et permet de partager un lien.
+const App = (() => {
+  const panneau = document.getElementById('panneau'), scenePanneau = document.getElementById('scenePanneau');
+  const fil = document.getElementById('fil'), atlas = document.getElementById('atlas'), retour = document.getElementById('retour');
+  let chemin = '';     // chemin courant sans le livre
+
+  function lire() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    const [p, q] = h.split('?');
+    const livre = (q || '').match(/livre=([\w-]+)/);
+    return { parts: p.split('/').filter(Boolean), livre: livre ? livre[1] : null };
+  }
+  function aller(p, livre) {
+    location.hash = '#/' + p + (livre ? '?livre=' + livre : '');
+  }
+
+  // ---------- morceaux de panneau ----------
+  const titreRoyaume = R => R.titre.replace(/\s*\(.*\)/, '');
+  function persos(liste) {
+    if (!liste || !liste.length) return '';
+    return '<h3>Personnages</h3><div class="persos">' + liste.map(n => {
+      const p = PERSOS[n.replace(/\s*\(.*\)/, '')];
+      return `<span class="perso">${p ? `<img src="${echapper(p.img)}" alt="">` : `<i class="sans-portrait">${echapper(n[0].toUpperCase())}</i>`}${echapper(n)}</span>`;
+    }).join('') + '</div>';
+  }
+  function livres(liste, base) {
+    if (!liste.length) return '';
+    return '<h3>Histoires</h3><div class="livres">' + liste.map(l =>
+      `<button class="carte-livre" data-livre="${l.id}" data-base="${echapper(base)}"><span class="ico-livre">📖</span>` +
+      `<span><b>${echapper(l.titre)}</b><small>${echapper(l.statut || '')}${l.auteur ? ' · ' + echapper(l.auteur) : ''}</small></span></button>`).join('') + '</div>';
+  }
+  const bouton = (cible, contenu, cls = '') => `<button class="lien-liste ${cls}" data-aller="${echapper(cible)}">${contenu}</button>`;
+
+  function pContinent() {
+    return `<h1>${CONTINENT.nom}</h1><div class="sous">le continent</div>` +
+      CONTINENT.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
+      '<h3>Les royaumes</h3>' + ATLAS.royaumes.map(R => {
+        const plus = ROYAUME_PLUS[R.id];
+        return bouton(R.id, `<i class="puce" style="background:${plus.couleur}"></i><span><b>${echapper(titreRoyaume(R))}</b>` +
+          `<small>${echapper(plus.element)} · ${R.regions.length} régions</small></span>`);
+      }).join('') + '<p class="astuce">Clique sur un royaume de la carte pour t’en approcher.</p>';
+  }
+  function pRoyaume(R) {
+    const plus = ROYAUME_PLUS[R.id];
+    return `<div class="sur-titre">Royaume · ${echapper(plus.element)}</div><h1>${echapper(titreRoyaume(R))}</h1>` +
+      R.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
+      (R.reliefs ? `<p class="discret">${enLigne(R.reliefs)}</p>` : '') +
+      '<h3>Les régions</h3>' + R.regions.map(rg =>
+        bouton(R.id + '/' + rg.id, `<span><b>${echapper(rg.nom)}</b><small>${rg.lieux.length} lieux</small></span>`)).join('');
+  }
+  function pRegion(R, rg) {
+    return `<div class="sur-titre">Région · ${echapper(titreRoyaume(R))}</div><h1>${echapper(rg.nom)}</h1>` +
+      `<p>${enLigne(rg.desc)}</p><h3>Les lieux</h3>` +
+      rg.lieux.map(l => {
+        const n = livresDuLieu(l).length;
+        return bouton(`${R.id}/${rg.id}/${l.id}`, `<span><b>${echapper(l.nom)}${SCENES[l.id] ? ' <em class="badge">à visiter</em>' : ''}</b>` +
+          `<small>${echapper(Carte.TYPES[l.type] || '')}${l.dans ? ' · ' + echapper(rg.lieux.find(p => p.id === l.dans).nom) : ''}` +
+          `${n ? ' · 📖 ' + n : ''}</small></span>`, l.type === 'dans-ville' ? 'retrait' : '');
+      }).join('');
+  }
+  function pLieu(R, rg, l) {
+    const base = `${R.id}/${rg.id}`;
+    const parent = l.dans && rg.lieux.find(p => p.id === l.dans);
+    const enfants = rg.lieux.filter(p => p.dans === l.id);
+    let h = `<div class="sur-titre">${echapper(Carte.TYPES[l.type] || 'Lieu')} · ${echapper(rg.nom)}</div><h1>${echapper(l.nom)}</h1>`;
+    if (parent) h += `<p class="discret">Dans ${bouton(base + '/' + parent.id, echapper(parent.nom), 'en-ligne')}</p>`;
+    h += `<p>${enLigne(l.texte)}</p>`;
+    if (SCENES[l.id]) h += bouton(base + '/' + l.id, `<span><b>Entrer dans ${echapper(l.nom)}</b><small>${echapper(SCENES[l.id].ambiance)}</small></span>`, 'entrer');
+    h += persos(l.persos);
+    if (enfants.length) h += '<h3>Dans la ville</h3>' + enfants.map(p => bouton(base + '/' + p.id, `<span><b>${echapper(p.nom)}</b><small>${livresDe(p.id).length ? '📖 ' + livresDe(p.id).length : ''}</small></span>`)).join('');
+    h += livres(livresDe(l.id), `${base}/${l.id}`);
+    if (!SCENES[l.id] && !livresDe(l.id).length && !enfants.length) h += '<p class="astuce">Aucune histoire ici pour l’instant.</p>';
+    return h;
+  }
+  function pScene(R, rg, l) {
+    const sc = SCENES[l.id], base = `${R.id}/${rg.id}/${l.id}`;
+    return `<div class="sur-titre">${echapper(Carte.TYPES[l.type] || 'Lieu')} · ${echapper(rg.nom)}</div><h1>${echapper(l.nom)}</h1>` +
+      `<div class="sous">${echapper(sc.ambiance)}</div><p>${enLigne(l.texte)}</p>` + persos(l.persos) +
+      livres(livresDuLieu(l), base) +
+      '<h3>Les lieux du village</h3>' + sc.batiments.map(b => {
+        const n = livresDe(l.id + '/' + b.id).length;
+        return bouton(base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : '&nbsp;'}</small></span>`);
+      }).join('') + '<p class="astuce">Clique sur un bâtiment de l’image.</p>';
+  }
+  function pBatiment(R, rg, l, b) {
+    const base = `${R.id}/${rg.id}/${l.id}`;
+    return `<div class="sur-titre">${echapper(l.nom)}</div><h1>${echapper(b.nom)}</h1><p>${enLigne(b.texte)}</p>` +
+      persos(b.persos) + livres(livresDe(l.id + '/' + b.id), base + '/' + b.id) +
+      bouton(base, `← Tout ${echapper(l.nom)}`, 'en-ligne');
+  }
+
+  function filAriane(items) {
+    fil.innerHTML = items.map((it, i) => i === items.length - 1
+      ? `<span aria-current="page">${echapper(it[0])}</span>`
+      : `<a href="#/${echapper(it[1])}">${echapper(it[0])}</a>`).join('<span class="sep">›</span>');
+  }
+
+  // ---------- affichage ----------
+  function afficher() {
+    const { parts, livre } = lire();
+    const R = ATLAS.royaumes.find(r => r.id === parts[0]) || null;
+    const rg = R && R.regions.find(r => r.id === parts[1]) || null;
+    const l = rg && rg.lieux.find(x => x.id === parts[2]) || null;
+    const sc = l && SCENES[l.id];
+    const b = sc && sc.batiments.find(x => x.id === parts[3]) || null;
+    chemin = [R && R.id, rg && rg.id, l && l.id, b && b.id].filter(Boolean).join('/');
+
+    const items = [['Varennes', '']];
+    if (R) items.push([titreRoyaume(R), R.id]);
+    if (rg) items.push([rg.nom, R.id + '/' + rg.id]);
+    if (l) items.push([l.nom, `${R.id}/${rg.id}/${l.id}`]);
+    if (b) items.push([b.nom, chemin]);
+    filAriane(items);
+
+    if (sc) {                                     // lieu avec image : on entre dedans
+      atlas.hidden = true;
+      Lieu.montrer(l, `${R.id}/${rg.id}/${l.id}`, b && b.id);
+      scenePanneau.innerHTML = b ? pBatiment(R, rg, l, b) : pScene(R, rg, l);
+      scenePanneau.scrollTop = 0;
+    } else {
+      const etaitCache = atlas.hidden;
+      Lieu.cacher(); atlas.hidden = false;
+      Carte.montrer(R, rg, l);
+      if (etaitCache) Carte.recadrer(false);
+      panneau.innerHTML = l ? pLieu(R, rg, l) : rg ? pRegion(R, rg) : R ? pRoyaume(R) : pContinent();
+      panneau.scrollTop = 0;
+      retour.hidden = !R;
+      retour.textContent = '← ' + (rg ? titreRoyaume(R) : 'Varennes');
+    }
+    document.title = (b ? b.nom + ' · ' : '') + (items.length > 1 ? items[items.length - 1 - (b ? 1 : 0)][0] + ' · ' : '') + 'Varennes';
+
+    if (livre && LIVRES[livre]) Livre.ouvrir(livre); else Livre.fermer();
+  }
+
+  function remonter() {
+    const p = chemin.split('/').filter(Boolean);
+    const { parts } = lire();
+    // un lieu sans image se ferme vers sa région ; un bâtiment vers son lieu
+    p.pop();
+    aller(p.join('/'));
+    return parts.length > 0;
+  }
+
+  document.addEventListener('click', e => {
+    const lv = e.target.closest('[data-livre]');
+    if (lv) { aller(lv.dataset.base, lv.dataset.livre); return; }
+    const a = e.target.closest('.panneau [data-aller]');
+    if (a) aller(a.dataset.aller);
+  });
+  retour.addEventListener('click', () => remonter());
+  document.addEventListener('keydown', e => {
+    if (Livre.ouvert()) {
+      if (e.key === 'Escape') App.fermerLivre();
+      else if (e.key === 'ArrowRight') Livre.aller(Livre.page + 1);
+      else if (e.key === 'ArrowLeft') Livre.aller(Livre.page - 1);
+      return;
+    }
+    if (e.key === 'Escape' && chemin) remonter();
+  });
+  window.addEventListener('hashchange', afficher);
+
+  return {
+    aller,
+    fermerLivre() { aller(chemin); },
+    demarrer() { afficher(); Carte.recadrer(false); }
+  };
+})();
+
+App.demarrer();

@@ -1,35 +1,64 @@
 # Portail des Abysses : règles du projet
 
-Jeu gacha original en pixel art, web mobile en portrait. Échanges en français, tutoiement.
-Théo débute en code : avancer par petites étapes et expliquer simplement ce qui change.
+**Depuis le 20/12/2026, le projet est une plateforme d'histoire** : une carte interactive du continent de Varennes
+(royaumes > régions > lieux) où l'on lit les scènes écrites par Théo. Le jeu gacha est archivé dans `jeu/`.
+Échanges en français, tutoiement. Théo débute en code : avancer par petites étapes et expliquer simplement ce qui change.
 
-## Où modifier quoi (lire seulement le fichier utile)
+## Plateforme (racine du site)
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | Squelette de la page (en-tête, menu, conteneurs) et ordre de chargement des scripts |
-| `css/style.css` | Tout le style visuel |
-| `js/donnees.js` | Raretés et taux, éléments, bêtes invocables, les 6 apprentis |
-| `js/pixel-art.js` | Dessin des sprites, icônes, `paintC` (contour teinté du style C) |
-| `js/sauvegarde.js` | Partie de départ, sauvegarde `localStorage` (clé `portailAbysses.v2`) |
-| `js/invocation.js` | Stats des unités et tirage gacha |
-| `js/interface.js` | Écrans Accueil, Unités, Invocations, Donjon, fiches, animation d'invocation |
-| `js/evenements.js` | Le seul écouteur de clics du jeu |
-| `js/donjon-bosquet.js` | Donjon 1 : ennemis, étages, récompenses, dialogues de Lisa et Elodie |
-| `js/combat.js` | Moteur de combat au tour par tour et son affichage |
-| `js/demarrage.js` | Lancement du jeu |
-| `js/sprites-betes.js`, `js/sprites-heros.js`, `js/sprites-da.js` | Données de sprites générées : ne pas lire ni modifier à la main (`sprites-da.js` = nouvelle DA, produit par `outils/sprites/integrer_da.py`) |
-| `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `js/sprites-da.js`) |
+| `index.html` | Page de la plateforme et ordre de chargement des scripts (un `<script>` par texte) |
+| `plateforme/style.css` | Tout le style (carte, fiches, lieux, livre) |
+| `plateforme/donnees/atlas.js` | Généré par `outils/plateforme/generer_atlas.py` : royaumes, régions, lieux, zones cliquables. Ne pas modifier à la main |
+| `plateforme/sources/` | `atlas-varennes.md` (texte de l'atlas validé) et `lieux-v5.json` (positions) : sources de `atlas.js` |
+| `plateforme/donnees/lieux.js` | À la main : intro du continent, couleurs, portraits (`PERSOS`), lieux avec image et bâtiments cliquables (`SCENES`) |
+| `plateforme/textes/*.js` | Un fichier par scène : `LIVRE({id, titre, lieux: ['lieu' ou 'lieu/bâtiment'], corps})`. Images : `[[image: chemin \| légende \| objet]]` |
+| `plateforme/js/carte.js` | Zoom animé, zones surlignées, icônes des lieux |
+| `plateforme/js/lieu.js` | Vue d'un lieu avec image (Champirault) |
+| `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
+| `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
+| `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |
+
+- Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
+- Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`.
+- Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
+- Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
+
+## Jeu gacha (archive, `jeu/`)
+
+| Fichier | Contenu |
+|---|---|
+| `jeu/index.html` | Squelette de la page (en-tête, menu, conteneurs) et ordre de chargement des scripts |
+| `jeu/css/style.css` | Tout le style visuel |
+| `jeu/js/donnees.js` | Raretés et taux, éléments, bêtes invocables, les 6 apprentis |
+| `jeu/js/pixel-art.js` | Dessin des sprites, icônes, `paintC` (contour teinté du style C) |
+| `jeu/js/sauvegarde.js` | Partie de départ, sauvegarde `localStorage` (clé `portailAbysses.v2`) |
+| `jeu/js/invocation.js` | Stats des unités et tirage gacha |
+| `jeu/js/interface.js` | Écrans Accueil, Unités, Invocations, Donjon, fiches, animation d'invocation |
+| `jeu/js/evenements.js` | Le seul écouteur de clics du jeu |
+| `jeu/js/donjon-bosquet.js` | Donjon 1 : ennemis, étages, récompenses, dialogues de Lisa et Elodie |
+| `jeu/js/combat.js` | Moteur de combat au tour par tour et son affichage |
+| `jeu/js/demarrage.js` | Lancement du jeu |
+| `jeu/js/sprites-betes.js`, `jeu/js/sprites-heros.js`, `jeu/js/sprites-da.js` | Données de sprites générées : ne pas lire ni modifier à la main (`sprites-da.js` = nouvelle DA, produit par `outils/sprites/integrer_da.py`) |
+
+## Outils et bibliothèque
+
+| Dossier | Contenu |
+|---|---|
+| `outils/plateforme/` | `generer_atlas.py` : atlas et zones de la carte → `plateforme/donnees/atlas.js` |
+| `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
 | `outils/carte/` | Carte de Varennes v5 (`carte_v5.py`, positions des lieux `lieux-v5.json`) ; images et décor dans `pieces/nos-sprites/carte/` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 | `pieces/` | Bibliothèque de pièces de pixel art (visages, mèches, mains, bottes, plaques) : `catalogue.json` = source, `png/` généré par `outils/pieces/generer.py`, `index.html` = page pour la parcourir. `externes/` = pièces libres (LPC, DCSS) importées par `outils/pieces/importer_externes.py`, auteurs dans `CREDITS.md`. `nos-sprites/` = pièces découpées dans Tobie (généré par Théo), Lisa et Elodie par `outils/pieces/decouper_sprites.py` |
 
-Les scripts sont chargés dans l'ordre de `index.html` et partagent les mêmes variables globales
-(`S` = sauvegarde, `B` = combat en cours, `SPECIES`, `MON`, `XD`…). Un nouveau fichier JS doit y être ajouté au bon endroit.
-Pas d'outil de build : on ouvre `index.html` et ça marche. Garder le jeu sans dépendance.
+Dans la plateforme comme dans le jeu, les scripts sont chargés dans l'ordre de leur `index.html` et partagent les mêmes
+variables globales (plateforme : `ATLAS`, `SCENES`, `LIVRES`… ; jeu : `S` = sauvegarde, `B` = combat en cours, `SPECIES`, `MON`, `XD`…).
+Un nouveau fichier JS doit y être ajouté au bon endroit.
+Pas d'outil de build : on ouvre `index.html` et ça marche (même en double-cliquant le fichier). Garder le site sans dépendance.
 
-## Règles du jeu
+## Règles du jeu (archive)
 
 - **Éléments** : Feu > Terre > Foudre > Eau > Feu ; Lumière <> Ténèbres. Avantage ×1,5, désavantage ×0,67.
 - **Raretés** : Commun, Rare, Très rare, Épique, Légendaire, Mystique.
@@ -59,11 +88,11 @@ Références validées : Lisa et Elodie (4 formes chacune), Ormond (base + évol
 
 ## Lore
 
-Le lore (continent Varennes, royaume d'Erigne, fiches personnages) vit dans le Google Drive de Théo, dossier « Jeu »,
-pas dans ce dépôt. Ton : conte lumineux qui s'assombrit.
+Le lore (continent Varennes, royaume d'Erigne, fiches personnages) vit dans le Google Drive de Théo, dossier « Jeu ».
+Le dépôt est public : n'y mettre que ce que la plateforme montre (pas de secrets d'intrigue ni de lieux cachés). Ton : conte lumineux qui s'assombrit.
 
 ## Façon de travailler
 
 - Une branche et une pull request par changement ; Théo valide avant fusion dans `main`.
-- `main` est publié automatiquement sur GitHub Pages.
-- Si une sauvegarde change de format, changer la clé `KEY` dans `js/sauvegarde.js` (les anciennes parties repartent à zéro).
+- `main` est publié automatiquement sur GitHub Pages (plateforme à la racine, jeu sous `/jeu/`).
+- Si une sauvegarde du jeu change de format, changer la clé `KEY` dans `jeu/js/sauvegarde.js` (les anciennes parties repartent à zéro).
