@@ -16,12 +16,14 @@ Règle : une pièce garde la même taille à toutes les raretés ; un personnage
 
 ## Pièces de nos sprites (`nos-sprites/`)
 
-36 pièces découpées dans nos propres sprites, rangées par personnage (couleurs d'origine, tournées vers la droite) :
+120 pièces découpées dans nos propres sprites, rangées par personnage (couleurs d'origine, tournées vers la droite) :
 - `nos-sprites/tobie/` : Tobie généré par Théo sur sprite-ai.art (`outils/sprites-ia/tobie-ia.svg`), retourné pour regarder à droite,
   puis les pièces de sa lignée validée (`tobie-f1..f4` : tête cuivrée, tunique, cuirasse, épées, carnet, cape, Cendrelame, aura).
   Compte gratuit du générateur : un usage commercial demanderait l'offre payante.
-- `nos-sprites/lisa/` et `nos-sprites/elodie/` : forme 1 découpée pièce par pièce (cheveux, visage, tunique ou robe, arme, mains, bottes) ;
-  formes 2 à 4 : seulement ce que chaque forme ajoute (cape, diadème, dorures, épaulière, haches, armure, aura).
+- `nos-sprites/elodie/` : forme 1 découpée pièce par pièce (cheveux, visage, robe, arme, mains, bottes) ;
+  formes 2 à 4 : seulement ce que chaque forme ajoute (épaulière, haches, armure, dorures, aura).
+- `nos-sprites/lisa/` : forme 1 découpée pièce par pièce, les 4 sprites entiers, les pièces de tenue des formes 2 à 4
+  (lignée du 21/12/2026, dessinée par `outils/lisa/`) et les 4 arcs « Branche vivante » en objet 64×64.
 
 Elles sont listées dans `catalogue.json` (clé `nos_sprites`) et visibles sur la page. Planche de contrôle : `nos-sprites/planche.png`.
 Refaire la découpe (ou ajouter un personnage) : modifier puis relancer `python3 outils/pieces/decouper_sprites.py`.
