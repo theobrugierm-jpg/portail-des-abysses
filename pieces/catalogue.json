@@ -3956,16 +3956,6 @@
    "usage": "Visage de trois quarts, yeux noisette, sans bouche"
   },
   {
-   "nom": "lisa_plume",
-   "famille": "coiffes",
-   "source": "lisa",
-   "forme": "F2",
-   "fichier": "nos-sprites/lisa/lisa_plume.png",
-   "largeur": 7,
-   "hauteur": 9,
-   "usage": "Plume verte plantée dans les cheveux (formes 2 à 4)"
-  },
-  {
    "nom": "lisa_tunique",
    "famille": "tissus",
    "source": "lisa",
@@ -3996,54 +3986,294 @@
    "usage": "Paire de bottes de cuir hautes"
   },
   {
-   "nom": "lisa_grande_cape",
+   "nom": "lisa_f1_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F1",
+   "fichier": "nos-sprites/lisa/lisa_f1_complet.png",
+   "largeur": 41,
+   "hauteur": 50,
+   "usage": "Lisa, chasseuse (forme 1), sprite entier"
+  },
+  {
+   "nom": "lisa_f2_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_f2_complet.png",
+   "largeur": 47,
+   "hauteur": 50,
+   "usage": "Lisa, pisteuse (forme 2), sprite entier"
+  },
+  {
+   "nom": "lisa_f3_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_complet.png",
+   "largeur": 52,
+   "hauteur": 50,
+   "usage": "Lisa, archère sylvaine (forme 3), sprite entier"
+  },
+  {
+   "nom": "lisa_f4_complet",
+   "famille": "personnages",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_complet.png",
+   "largeur": 57,
+   "hauteur": 57,
+   "usage": "Lisa, Flèche d'Erigne (forme 4), sprite entier"
+  },
+  {
+   "nom": "lisa_f2_foulard",
    "famille": "tissus",
    "source": "lisa",
    "forme": "F2",
-   "fichier": "nos-sprites/lisa/lisa_grande_cape.png",
-   "largeur": 21,
-   "hauteur": 14,
-   "usage": "Grande cape verte qui tombe derrière (ajout de la forme 2)"
+   "fichier": "nos-sprites/lisa/lisa_f2_foulard.png",
+   "largeur": 10,
+   "hauteur": 4,
+   "usage": "Foulard vert de pisteuse"
   },
   {
-   "nom": "lisa_diademe",
+   "nom": "lisa_f2_epauliere",
+   "famille": "armure",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_f2_epauliere.png",
+   "largeur": 6,
+   "hauteur": 5,
+   "usage": "Épaulière de cuir"
+  },
+  {
+   "nom": "lisa_f2_tunique",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_f2_tunique.png",
+   "largeur": 11,
+   "hauteur": 3,
+   "usage": "Pans de tunique verte rallongés"
+  },
+  {
+   "nom": "lisa_f2_revers",
+   "famille": "pieds",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_f2_revers.png",
+   "largeur": 16,
+   "hauteur": 2,
+   "usage": "Revers verts des bottes"
+  },
+  {
+   "nom": "lisa_f2_cape",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F2",
+   "fichier": "nos-sprites/lisa/lisa_f2_cape.png",
+   "largeur": 25,
+   "hauteur": 28,
+   "usage": "Longue cape de forêt au vent"
+  },
+  {
+   "nom": "lisa_f3_fermoir",
+   "famille": "or",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_fermoir.png",
+   "largeur": 7,
+   "hauteur": 3,
+   "usage": "Fermoir doré à gemme verte"
+  },
+  {
+   "nom": "lisa_f3_ceinture",
+   "famille": "or",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_ceinture.png",
+   "largeur": 5,
+   "hauteur": 2,
+   "usage": "Ceinture dorée à gemme verte"
+  },
+  {
+   "nom": "lisa_f3_jupe",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_jupe.png",
+   "largeur": 12,
+   "hauteur": 7,
+   "usage": "Jupe de feuilles"
+  },
+  {
+   "nom": "lisa_f3_epaulieres",
+   "famille": "armure",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_epaulieres.png",
+   "largeur": 18,
+   "hauteur": 8,
+   "usage": "Épaulières en bois d'if cerclées d'or"
+  },
+  {
+   "nom": "lisa_f3_revers",
+   "famille": "pieds",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_revers.png",
+   "largeur": 16,
+   "hauteur": 3,
+   "usage": "Revers d'or et de feuilles des bottes"
+  },
+  {
+   "nom": "lisa_f3_lierre",
+   "famille": "accessoires",
+   "source": "lisa",
+   "forme": "F3",
+   "fichier": "nos-sprites/lisa/lisa_f3_lierre.png",
+   "largeur": 15,
+   "hauteur": 2,
+   "usage": "Lierre des bottes"
+  },
+  {
+   "nom": "lisa_f3_diademe",
    "famille": "coiffes",
    "source": "lisa",
    "forme": "F3",
-   "fichier": "nos-sprites/lisa/lisa_diademe.png",
-   "largeur": 14,
-   "hauteur": 4,
-   "usage": "Diadème doré à feuilles (ajout de la forme 3)"
+   "fichier": "nos-sprites/lisa/lisa_f3_diademe.png",
+   "largeur": 12,
+   "hauteur": 3,
+   "usage": "Diadème fin à gemme verte"
   },
   {
-   "nom": "lisa_dorures",
-   "famille": "or",
+   "nom": "lisa_f3_cape",
+   "famille": "tissus",
    "source": "lisa",
    "forme": "F3",
-   "fichier": "nos-sprites/lisa/lisa_dorures.png",
-   "largeur": 43,
-   "hauteur": 34,
-   "usage": "Dorures : fermoir, liseré de cape, boucles, revers (forme 3)"
+   "fichier": "nos-sprites/lisa/lisa_f3_cape.png",
+   "largeur": 30,
+   "hauteur": 30,
+   "usage": "Longue cape de forêt ourlée d'or"
   },
   {
-   "nom": "lisa_aura_verte",
-   "famille": "effets",
+   "nom": "lisa_f4_plastron",
+   "famille": "armure",
    "source": "lisa",
    "forme": "F4",
-   "fichier": "nos-sprites/lisa/lisa_aura_verte.png",
-   "largeur": 57,
-   "hauteur": 62,
-   "usage": "Aura verte en halo et feuilles d'énergie (forme 4)"
+   "fichier": "nos-sprites/lisa/lisa_f4_plastron.png",
+   "largeur": 9,
+   "hauteur": 9,
+   "usage": "Plastron de bois sombre à grande gemme"
   },
   {
-   "nom": "lisa_ornements_f4",
+   "nom": "lisa_f4_ceinture",
    "famille": "or",
    "source": "lisa",
    "forme": "F4",
-   "fichier": "nos-sprites/lisa/lisa_ornements_f4.png",
+   "fichier": "nos-sprites/lisa/lisa_f4_ceinture.png",
+   "largeur": 8,
+   "hauteur": 3,
+   "usage": "Large ceinture dorée à gemme"
+  },
+  {
+   "nom": "lisa_f4_jupe",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_jupe.png",
+   "largeur": 13,
+   "hauteur": 7,
+   "usage": "Jupe de feuilles à pointes d'or"
+  },
+  {
+   "nom": "lisa_f4_epaulieres",
+   "famille": "armure",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_epaulieres.png",
+   "largeur": 20,
+   "hauteur": 9,
+   "usage": "Épaulières de bois sombre et de feuilles"
+  },
+  {
+   "nom": "lisa_f4_brassard",
+   "famille": "armure",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_brassard.png",
+   "largeur": 3,
+   "hauteur": 3,
+   "usage": "Brassard doré"
+  },
+  {
+   "nom": "lisa_f4_jambieres",
+   "famille": "armure",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_jambieres.png",
+   "largeur": 16,
+   "hauteur": 5,
+   "usage": "Jambières de bois à rune verte"
+  },
+  {
+   "nom": "lisa_f4_couronne",
+   "famille": "coiffes",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_couronne.png",
+   "largeur": 16,
+   "hauteur": 7,
+   "usage": "Couronne de laurier sur bandeau doré"
+  },
+  {
+   "nom": "lisa_f4_cape",
+   "famille": "tissus",
+   "source": "lisa",
+   "forme": "F4",
+   "fichier": "nos-sprites/lisa/lisa_f4_cape.png",
+   "largeur": 32,
+   "hauteur": 32,
+   "usage": "Grande cape brodée de runes vertes"
+  },
+  {
+   "nom": "arc_lisa_f1",
+   "famille": "armes",
+   "source": "lisa",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/lisa/arc_lisa_f1.png",
+   "largeur": 46,
+   "hauteur": 46,
+   "usage": "Arc « Branche vivante », palier 1 : arc de chasse en frêne (objet 64×64)"
+  },
+  {
+   "nom": "arc_lisa_f2",
+   "famille": "armes",
+   "source": "lisa",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/lisa/arc_lisa_f2.png",
+   "largeur": 58,
+   "hauteur": 57,
+   "usage": "Arc « Branche vivante », palier 2 : bois d'if, premières feuilles (objet 64×64)"
+  },
+  {
+   "nom": "arc_lisa_f3",
+   "famille": "armes",
+   "source": "lisa",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/lisa/arc_lisa_f3.png",
    "largeur": 59,
-   "hauteur": 54,
-   "usage": "Ornements de la forme 4 : couronne de feuilles, broderies dorées de la cape"
+   "hauteur": 59,
+   "usage": "Arc « Branche vivante », palier 3 : lierre, bagues d'or, première rune éteinte (objet 64×64)"
+  },
+  {
+   "nom": "arc_lisa_f4",
+   "famille": "armes",
+   "source": "lisa",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/lisa/arc_lisa_f4.png",
+   "largeur": 64,
+   "hauteur": 64,
+   "usage": "Arc « Branche vivante », palier 4 : bois sombre, rameau tressé, runes vertes allumées, corde de lumière (objet 64×64)"
   },
   {
    "nom": "elodie_cheveux_carre",
@@ -4761,8 +4991,8 @@
    "source": "lisa",
    "forme": "F2",
    "fichier": "nos-sprites/lisa/lisa_f2_complet.png",
-   "largeur": 43,
-   "hauteur": 55,
+   "largeur": 47,
+   "hauteur": 50,
    "usage": "Lisa, pisteuse (sprite entier, forme 2)"
   },
   {
@@ -4771,8 +5001,8 @@
    "source": "lisa",
    "forme": "F3",
    "fichier": "nos-sprites/lisa/lisa_f3_complet.png",
-   "largeur": 43,
-   "hauteur": 55,
+   "largeur": 52,
+   "hauteur": 50,
    "usage": "Lisa, archère sylvaine (sprite entier, forme 3)"
   },
   {
@@ -4781,8 +5011,8 @@
    "source": "lisa",
    "forme": "F4",
    "fichier": "nos-sprites/lisa/lisa_f4_complet.png",
-   "largeur": 59,
-   "hauteur": 62,
+   "largeur": 57,
+   "hauteur": 57,
    "usage": "Lisa, Flèche d'Erigne (sprite entier, forme 4)"
   },
   {
@@ -5384,6 +5614,1856 @@
    "largeur": 51,
    "hauteur": 61,
    "usage": "Bâton-fromage V3 « sceptre de la laiterie » : bâton violet à bagues de laiton, cage autour d'une tomme qui crépite (objet 64×64)"
+  },
+  {
+   "nom": "carte_varennes_v5",
+   "famille": "carte entière",
+   "source": "carte",
+   "forme": "carte",
+   "fichier": "nos-sprites/carte/carte_varennes_v5.png",
+   "largeur": 1440,
+   "hauteur": 1020,
+   "usage": "Carte de Varennes v5 avec les noms (atlas validé le 20/12/2026)"
+  },
+  {
+   "nom": "carte_varennes_v5_sans_noms",
+   "famille": "carte entière",
+   "source": "carte",
+   "forme": "carte",
+   "fichier": "nos-sprites/carte/carte_varennes_v5_sans_noms.png",
+   "largeur": 1440,
+   "hauteur": 1020,
+   "usage": "Même carte sans les noms : fond de la future carte cliquable"
+  },
+  {
+   "nom": "carte_capitale_erigne",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_erigne.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Capitale d'Erigne (Sylvemont) : château, toits verts"
+  },
+  {
+   "nom": "carte_capitale_salvene",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_salvene.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Capitale de Salvène (Port-Salvène) : château blanc, toits bleus"
+  },
+  {
+   "nom": "carte_capitale_ardance",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_ardance.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Capitale d'Ardance (Hautbrasier) : pierre ocre, toits rouges"
+  },
+  {
+   "nom": "carte_capitale_lumen",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_capitale_lumen.png",
+   "largeur": 37,
+   "hauteur": 37,
+   "usage": "Cité de Lumen : pierre blanche, toits dorés"
+  },
+  {
+   "nom": "carte_citadelle",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_citadelle.png",
+   "largeur": 36,
+   "hauteur": 38,
+   "usage": "Citadelle dans la montagne (Haute-Roche)"
+  },
+  {
+   "nom": "carte_forteresse",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_forteresse.png",
+   "largeur": 25,
+   "hauteur": 27,
+   "usage": "Forteresse (Garde des Cimes, Rougecol)"
+  },
+  {
+   "nom": "carte_ville_ardance",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_ville_ardance.png",
+   "largeur": 31,
+   "hauteur": 29,
+   "usage": "Ville de forge (Fondebraise) avec cheminée"
+  },
+  {
+   "nom": "carte_ville_cote",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_ville_cote.png",
+   "largeur": 31,
+   "hauteur": 28,
+   "usage": "Ville côtière (Bouche-d'Orbe)"
+  },
+  {
+   "nom": "carte_village",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_village.png",
+   "largeur": 24,
+   "hauteur": 18,
+   "usage": "Village d'Erigne : colombages, toits rouges"
+  },
+  {
+   "nom": "carte_village_lumen",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_village_lumen.png",
+   "largeur": 24,
+   "hauteur": 18,
+   "usage": "Village de Lumen : toits dorés"
+  },
+  {
+   "nom": "carte_village_salvene",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_village_salvene.png",
+   "largeur": 24,
+   "hauteur": 18,
+   "usage": "Village blanc de Salvène"
+  },
+  {
+   "nom": "carte_ranch",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_ranch.png",
+   "largeur": 26,
+   "hauteur": 12,
+   "usage": "Ranch de la mère d'Elodie : maison, enclos, bêtes"
+  },
+  {
+   "nom": "carte_faille",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_faille.png",
+   "largeur": 19,
+   "hauteur": 19,
+   "usage": "Faille / donjon (le Bosquet)"
+  },
+  {
+   "nom": "carte_tour_lumen",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_tour_lumen.png",
+   "largeur": 11,
+   "hauteur": 32,
+   "usage": "Tour blanche (Observatoire de l'Aube)"
+  },
+  {
+   "nom": "carte_phare",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_phare.png",
+   "largeur": 13,
+   "hauteur": 25,
+   "usage": "Phare (Phare des Brumes)"
+  },
+  {
+   "nom": "carte_academie",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_academie.png",
+   "largeur": 23,
+   "hauteur": 21,
+   "usage": "Académie des Cadets d'Ardance"
+  },
+  {
+   "nom": "carte_atelier",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_atelier.png",
+   "largeur": 14,
+   "hauteur": 12,
+   "usage": "Atelier des Marées"
+  },
+  {
+   "nom": "carte_pont",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_pont.png",
+   "largeur": 19,
+   "hauteur": 7,
+   "usage": "Pont de pierre (Pont-de-l'Aube)"
+  },
+  {
+   "nom": "carte_lac",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_lac.png",
+   "largeur": 23,
+   "hauteur": 11,
+   "usage": "Lac (Lac Miroir)"
+  },
+  {
+   "nom": "carte_chene_premier",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_chene_premier.png",
+   "largeur": 18,
+   "hauteur": 23,
+   "usage": "Chêne-Premier, arbre sacré"
+  },
+  {
+   "nom": "carte_menhirs",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_menhirs.png",
+   "largeur": 19,
+   "hauteur": 12,
+   "usage": "Pierres-Levées (menhirs)"
+  },
+  {
+   "nom": "carte_salines",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_salines.png",
+   "largeur": 23,
+   "hauteur": 15,
+   "usage": "Marais salants (les Salines)"
+  },
+  {
+   "nom": "carte_mine",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_mine.png",
+   "largeur": 23,
+   "hauteur": 15,
+   "usage": "Entrée de mine (Mines d'Orage)"
+  },
+  {
+   "nom": "carte_memorial",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_memorial.png",
+   "largeur": 14,
+   "hauteur": 11,
+   "usage": "Mémorial de pierres levées (Col du Levant)"
+  },
+  {
+   "nom": "carte_col",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_col.png",
+   "largeur": 6,
+   "hauteur": 10,
+   "usage": "Col (drapeau sur un passage)"
+  },
+  {
+   "nom": "carte_camp",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_camp.png",
+   "largeur": 20,
+   "hauteur": 6,
+   "usage": "Camp de tentes (Camp des Exilés)"
+  },
+  {
+   "nom": "carte_repaire",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_repaire.png",
+   "largeur": 13,
+   "hauteur": 8,
+   "usage": "Repaire de contrebandiers"
+  },
+  {
+   "nom": "carte_portail",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_portail.png",
+   "largeur": 46,
+   "hauteur": 31,
+   "usage": "Portail des Abysses"
+  },
+  {
+   "nom": "carte_volcan",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_volcan.png",
+   "largeur": 63,
+   "hauteur": 64,
+   "usage": "Mont Ardent : volcan, lave et fumée"
+  },
+  {
+   "nom": "carte_montagne_cimes",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_cimes.png",
+   "largeur": 30,
+   "hauteur": 26,
+   "usage": "Montagne enneigée (Cimes-Grises)"
+  },
+  {
+   "nom": "carte_montagne_echine",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_echine.png",
+   "largeur": 32,
+   "hauteur": 30,
+   "usage": "Montagne de granit (l'Échine)"
+  },
+  {
+   "nom": "carte_montagne_levant",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_levant.png",
+   "largeur": 26,
+   "hauteur": 19,
+   "usage": "Colline rocheuse (Monts du Levant)"
+  },
+  {
+   "nom": "carte_montagne_solaire",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_solaire.png",
+   "largeur": 25,
+   "hauteur": 22,
+   "usage": "Pic doré (Monts Solaires)"
+  },
+  {
+   "nom": "carte_montagne_ardance",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_ardance.png",
+   "largeur": 24,
+   "hauteur": 14,
+   "usage": "Colline ocre d'Ardance"
+  },
+  {
+   "nom": "carte_montagne_morne",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_montagne_morne.png",
+   "largeur": 26,
+   "hauteur": 18,
+   "usage": "Montagne de Morne"
+  },
+  {
+   "nom": "carte_arbre_erigne",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_arbre_erigne.png",
+   "largeur": 7,
+   "hauteur": 8,
+   "usage": "Arbre rond (forêts d'Erigne)"
+  },
+  {
+   "nom": "carte_arbre_vervaille",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_arbre_vervaille.png",
+   "largeur": 7,
+   "hauteur": 8,
+   "usage": "Arbre sombre (Vervaille)"
+  },
+  {
+   "nom": "carte_sapin",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_sapin.png",
+   "largeur": 15,
+   "hauteur": 13,
+   "usage": "Sapin de montagne"
+  },
+  {
+   "nom": "carte_sapin_brumes",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_sapin_brumes.png",
+   "largeur": 13,
+   "hauteur": 12,
+   "usage": "Sapin du Pays des Brumes"
+  },
+  {
+   "nom": "carte_olivier",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_olivier.png",
+   "largeur": 5,
+   "hauteur": 6,
+   "usage": "Olivier (Côte Dorée)"
+  },
+  {
+   "nom": "carte_verger",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_verger.png",
+   "largeur": 5,
+   "hauteur": 6,
+   "usage": "Arbre fruitier (Lumen)"
+  },
+  {
+   "nom": "carte_arbre_mort",
+   "famille": "décor de carte",
+   "source": "carte",
+   "forme": "objet",
+   "fichier": "nos-sprites/carte/carte_arbre_mort.png",
+   "largeur": 6,
+   "hauteur": 9,
+   "usage": "Arbre mort (Morne)"
+  },
+  {
+   "nom": "champirault_hiver_v2",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_hiver_v2.png",
+   "largeur": 1056,
+   "hauteur": 1344,
+   "usage": "Style hiver, VERSION RETENUE (v2, 20/12/2026) : plus grand et plus détaillé"
+  },
+  {
+   "nom": "champirault_hiver_v2_noms",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_hiver_v2_noms.png",
+   "largeur": 1056,
+   "hauteur": 1344,
+   "usage": "Version retenue (v2), avec les noms des lieux"
+  },
+  {
+   "nom": "champirault_hiver",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_hiver.png",
+   "largeur": 864,
+   "hauteur": 1080,
+   "usage": "Style hiver : village enneigé en fin de journée"
+  },
+  {
+   "nom": "champirault_hiver_noms",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_hiver_noms.png",
+   "largeur": 864,
+   "hauteur": 1080,
+   "usage": "Style hiver, avec les noms des lieux"
+  },
+  {
+   "nom": "champirault_rpg",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_rpg.png",
+   "largeur": 960,
+   "hauteur": 720,
+   "usage": "Style RPG verdoyant : chemins de terre, grands arbres ronds"
+  },
+  {
+   "nom": "champirault_rpg_noms",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_rpg_noms.png",
+   "largeur": 960,
+   "hauteur": 720,
+   "usage": "Style RPG verdoyant, avec les noms"
+  },
+  {
+   "nom": "champirault_bourg",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_bourg.png",
+   "largeur": 1024,
+   "hauteur": 1024,
+   "usage": "Style bourg serré : vue aérienne lointaine, rues courbes"
+  },
+  {
+   "nom": "champirault_bourg_noms",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_bourg_noms.png",
+   "largeur": 1024,
+   "hauteur": 1024,
+   "usage": "Style bourg serré, avec les noms"
+  },
+  {
+   "nom": "champirault_diorama",
+   "famille": "village entier",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/champirault_diorama.png",
+   "largeur": 1008,
+   "hauteur": 618,
+   "usage": "Style diorama : chaque lieu sur son socle de terre"
+  },
+  {
+   "nom": "hiver2_arbre_nu",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_arbre_nu.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_atelier_de_mage",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_atelier_de_mage.png",
+   "largeur": 40,
+   "hauteur": 40,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_baraque_de_mine",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_baraque_de_mine.png",
+   "largeur": 19,
+   "hauteur": 16,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_bonhomme",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_bonhomme.png",
+   "largeur": 7,
+   "hauteur": 10,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_buches",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_buches.png",
+   "largeur": 10,
+   "hauteur": 6,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_charrette",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_charrette.png",
+   "largeur": 18,
+   "hauteur": 7,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_ecole",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_ecole.png",
+   "largeur": 41,
+   "hauteur": 30,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_entree_de_mine",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_entree_de_mine.png",
+   "largeur": 19,
+   "hauteur": 15,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_etal_bleu",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_etal_bleu.png",
+   "largeur": 17,
+   "hauteur": 14,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_etal_rouge",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_etal_rouge.png",
+   "largeur": 17,
+   "hauteur": 14,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_forge",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_forge.png",
+   "largeur": 46,
+   "hauteur": 35,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_grange",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_grange.png",
+   "largeur": 53,
+   "hauteur": 29,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_lanterne",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_lanterne.png",
+   "largeur": 5,
+   "hauteur": 12,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_maison_a_etage",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_maison_a_etage.png",
+   "largeur": 30,
+   "hauteur": 36,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_maison_a_volets",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_maison_a_volets.png",
+   "largeur": 28,
+   "hauteur": 36,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_maison_de_bois",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_maison_de_bois.png",
+   "largeur": 26,
+   "hauteur": 33,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_maison_de_pierre",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_maison_de_pierre.png",
+   "largeur": 37,
+   "hauteur": 28,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_maison_et_appentis",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_maison_et_appentis.png",
+   "largeur": 34,
+   "hauteur": 34,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_mat_de_fete",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_mat_de_fete.png",
+   "largeur": 9,
+   "hauteur": 31,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_moulin_a_eau",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_moulin_a_eau.png",
+   "largeur": 37,
+   "hauteur": 32,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_muret",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_muret.png",
+   "largeur": 16,
+   "hauteur": 5,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_poteau_de_guirlande",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_poteau_de_guirlande.png",
+   "largeur": 5,
+   "hauteur": 16,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_puits",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_puits.png",
+   "largeur": 13,
+   "hauteur": 14,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_sapin",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_sapin.png",
+   "largeur": 17,
+   "hauteur": 19,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_taverne",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_taverne.png",
+   "largeur": 61,
+   "hauteur": 37,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_traineau",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_traineau.png",
+   "largeur": 11,
+   "hauteur": 4,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver2_wagonnet",
+   "famille": "style hiver v2 (retenu)",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver2_wagonnet.png",
+   "largeur": 9,
+   "hauteur": 7,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_arbre_nu",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_arbre_nu.png",
+   "largeur": 10,
+   "hauteur": 15,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_atelier_de_mage",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_atelier_de_mage.png",
+   "largeur": 40,
+   "hauteur": 40,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_baraque_de_mine",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_baraque_de_mine.png",
+   "largeur": 19,
+   "hauteur": 16,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_bonhomme",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_bonhomme.png",
+   "largeur": 7,
+   "hauteur": 10,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_buches",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_buches.png",
+   "largeur": 10,
+   "hauteur": 6,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_ecole",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_ecole.png",
+   "largeur": 41,
+   "hauteur": 30,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_entree_de_mine",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_entree_de_mine.png",
+   "largeur": 19,
+   "hauteur": 15,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_lanterne",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_lanterne.png",
+   "largeur": 5,
+   "hauteur": 12,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_maison_a_pignon",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_maison_a_pignon.png",
+   "largeur": 25,
+   "hauteur": 32,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_maison_de_bois",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_maison_de_bois.png",
+   "largeur": 25,
+   "hauteur": 26,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_maison_de_pierre",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_maison_de_pierre.png",
+   "largeur": 25,
+   "hauteur": 32,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_maison_longue",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_maison_longue.png",
+   "largeur": 27,
+   "hauteur": 26,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_mat_de_fete",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_mat_de_fete.png",
+   "largeur": 9,
+   "hauteur": 31,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_puits",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_puits.png",
+   "largeur": 13,
+   "hauteur": 14,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_sapin",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_sapin.png",
+   "largeur": 17,
+   "hauteur": 19,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_taverne",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_taverne.png",
+   "largeur": 61,
+   "hauteur": 37,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "hiver_wagonnet",
+   "famille": "style hiver v1",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/hiver_wagonnet.png",
+   "largeur": 9,
+   "hauteur": 7,
+   "usage": "Bâtiment ou décor enneigé (vue de dessus 3/4)"
+  },
+  {
+   "nom": "rpg_taverne",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_taverne.png",
+   "largeur": 64,
+   "hauteur": 42,
+   "usage": "Taverne à deux niveaux, enseigne et tonneaux"
+  },
+  {
+   "nom": "rpg_atelier_mage",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_atelier_mage.png",
+   "largeur": 44,
+   "hauteur": 45,
+   "usage": "Atelier de mage avec tour runique (Abel)"
+  },
+  {
+   "nom": "rpg_ecole",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_ecole.png",
+   "largeur": 47,
+   "hauteur": 37,
+   "usage": "École avec clocheton"
+  },
+  {
+   "nom": "rpg_entree_mine",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_entree_mine.png",
+   "largeur": 21,
+   "hauteur": 18,
+   "usage": "Entrée de mine boisée, à poser au pied d'une falaise"
+  },
+  {
+   "nom": "rpg_chevalement",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_chevalement.png",
+   "largeur": 19,
+   "hauteur": 37,
+   "usage": "Tour de puits de mine avec poulie"
+  },
+  {
+   "nom": "rpg_forge",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_forge.png",
+   "largeur": 42,
+   "hauteur": 37,
+   "usage": "Forge avec appentis, foyer et enclume"
+  },
+  {
+   "nom": "rpg_scierie",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_scierie.png",
+   "largeur": 49,
+   "hauteur": 26,
+   "usage": "Scierie, pile de rondins et potence"
+  },
+  {
+   "nom": "rpg_moulin",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_moulin.png",
+   "largeur": 35,
+   "hauteur": 49,
+   "usage": "Moulin à vent"
+  },
+  {
+   "nom": "rpg_grange",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_grange.png",
+   "largeur": 51,
+   "hauteur": 31,
+   "usage": "Grange et bottes de foin"
+  },
+  {
+   "nom": "rpg_maison_pignon_tuile",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_maison_pignon_tuile.png",
+   "largeur": 27,
+   "hauteur": 38,
+   "usage": "Maison à pignon, tuiles et torchis"
+  },
+  {
+   "nom": "rpg_maison_pignon_chaume",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_maison_pignon_chaume.png",
+   "largeur": 25,
+   "hauteur": 38,
+   "usage": "Maison à pignon, chaume et pierre"
+  },
+  {
+   "nom": "rpg_maison_pignon_bois",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_maison_pignon_bois.png",
+   "largeur": 27,
+   "hauteur": 38,
+   "usage": "Maison à pignon en bois"
+  },
+  {
+   "nom": "rpg_maison_longue_tuile",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_maison_longue_tuile.png",
+   "largeur": 37,
+   "hauteur": 30,
+   "usage": "Maison longue, tuiles"
+  },
+  {
+   "nom": "rpg_maison_longue_bois",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_maison_longue_bois.png",
+   "largeur": 35,
+   "hauteur": 30,
+   "usage": "Maison longue en bois"
+  },
+  {
+   "nom": "rpg_puits",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_puits.png",
+   "largeur": 15,
+   "hauteur": 15,
+   "usage": "Puits couvert"
+  },
+  {
+   "nom": "rpg_mat_fete",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_mat_fete.png",
+   "largeur": 13,
+   "hauteur": 34,
+   "usage": "Mât de fête à rubans"
+  },
+  {
+   "nom": "rpg_tonneau",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_tonneau.png",
+   "largeur": 7,
+   "hauteur": 9,
+   "usage": "Tonneau"
+  },
+  {
+   "nom": "rpg_caisses",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_caisses.png",
+   "largeur": 12,
+   "hauteur": 10,
+   "usage": "Caisses empilées"
+  },
+  {
+   "nom": "rpg_wagonnet",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_wagonnet.png",
+   "largeur": 11,
+   "hauteur": 8,
+   "usage": "Wagonnet de minerai runique"
+  },
+  {
+   "nom": "rpg_minerai_bleu",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_minerai_bleu.png",
+   "largeur": 15,
+   "hauteur": 8,
+   "usage": "Tas de minerai runique"
+  },
+  {
+   "nom": "rpg_minerai_fer",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_minerai_fer.png",
+   "largeur": 15,
+   "hauteur": 8,
+   "usage": "Tas de minerai de fer"
+  },
+  {
+   "nom": "rpg_potager",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_potager.png",
+   "largeur": 18,
+   "hauteur": 12,
+   "usage": "Potager"
+  },
+  {
+   "nom": "rpg_cloture",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_cloture.png",
+   "largeur": 27,
+   "hauteur": 8,
+   "usage": "Clôture de bois"
+  },
+  {
+   "nom": "rpg_arbre_vert",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_arbre_vert.png",
+   "largeur": 21,
+   "hauteur": 25,
+   "usage": "Grand arbre rond"
+  },
+  {
+   "nom": "rpg_arbre_automne",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_arbre_automne.png",
+   "largeur": 22,
+   "hauteur": 25,
+   "usage": "Arbre d'automne"
+  },
+  {
+   "nom": "rpg_arbre_jaune",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_arbre_jaune.png",
+   "largeur": 19,
+   "hauteur": 23,
+   "usage": "Arbre doré"
+  },
+  {
+   "nom": "rpg_sapin",
+   "famille": "style RPG verdoyant",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/rpg_sapin.png",
+   "largeur": 19,
+   "hauteur": 20,
+   "usage": "Sapin"
+  },
+  {
+   "nom": "diorama_taverne",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_taverne.png",
+   "largeur": 64,
+   "hauteur": 42,
+   "usage": "Taverne à deux niveaux, enseigne et tonneaux"
+  },
+  {
+   "nom": "diorama_atelier_mage",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_atelier_mage.png",
+   "largeur": 44,
+   "hauteur": 45,
+   "usage": "Atelier de mage avec tour runique (Abel)"
+  },
+  {
+   "nom": "diorama_ecole",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_ecole.png",
+   "largeur": 47,
+   "hauteur": 37,
+   "usage": "École avec clocheton"
+  },
+  {
+   "nom": "diorama_entree_mine",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_entree_mine.png",
+   "largeur": 21,
+   "hauteur": 18,
+   "usage": "Entrée de mine boisée, à poser au pied d'une falaise"
+  },
+  {
+   "nom": "diorama_chevalement",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_chevalement.png",
+   "largeur": 19,
+   "hauteur": 37,
+   "usage": "Tour de puits de mine avec poulie"
+  },
+  {
+   "nom": "diorama_forge",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_forge.png",
+   "largeur": 42,
+   "hauteur": 37,
+   "usage": "Forge avec appentis, foyer et enclume"
+  },
+  {
+   "nom": "diorama_scierie",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_scierie.png",
+   "largeur": 49,
+   "hauteur": 26,
+   "usage": "Scierie, pile de rondins et potence"
+  },
+  {
+   "nom": "diorama_moulin",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_moulin.png",
+   "largeur": 35,
+   "hauteur": 49,
+   "usage": "Moulin à vent"
+  },
+  {
+   "nom": "diorama_grange",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_grange.png",
+   "largeur": 51,
+   "hauteur": 31,
+   "usage": "Grange et bottes de foin"
+  },
+  {
+   "nom": "diorama_maison_pignon_tuile",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_maison_pignon_tuile.png",
+   "largeur": 27,
+   "hauteur": 38,
+   "usage": "Maison à pignon, tuiles et torchis"
+  },
+  {
+   "nom": "diorama_maison_pignon_chaume",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_maison_pignon_chaume.png",
+   "largeur": 25,
+   "hauteur": 38,
+   "usage": "Maison à pignon, chaume et pierre"
+  },
+  {
+   "nom": "diorama_maison_pignon_bois",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_maison_pignon_bois.png",
+   "largeur": 27,
+   "hauteur": 38,
+   "usage": "Maison à pignon en bois"
+  },
+  {
+   "nom": "diorama_maison_longue_tuile",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_maison_longue_tuile.png",
+   "largeur": 37,
+   "hauteur": 30,
+   "usage": "Maison longue, tuiles"
+  },
+  {
+   "nom": "diorama_maison_longue_bois",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_maison_longue_bois.png",
+   "largeur": 35,
+   "hauteur": 30,
+   "usage": "Maison longue en bois"
+  },
+  {
+   "nom": "diorama_puits",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_puits.png",
+   "largeur": 15,
+   "hauteur": 15,
+   "usage": "Puits couvert"
+  },
+  {
+   "nom": "diorama_mat_fete",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_mat_fete.png",
+   "largeur": 13,
+   "hauteur": 34,
+   "usage": "Mât de fête à rubans"
+  },
+  {
+   "nom": "diorama_tonneau",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_tonneau.png",
+   "largeur": 7,
+   "hauteur": 9,
+   "usage": "Tonneau"
+  },
+  {
+   "nom": "diorama_caisses",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_caisses.png",
+   "largeur": 12,
+   "hauteur": 10,
+   "usage": "Caisses empilées"
+  },
+  {
+   "nom": "diorama_wagonnet",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_wagonnet.png",
+   "largeur": 11,
+   "hauteur": 8,
+   "usage": "Wagonnet de minerai runique"
+  },
+  {
+   "nom": "diorama_minerai_bleu",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_minerai_bleu.png",
+   "largeur": 15,
+   "hauteur": 8,
+   "usage": "Tas de minerai runique"
+  },
+  {
+   "nom": "diorama_minerai_fer",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_minerai_fer.png",
+   "largeur": 15,
+   "hauteur": 8,
+   "usage": "Tas de minerai de fer"
+  },
+  {
+   "nom": "diorama_potager",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_potager.png",
+   "largeur": 18,
+   "hauteur": 12,
+   "usage": "Potager"
+  },
+  {
+   "nom": "diorama_cloture",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_cloture.png",
+   "largeur": 27,
+   "hauteur": 8,
+   "usage": "Clôture de bois"
+  },
+  {
+   "nom": "diorama_arbre_vert",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_arbre_vert.png",
+   "largeur": 21,
+   "hauteur": 25,
+   "usage": "Grand arbre rond"
+  },
+  {
+   "nom": "diorama_arbre_automne",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_arbre_automne.png",
+   "largeur": 22,
+   "hauteur": 25,
+   "usage": "Arbre d'automne"
+  },
+  {
+   "nom": "diorama_arbre_jaune",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_arbre_jaune.png",
+   "largeur": 19,
+   "hauteur": 23,
+   "usage": "Arbre doré"
+  },
+  {
+   "nom": "diorama_sapin",
+   "famille": "style diorama",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/diorama_sapin.png",
+   "largeur": 19,
+   "hauteur": 20,
+   "usage": "Sapin"
+  },
+  {
+   "nom": "bourg_maison_longue",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_maison_longue.png",
+   "largeur": 12,
+   "hauteur": 12,
+   "usage": "Petite maison vue de loin (faîte horizontal)"
+  },
+  {
+   "nom": "bourg_maison_pignon",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_maison_pignon.png",
+   "largeur": 10,
+   "hauteur": 13,
+   "usage": "Petite maison vue de loin (pignon)"
+  },
+  {
+   "nom": "bourg_rangee",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_rangee.png",
+   "largeur": 32,
+   "hauteur": 13,
+   "usage": "Rangée de maisons accolées"
+  },
+  {
+   "nom": "bourg_taverne",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_taverne.png",
+   "largeur": 38,
+   "hauteur": 22,
+   "usage": "Taverne vue de loin"
+  },
+  {
+   "nom": "bourg_atelier_mage",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_atelier_mage.png",
+   "largeur": 23,
+   "hauteur": 26,
+   "usage": "Atelier de mage vu de loin"
+  },
+  {
+   "nom": "bourg_ecole",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_ecole.png",
+   "largeur": 24,
+   "hauteur": 17,
+   "usage": "École vue de loin"
+  },
+  {
+   "nom": "bourg_arbre_1",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_arbre_1.png",
+   "largeur": 11,
+   "hauteur": 11,
+   "usage": "Arbre de jardin"
+  },
+  {
+   "nom": "bourg_arbre_2",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_arbre_2.png",
+   "largeur": 11,
+   "hauteur": 11,
+   "usage": "Arbre de jardin"
+  },
+  {
+   "nom": "bourg_arbre_3",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_arbre_3.png",
+   "largeur": 11,
+   "hauteur": 11,
+   "usage": "Arbre de jardin"
+  },
+  {
+   "nom": "bourg_arbre_4",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_arbre_4.png",
+   "largeur": 11,
+   "hauteur": 11,
+   "usage": "Arbre de jardin"
+  },
+  {
+   "nom": "bourg_arbre_5",
+   "famille": "style bourg serré",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/bourg_arbre_5.png",
+   "largeur": 11,
+   "hauteur": 11,
+   "usage": "Arbre de jardin"
+  },
+  {
+   "nom": "ia_planche_batiments",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_planche_batiments.png",
+   "largeur": 256,
+   "hauteur": 256,
+   "usage": "Planche d'origine générée par Théo sur sprite-ai.art (vue isométrique)"
+  },
+  {
+   "nom": "ia_maison_colombage",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_colombage.png",
+   "largeur": 51,
+   "hauteur": 58,
+   "usage": "Maison à colombages, tuiles (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_colombage_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_colombage_neige.png",
+   "largeur": 51,
+   "hauteur": 58,
+   "usage": "Maison à colombages, tuiles, sous la neige"
+  },
+  {
+   "nom": "ia_auberge",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_auberge.png",
+   "largeur": 48,
+   "hauteur": 59,
+   "usage": "Auberge à toit d'ardoise et enseigne (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_auberge_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_auberge_neige.png",
+   "largeur": 48,
+   "hauteur": 59,
+   "usage": "Auberge à toit d'ardoise et enseigne, sous la neige"
+  },
+  {
+   "nom": "ia_maison_auvents",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_auvents.png",
+   "largeur": 64,
+   "hauteur": 59,
+   "usage": "Grande maison avec auvents (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_auvents_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_auvents_neige.png",
+   "largeur": 64,
+   "hauteur": 59,
+   "usage": "Grande maison avec auvents, sous la neige"
+  },
+  {
+   "nom": "ia_clocher",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_clocher.png",
+   "largeur": 29,
+   "hauteur": 65,
+   "usage": "Clocher (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_clocher_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_clocher_neige.png",
+   "largeur": 29,
+   "hauteur": 65,
+   "usage": "Clocher, sous la neige"
+  },
+  {
+   "nom": "ia_tour_de_guet",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_tour_de_guet.png",
+   "largeur": 54,
+   "hauteur": 59,
+   "usage": "Tour de guet et annexe (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_tour_de_guet_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_tour_de_guet_neige.png",
+   "largeur": 54,
+   "hauteur": 59,
+   "usage": "Tour de guet et annexe, sous la neige"
+  },
+  {
+   "nom": "ia_grande_auberge",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_grande_auberge.png",
+   "largeur": 55,
+   "hauteur": 57,
+   "usage": "Grande auberge avec aile (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_grande_auberge_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_grande_auberge_neige.png",
+   "largeur": 55,
+   "hauteur": 57,
+   "usage": "Grande auberge avec aile, sous la neige"
+  },
+  {
+   "nom": "ia_maison_de_pierre",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_de_pierre.png",
+   "largeur": 44,
+   "hauteur": 51,
+   "usage": "Maison blanche à toit de tuiles (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_de_pierre_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_de_pierre_neige.png",
+   "largeur": 44,
+   "hauteur": 51,
+   "usage": "Maison blanche à toit de tuiles, sous la neige"
+  },
+  {
+   "nom": "ia_atelier_potence",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_atelier_potence.png",
+   "largeur": 41,
+   "hauteur": 57,
+   "usage": "Atelier avec potence (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_atelier_potence_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_atelier_potence_neige.png",
+   "largeur": 41,
+   "hauteur": 57,
+   "usage": "Atelier avec potence, sous la neige"
+  },
+  {
+   "nom": "ia_lanterne",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_lanterne.png",
+   "largeur": 13,
+   "hauteur": 39,
+   "usage": "Poteau de lanterne (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_lanterne_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_lanterne_neige.png",
+   "largeur": 13,
+   "hauteur": 39,
+   "usage": "Poteau de lanterne, sous la neige"
+  },
+  {
+   "nom": "ia_maison_blanche",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_blanche.png",
+   "largeur": 36,
+   "hauteur": 49,
+   "usage": "Maison étroite à pignon (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_maison_blanche_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_maison_blanche_neige.png",
+   "largeur": 36,
+   "hauteur": 49,
+   "usage": "Maison étroite à pignon, sous la neige"
+  },
+  {
+   "nom": "ia_etal_marche",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_etal_marche.png",
+   "largeur": 26,
+   "hauteur": 28,
+   "usage": "Étal de marché (contour d'encre ajouté)"
+  },
+  {
+   "nom": "ia_etal_marche_neige",
+   "famille": "planche IA de Théo",
+   "source": "village",
+   "forme": "decor",
+   "fichier": "nos-sprites/village/ia_etal_marche_neige.png",
+   "largeur": 26,
+   "hauteur": 28,
+   "usage": "Étal de marché, sous la neige"
   }
  ],
  "sources_nos_sprites": {
@@ -5393,7 +7473,7 @@
   },
   "lisa": {
    "nom": "Lisa, formes 1 à 4 (sprites validés)",
-   "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
+   "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : sprite entier et pièces de tenue ; arc « Branche vivante » en objet 64×64 (dessin : outils/lisa/)."
   },
   "exemples": {
    "nom": "Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)",
@@ -5407,13 +7487,21 @@
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
    "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
   },
+  "ormond": {
+   "nom": "Ormond de Haute-Roche v5 : base et évolué",
+   "note": "Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12."
+  },
   "elodie": {
    "nom": "Elodie, formes 1 à 4 (sprites validés)",
    "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute."
   },
-  "ormond": {
-   "nom": "Ormond de Haute-Roche v5 : base et évolué",
-   "note": "Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12."
+  "carte": {
+   "nom": "Carte de Varennes (v5)",
+   "note": "Carte du continent dessinée par script (outils/carte/carte_v5.py), entière puis découpée en éléments de décor (bâtiments, montagnes, arbres). Fond transparent, taille réelle de la carte."
+  },
+  "village": {
+   "nom": "Village de Champirault (4 styles)",
+   "note": "Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables. Plus la planche de bâtiments générée par Théo sur sprite-ai.art (compte gratuit : un usage commercial demanderait l'offre payante), découpée avec notre contour et une version enneigée."
   }
  }
 }

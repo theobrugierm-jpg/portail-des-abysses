@@ -163,31 +163,44 @@ def definitions():
            couper(l1, [(12, 10, 46, 22), (12, 23, 33, 42)], L['cheveux']))
     ajoute('lisa', 'lisa_visage', 'visage', 'Visage de trois quarts, yeux noisette, sans bouche', 'F1', l1,
            couper(l1, [(34, 17, 45, 26)], u(L['peau'], L['yeux'])))
-    # Depuis le 20/12/2026, la forme 1 n'a plus de plume : on la prend sur la forme 2.
-    ajoute('lisa', 'lisa_plume', 'coiffes', 'Plume verte plantée dans les cheveux (formes 2 à 4)', 'F2', lisa[1],
-           couper(lisa[1], [(24, 5, 33, 13)], L['vert'] + ['f4fff0']))
     ajoute('lisa', 'lisa_tunique', 'tissus', 'Tunique verte ceinturée de chasseuse', 'F1', l1,
            couper(l1, [(30, 27, 46, 52)], L['vert']))
     ajoute('lisa', 'lisa_arc', 'armes', 'Arc court en bois tenu bras tendu', 'F1', l1,
            couper(l1, [(44, 25, 54, 52)], exclure=set(L['vert'])))
     ajoute('lisa', 'lisa_bottes', 'pieds', 'Paire de bottes de cuir hautes', 'F1', l1,
            couper(l1, [(26, 50, 47, 61)], exclure=set(L['vert']) | {'fde4cc', 'f4a07c'}))
-    # Ajouts des formes suivantes
-    # La forme 1 a des cheveux retouchés (20/12/2026) : on ne garde de la différence que le tissu vert hors tête.
-    p2 = lisa[1].load()
-    ajoute('lisa', 'lisa_grande_cape', 'tissus', 'Grande cape verte qui tombe derrière (ajout de la forme 2)', 'F2', lisa[1],
-           {(x, y) for (x, y) in difference(lisa[1], lisa[0], (0, 24, 63, 63))
-            if '%02x%02x%02x' % p2[x, y][:3] in set(L['vert'] + ['041a18'])})
-    ajoute('lisa', 'lisa_diademe', 'coiffes', 'Diadème doré à feuilles (ajout de la forme 3)', 'F3', lisa[2],
-           difference(lisa[2], lisa[1], (30, 10, 48, 17)))
-    ajoute('lisa', 'lisa_dorures', 'or', 'Dorures : fermoir, liseré de cape, boucles, revers (forme 3)', 'F3', lisa[2],
-           difference(lisa[2], lisa[1], (0, 18, 63, 63)))
-    aura_l = {'d8ffb0', '8cff7a', '5aff7a', '7cff6a', 'b4ff8c', '9ad87a', 'f0ffd8', 'd4ffb0'}
-    d4 = difference(lisa[3], lisa[2]); p4 = lisa[3].load()
-    ajoute('lisa', 'lisa_aura_verte', 'effets', 'Aura verte en halo et feuilles d\'énergie (forme 4)', 'F4', lisa[3],
-           {q for q in d4 if hexa(p4[q]) in aura_l})
-    ajoute('lisa', 'lisa_ornements_f4', 'or', 'Ornements de la forme 4 : couronne de feuilles, broderies dorées de la cape', 'F4', lisa[3],
-           {q for q in d4 if hexa(p4[q]) not in aura_l})
+    # Lignée du 21/12/2026 (outils/lisa/) : sprites entiers, pièces de tenue des formes 2 à 4, arcs en objet
+    plein = lambda c: {(x, y) for y in range(c.height) for x in range(c.width) if c.getpixel((x, y))[3]}
+    for i, titre in enumerate(('chasseuse', 'pisteuse', 'archère sylvaine', "Flèche d'Erigne")):
+        ajoute('lisa', 'lisa_f%d_complet' % (i + 1), 'personnages', 'Lisa, %s (forme %d), sprite entier' % (titre, i + 1), 'F%d' % (i + 1), lisa[i], plein(lisa[i]))
+    for nom, fam, usage in (
+            ('f2-foulard', 'tissus', 'Foulard vert de pisteuse'),
+            ('f2-epauliere', 'armure', 'Épaulière de cuir'),
+            ('f2-tunique', 'tissus', 'Pans de tunique verte rallongés'),
+            ('f2-revers', 'pieds', 'Revers verts des bottes'),
+            ('f2-cape', 'tissus', 'Longue cape de forêt au vent'),
+            ('f3-fermoir', 'or', 'Fermoir doré à gemme verte'),
+            ('f3-ceinture', 'or', 'Ceinture dorée à gemme verte'),
+            ('f3-jupe', 'tissus', 'Jupe de feuilles'),
+            ('f3-epaulieres', 'armure', "Épaulières en bois d'if cerclées d'or"),
+            ('f3-revers', 'pieds', "Revers d'or et de feuilles des bottes"),
+            ('f3-lierre', 'accessoires', 'Lierre des bottes'),
+            ('f3-diademe', 'coiffes', 'Diadème fin à gemme verte'),
+            ('f3-cape', 'tissus', "Longue cape de forêt ourlée d'or"),
+            ('f4-plastron', 'armure', 'Plastron de bois sombre à grande gemme'),
+            ('f4-ceinture', 'or', 'Large ceinture dorée à gemme'),
+            ('f4-jupe', 'tissus', "Jupe de feuilles à pointes d'or"),
+            ('f4-epaulieres', 'armure', 'Épaulières de bois sombre et de feuilles'),
+            ('f4-brassard', 'armure', 'Brassard doré'),
+            ('f4-jambieres', 'armure', 'Jambières de bois à rune verte'),
+            ('f4-couronne', 'coiffes', 'Couronne de laurier sur bandeau doré'),
+            ('f4-cape', 'tissus', 'Grande cape brodée de runes vertes')):
+        c = ouvre('lisa-pieces/' + nom)
+        ajoute('lisa', 'lisa_' + nom.replace('-', '_'), fam, usage, nom[:2].upper(), c, plein(c))
+    for i, usage in enumerate(('arc de chasse en frêne', "bois d'if, premières feuilles", "lierre, bagues d'or, première rune éteinte",
+                               'bois sombre, rameau tressé, runes vertes allumées, corde de lumière')):
+        c = ouvre('arc-lisa-f%d' % (i + 1))
+        ajoute('lisa', 'arc_lisa_f%d' % (i + 1), 'armes', 'Arc « Branche vivante », palier %d : %s (objet 64×64)' % (i + 1, usage), 'objet 64', c, plein(c))
 
     # ---------------- Elodie F1 (regarde à droite) ----------------
     e1 = elo[0]
@@ -467,17 +480,17 @@ def main():
                       'fichier': 'nos-sprites/%s/%s.png' % (perso, nom),
                       'largeur': img.width, 'hauteur': img.height, 'usage': usage})
         vignettes.append((nom, img))
-    # on garde les pièces écrites par d'autres scripts (ex. « carte » : outils/carte/carte_v5.py)
-    faites = {e['source'] for e in liste}
-    autres = [e for e in cat.get('nos_sprites', []) if e.get('source') not in faites]
-    cat['nos_sprites'] = liste + autres
-    sources = dict(cat.get('sources_nos_sprites', {}))
-    sources.update({
+    # Les autres sources (carte, village) sont écrites par leurs propres scripts : on les garde.
+    ici = {q['source'] for q in liste}
+    liste += [q for q in cat.get('nos_sprites', []) if q['source'] not in ici]
+    sources = {k: v for k, v in cat.get('sources_nos_sprites', {}).items() if k not in ici}
+    cat['nos_sprites'] = liste
+    cat['sources_nos_sprites'] = {
         'tobie': {'nom': 'Tobie, jeune apprenti (généré par Théo)',
                   'note': 'Généré par Théo sur sprite-ai.art puis découpé. Retourné pour regarder à droite. '
                           'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'lisa': {'nom': 'Lisa, formes 1 à 4 (sprites validés)',
-                 'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
+                 'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : sprite entier et pièces de tenue ; arc « Branche vivante » en objet 64×64 (dessin : outils/lisa/).'},
         'exemples': {'nom': 'Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)',
                      'note': 'Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. '
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
@@ -489,8 +502,8 @@ def main():
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
                    'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : seulement ce que chaque forme ajoute.'},
-    })
-    cat['sources_nos_sprites'] = sources
+    }
+    cat['sources_nos_sprites'].update(sources)
     json.dump(cat, open(cat_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # Planche de contrôle : chaque pièce ×6, rangées par personnage
     z, marge, larg = 6, 14, 1400
@@ -504,7 +517,7 @@ def main():
         b = img.resize((img.width * z, img.height * z), Image.NEAREST)
         d.text((x, y - 13), nom, fill=(255, 220, 160)); pl.paste(b, (x, y), b)
     pl.save(os.path.join(SORTIE, 'planche.png'))
-    print(len(liste), 'pièces écrites dans pieces/nos-sprites/')
+    print(len(P), 'pièces écrites dans pieces/nos-sprites/')
 
 
 if __name__ == '__main__':

@@ -48,7 +48,8 @@
 |---|---|
 | `outils/plateforme/` | `generer_atlas.py` : atlas et zones de la carte → `plateforme/donnees/atlas.js` |
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
-| `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
+| `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
+| `outils/lisa/` | Lignée de Lisa validée le 21/12/2026 : `arc_lisa.py` (arc « Branche vivante », un par forme) et `lignee_lisa.py` (tenues des formes 2 à 4 posées sur la forme 1). Puis relancer `integrer_da.py` et `decouper_sprites.py` |
 | `outils/carte/` | Carte de Varennes v5 (`carte_v5.py`, positions des lieux `lieux-v5.json`) ; images et décor dans `pieces/nos-sprites/carte/` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 | `pieces/` | Bibliothèque de pièces de pixel art (visages, mèches, mains, bottes, plaques) : `catalogue.json` = source, `png/` généré par `outils/pieces/generer.py`, `index.html` = page pour la parcourir. `externes/` = pièces libres (LPC, DCSS) importées par `outils/pieces/importer_externes.py`, auteurs dans `CREDITS.md`. `nos-sprites/` = pièces découpées dans Tobie (généré par Théo), Lisa et Elodie par `outils/pieces/decouper_sprites.py` |
