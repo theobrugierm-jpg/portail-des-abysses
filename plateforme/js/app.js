@@ -80,7 +80,7 @@ const App = (() => {
       livres(livresDuLieu(l), base) +
       '<h3>Les lieux du village</h3>' + sc.batiments.map(b => {
         const n = livresDe(l.id + '/' + b.id).length;
-        return bouton(base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : '&nbsp;'}</small></span>`);
+        return bouton(b.vers || base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : '&nbsp;'}</small></span>`);
       }).join('') + '<p class="astuce">Clique sur un bâtiment de l’image.</p>';
   }
   function pBatiment(R, rg, l, b) {

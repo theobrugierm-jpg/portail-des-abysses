@@ -32,6 +32,7 @@ const PERSOS = {
 
 // Lieux qui ont leur propre image : on y entre en cliquant sur leur icône.
 // zone = [gauche, haut, largeur, hauteur] en % de l'image.
+// Facultatif : nomEnHaut (étiquette au-dessus du bâtiment), vers (adresse d'un autre lieu de la carte à ouvrir au clic).
 const SCENES = {
   champirault: {
     image: 'plateforme/img/lieux/champirault.png', largeur: 1056, hauteur: 1344,
@@ -53,6 +54,32 @@ const SCENES = {
         texte: 'Un moulin à eau sur le ruisseau gelé.' },
       { id: 'grange', nom: 'La grange', zone: [82.8, 78.5, 12.8, 6.8],
         texte: 'Grange et champs enneigés à la sortie du village.' }
+    ]
+  },
+  combe: {
+    image: 'plateforme/img/lieux/combe-aux-hetres.png', largeur: 1920, hauteur: 1080,
+    ambiance: 'Un matin de printemps, à la lisière de Vervaille',
+    batiments: [
+      { id: 'maison-elodie', nom: 'La maison d’Elodie', zone: [79.8, 16.5, 11, 17.2], nomEnHaut: true,
+        texte: 'Un peu à l’écart, contre la forêt. Elodie y vit avec ses parents, entre le potager, le tas de bois et la hache plantée dans sa souche.', persos: ['Elodie', 'ses parents'] },
+      { id: 'place', nom: 'La place du Grand Hêtre', zone: [39.2, 47, 23.4, 19.6],
+        texte: 'Un hêtre géant, un banc tout autour, des étals et des fanions : c’est ici que le village se retrouve.' },
+      { id: 'auberge', nom: 'L’auberge', zone: [39.2, 30.6, 13.4, 16.1], nomEnHaut: true,
+        texte: 'La plus grande bâtisse du village, avec ses tables dehors dès les premiers beaux jours.' },
+      { id: 'halle', nom: 'La halle du marché', zone: [62.7, 40, 10.6, 14.6],
+        texte: 'Un grand toit de bois posé sur des poteaux, où fermiers et artisans viennent vendre leurs produits.' },
+      { id: 'four', nom: 'Le four à pain', zone: [33.4, 45.2, 5.6, 8.7],
+        texte: 'Le four partagé par tout le village, allumé dès l’aube.' },
+      { id: 'scierie', nom: 'La scierie', zone: [19.9, 17.8, 11.8, 13],
+        texte: 'Sa roue à eau entraîne la scie qui débite les troncs rapportés par les bûcherons.' },
+      { id: 'lavoir', nom: 'Le lavoir', zone: [24.6, 67.2, 7.2, 8.6],
+        texte: 'Au bord du ruisseau, on y lave le linge et on y échange les nouvelles.' },
+      { id: 'cidrerie', nom: 'Le verger et la cidrerie', zone: [80.4, 67.6, 17.2, 29.4], nomEnHaut: true,
+        texte: 'Les arbres fruitiers sont en fleurs. À l’automne, leurs fruits rempliront les tonneaux de la cidrerie.' },
+      { id: 'grange', nom: 'La grange', zone: [3, 70.8, 8, 15.4],
+        texte: 'La réserve de foin du village, juste à côté du pré aux moutons.' },
+      { id: 'chemin-ranch', nom: 'Vers le Ranch →', zone: [89.2, 33, 8.4, 7], vers: 'erigne/erigne-foret-de-vervaille/ranch',
+        texte: 'Le chemin qui mène au ranch de la mère d’Elodie.' }
     ]
   }
 };

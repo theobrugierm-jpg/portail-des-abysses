@@ -1,7 +1,7 @@
 # Portail des Abysses
 
 Plateforme d'histoire en pixel art : une carte interactive du continent de **Varennes**.
-On zoome du continent vers un royaume, puis une région, puis un lieu ; certains lieux (Champirault) s'ouvrent sur
+On zoome du continent vers un royaume, puis une région, puis un lieu ; certains lieux (Champirault, Combe-aux-Hêtres) s'ouvrent sur
 une image où chaque bâtiment est cliquable, et les scènes de l'histoire se lisent dans un livre.
 
 **Visiter** : https://theobrugierm-jpg.github.io/portail-des-abysses/
