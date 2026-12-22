@@ -321,7 +321,8 @@ def image(n):
     charge = lisse((r - RCH - 100) / 800) * (r <= R5) + apres * max(0, 1 - q / 700)                     # magie du cinquième coup
     fin = lisse((r - RCRI - 120) / 700); feu = lisse((r - RFEU - 150) / 3300) * (1 - fin); terre = lisse((r - RTER) / 1500) * (1 - lisse((r - RCRI - 300) / 900)); monte = min(1, max(0, (r - RFEU - 60) / (RLAN - RFEU)))
     nuit = lisse((r - RCH - 100) / 600) * (r <= R5) + apres * max(0, 1 - q / 700); soir = lisse(r / (len(TABLE) * C.IMAGE)); choc = max([max(0, 1 - max(0, r - RC[k]) / 420) for k in (1, 2, 3, 4) if r >= RC[k]] + [0]) if r < RROMPT else 0; choc = max(choc, .75 * (RC[4] < r < RROMPT)); sombre = max(.75 * nuit, .55 * feu, .42 * choc)
-    a = D.fond(0 if RSIL < r < R5 else r, cam, vent, soir); herbe = D._F['masque_sol']
+    brule = None if r < RFEU + 420 else (FINT, 10 + 52 * lisse((r - RFEU - 420) / (RLAN - RFEU - 200)), 1 - lisse((r - RCRI - 300) / 1500))      # l'herbe roussit autour de Tobie, et le reste
+    a = D.fond(0 if RSIL < r < R5 else r, cam, vent, soir, brule); herbe = D._F['masque_sol']
     if sombre: C.assombrir(a, sombre)
     vib = lambda f: round(f * (1 - arret) * (1 if n % 2 else -1)) if arret is not None else 0
     lutte = round(math.sin(r / 19)) if ne == 'croise2' else 0; peine = round(.8 * math.sin(r / 31)) if nt in ('pousse0', 'pousse1', 'assis1') else 0
@@ -376,6 +377,7 @@ def image(n):
                     for p in range(-3, 4):
                         if math.hypot(p, j) < e and (p + j + i) % 2: C._pt(a, x + p, y + j, (112, 84, 108))
                 C._pt(a, x, y - 3, C.FEU[max(1, 4 - int(4 * u))])
+    if r > RCRI + 500: fumerolles(a, r - RCRI - 500)
     effets(a, r, t, xe, xt, me | mt, herbe, nt)
     if r == R5:                                                   # contact : une image sombre, avec l'arc
         C.assombrir(a, .75); C.poser(a, imt, tx, ty); C.poser(a, ime, ox, oy); C.croissant(a, xe + 6, SOL - 30, 40, -2.7, .05, 15, VERT); C.etoile(a, *CONTACT[5][:2], 30, 20, VERT, axe=0)
@@ -384,11 +386,23 @@ def image(n):
         if q < 120: C.croissant(a, xe + 6, SOL - 30, 40, -2.7, .05, 13, VERT, u=q / 125)
         lueur(a, x5, SOL, 210, (70, 160, 66), .5 * max(0, 1 - q / 480), herbe); C.anneau(a, x5, SOL + 2, q, 150, 560, VERT, .2, 1, 1); C.anneau(a, x5 + 4, y5, q, 52, 260, VERT, 1.1, .7, 3); C.etincelles(a, x5, y5, q, -.5, 26, 1.3, .5, 800, VERT, 9, SOL + 4); C.etincelles(a, x5, y5, q, -.9, 22, 1.2, .42, 760, C.FEU, 10, SOL + 4)
         for i in range(3): C.poussiere(a, x5 - 20 + 26 * i, SOL + 2 + 2 * i, q - 45 * i, 1, 1.8 - .3 * i, 700, 40 + i)
-    D.devant(a, 0 if RSIL < r < R5 else r, cam, vent); D.vie(a, r, 1 - max(nuit, .8 * feu))
+    D.devant(a, 0 if RSIL < r < R5 else r, cam, vent, brule); D.vie(a, r, 1 - max(nuit, .8 * feu))
     if sombre: a *= 1 - (.4 * sombre * np.clip((np.arange(D.HAUT) - SOL - 8) / 26, 0, 1))[:, None, None]
     dy = max(-MARGE, min(MARGE, dy)); x0 = min(max(cam + dx, 0), D.LARGE - LV); v = a[MARGE - dy:MARGE - dy + HV, x0:x0 + LV].copy()
     if RREG <= r < RREG + DREG: regards.poser(v, r - RREG, DREG)
     bulle(v, r - RCRI - 30); return np.uint8(np.clip(v, 0, 255))
+
+
+def fumerolles(a, q):
+    """L'herbe roussie fume encore un peu : filets tramés, de plus en plus rares."""
+    for i, (x, y) in enumerate(((-38, 3), (-21, 12), (24, 9), (39, 1), (-6, 17), (13, -5))):
+        for j in range(3):
+            u = (q - 170 * i) / 1500 - j / 3
+            if u < 0: continue
+            u %= 1; f = min(1, .3 + q / 600) * (1 - .55 * lisse(q / 2400)); e = (1.1 + 2.1 * u) * f
+            for p in range(-3, 4):
+                for s in range(-3, 4):
+                    if math.hypot(p, s) < e * math.sin(math.pi * min(1, u + .25)) and (p + s + i) % 2: C._pt(a, FINT + x + 3 * math.sin(5 * u + i) + p, SOL + y - 24 * u + s, (132, 114, 138))
 
 
 def effets(a, r, t, xe, xt, corps, herbe, nt):
@@ -417,7 +431,7 @@ def effets(a, r, t, xe, xt, corps, herbe, nt):
 
 def palette(im):
     """Toute la scène partage les mêmes 256 couleurs : rendu plus net, et fichiers deux fois plus légers. Les personnages et les regards pèsent plus que le décor dans le choix."""
-    e = [np.asarray(i)[::2, ::2] for i in im[::9]] + [np.asarray(im[round((RREG + 700) / C.IMAGE)])[::2, ::2]] * 5 + [np.asarray(im[round((RCRI - 200) / C.IMAGE)])[::2, ::2]] * 3; m = [v[0].reshape(-1, 4) for v in _P_SPRITES()]; m = np.concatenate(m); m = m[m[:, 3] > 0][:, :3]; m = np.resize(m, (160 * (len(m) // 160), 3)).reshape(-1, 160, 3)
+    e = [np.asarray(i)[::2, ::2] for i in im[::9]] + [np.asarray(im[round((RREG + 700) / C.IMAGE)])[::2, ::2]] * 5 + [np.asarray(im[round((RCRI - 200) / C.IMAGE)])[::2, ::2]] * 3 + [np.asarray(im[-1])[::2, ::2]] * 2; m = [v[0].reshape(-1, 4) for v in _P_SPRITES()]; m = np.concatenate(m); m = m[m[:, 3] > 0][:, :3]; m = np.resize(m, (160 * (len(m) // 160), 3)).reshape(-1, 160, 3)
     p = Image.fromarray(np.concatenate(e + [m] * 3)).quantize(256, Image.Quantize.MEDIANCUT, kmeans=2, dither=0); return [np.asarray(Image.fromarray(i).quantize(palette=p, dither=0).convert('RGB')) for i in im]
 def _P_SPRITES(): return [elodie('combat0'), elodie('mage0', 2), (tobie('garde0'),), (tobie('mage1'),)]
 

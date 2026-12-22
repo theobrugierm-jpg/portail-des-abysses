@@ -10,6 +10,7 @@ LARGE, HAUT, SOL, MARGE = 480, 202, 160, 11                    # monde ; la cam�
 MILIEU, SOLEIL, HORIZON = 80, 246, 112                         # caméra au repos ; place du soleil ; lisière au fond
 CIEL = P.rampe('1c1840 2a2054 402765 5f2f72 87397a b04a74 d5606a ee8058 fba652 ffca6a ffe698')
 HERBE = P.rampe('16203a 1f2f45 2c4450 41604f 6d7c4c a8984e e0b95e ffe08a')
+ROUSSI = P.rampe('1c141c 2e1e20 4a3024 6c482a 8f6430 b2843c cfa250 e8c470')      # herbe roussie, du brûlé à la paille
 FEU_SOL = np.array([255, 176, 92])
 
 
@@ -57,6 +58,7 @@ def _monter():
     val = .30 + .06 * np.sin(xx / 33. + yy / 9.) + .05 * np.sin(xx / 13. - yy / 5.) + (P.alea(xx // 3, yy // 2, 3) - .5) * .07 + (P.alea(xx, yy, 4) - .5) * .06
     large = 34 + (yy - 112) * 1.9; val += .33 * np.exp(-((xx - SOLEIL) / large) ** 2) * np.clip(1.25 - (yy - 112) / 82, .25, 1) * (.86 + .3 * bruit(xx / 7., yy / 2.5, 8)) + .16 * np.exp(-(yy - bord) / 4.) * np.exp(-((xx - SOLEIL) / 130.) ** 2)
     val -= .16 * np.clip((yy - 172) / 26, 0, 1); sol[m, :3] = P.tons(HERBE, np.clip(val, .02, .98))[m]; sol[m, 3] = 255; F['sol'], F['masque_sol'] = sol, m
+    F['paille'], F['brule'] = (P.tons(ROUSSI, np.clip(v, .02, .98)) for v in (val * .8 + .14, val * .55 - .02)); F['grain'] = .55 * P.alea(xx, yy, 21) + .45 * P.alea(xx // 2, yy, 22)
     pl = []
     for x, y, g in ((30, 134, 1), (66, 128, 2), (108, 124, 3), (384, 125, 4), (430, 131, 5), (462, 138, 6)): t = D.fougere(g, 9, 13 + (y - 118) // 2, 'sapin'); D.teinter(t.a, P.hexa('2a2444'), .55); pl.append(D.Plante(t, x, y, 5))
     F['derriere'] = pl
@@ -73,13 +75,37 @@ def _monter():
     return F
 
 
-def brin(a, x, y, h, c, plie):
+def rayon(x, y, x0):
+    """Distance au centre d'un feu posé en x0, écrasée par la perspective, au bord irrégulier."""
+    return np.hypot(x - x0, (y - SOL - 3) / .36) * (.78 + .44 * bruit(np.asarray(x) / 9., np.asarray(y) / 4., 23))
+
+
+def roussir(a, feu, t):
+    """L'herbe roussit pixel par pixel. feu = (centre x, rayon atteint, braises 0 à 1). La paille d'abord, le brûlé ensuite, plus près du centre."""
+    x0, R, vif = feu; t = int(t); yy, xx = np.mgrid[110:HAUT, max(0, x0 - 90):min(LARGE, x0 + 90)]; d = rayon(xx, yy, x0); s = np.s_[110:HAUT, max(0, x0 - 90):min(LARGE, x0 + 90)]; g = _F['grain'][s]; m = _F['masque_sol'][s]; v = a[s]
+    p, b = (R - d) / 20, (R - 26 - d) / 34; i = m & (p > .1 + 1.15 * g); v[i] = .62 * _F['paille'][s][i][:, :3] + .38 * v[i]; i = m & (b > .15 + 1.5 * g); v[i] = .7 * _F['brule'][s][i][:, :3] + .3 * v[i]      # trace légère : le vert reste dessous
+    if vif > 0:                                                 # liseré de braise là où le feu avance
+        i = m & (np.abs(p - .35) < .5) & (P.alea(xx, yy, 24 + t // 130 % 5) < .08 * vif); v[i] = (255, 150, 50); i = m & (b > 0) & (P.alea(xx, yy, 40 + t // 260 % 4) < .02 * vif); v[i] = (226, 84, 30)
+
+
+def touffes(a, t, souffle, feu, choix):
+    td = t // 100 * 100
+    for x, y, h, c, g in _F['brins']:
+        if not choix(y): continue
+        p = 0 if not feu or g > .8 and abs(x - feu[0]) > 14 else (feu[1] - float(rayon(x, y, feu[0]))) / 26 - .5 * g; plie = souffle(x) * (1.5 + h * .28) + .7 * math.sin(td / 330 + 9 * g)
+        if p <= 0: brin(a, x, y, h, c, plie); continue
+        q = min(1, p); h2 = max(2, round(h * (1 - .5 * q))); plie = plie * (1 - .6 * q) + (1 if x > feu[0] else -1) * 2.2 * q       # le brin raccourcit et se recroqueville
+        brin(a, x, y, h2, max(0, min(5, c + 1.6 - 3.2 * q)), plie, ROUSSI)
+        if feu[2] > 0 and p < .7 + .5 * g and (t // 90 + int(9 * g)) % 3: C._pt(a, x + plie, y - h2 + abs(plie) * .4, (255, 206, 96) if g > .5 else (255, 132, 40))
+
+
+def brin(a, x, y, h, c, plie, teintes=HERBE):
     plie = max(-1.1 * h, min(1.1 * h, plie))
-    for k in range(h): C._pt(a, x + plie * (k / h) ** 1.6, y - k + abs(plie) * .45 * (k / h) ** 2, HERBE[int(min(7, c + (k > h * .55)))])
+    for k in range(h): C._pt(a, x + plie * (k / h) ** 1.6, y - k + abs(plie) * .45 * (k / h) ** 2, teintes[int(min(7, c + (k > h * .55)))])
 
 
-def fond(t, cam, souffle, soir=0.):
-    """Tout ce qui est derrière les combattants. souffle(x) : force du vent signée ; soir (0 à 1) : le soleil descend et la nuit gagne."""
+def fond(t, cam, souffle, soir=0., feu=None):
+    """Tout ce qui est derrière les combattants. souffle(x) : force du vent signée ; soir (0 à 1) : le soleil descend et la nuit gagne ; feu : voir roussir."""
     global _F
     _F = _F or _monter(); F = _F; a = F['ciel'].astype(float); d = lambda k: round((cam - MILIEU) * (1 - k)); td = t // 100 * 100
     yy, xx = np.ogrid[:HAUT, :LARGE]; ys = HORIZON - 14 + round(20 * soir); s = np.hypot(xx - SOLEIL, yy - ys)
@@ -94,20 +120,19 @@ def fond(t, cam, souffle, soir=0.):
     for im, k in F['rideaux']: C.poser(a, im, d(k), 0)
     for q in F['lisiere']: q.dessiner(a, d(.62), souffle(q.x), td)
     C.poser(a, F['sol'], 0, 0)
+    if feu: roussir(a, feu, t)
     for q in F['derriere']: q.dessiner(a, 0, souffle(q.x), td)
     for t_, x, y in F['troncs']: C.poser(a, t_.a, x - t_.ox, y - t_.oy)
-    for x, y, h, c, g in F['brins']:
-        if y <= SOL: brin(a, x, y, h, c, souffle(x) * (1.5 + h * .28) + .7 * math.sin(td / 330 + 9 * g))
+    touffes(a, t, souffle, feu, lambda y: y <= SOL)
     e = np.hypot((xx - SOLEIL - d(.02)) / 1.5, yy - ys - 4)       # halo du soleil, en paliers
     a += (np.floor(np.clip(1 - e / 96, 0, 1) * 5) / 5)[..., None] * np.array((52, 26, 8)) * (1 - .6 * soir)
     if soir: a *= 1 - soir * np.array((.34, .36, .16))
     return np.minimum(a, 255, out=a)
 
 
-def devant(a, t, cam, souffle):
+def devant(a, t, cam, souffle, feu=None):
     F = _F; td = t // 100 * 100
-    for x, y, h, c, g in F['brins']:
-        if y > SOL: brin(a, x, y, h, c, souffle(x) * (1.5 + h * .28) + .7 * math.sin(td / 330 + 9 * g))
+    touffes(a, t, souffle, feu, lambda y: y > SOL)
     for l, k in ((F['voute'], .15), (F['avant'], .35)):
         for q in l: q.dessiner(a, -round((cam - MILIEU) * k), souffle(q.x + 60), td)
 
