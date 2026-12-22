@@ -215,6 +215,13 @@ def reliquaire():
         for x in (a + 1, b - 4): t.rect(x, -31, x + 3, -13, R['sable'][5]); t.rect(x + 3, -31, x + 3, -13, R['sable'][2]); t.rect(x - 1, -32, x + 4, -31, R['or'][4])
         toit_long(t, a, b, -32, 23, 'sombre', 11, None, .4, 4, 0, 4); t.rect(a + 8, -56, b - 8, -56, R['or'][4]); t.rect(a - 4, -32, b + 4, -32, R['or'][3])
         t.rect(a + 8, -61, a + 8, -57, R['or'][4]); t.rect(b - 8, -61, b - 8, -57, R['or'][4])
+    # quatre tours de grès et de basalte, un feu au sommet de chacune
+    for cx, l, h in ((-83, 8, 66), (83, 8, 66), (-39, 7, 88), (39, 7, 88)):
+        mur_ardance(t, t.boite(cx - l, -h, cx + l, -4), 'sable', 9); t.ombrer(t.boite(cx + 3, -h, cx + l, -4), .25, (90, 40, 70))
+        for x in (cx - l, cx + l - 2): t.rect(x, -h, x + 2, -4, B0[3]); t.rect(x, -h, x, -4, B0[5 if x < cx else 4])
+        mur_ardance(t, t.boite(cx - l - 1, -11, cx + l + 1, -4), 'basalte', 3); banniere(t, cx - 3, -h + 10, 26, 7)
+        t.rect(cx - l - 2, -h - 4, cx + l + 2, -h, B0[3]); t.rect(cx - l - 2, -h - 4, cx + l + 2, -h - 4, B0[5]); t.rect(cx - l - 1, -h + 2, cx + l + 1, -h + 3, R['or'][4]); [t.rect(x, -h - 7, x + 3, -h - 4, B0[4]) for x in range(cx - l - 2, cx + l + 2, 5)]
+        y = -h - 7; v = (np.abs(t.X - cx - onde(2, cx / 90) * (y - t.Y) * .16) + (y - t.Y) * (.46 + .09 * onde(3, cx / 50)) + (alea(t.X, t.Y // 2, graine(cx + 90)) - .5) * 1.4 < 5) & (t.Y < y); t.peindre(v, tons(BRAISE, np.clip(.95 - np.abs(t.X - cx) / 7 + (t.Y - y) / 24, .3, .99))); t.lueurs.append((cx, y - 3, 1.7))
     # nef
     n = Toile(110, 140, None, 120); facade(n, -29, 29, -52, 0, 'sable', 12, 6)
     toit_pignon(n, -29, 29, -52, 26, 24, 'sombre', 7, 0, 5); q = (n.Y <= -52) & (n.Y >= -52 - 22 * (1 - np.abs(n.X) / 32)) & (np.abs(n.X) <= 29); mur_ardance(n, q, 'sable', 3)

@@ -181,13 +181,19 @@ for i in range(60):
 
 # ---------------- habitants ----------------
 H_ = habitant
-for x, y in ((488, 508), (536, 508), (478, 274), (546, 274), (420, 312), (606, 310), (186, 300)): poser(soldat(), x, y)
+TROUPE = [(488, 508), (536, 508), (478, 274), (546, 274), (420, 312), (606, 310), (186, 300), (186, 210), (852, 330), (856, 210), (826, 148), (858, 148), (330, 194), (640, 252), (578, 392), (724, 384), (392, 386), (456, 282), (568, 282)]      # sentinelles
+TROUPE += [(505 + j * 14, 372 + i * 12) for i in range(4) for j in (0, 1)] + [(440 + i * 9, 332) for i in range(5)] + [(436 + i * 9, 526) for i in range(5)] + [(690 + i * 9, 208) for i in range(3)]      # colonnes en ronde
+for x, y in TROUPE: poser(soldat(), x, y)
+for (x0, y0), (x1, y1) in zip(MUR[1:-1], MUR[2:-1]):       # le guet, sur le chemin de ronde
+    for q in (.28, .52, .76): x, y = round(x0 + (x1 - x0) * q), round(y0 + (y1 - y0) * q); abs(x - 512) > 60 and poser(soldat(), x, y - HM - 2, base=max(y0, y1) + 1)
+for x in (166, 872):
+    for y in (150, 205, 318, 352): poser(soldat(), x, y - HM + 8, base=300.5)
 for x, y in ((666, 188), (724, 178), (696, 278), (786, 266), (650, 190)): poser(forgeron(('2e1c26', '7a4a34', 'b5502a')[x % 3]), x, y)
 poser(H_('9c3430', 'c8501e'), 470, 292); e = H_('2c2836', '2c2836', 'e8dcd4'); e.rect(-3, -7, 3, 0, hexa('2c2836')); e.rect(-3, -7, -3, 0, hexa('4a4458')); poser(e, 482, 291)   # Tobie et l'étranger, au pied des marches
 for x, y in ((470, 336), (478, 340), (486, 336)): poser(H_('9c3430', ('2e1c26', '7a4a34', 'c58227')[x % 3]), x, y)             # cadets en permission
 robes = ('a8442c', 'd8a050', '7a3a4a', 'e8d0a0', '4a7a80', '6a7a4a', 'e0b040', '5a4a6a', 'f0e0c0', 'a83a34'); chev = ('2e1c26', '5a392e', '432a26', 'b5502a', '7a4a34', 'a09590')
 def passant(x, y, k): poser(H_(robes[k % 10], chev[(k * 5 + 1) % 6], ('d99c74', 'e8b48c', 'c4845c')[k % 3], jupe=k % 2 == 0, tablier='f0e0c0' if k % 5 == 0 else None, chapeau='e6cc8c' if k % 4 == 1 else None), x, y)
-k = 0; pris = [(470, 292), (482, 291), (560, 338), (476, 338)]
+k = 0; pris = [(470, 292), (482, 291), (560, 338), (476, 338)] + TROUPE
 def ok(x, y, d=9): return all(abs(x - a) > d or abs(y - b) > d for a, b in pris)
 for _ in range(6000):
     if k >= 26: break

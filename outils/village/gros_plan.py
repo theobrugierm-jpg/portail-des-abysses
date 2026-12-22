@@ -1,9 +1,10 @@
-# Outils communs aux gros plans de quartier (960 x 540, agrandis x2) : sol, objets triés, ombres, fumées, lumière tramée, enregistrement.
+# Outils communs aux gros plans de quartier (960 x 540 ou plus, agrandis x2) : sol, objets triés, ombres, fumées, lumière tramée, enregistrement.
 # Une scène = un sol, des appels à poser() / gens(), puis finir(). Exemple : rue_des_forges.py
 import sys, json
 from forges_ardance import *
 
-W, H = 960, 540; PY, PX = np.mgrid[0:H, 0:W]
+TAILLES = {'grande_place': (1120, 630)}                     # scènes plus vastes que 960 x 540 (toujours en 16/9)
+W, H = TAILLES.get(os.path.basename(sys.argv[0])[:-3], (960, 540)); PY, PX = np.mgrid[0:H, 0:W]
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])[PY % 4, PX % 4] / 16
 ROBES = ('a8442c', 'd8a050', '7a3a4a', 'e8d0a0', '4a7a80', '6a7a4a', 'c8703a', '5a4a6a', 'f0e0c0', '9c3430'); CHEVEUX = ('2e1c26', '5a392e', '432a26', 'b5502a', '7a4a34', 'a09590')
 

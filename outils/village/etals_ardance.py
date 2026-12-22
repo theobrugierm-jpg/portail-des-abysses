@@ -462,3 +462,35 @@ def conteur():
     """Vieux conteur assis sur une caisse, luth sur les genoux."""
     t = personne('5a4a7a', 'd8d0c8', 0, 'f', True, None, 'turban', 'c87a2c', 'avant', None, .3, barbe=True); u = Toile(70, 74, None, 62); bois_tex(u, u.boite(-13, -13, 13, 0), 'bois', 3, 5, False, .5); u.rect(-13, -14, 13, -13, R['bois'][5]); u.coller(t, 0, -5)
     y = -20 + int(float(onde(1, .3)) < 0); m = ell(u, -5, y, 8, 6); u.peindre(m, tons(deg('c8843a'), .66 - (u.X + 5) * .03)); u.peindre(ell(u, -5, y, 2.4, 2.2), ENCRE); u.ligne(2, y - 2, 19, y - 9, R['bois'][2], 3); u.ligne(-9, y, 18, y - 9, R['lin'][4]); s = int(round(float(onde(4)))); u.rect(-6, y + s - 1, -4, y + s + 1, deg(PEAUX[0])[4]); u.rect(13, y - 8, 15, y - 6, deg(PEAUX[0])[4]); return u.contour()
+
+
+# ---------------- la garnison ----------------
+def soldat_a(vue='f', grade='lance', dec=0.0, cheveux='432a26', peau=1, pas=0, bras='bas', femme=False, objet=None):
+    """Soldat de l'Empire : casque doré, tunique rouge, plastron d'acier à flamme d'or.
+    grade : lance, enseigne (porte la bannière), officier (cape, panache blanc, pas de lance), repos (mains libres). vue : f, d, p, q comme personne()."""
+    if vue == 'q': t = soldat_a('p', grade, dec, cheveux, peau, pas, bras, femme, objet); t.a = t.a[:, ::-1].copy(); return t
+    F = R['ardoise']; O = R['or']; prof = vue == 'p'; l = 4 if prof else 6; u = personne('9c3430', cheveux, peau, vue, bras=bras, objet='lance' if grade == 'lance' else objet, coiffe='casque', dec=dec, pas=pas, nattes=femme and vue != 'f')
+    t = Toile(90, 104, None, 92); t.coller(u, 0, 0); C = deg('8a2430')
+    if grade == 'lance': x = l + 4; t.rect(x - 2, -61, x + 3, -57, F[2]); [t.rect(x - i, -68 + j, x + 1 + i, -68 + j, F[5]) for j, i in enumerate((0, 0, 1, 1, 2, 2, 2, 1, 1))]; t.rect(x + 1, -66, x + 1, -60, F[3]); t.rect(x - 2, -61, x - 2, -57, F[5]); t.rect(x - 1, -59, x + 2, -57, O[4])      # fer de lance
+    if vue == 'd':                                         # de dos : cape ou dossière
+        if grade == 'officier': k = np.clip((t.Y + 26) / 22, 0, 1); q = (np.abs(t.X) <= 6 + k * 3) & (t.Y >= -25) & (t.Y <= -4); drap(t, q, '8a2430', t.X + .0, .16, .56, .9); t.peindre(q & (t.Y == -4), O[4])
+        else: t.rect(-4, -22, 4, -13, F[3]); t.rect(-4, -22, -3, -13, F[4]); t.rect(-4, -18, 4, -17, R['bois'][2])
+    else:
+        a, b = (-2, 4) if prof else (-4, 4); t.rect(a, -21, b, -14, F[4]); t.rect(a, -21, a + 1, -14, F[5]); t.rect(b, -21, b, -14, F[2]); c = 2 if prof else 0; t.rect(c - 1, -18, c + 1, -16, O[4]); t.rect(c, -20, c, -19, O[5]); t.rect(a, -13, b, -13, O[3])
+        if prof and bras == 'bas': t.rect(-2, -21, 0, -13, deg('9c3430')[2]); t.rect(-3, -23, 1, -20, F[5]); t.rect(-2, -12, 0, -10, deg(PEAUX[peau])[3])
+        elif not prof: [t.rect(x, -23, x + 3, -20, F[5 if x < 0 else 3]) for x in (-9, 6)]
+        if grade == 'officier' and prof: t.peindre(t.poly([(-4, -23), (-1, -23), (-3, -4), (-10, -4)]), C[3]); t.ligne(-10, -4, -4, -4, O[4], 1)
+        elif grade == 'officier': t.rect(-9, -20, -8, -5, C[3]); t.rect(8, -20, 9, -5, C[2]); t.rect(-9, -4, -8, -4, O[4]); t.rect(8, -4, 9, -4, O[4])
+    if grade == 'officier': t.rect(-3, -47, 3, -43, R['lin'][5]); t.rect(-1, -43, 1, -40, R['lin'][3])
+    if grade == 'enseigne':                                # bannière au bout d'une hampe
+        x = l + 4; t.rect(x, -84, x + 1, 0, R['bois'][3]); t.rect(x, -84, x, 0, R['bois'][4]); t.rect(x - 1, -88, x + 2, -84, O[4]); dx = x - 3 - t.X; de = np.round(onde(1, -dx / 26 + dec) * np.clip(dx / 20, 0, 1) * 2).astype(int); y = t.Y - de
+        q = (dx >= 0) & (dx <= 24) & (y >= -82) & (y <= -62) & (np.abs(y + 72) >= (dx - 17) * 1.3 - 0); t.peindre(q, tons('rouge', np.clip(.56 + onde(1, -dx / 26 + dec) * .14 - (y + 72) * .006, 0, .99))); t.peindre(q & ((y == -82) | (y == -62)), O[4]); t.rect(x - 3, -83, x, -83, O[3]); t.peindre(q & (np.hypot((dx - 9) * 1.3, y + 70) < 4.5), O[4]); t.peindre(q & (np.abs(dx - 9) < 1.5) & (y <= -72) & (y >= -78), O[5])
+    return t.contour()
+
+
+def cavalier(vers=-1):
+    """Officière à cheval, tournée vers la gauche (vers = -1) ou la droite (1)."""
+    from forges_ardance import cheval
+    t = Toile(130, 130, None, 116); t.coller(cheval('5a3a34', '2e1c26'), 0, 0); u = soldat_a('p', 'officier', .3, '7a4a34', 0, bras='avant', femme=True); u.a = u.a[:, ::-1].copy(); u.a[u.Y > -9] = 0; t.coller(u, 2, -37); t.rect(-3, -48, 2, -31, deg('432a26')[2]); t.rect(-3, -48, -2, -31, deg('432a26')[3]); t.rect(-6, -32, 2, -29, ENCRE)
+    if vers > 0: t.a = t.a[:, ::-1].copy()
+    return t.contour()
