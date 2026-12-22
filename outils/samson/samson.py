@@ -16,6 +16,7 @@ CHEVEUX = {'z': 'f08a3c', 'j': 'c8501c', 'm': '9c3814', 'l': '6a2010', 'p': '381
 PEAU = {'i': 'f8d2ae', 'w': 'c86a52', 'c': '1e0e0c', 'F': 'fff6e8', 'G': 'e88a10', 'S': 'b8704e', 'T': 'e0a47e'}
 # mèches de Tobie en plus foncé, nuque plus longue, barbe naissante
 TETE = """
+
 ........m.zl..l..
 ......zpjpjllzl..
 .....ljjjmjlDjjzl
