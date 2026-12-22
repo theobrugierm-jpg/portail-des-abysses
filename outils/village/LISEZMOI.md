@@ -13,6 +13,7 @@ Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans
 | `batiments_bourg.py` / `champirault_bourg.py` | Style bourg serré : petites maisons vues de loin le long de rues courbes |
 | `combe_aux_hetres.py` | Combe-aux-Hêtres, matin de printemps, 1920 × 1080 : plan, sol, forêt, habitants, `zones.json` (lieux cliquables en %) |
 | `batiments_foret.py` / `pinceaux_foret.py` | Style forêt, plus fin : bâtiments à colombages, maison d'Elodie, arbres, habitants / palettes et textures |
+| `interieur_elodie.py` / `mobilier.py` | Intérieur de la maison d'Elodie, toit retiré (rez-de-chaussée + chambre), zones en % / une trentaine de meubles et objets réutilisables, à l'échelle des sprites 64×64 |
 | `decouper_planche_ia.py` | Découpe `ia/planche-batiments.svg` (générée par Théo sur sprite-ai.art) : un PNG par bâtiment + version enneigée |
 | `exporter_bibliotheque.py` | Lance les 4 scènes et range scènes + pièces dans `pieces/nos-sprites/village/` (et `catalogue.json`) |
 

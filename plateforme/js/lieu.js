@@ -1,18 +1,20 @@
-// Vue d'un lieu qui a sa propre image (ex. Champirault, Combe-aux-Hêtres) : bâtiments cliquables.
+// Vue d'une image à visiter (village ou intérieur d'un bâtiment) : zones cliquables.
 const Lieu = (() => {
   const boite = document.getElementById('scene'), image = document.getElementById('sceneImage');
-  let courant = null;   // id du lieu affiché
+  let courant = null;   // adresse de l'image affichée
 
-  function construire(l, base) {
-    const sc = SCENES[l.id];
+  // cle = clé des livres (ex. combe/maison-elodie), base = adresse complète, parent = adresse où l'on ressort
+  function construire(sc, nom, cle, base) {
+    const parent = base.split('/').slice(0, -1).join('/');
+    image.classList.toggle('interieur', cle.includes('/'));
     image.style.setProperty('--ratio', sc.largeur / sc.hauteur);
-    image.innerHTML = `<img src="${echapper(sc.image)}" alt="${echapper(l.nom)} vu de dessus" draggable="false">` +
+    image.innerHTML = `<img src="${echapper(sc.image)}" alt="${echapper(nom)} vu de dessus" draggable="false">` +
       sc.batiments.map(b => {
-        const [x, y, w, h] = b.zone, n = livresDe(l.id + '/' + b.id).length;
-        return `<button class="bat${b.nomEnHaut ? ' nom-en-haut' : ''}" data-aller="${echapper(b.vers || base + '/' + b.id)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">` +
-          `<span class="bat-nom">${echapper(b.nom)}${n ? ' 📖' : ''}</span></button>`;
+        const [x, y, w, h] = b.zone, n = livresSous(cle + '/' + b.id).length;
+        return `<button class="bat${b.nomEnHaut ? ' nom-en-haut' : ''}${b.interieur || b.remonte ? ' passage' : ''}" data-aller="${echapper(b.remonte ? parent : b.vers || base + '/' + b.id)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">` +
+          `<span class="bat-nom">${echapper(b.nom)}${b.interieur && !cle.includes('/') ? ' 🚪' : ''}${n ? ' 📖' : ''}</span></button>`;
       }).join('');
-    courant = l.id;
+    courant = base;
   }
 
   image.addEventListener('click', e => {
@@ -21,8 +23,8 @@ const Lieu = (() => {
   });
 
   return {
-    montrer(l, base, batId) {
-      if (courant !== l.id) construire(l, base);
+    montrer(sc, nom, cle, base, batId) {
+      if (courant !== base) construire(sc, nom, cle, base);
       image.querySelectorAll('.bat').forEach(b => b.classList.toggle('choisi', b.dataset.aller === base + '/' + batId));
       boite.hidden = false;
     },
