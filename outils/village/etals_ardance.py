@@ -34,7 +34,7 @@ PEAUX = ('e8b48c', 'd99c74', 'c4845c', '9c6244', 'f0c8a0')
 
 
 def personne(robe='a8442c', cheveux='432a26', peau=1, vue='f', jupe=False, tablier=None, coiffe=None, tissu='f0e0c0', bras='bas', objet=None, dec=0.0, enfant=False, barbe=False, chale=None, pas=0, nattes=False):
-    """vue : f (face), d (dos), p (profil droit), q (profil gauche). bras : bas, leve (salue), avant (tient), hanche."""
+    """vue : f (face), d (dos), p (profil droit), q (profil gauche). bras : bas, leve (salue), avant (tient), hanche, rien (dessiné à part)."""
     if vue == 'q':                                         # profil gauche = miroir du profil droit
         t = personne(robe, cheveux, peau, 'p', jupe, tablier, coiffe, tissu, bras, objet, dec, enfant, barbe, chale, pas, nattes); t.a = t.a[:, ::-1].copy(); return t
     t = Toile(57, 70, 28, 60); C, Q, K = deg(robe), deg(cheveux), deg(PEAUX[peau % 5]); B = R['bois']
@@ -63,7 +63,7 @@ def personne(robe='a8442c', cheveux='432a26', peau=1, vue='f', jupe=False, tabli
     if prof:
         if bras == 'avant': t.rect(-1, ep + 2, 2, ep + 7, C[2]); t.rect(1, ep + 6, 8, ep + 8, C[3]); t.rect(8, ep + 6, 10, ep + 8, K[4])
         elif bras == 'leve': bras_(2, 1, 'leve')
-        else: t.rect(-2, ep + 2, 1, ep + h - 4, C[2]); t.rect(-2, ep + 2, -2, ep + h - 4, C[1]); t.rect(-2, ep + h - 3, 1, ep + h - 1, K[3])
+        elif bras != 'rien': t.rect(-2, ep + 2, 1, ep + h - 4, C[2]); t.rect(-2, ep + 2, -2, ep + h - 4, C[1]); t.rect(-2, ep + h - 3, 1, ep + h - 1, K[3])
     else:
         bras_(-l - 1, -1, bras if bras in ('avant', 'hanche') else 'bas'); bras_(l + 1, 1, bras)
     if chale: q = (np.abs(t.X) <= l + 2 - np.clip(t.Y - ep - 4, 0, 9)) & (t.Y >= ep - 1) & (t.Y <= ep + 8); drap(t, q, chale, t.X + t.Y, .12, .64, .9)

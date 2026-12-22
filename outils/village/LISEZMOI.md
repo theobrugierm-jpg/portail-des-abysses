@@ -15,7 +15,9 @@ Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans
 | `batiments_foret.py` / `pinceaux_foret.py` | Style forêt, plus fin : bâtiments à colombages, maison d'Elodie, arbres, habitants / palettes et textures |
 | `fondebraise.py` | Fondebraise (Ardance), fin d'après-midi d'été, 1920 × 1080 : plan, rempart, îlots remplis automatiquement, habitants, `zones.json` |
 | `marche_fondebraise.py` / `etals_ardance.py` | Le marché de Fondebraise en gros plan, 1920 × 1080, `zones-marche.json` / habitants de 42 px, étals garnis, fontaine, âne, tapis, réutilisables pour d'autres marchés |
-| `animer.py` | Version animée d'une scène d'Ardance (`fondebraise` ou `marche_fondebraise`) : 16 images en boucle → WebP |
+| `rue_des_forges.py` / `forges_ardance.py` | La Rue des Forges en gros plan, 1920 × 1080, `zones-rue-des-forges.json` / forges ouvertes, forgerons qui frappent, martinet, trempe, cheval, cloches, réutilisables |
+| `gros_plan.py` | Outils communs aux prochains gros plans (classe `GrosPlan`) : objets triés, foule, ombres, fumées, lumière, enregistrement |
+| `animer.py` | Version animée d'une scène d'Ardance (`fondebraise`, `marche_fondebraise` ou `rue_des_forges`) : 16 images en boucle → WebP |
 | `batiments_ardance.py` | Style Ardance : Reliquaire des Cinq, forges, thermes, auberge, maisons de grès, remparts, Monts Solaires, meules (s'appuie sur `pinceaux_foret.py`) |
 | `interieur_elodie.py` / `mobilier.py` | Intérieur de la maison d'Elodie, toit retiré (rez-de-chaussée + chambre), zones en % / une trentaine de meubles et objets réutilisables, à l'échelle des sprites 64×64 |
 | `decouper_planche_ia.py` | Découpe `ia/planche-batiments.svg` (générée par Théo sur sprite-ai.art) : un PNG par bâtiment + version enneigée |

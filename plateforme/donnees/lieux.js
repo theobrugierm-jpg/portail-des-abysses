@@ -92,8 +92,7 @@ const SCENES = {
         texte: 'L’ancienne forge du maître, devenue musée. Au sommet de la grande cheminée, le feu brûle encore. On vient de tout l’Empire y voir Cendrelame, endormie sous verre.', persos: ['Tobie', 'l’étranger'] },
       { id: 'place', nom: 'La Grande Place', zone: [42.5, 51, 21.7, 13],
         texte: 'Cinq rayons de cuivre partent du Reliquaire et traversent les pavés, autour de la statue du maître.' },
-      { id: 'forges', nom: 'La Rue des Forges', zone: [65.6, 14.1, 19.2, 36.3], nomEnHaut: true,
-        texte: 'Les foyers y rougeoient du matin au soir. L’été, il fait si chaud que les forgerons travaillent torse nu.' },
+      { id: 'forges', nom: 'La Rue des Forges', zone: [65.6, 14.1, 19.2, 36.3], nomEnHaut: true, interieur: 'rue-des-forges' },
       { id: 'marche', nom: 'Le marché', zone: [59.6, 62.6, 15.2, 17.4], interieur: 'marche-fondebraise' },
       { id: 'auberge', nom: 'L’auberge des pèlerins', zone: [33.3, 52, 11.8, 14.6],
         texte: 'Elle loge les visiteurs venus voir les œuvres du maître. Depuis la guerre, les voyageurs étrangers s’y font rares.' },
@@ -111,8 +110,46 @@ const SCENES = {
 
 // Intérieurs : même principe que SCENES, ouverts depuis un bâtiment (ou une pièce) qui porte « interieur: 'clé' ».
 // dehors: true = gros plan sur un endroit en plein air (marché, place…) plutôt qu'une pièce.
-// Images et zones en % : outils/village/interieur_elodie.py (zones-interieur.json) et marche_fondebraise.py (zones-marche.json).
+// Images et zones en % : outils/village/interieur_elodie.py (zones-interieur.json) marche_fondebraise.py (zones-marche.json) et rue_des_forges.py (zones-rue-des-forges.json).
 const INTERIEURS = {
+  'rue-des-forges': {
+    nom: 'La Rue des Forges', dehors: true, image: 'plateforme/img/lieux/rue-des-forges.png', animee: 'plateforme/img/lieux/rue-des-forges-animee.webp', largeur: 1920, hauteur: 1080,
+    ambiance: 'Une fin d’après-midi d’été, à l’ombre de la falaise',
+    texte: 'Trois forges ouvertes sur la rue, un canal qui fait tourner les machines, et le bruit des marteaux qui ne s’arrête qu’à la nuit.',
+    batiments: [
+      { id: 'grande-place', nom: '← Vers la Grande Place', zone: [0, 43.5, 15.4, 12.5], remonte: true },
+      { id: 'grande-forge', nom: 'La grande forge', zone: [0.3, 7.4, 24.8, 34.4],
+        texte: 'Le foyer y ronfle du matin au soir. L’été, il fait si chaud que les forgerons travaillent torse nu. L’apprenti au soufflet, lui, n’a pas le droit de ralentir.' },
+      { id: 'lames', nom: 'Les forgeurs de lames', zone: [25.2, 7, 24.2, 34.4],
+        texte: 'Deux marteaux sur la même enclume, chacun son tour, sans jamais se gêner. Les lames finies attendent leur garde sur le râtelier.' },
+      { id: 'fonderie', nom: 'La fonderie', zone: [49.6, 7.4, 24.5, 34.3],
+        texte: 'Le métal en fusion coule du creuset dans les moules. Le vieux fondeur juge la chaleur à la couleur, et il se trompe rarement.' },
+      { id: 'carriere', nom: 'La descente de la carrière', zone: [76.6, 13, 18.5, 35.6],
+        texte: 'Les wagonnets sortent de la falaise chargés de pierre et de minerai. Là-haut, sur l’échafaudage, deux carriers taillent encore la roche.' },
+      { id: 'martinet', nom: 'Le martinet', zone: [1.1, 59.3, 21.9, 25.2],
+        texte: 'L’eau du canal fait tourner la roue, et la roue soulève un marteau que trois hommes ne porteraient pas. On règle sa journée sur ses coups.' },
+      { id: 'trempe', nom: 'Le bassin de trempe', zone: [24.4, 71, 8.8, 11],
+        texte: 'La lame passe du rouge au gris dans un nuage de vapeur. Trop tôt, elle plie. Trop tard, elle casse.' },
+      { id: 'remouleur', nom: 'Le rémouleur', zone: [37.3, 72, 8, 10],
+        texte: 'Couteaux, haches et ciseaux passent sur sa meule. Les étincelles amusent les enfants, moins les chapeaux de paille.' },
+      { id: 'porteur-eau', nom: 'Le porteur d’eau', zone: [39.8, 59.4, 6.6, 10],
+        texte: 'Il monte et descend la rue avec ses deux seaux. C’est l’homme le plus attendu de l’été.' },
+      { id: 'armurier', nom: 'L’armurier', zone: [56.6, 57, 15.6, 24.3],
+        texte: 'Épées, casques et boucliers peints. Il laisse les curieux soupeser, mais surveille surtout les enfants.' },
+      { id: 'marechal', nom: 'Le maréchal-ferrant', zone: [76.6, 66.5, 14.7, 15.5],
+        texte: 'Le cheval tend la patte de lui-même. Il connaît la maison, et la pomme qui l’attend à la fin.' },
+      { id: 'lingots', nom: 'Les lingots', zone: [0.2, 87.5, 11.4, 10.2], nomEnHaut: true,
+        texte: 'Cuivre à gauche, fer à droite, prêts à partir vers les foyers.' },
+      { id: 'pause', nom: 'La pause', zone: [16.8, 87, 9.4, 11], nomEnHaut: true,
+        texte: 'Du pain, du fromage et une grande cruche d’eau. Dix minutes à l’ombre, puis chacun retourne à son enclume.' },
+      { id: 'apprentis', nom: 'Le banc des apprentis', zone: [34.5, 87.8, 8.2, 9.6], nomEnHaut: true,
+        texte: 'On commence par des clous. Le forgeron en jette neuf sur dix, et garde le dixième sans rien dire.' },
+      { id: 'charbon', nom: 'La livraison de charbon', zone: [57.8, 85.6, 18.4, 12.2], nomEnHaut: true,
+        texte: 'Les charbonniers descendent chaque jour avec leur âne. Sans eux, toute la rue s’éteindrait.' },
+      { id: 'cloches', nom: 'Les cloches', zone: [81.8, 82.4, 13.5, 15.6], nomEnHaut: true,
+        texte: 'Trois cloches de bronze sorties de la fonderie. Avant de les livrer, on les fait sonner une fois, et toute la rue s’arrête pour écouter.' }
+    ]
+  },
   'marche-fondebraise': {
     nom: 'Le marché de Fondebraise', dehors: true, image: 'plateforme/img/lieux/marche-fondebraise.png', animee: 'plateforme/img/lieux/marche-fondebraise-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Une fin d’après-midi d’été, derrière la Grande Place',
