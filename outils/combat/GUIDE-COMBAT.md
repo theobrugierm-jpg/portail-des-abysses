@@ -115,6 +115,20 @@ Ordre exact, image par image à 30 images/s : contact et éclat, 1 ou 2 images c
 - Tout reste sur la grille : pas de flou, pas de transparence douce, **pas de zoom ni de rotation de l'image finie**.
   Un gros plan demande un nouveau dessin. [M]
 
+### Le gros plan d'impact (`elodie_bois.py`, `gros_plan`) [M]
+
+Pour **le** coup d'une scène : 1 image de contact sombre (arc + éclat), puis 7 images de gros plan (0,23 s), puis retour au plan large, encore figé 5 images.
+
+- C'est un nouveau dessin : la pose est agrandie ×3 en lissant les bords, puis tout est réduit à **quatre tons** d'une seule teinte (l'élément du personnage).
+- Fond clair, coins d'ombre qui pointent vers le contact, sol soulevé, éclats en losange. Le dessin change 3 fois et l'ensemble tremble de 4 px.
+- L'arme passe devant tout, cernée de 2 px sombres : sinon elle se perd dans la lumière.
+- Assombrir la scène avant : le gros plan paraît plus fort et ne compte que pour une seule impulsion lumineuse.
+
+### Magie de Terre [M]
+
+Deux filets verts s'enroulent autour du trajet épaule, coude, main, manche, fer (`energie`). L'herbe se couche vers le personnage pendant la charge,
+puis l'onde la couche dans l'autre sens. Sur un décor vert, il faut assombrir le fond (`nuit`), sinon la lumière verte ne se voit pas.
+
 ## 5. Faire vivre la scène
 
 - **Trois plans** au moins : ciel et lointain, lieu, sol. Les lointains bougent moins que la caméra. [S24]
@@ -144,7 +158,7 @@ Ordre exact, image par image à 30 images/s : contact et éclat, 1 ou 2 images c
 ## 8. Fabriquer une scène avec nos outils
 
 1. Écrire la partition (partie 1).
-2. Prendre les personnages articulés : `tobie_combat.py` (Tobie forme 2), `../samson/estoc.py` (Samson).
+2. Prendre les personnages articulés : `tobie_combat.py` (Tobie forme 2), `../samson/estoc.py` (Samson), `elodie_combat.py` (Elodie forme 2, hache à deux mains).
    Pour un nouveau : tête et buste = pixels du sprite validé ; jambes, bras, cape et arme redessinés à chaque pose.
    **Poings + arme = une seule pièce qui tourne**, les bras viennent la rejoindre.
 3. Dessiner la planche des poses et la regarder **avant** toute animation : `python3 outils/combat/tobie_combat.py planche.png`.
@@ -153,7 +167,7 @@ Ordre exact, image par image à 30 images/s : contact et éclat, 1 ou 2 images c
    les effets et le décor suivent le temps réel.
 6. Rendre **sans effets**, corriger poses et durées, puis ajouter les effets un par un.
 7. Regarder les images autour de chaque coup : `python3 outils/combat/essai_duel.py DOSSIER 3200 3233 3266`.
-8. Produire : `python3 outils/combat/essai_duel.py DOSSIER` (environ 16 s pour 220 images). `cour.py` montre comment faire un décor à plusieurs plans.
+8. Produire : `python3 outils/combat/essai_duel.py DOSSIER` (environ 16 s pour 220 images). `cour.py` montre comment faire un décor à plusieurs plans ; `clairiere.py` est un décor de forêt de jour, avec herbe et feuillages au vent.
 
 Format : 320×180 agrandi ×2, 30 images/s pour les effets et la caméra, poses tenues plus longtemps, WebP sans perte.
 L'essai pèse 0,8 Mo pour 7 secondes.
@@ -170,6 +184,8 @@ L'essai pèse 0,8 Mo pour 7 secondes.
 | Jambes fixes pendant l'estoc (retour de Théo) | vrai jeu de jambes : recul, genou levé, fente, retour en deux pas |
 | Mains qui glissent sur l'épée (retour de Théo) | poings et arme en une seule pièce |
 | Animation trop lente (retour de Théo) | préférer la version rapide |
+| Moitiés de bûche aux bords déchiquetés, lues comme des débris | une coupe nette se dessine droite, avec un bois clair bien visible |
+| Morceau projeté qui passait devant le visage d'Elodie | choisir la trajectoire pour garder le visage dégagé |
 | Personnage dessiné de zéro (retour de Théo) | partir d'un sprite validé |
 
 ## 10. Contrôle avant de montrer à Théo
