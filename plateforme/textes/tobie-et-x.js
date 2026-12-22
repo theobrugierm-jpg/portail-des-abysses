@@ -36,7 +36,7 @@ L'étranger leva une main gantée et suivit dans le vide les contours de la lame
 
 **L'étranger :** Beaucoup s'arrêtent à l'aspect. Ils voient une belle épée, et ce qui la rend belle à leurs yeux, c'est surtout ce qu'on leur a raconté sur elle. Ils sont impressionnés par la légende qu'ils collent dessus, pas par l'objet lui-même. Ils sont incapables de voir la justesse d'une chose, même quand elle est juste devant eux.
 
-Tobie restait immobile et l'écoutait d'une oreille distraite. En l'observant mieux, il remarqua des traits qui n'étaient pas d'ici : une peau trop pâle pour les Monts Solaires, des pommettes hautes, des yeux d'un gris délavé.
+Tobie restait immobile et l'écoutait d'une oreille distraite. En l'observant mieux, il remarqua des traits qui n'étaient pas d'ici : une peau trop pâle pour les Monts Solaires, des pommettes hautes, des yeux d'un bleu délavé.
 
 **L'étranger :** La lame est une merveille de technique. Mais le vrai miracle, c'est l'agencement des runes. Un trait un peu plus épais, un peu plus fin, et tout cet équilibre partait en fumée. Peu de choses peuvent être dites parfaites en ce bas monde. Celle-ci en est une.
 
