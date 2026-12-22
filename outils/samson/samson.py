@@ -305,7 +305,7 @@ GANTELET = """
 GANT = {'c': '7a1420', 'C': 'a81c2a', '1': '181926', '2': '1f2233', '3': '272b3e', '4': '363c54', '5': '49526e', '6': '8f9dbb', '7': 'ccd8e6',
         'o': 'b87414', 'O': 'e0a028', 'Y': 'fcd45c', 'r': 'd8641c', 'R': 'ff9a34'}
 
-def samson(tete='I', vif=False, t=0):
+def samson(tete='I', vif=False, t=0, arme=True):
     im = etirer(Image.open(os.path.join(SPR, 'samson-corps-tobie.png')).convert('RGBA')); p = im.load()
     def pts(l, c):
         for q in l: p[q] = c
@@ -345,6 +345,7 @@ def samson(tete='I', vif=False, t=0):
     ROUGE = {hx(c) for c in ('7a1420', 'a81c2a', 'd03238')}
     vide = lambda x, y: not p[x, y][3]
     for x, y in [(x, y) for y in range(56, 74) for x in range(1, N - 1) if p[x, y] in ROUGE and vide(x, y + 1)]: p[x, y] = OR[3 if x < 34 else 2]
+    if not arme: return im                                    # corps seul, pour les variantes
     # épée, puis poing refermé dessus
     lame = epee(p, 57, 48, 32, vif, t)
     for x, y, c in ((55, 47, '363c54'), (56, 47, '49526e'), (57, 47, '6f7d9c'), (55, 48, '49526e'), (56, 48, '6f7d9c'), (57, 48, '49526e'), (58, 48, '272b3e'),
