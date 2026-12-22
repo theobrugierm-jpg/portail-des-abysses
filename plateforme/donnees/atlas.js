@@ -655,7 +655,8 @@ const ATLAS = {
        "texte": "Musée installé dans l'ancienne forge, où Cendrelame dormait sous verre.",
        "persos": [
         "Tobie",
-        "Cendrelame"
+        "Cendrelame",
+        "L'étranger"
        ],
        "dans": "fondebraise"
       }

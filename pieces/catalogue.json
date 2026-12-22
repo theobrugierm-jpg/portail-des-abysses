@@ -47100,6 +47100,216 @@
    "usage": "Garde, poignée et pommeau d'Aubefendue"
   },
   {
+   "nom": "etranger_geste_complet",
+   "famille": "personnages",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_geste_complet.png",
+   "largeur": 48,
+   "hauteur": 57,
+   "usage": "L'étranger, main gantée levée, sprite de base, capuche mise (sprite entier)"
+  },
+  {
+   "nom": "etranger_geste_sans_capuche_complet",
+   "famille": "personnages",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_geste_sans_capuche_complet.png",
+   "largeur": 48,
+   "hauteur": 56,
+   "usage": "L'étranger, main gantée levée, sprite de base, tête nue (sprite entier)"
+  },
+  {
+   "nom": "etranger_clos_complet",
+   "famille": "personnages",
+   "source": "etranger",
+   "forme": "clos",
+   "fichier": "nos-sprites/etranger/etranger_clos_complet.png",
+   "largeur": 34,
+   "hauteur": 57,
+   "usage": "L'étranger, manteau refermé, mains cachées, capuche mise (sprite entier)"
+  },
+  {
+   "nom": "etranger_clos_sans_capuche_complet",
+   "famille": "personnages",
+   "source": "etranger",
+   "forme": "clos",
+   "fichier": "nos-sprites/etranger/etranger_clos_sans_capuche_complet.png",
+   "largeur": 34,
+   "hauteur": 56,
+   "usage": "L'étranger, manteau refermé, mains cachées, tête nue (sprite entier)"
+  },
+  {
+   "nom": "etranger_depart_complet",
+   "famille": "personnages",
+   "source": "etranger",
+   "forme": "depart",
+   "fichier": "nos-sprites/etranger/etranger_depart_complet.png",
+   "largeur": 41,
+   "hauteur": 57,
+   "usage": "L'étranger, il s'en va, manteau au vent, capuche mise (sprite entier)"
+  },
+  {
+   "nom": "etranger_depart_sans_capuche_complet",
+   "famille": "personnages",
+   "source": "etranger",
+   "forme": "depart",
+   "fichier": "nos-sprites/etranger/etranger_depart_sans_capuche_complet.png",
+   "largeur": 41,
+   "hauteur": 56,
+   "usage": "L'étranger, il s'en va, manteau au vent, tête nue (sprite entier)"
+  },
+  {
+   "nom": "etranger_tete_capuche",
+   "famille": "visage",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_tete_capuche.png",
+   "largeur": 19,
+   "hauteur": 21,
+   "usage": "Tête sous la capuche : cheveux noirs, yeux bleus"
+  },
+  {
+   "nom": "etranger_tete_nue",
+   "famille": "visage",
+   "source": "etranger",
+   "forme": "tête nue",
+   "fichier": "nos-sprites/etranger/etranger_tete_nue.png",
+   "largeur": 19,
+   "hauteur": 17,
+   "usage": "Tête nue : cheveux noirs mi-longs, front dégagé, yeux bleus"
+  },
+  {
+   "nom": "etranger_capuche_rabattue",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "tête nue",
+   "fichier": "nos-sprites/etranger/etranger_capuche_rabattue.png",
+   "largeur": 19,
+   "hauteur": 9,
+   "usage": "Capuche rabattue derrière la nuque, col montant"
+  },
+  {
+   "nom": "etranger_fermoir",
+   "famille": "accessoires",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_fermoir.png",
+   "largeur": 4,
+   "hauteur": 3,
+   "usage": "Fermoir d'argent"
+  },
+  {
+   "nom": "etranger_pelerine",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_pelerine.png",
+   "largeur": 21,
+   "hauteur": 13,
+   "usage": "Pèlerine sombre à liseré violet"
+  },
+  {
+   "nom": "etranger_main_gantee",
+   "famille": "mains",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_main_gantee.png",
+   "largeur": 11,
+   "hauteur": 8,
+   "usage": "Main gantée ouverte, levée"
+  },
+  {
+   "nom": "etranger_manche_large",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_manche_large.png",
+   "largeur": 18,
+   "hauteur": 20,
+   "usage": "Bras levé dans une large manche doublée de violet"
+  },
+  {
+   "nom": "etranger_manches_jointes",
+   "famille": "mains",
+   "source": "etranger",
+   "forme": "clos",
+   "fichier": "nos-sprites/etranger/etranger_manches_jointes.png",
+   "largeur": 18,
+   "hauteur": 15,
+   "usage": "Mains cachées dans les manches jointes"
+  },
+  {
+   "nom": "etranger_bras_baisse",
+   "famille": "mains",
+   "source": "etranger",
+   "forme": "depart",
+   "fichier": "nos-sprites/etranger/etranger_bras_baisse.png",
+   "largeur": 11,
+   "hauteur": 21,
+   "usage": "Bras le long du corps, large manche et main gantée"
+  },
+  {
+   "nom": "etranger_ceinture",
+   "famille": "accessoires",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_ceinture.png",
+   "largeur": 7,
+   "hauteur": 8,
+   "usage": "Ceinture violette nouée, boucle d'argent"
+  },
+  {
+   "nom": "etranger_robe",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_robe.png",
+   "largeur": 15,
+   "hauteur": 32,
+   "usage": "Longue robe noire fendue, ourlet violet"
+  },
+  {
+   "nom": "etranger_manteau",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_manteau.png",
+   "largeur": 23,
+   "hauteur": 33,
+   "usage": "Grand manteau noir et violet tombant aux chevilles"
+  },
+  {
+   "nom": "etranger_manteau_ferme",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "clos",
+   "fichier": "nos-sprites/etranger/etranger_manteau_ferme.png",
+   "largeur": 34,
+   "hauteur": 33,
+   "usage": "Manteau refermé, deux pans"
+  },
+  {
+   "nom": "etranger_manteau_vent",
+   "famille": "tissus",
+   "source": "etranger",
+   "forme": "depart",
+   "fichier": "nos-sprites/etranger/etranger_manteau_vent.png",
+   "largeur": 33,
+   "hauteur": 30,
+   "usage": "Manteau soulevé par le vent, doublure violette"
+  },
+  {
+   "nom": "etranger_bottes",
+   "famille": "pieds",
+   "source": "etranger",
+   "forme": "geste",
+   "fichier": "nos-sprites/etranger/etranger_bottes.png",
+   "largeur": 16,
+   "hauteur": 12,
+   "usage": "Bottes de cuir noir"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -48974,6 +49184,10 @@
   "samson": {
    "nom": "Samson, frère de Tobie : forme de base, forme éveillée et épées",
    "note": "Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables."
+  },
+  "etranger": {
+   "nom": "L'étranger (X) : trois poses, avec et sans capuche",
+   "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base validé par Théo le 22/12 : main gantée levée, capuche mise."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

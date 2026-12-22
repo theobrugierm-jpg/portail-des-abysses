@@ -140,7 +140,7 @@ Le grand volcan de l’ouest de l’Empire.
 Massif aux étés brûlants où les pierres cuisent au soleil.
 
 - **Fondebraise** : ancien hameau de charbonniers devenu ville autour de la forge du maître. *Tobie, l’étranger.*
-- **Le Reliquaire des Cinq** : musée installé dans l’ancienne forge, où Cendrelame dormait sous verre. *Tobie, Cendrelame.*
+- **Le Reliquaire des Cinq** : musée installé dans l’ancienne forge, où Cendrelame dormait sous verre. *Tobie, Cendrelame, L’étranger.*
 
 ### Région 4 · Les Marches du Nord
 
