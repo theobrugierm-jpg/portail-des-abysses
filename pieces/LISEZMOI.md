@@ -48,7 +48,7 @@ Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/expor
 
 ## Pièces externes (`externes/`)
 
-2 705 pièces sous licence libre, rangées par source puis par famille :
+3 256 pièces sous licence libre, rangées par source puis par famille :
 - `externes/lpc/` (78) : Liberated Pixel Cup, personnages vus de profil vers la droite, à la même échelle que nos sprites
   (tête ≈ 18-20 px) : cheveux, barbes, coiffes, armes. Licences CC0, CC-BY ou OGA-BY.
 - `externes/dcss/` (191) : armes et boucliers de Dungeon Crawl Stone Soup, en CC0, plus petits (poupée 32×32 de face).
@@ -59,6 +59,10 @@ Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/expor
 - `externes/dcss_monde/` (178) : créatures, bêtes corrompues, autels, portails, sols et murs de donjon, en CC0.
 - `externes/effets/` (52) : sorts, flammes, explosions et potions animés, en CC0.
 - `externes/cadres/` (44) : cadres et filets d'interface à recolorer, en CC0.
+- `externes/oga_lieux/` (174) : 4 voiliers montés et leurs pièces, architecture grecque et romaine, maisons de terre, palais,
+  temples du désert, ruines grises, machines de siège. Pour Salvène, Lumen, Ardance et Morne. OGA-BY.
+- `externes/oga_animaux/` (151) : chevaux (5 robes), chats, chiens, oiseaux, ours, cerfs, renards, loups, sangliers. CC0, CC-BY, OGA-BY.
+- `externes/oga_tuiles/` (226) : moulins, rails de mine, enseignes, étals, arbres, statues, dolmen, puits. CC-BY.
 
 Une « planche » est l'image d'origine avec toutes ses couleurs ; les objets numérotés (`decor_tonneaux_01`…) en sont découpés.
 Tout est listé dans `catalogue.json` (clé `externes`, avec licence et auteurs) et dans `CREDITS.md`.
@@ -69,5 +73,6 @@ rampes (la page le montre en choisissant une matière) puis passer `style64.py a
 
 Réimporter ou modifier la sélection (chaque script ne touche qu'à ses propres sources) :
 - personnages et armes : `python3 outils/pieces/importer_externes.py <clone LPC> <clone crawl/tiles>` ;
-- décors, objets, créatures, effets : `python3 outils/pieces/importer_decors.py` (les 4 dépôts à cloner sont en tête du script).
+- décors, objets, créatures, effets : `python3 outils/pieces/importer_decors.py` (les 4 dépôts à cloner sont en tête du script) ;
+- bateaux, antique, désert, animaux : `python3 outils/pieces/importer_opengameart.py <dossier>` (télécharge lui-même depuis opengameart.org).
 Refusé : tout pack qui interdit la redistribution (la plupart des packs itch.io « gratuits »), tout ce qui vient d'un jeu commercial.

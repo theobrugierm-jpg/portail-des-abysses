@@ -1,6 +1,6 @@
 # Crédits des pièces externes
 
-Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py` et `importer_decors.py`.
+Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py` et `importer_opengameart.py`.
 Seules des licences qui autorisent la redistribution et la modification sont acceptées :
 CC0 (aucune obligation), CC-BY et OGA-BY (citer les auteurs). Rien en CC-BY-SA ni GPL.
 Modifications faites à l'import : recadrage, découpe des planches en objets, noms en français. Couleurs d'origine.
@@ -995,5 +995,123 @@ Source : https://github.com/papyszoo/cc0-public-domain-sprites (version e271317)
 44 pièces, toutes en **CC0** (domaine public). Auteurs : Kenney.
 
 Pages d'origine : https://kenney.nl/assets/fantasy-ui-borders
+
+## OpenGameArt, bateaux, architecture antique et désert
+
+Source : https://opengameart.org/ (version fichiers du 22/12/2026)
+
+| Pièce | Licence | Auteurs | Lien |
+|---|---|---|---|
+| voilier_un_mat | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| voilier_a_beaupre | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| grand_voilier_trois_mats | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| grand_voilier_voiles_ferlees | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| bateau_coques | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| bateau_mats_et_voiles | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| bateau_accessoires | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| bateau_canons_animes | OGA-BY 3.0 | bluecarrot16, commande de Sander Frenken | https://opengameart.org/content/lpc-ship |
+| antique_grec | OGA-BY 3.0 | Wolthera van Hövell tot Westerflier (TheraHedwig) | https://opengameart.org/content/lpc-compatible-ancient-greek-architecture |
+| antique_aqueduc | OGA-BY 3.0 | Wolthera van Hövell tot Westerflier (TheraHedwig) | https://opengameart.org/content/lpc-compatible-ancient-roman-architecture |
+| antique_thermes | OGA-BY 3.0 | Wolthera van Hövell tot Westerflier (TheraHedwig) | https://opengameart.org/content/lpc-compatible-ancient-roman-architecture |
+| desert_adobe | OGA-BY 3.0 | bluecarrot16, d'après Sharm (Lanea Zimmerman) et William Thompson | https://opengameart.org/content/lpc-adobe-town-set |
+| desert_maison_montee_01 | OGA-BY 3.0 | Sharm (Lanea Zimmerman), contribution de William Thompson | https://opengameart.org/content/lpc-adobe-building-set |
+| desert_maison_montee_02 | OGA-BY 3.0 | Sharm (Lanea Zimmerman), contribution de William Thompson | https://opengameart.org/content/lpc-adobe-building-set |
+| desert_palais | OGA-BY 3.0 | Sharm (Lanea Zimmerman), contribution de William Thompson | https://opengameart.org/content/lpc-arabic-elements |
+| desert_salle_de_palais | OGA-BY 3.0 | Sharm (Lanea Zimmerman), contribution de William Thompson | https://opengameart.org/content/lpc-arabic-elements |
+| desert_cour_de_palais | OGA-BY 3.0 | Sharm (Lanea Zimmerman), contribution de William Thompson | https://opengameart.org/content/lpc-arabic-elements |
+| desert_ruines | OGA-BY 3.0 | bluecarrot16, commande de Pierre Vigier | https://opengameart.org/content/lpc-desert-ruins |
+| ruines_grises | OGA-BY 3.0 | bluecarrot16, commande de Pierre Vigier | https://opengameart.org/content/lpc-jungle-ruins |
+| siege_catapulte | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-siege-weapons |
+| siege_catapulte_renforcee | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-siege-weapons |
+| siege_baliste | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-siege-weapons |
+| siege_baliste_renforcee | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-siege-weapons |
+| siege_canon | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-siege-weapons |
+
+Les objets découpés portent le nom de leur planche suivi d'un numéro : mêmes auteurs, même licence.
+
+## OpenGameArt, animaux
+
+Source : https://opengameart.org/ (version fichiers du 22/12/2026)
+
+| Pièce | Licence | Auteurs | Lien |
+|---|---|---|---|
+| cheval_noir | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-horses |
+| cheval_bai | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-horses |
+| cheval_dore | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-horses |
+| cheval_gris | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-horses |
+| cheval_blanc | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-horses |
+| chats | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-cats-and-dogs |
+| chiens | OGA-BY 3.0 | bluecarrot16 | https://opengameart.org/content/lpc-cats-and-dogs |
+| geai_bleu | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_huppe_brun | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_huppe_rouge | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_blanc | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_blanc_huppe | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| corbeau | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_bleu | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_brun | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_brun_clair | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| cardinal | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| aigle | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| oiseau_rouge | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| colombe | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| rouge_gorge | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| moineau | OGA-BY 3.0 | bluecarrot16, commande de castelonia | https://opengameart.org/content/lpc-birds |
+| ours_brun | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| ours_noir | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| ours_blanc | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| cerf_sombre | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| cerf_clair | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| biche_sombre | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| biche_claire | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| renard_des_bois | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| renard_blanc | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| lion | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| lionne | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| souris_grise | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| souris_blanche | CC-BY 4.0 | tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| chien_shiba | CC-BY 4.0 | Sevarihk, adapté par tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| rat_geant | CC-BY 4.0 | Sevarihk, adapté par tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| champignon_marcheur | CC-BY 4.0 | Sevarihk, adapté par tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| champignon_marcheur_amanite | CC-BY 4.0 | Sevarihk, adapté par tapatilorenzo | https://opengameart.org/content/lpc-bears-deer-lions-and-more |
+| profil_ours_attente | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_ours | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_ours_marche | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_ours_course | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_sanglier_attente | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_sanglier | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_sanglier_marche | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_sanglier_course | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_cerf_attente | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_cerf | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_cerf_marche | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_cerf_course | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_renard_attente | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_renard | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_renard_marche | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_renard_course | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_lapin_attente | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_lapin | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_lapin_saut | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_lapin_course | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_loup_hurle | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_loup | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_loup_marche | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| profil_loup_course | CC0 | ScratchIO | https://opengameart.org/content/animated-wild-animals |
+| oiseaux_d_hiver | CC0 | Refuzzle | https://opengameart.org/content/winter-birds |
+
+Les objets découpés portent le nom de leur planche suivi d'un numéro : mêmes auteurs, même licence.
+
+## OpenGameArt, village et nature
+
+Source : https://opengameart.org/ (version fichiers du 22/12/2026)
+
+| Pièce | Licence | Auteurs | Lien |
+|---|---|---|---|
+| slates | CC-BY 4.0 | Ivan Voirol | https://opengameart.org/content/slates-32x32px-orthogonal-tileset-by-ivan-voirol |
+| hyptosis_a | CC-BY 3.0 | Hyptosis (déposé par Zabin) | https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis |
+| hyptosis_b | CC-BY 3.0 | Hyptosis (déposé par Zabin) | https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis |
+
+Les objets découpés portent le nom de leur planche suivi d'un numéro : mêmes auteurs, même licence.
 
 Licences : CC0 https://creativecommons.org/publicdomain/zero/1.0/ · CC-BY 3.0 https://creativecommons.org/licenses/by/3.0/ · CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/ · OGA-BY https://static.opengameart.org/OGA-BY-3.0.txt
