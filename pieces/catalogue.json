@@ -47107,7 +47107,7 @@
    "fichier": "nos-sprites/etranger/etranger_geste_complet.png",
    "largeur": 48,
    "hauteur": 57,
-   "usage": "L'étranger, main gantée levée, sprite de base, capuche mise (sprite entier)"
+   "usage": "L'étranger, main gantée levée, capuche mise (sprite entier)"
   },
   {
    "nom": "etranger_geste_sans_capuche_complet",
@@ -47117,7 +47117,7 @@
    "fichier": "nos-sprites/etranger/etranger_geste_sans_capuche_complet.png",
    "largeur": 48,
    "hauteur": 56,
-   "usage": "L'étranger, main gantée levée, sprite de base, tête nue (sprite entier)"
+   "usage": "L'étranger, main gantée levée, tête nue (sprite entier)"
   },
   {
    "nom": "etranger_clos_complet",
@@ -47147,7 +47147,7 @@
    "fichier": "nos-sprites/etranger/etranger_depart_complet.png",
    "largeur": 41,
    "hauteur": 57,
-   "usage": "L'étranger, il s'en va, manteau au vent, capuche mise (sprite entier)"
+   "usage": "L'étranger, il s'en va, manteau au vent, pose de base, capuche mise (sprite entier)"
   },
   {
    "nom": "etranger_depart_sans_capuche_complet",
@@ -47157,7 +47157,7 @@
    "fichier": "nos-sprites/etranger/etranger_depart_sans_capuche_complet.png",
    "largeur": 41,
    "hauteur": 56,
-   "usage": "L'étranger, il s'en va, manteau au vent, tête nue (sprite entier)"
+   "usage": "L'étranger, il s'en va, manteau au vent, pose de base, tête nue (sprite entier)"
   },
   {
    "nom": "etranger_tete_capuche",
@@ -49187,7 +49187,7 @@
   },
   "etranger": {
    "nom": "L'étranger (X) : trois poses, avec et sans capuche",
-   "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base validé par Théo le 22/12 : main gantée levée, capuche mise."
+   "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s'en va, manteau au vent, capuche mise."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

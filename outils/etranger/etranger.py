@@ -1,7 +1,7 @@
 """L'étranger (X) de « Tobie et l'étranger » : manteau ample noir et violet, capuche, cheveux noirs, yeux bleus.
 Visage et bottes : pixels de Tobie forme 1 (tobie-f1.png) recoloriés ; capuche, cheveux, manteau et manches dessinés ici.
 Usage : python3 outils/etranger/etranger.py [dossier]   (par défaut : outils/sprites-ia)
-Validé par Théo le 22/12/2026. Trois poses, avec et sans capuche : 'geste' (sprite de base, la main gantée qui suit la lame), 'clos' (mains dans les manches), 'depart' (il s'en va, manteau au vent)."""
+Validé par Théo le 22/12/2026. Trois poses, avec et sans capuche : 'geste' (la main gantée qui suit la lame), 'clos' (mains dans les manches), 'depart' (sprite de base, capuche mise : il s'en va, manteau au vent)."""
 import os, sys
 from PIL import Image, ImageDraw
 ICI = os.path.dirname(os.path.abspath(__file__)); SPR = os.path.join(ICI, '..', 'sprites-ia')
@@ -262,7 +262,7 @@ def main():
     for f in (geste, clos, depart):
         for nue in (False, True):
             im = f(nue); piece(None); nom = os.path.join(d, 'etranger-%s%s' % (f.__name__, '-sans-capuche' if nue else '')); im.save(nom + '.png')
-            if f is geste: style64.sauver_gif(style64.attente(im, 45), [12] * 4, nom + '-attente.gif', 6)
+            if f is depart: style64.sauver_gif(style64.attente(im, 45), [12] * 4, nom + '-attente.gif', 6)
 
     os.makedirs(os.path.join(d, 'etranger-pieces'), exist_ok=True)
     for nom, im in PIECES.items(): im.save(os.path.join(d, 'etranger-pieces', nom + '.png'))
