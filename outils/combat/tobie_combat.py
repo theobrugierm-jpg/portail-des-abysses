@@ -56,26 +56,26 @@ BUSTE_FACE = _grille("""
 .aaaaallaaaa.
 .accccccccca.
 .accccccccca.""", 24, 17, _B)
-# Buste de trois quarts, tourné comme la tête : le plastron est du côté du regard, l'ombre du côté du dos. Pour les poses debout, au repos.
+# Buste de trois quarts, tourné comme la tête : le plastron reste au milieu du torse visible (Théo), l'ombre du côté du dos. Pour les poses debout, au repos.
 BUSTE_34 = _grille("""
-....aacccaa..
-...agcggggca.
-.aaaccggggca.
-.accaaaaaaaa.
-.accaallllaa.
-.accaloollla.
-.accaloollla.
-.accallllffa.
-.accaflllffa.
-.accaaflffaa.
-.acccaffffca.
-.accccaaacca.
-.agcccgggcca.
-.agccgggggca.
+...aacccaa...
+..agcggggcaa.
+.aaccggggcaa.
+.accaaaaaaca.
+.acaalllaaca.
+.acalloolfaa.
+.acalooolfaa.
+.acallollfaa.
+.acalllllfaa.
+.acafllllfaa.
+.accafllfaca.
+.acccaffacca.
+.accccaaccca.
+.agccggggcca.
 .aaaaaaaaaaa.
 .adddiiddiia.
-.addiiddkkia.
-.aaaaaaallaa.
+.addiidkkdia.
+.aaaaaallaaa.
 .acccccccaca.
 .accccccccca.""", 24, 17, _B)
 CUIR = V.Matiere('1e0e0c', '241a1c', '2e252b', '3e363c', '5a4c4e', '7d6a68', '9a8884')
