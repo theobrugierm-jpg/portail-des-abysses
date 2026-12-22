@@ -463,6 +463,16 @@ def definitions():
                      ('V3', 'Bâton-fromage V3 « sceptre de la laiterie » : bâton violet à bagues de laiton, cage autour d\'une tomme qui crépite')):
         c = ouvre('robin-baton-' + v); pc = c.load()
         ajoute('robin', 'baton_fromage_' + v.lower(), 'armes', usage + ' (objet 64×64)', 'objet 64', c, tout(c, pc))
+    # ---------------- Samson, frère de Tobie : 3 premières épées 64x64 (dessin : outils/samson/epee_samson.py) ----------------
+    for v, nom, txt in (('A', 'aube', 'Épée « lame de l\'aube » : acier clair, runes d\'or sur émail rouge, garde en soleil levant'),
+                        ('B', 'flamberge', 'Flamberge : lame rouge ondulée, runes d\'or, garde en flammes enroulées'),
+                        ('C', 'fendue', 'Épée à lame fendue : acier bleu nuit ouvert au centre, garde en ailes d\'or et de fer')):
+        for etat in ('endormie', 'eveillee'):
+            c = ouvre('samson-epees/%s-%s' % (v, etat))
+            ajoute('samson', 'epee_%s_%s' % (nom, etat), 'armes', '%s, %s (objet 64×64)' % (txt, etat.replace('eveillee', 'éveillée')), 'objet 64', c, tout(c, c.load()))
+        for k, fam, usage in (('lame', 'armes', 'Lame seule'), ('garde', 'armes', 'Garde seule'), ('poignee', 'armes', 'Poignée et pommeau seuls'), ('flammes', 'effets', 'Flammes du tranchant')):
+            c = ouvre('samson-epees/%s-piece-%s' % (v, k))
+            ajoute('samson', 'epee_%s_%s' % (nom, k), fam, '%s (%s)' % (usage, txt.split(' : ')[0]), 'pièce', c, tout(c, c.load()))
     return P
 
 
@@ -498,6 +508,7 @@ def main():
                  'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
+        'samson': {'nom': 'Samson, frère de Tobie : premières épées', 'note': 'Sprites d\'objet 64×64 et leurs pièces (dessin : outils/samson/epee_samson.py). Essais non retenus pour Samson, réutilisables.'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',

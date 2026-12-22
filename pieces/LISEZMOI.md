@@ -24,6 +24,8 @@ Règle : une pièce garde la même taille à toutes les raretés ; un personnage
   formes 2 à 4 : seulement ce que chaque forme ajoute (épaulière, haches, armure, dorures, aura).
 - `nos-sprites/lisa/` : forme 1 découpée pièce par pièce, les 4 sprites entiers, les pièces de tenue des formes 2 à 4
   (lignée du 21/12/2026, dessinée par `outils/lisa/`) et les 4 arcs « Branche vivante » en objet 64×64.
+- `nos-sprites/samson/` : trois épées 64×64 dessinées pour Samson, frère de Tobie (entières, endormies et éveillées), et leurs pièces :
+  lame, garde, poignée, flammes (dessin : `outils/samson/epee_samson.py`).
 
 Elles sont listées dans `catalogue.json` (clé `nos_sprites`) et visibles sur la page. Planche de contrôle : `nos-sprites/planche.png`.
 Refaire la découpe (ou ajouter un personnage) : modifier puis relancer `python3 outils/pieces/decouper_sprites.py`.

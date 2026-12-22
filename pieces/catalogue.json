@@ -46690,6 +46690,186 @@
    "usage": "Bâton-fromage V3 « sceptre de la laiterie » : bâton violet à bagues de laiton, cage autour d'une tomme qui crépite (objet 64×64)"
   },
   {
+   "nom": "epee_aube_endormie",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/samson/epee_aube_endormie.png",
+   "largeur": 61,
+   "hauteur": 61,
+   "usage": "Épée « lame de l'aube » : acier clair, runes d'or sur émail rouge, garde en soleil levant, endormie (objet 64×64)"
+  },
+  {
+   "nom": "epee_aube_eveillee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/samson/epee_aube_eveillee.png",
+   "largeur": 61,
+   "hauteur": 64,
+   "usage": "Épée « lame de l'aube » : acier clair, runes d'or sur émail rouge, garde en soleil levant, éveillée (objet 64×64)"
+  },
+  {
+   "nom": "epee_aube_lame",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_aube_lame.png",
+   "largeur": 45,
+   "hauteur": 45,
+   "usage": "Lame seule (Épée « lame de l'aube »)"
+  },
+  {
+   "nom": "epee_aube_garde",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_aube_garde.png",
+   "largeur": 32,
+   "hauteur": 32,
+   "usage": "Garde seule (Épée « lame de l'aube »)"
+  },
+  {
+   "nom": "epee_aube_poignee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_aube_poignee.png",
+   "largeur": 16,
+   "hauteur": 16,
+   "usage": "Poignée et pommeau seuls (Épée « lame de l'aube »)"
+  },
+  {
+   "nom": "epee_aube_flammes",
+   "famille": "effets",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_aube_flammes.png",
+   "largeur": 39,
+   "hauteur": 36,
+   "usage": "Flammes du tranchant (Épée « lame de l'aube »)"
+  },
+  {
+   "nom": "epee_flamberge_endormie",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/samson/epee_flamberge_endormie.png",
+   "largeur": 61,
+   "hauteur": 61,
+   "usage": "Flamberge : lame rouge ondulée, runes d'or, garde en flammes enroulées, endormie (objet 64×64)"
+  },
+  {
+   "nom": "epee_flamberge_eveillee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/samson/epee_flamberge_eveillee.png",
+   "largeur": 61,
+   "hauteur": 64,
+   "usage": "Flamberge : lame rouge ondulée, runes d'or, garde en flammes enroulées, éveillée (objet 64×64)"
+  },
+  {
+   "nom": "epee_flamberge_lame",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_flamberge_lame.png",
+   "largeur": 47,
+   "hauteur": 46,
+   "usage": "Lame seule (Flamberge)"
+  },
+  {
+   "nom": "epee_flamberge_garde",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_flamberge_garde.png",
+   "largeur": 32,
+   "hauteur": 32,
+   "usage": "Garde seule (Flamberge)"
+  },
+  {
+   "nom": "epee_flamberge_poignee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_flamberge_poignee.png",
+   "largeur": 16,
+   "hauteur": 16,
+   "usage": "Poignée et pommeau seuls (Flamberge)"
+  },
+  {
+   "nom": "epee_flamberge_flammes",
+   "famille": "effets",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_flamberge_flammes.png",
+   "largeur": 37,
+   "hauteur": 39,
+   "usage": "Flammes du tranchant (Flamberge)"
+  },
+  {
+   "nom": "epee_fendue_endormie",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/samson/epee_fendue_endormie.png",
+   "largeur": 61,
+   "hauteur": 61,
+   "usage": "Épée à lame fendue : acier bleu nuit ouvert au centre, garde en ailes d'or et de fer, endormie (objet 64×64)"
+  },
+  {
+   "nom": "epee_fendue_eveillee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 64",
+   "fichier": "nos-sprites/samson/epee_fendue_eveillee.png",
+   "largeur": 61,
+   "hauteur": 64,
+   "usage": "Épée à lame fendue : acier bleu nuit ouvert au centre, garde en ailes d'or et de fer, éveillée (objet 64×64)"
+  },
+  {
+   "nom": "epee_fendue_lame",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_fendue_lame.png",
+   "largeur": 45,
+   "hauteur": 44,
+   "usage": "Lame seule (Épée à lame fendue)"
+  },
+  {
+   "nom": "epee_fendue_garde",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_fendue_garde.png",
+   "largeur": 34,
+   "hauteur": 34,
+   "usage": "Garde seule (Épée à lame fendue)"
+  },
+  {
+   "nom": "epee_fendue_poignee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_fendue_poignee.png",
+   "largeur": 17,
+   "hauteur": 17,
+   "usage": "Poignée et pommeau seuls (Épée à lame fendue)"
+  },
+  {
+   "nom": "epee_fendue_flammes",
+   "famille": "effets",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/epee_fendue_flammes.png",
+   "largeur": 41,
+   "hauteur": 37,
+   "usage": "Flammes du tranchant (Épée à lame fendue)"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -48560,6 +48740,10 @@
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
    "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
+  },
+  "samson": {
+   "nom": "Samson, frère de Tobie : premières épées",
+   "note": "Sprites d'objet 64×64 et leurs pièces (dessin : outils/samson/epee_samson.py). Essais non retenus pour Samson, réutilisables."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",
