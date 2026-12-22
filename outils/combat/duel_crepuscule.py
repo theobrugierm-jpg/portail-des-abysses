@@ -207,7 +207,9 @@ def gros_plan(k):
             if i > 8 and 0 <= u < M.L and 0 <= v < M.H: arme[v, u] = c
         ma, la = grand(arme, XE[5] - AE, SOL - M.SOL)
         q = T.POSES['pare5' if e == 0 else 'plie5']; ep_ = np.zeros((T.H, T.L, 4), np.uint8)
-        for i, j, c in T.lame(q['angle']): ep_[T.OY + q['bassin'][1] + q['garde'][1] + j, T.OX + q['bassin'][0] + q['garde'][0] + i] = c
+        T.pose(**q); prises = set(T.MAINS)                          # les mains restent devant la poignée
+        for i, j, c in T.lame(q['angle']):
+            if (round(T.OX + q['bassin'][0] + q['garde'][0]) + i, T.OY + q['bassin'][1] + q['garde'][1] + j) not in prises: ep_[T.OY + q['bassin'][1] + q['garde'][1] + j, T.OX + q['bassin'][0] + q['garde'][0] + i] = c
         ms, ls = grand(ep_[:, ::-1], X5 + e - AT, SOL - T.SOL)
         yy, xx = np.mgrid[0:HV, 0:LV]; dx, dy = xx - cx, yy - cy; r = np.hypot(dx, dy); th = np.arctan2(dy, dx); rd = random.Random(e + 15); f = np.full((HV, LV), 3); cote = dx + dy * .35 > 0       # à gauche la terre, à droite le feu
         for n in range(84): t0 = rd.uniform(-math.pi, math.pi); deb = rd.uniform(44, 170); w = rd.uniform(.008, .05); ton = rd.choice((0, 0, 1, 1, 2)); d = np.abs((th - t0 + math.pi) % (2 * math.pi) - math.pi); f[(r > deb) & (d < w * np.clip((r - deb) / 60, 0, 1.6))] = ton
@@ -301,7 +303,7 @@ def image(n):
     # Où se trouve la boule : dans la paume, puis derrière la tête, bras armé.
     k = lisse((r - RLAN) / 130) if r < RCRI + 420 else 1; (ax, ah), (bx, bh) = main_t('mage1'), main_t('lance1'); R_ = 1.2 + 12.5 * monte ** 1.35 + .7 * math.sin(r / 45); R_ *= 1 - lisse((r - RCRI - 330) / 420)
     if nt.startswith('fige'): bx, bh = main_t(nt)
-    px, py = xt + ax * (1 - k) + bx * k, SOL - (ah * (1 - k) + bh * k) - (R_ + 2) * (1 - .35 * k); px += (R_ * .95) * k; actif = r > RFEU + 60 and R_ > .8 and r < RCRI + 760
+    px, py = xt + ax * (1 - k) + bx * k, SOL - (ah * (1 - k) + bh * k) - (R_ + 2) * (1 - .35 * k); px += (R_ * .95) * k - 2 * (1 - k); py -= 1; actif = r > RFEU + 60 and R_ > .8 and r < RCRI + 760
     if actif:
         s = .35 + .65 * monte; lueur(a, xt, SOL + 2, 70 + 90 * monte, (150, 62, 18), .8 * s * (.92 + .08 * math.sin(r / 37)), herbe); C.lumiere(a, px, py, 34 + 40 * monte, (110, 40, 10), .6 * s, 4, ~herbe)
     if t >= TC[5] and apres: epee(a, t)

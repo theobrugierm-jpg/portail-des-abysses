@@ -31,8 +31,37 @@ def jambe(im, hanche, pied, m):
 
 def bras(im, epaule, main, sens, fond=False):
     c = E.pli(epaule, main, 7.5, 8, sens)
-    V.membre(im, [(*epaule, 2.4), (*c, 2.1)], CUIR if fond else PEAU); V.membre(im, [(*c, 2.2), (*main, 1.8)], ACIER)
+    n = math.hypot(main[0] - c[0], main[1] - c[1]) or 1; d = ((main[0] - c[0]) / n, (main[1] - c[1]) / n); p = (main[0] - 3 * d[0], main[1] - 3 * d[1])      # d : axe de l'avant-bras ; p : poignet
+    V.membre(im, [(*epaule, 2.4), (*c, 2.1)], CUIR if fond else PEAU); V.membre(im, [(*c, 2.2), (*p, 1.9)], ACIER)
+    for v in (-2, -1, 0, 1, 2): E.points(im, p[0] - v * d[1], p[1] + v * d[0], [(0, 0, hx('34333a' if abs(v) < 2 else '1e0e0c'))])                      # bord sombre du gantelet
     V.membre(im, [(epaule[0] - 1, epaule[1] - .5, 3), (epaule[0] + 1, epaule[1] + .5, 3)], ACIER)
+    return d
+
+
+# --- Mains nues au bout du gantelet, comme sur le sprite validé. Repère de la main : u le long des doigts, v vers la paume.
+FORMES = {                                                      # paume, puis doigts et pouce : (u0, v0, u1, v1, demi-largeur)
+    'ouverte': ((-1.6, 0, 1, 0, 1.7), (1, -1.1, 5, -1.7, .75), (1, .5, 5.2, .5, .75), (-.5, 1.2, 1.8, 3.2, .75)),
+    'paume': ((-1.6, 0, 1.4, .3, 1.6), (1.4, .4, 4.4, -.1, .8), (4.2, -.1, 5.4, -1.5, .7), (0, -.8, 1.2, -3, .7)),
+    'appui': ((-1.2, -.6, 1, .1, 1.6), (.8, .5, 4.6, .9, .85), (0, .8, 1.6, 1.4, .8)),
+    'poing': ((-1, 0, 1, 0, 2.1),),
+}
+MAIN_BORD, MAIN = hx('4a1c16'), [hx(c) for c in ('c0694c', 'e39a76', 'f8d2ae')]
+MAINS = {}                                                      # pixels des mains de la dernière pose (pour les gros plans)
+def main(im, x, y, d, genre):
+    """Dessine une main centrée en (x, y). d : direction des doigts ; pour un poing sur l'épée, direction de la lame."""
+    ux, uy = d; vx, vy = (-uy, ux) if ux >= 0 else (uy, -ux); p = {}                     # v regarde toujours vers le sol
+    for i in range(-8, 9):
+        for j in range(-8, 9):
+            px, py = round(x) + i - x, round(y) + j - y; u, v = px * ux + py * uy, px * vx + py * vy
+            for k, (u0, v0, u1, v1, w) in enumerate(FORMES[genre]):
+                l = (u1 - u0) ** 2 + (v1 - v0) ** 2; t = max(0, min(1, ((u - u0) * (u1 - u0) + (v - v0) * (v1 - v0)) / l)); e = math.hypot(u - u0 - t * (u1 - u0), v - v0 - t * (v1 - v0))
+                if e <= w: p[round(x) + i, round(y) + j] = 0 if genre == 'poing' and round(u) in (-1, 1) and v > -.6 else 2 if j < 1 and k < 2 else 1       # sur un poing, deux traits séparent les doigts
+    q = im.load()
+    for (i, j) in list(p):
+        for o in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if o not in p and 0 <= o[0] < L and 0 <= o[1] < H: q[o] = MAIN_BORD; MAINS[o] = MAIN_BORD
+    for (i, j), k in p.items():
+        if 0 <= i < L and 0 <= j < H: q[i, j] = MAINS[i, j] = MAIN[k]
 
 
 def _lame():
@@ -80,17 +109,20 @@ def cape(im, x, y, angle, lon, phase, amp):
             pl = math.sin(4 * t + 1.6 * u + .5 * phase); p[px, py] = hx('1e0a0e') if abs(t) > .86 else CAPE[3 if pl > .6 else 2 if pl > -.1 else 1 if pl > -.8 else 0]
 
 
-def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), garde=(47, 36), angle=-35, libre=None, vent=(100, 26, 0, 1.5), arme=True, pan=0, derriere=False, roule=0):
+def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), garde=(47, 36), angle=-35, libre=None, vent=(100, 26, 0, 1.5), arme=True, pan=0, derriere=False, roule=0, mains=None):
     """Une pose, dans le repère du sprite 64x64. bassin : décalage depuis le repos ; penche : avancée des épaules ; pieds avant et arrière (x, hauteur, angle) ;
     garde et libre (main arrière, None = deux mains sur l'épée) suivent le bassin ; vent = cape (angle, longueur, phase, ondulation).
-    derriere : il tourne la tête vers l'arrière ; roule : le corps entier bascule (degrés, négatif = sur le dos), puis on le repose au sol."""
+    derriere : il tourne la tête vers l'arrière ; mains : forme de la main avant et de la main arrière (FORMES), avec leur direction en degrés si elle ne suit pas l'avant-bras ;
+    roule : le corps entier bascule (degrés, négatif = sur le dos), puis on le repose au sol."""
     im = Image.new('RGBA', (L, L)); bx, by = OX + bassin[0], OY + bassin[1]
     b = lambda x, y: (x + bx + round(penche * (35 - y) / 15), y + by)
     ex, ey = b(27, 20); cape(im, ex, ey, *vent)
     g = (garde[0] + bx, garde[1] + by); a = math.radians(angle); prise = lambda k: (g[0] - k * math.cos(a), g[1] - k * math.sin(a))
-    md, mg = prise(3), prise(7) if libre is None else (libre[0] + bx, libre[1] + by)
+    md, mg = prise(3.6), prise(7.8) if libre is None else (libre[0] + bx, libre[1] + by)
     if not arme: md = g
-    bras(im, b(26, 21), mg, 1, True)
+    MAINS.clear(); fa, fr = mains or (('poing' if arme else 'ouverte'), 'ouverte'); lire = lambda f, d: (f, d) if isinstance(f, str) else (f[0], (math.cos(math.radians(f[1])), math.sin(math.radians(f[1]))))
+    dr = bras(im, b(26, 21), mg, 1, True)
+    if libre is not None: f, d = lire(fr, dr); main(im, *mg, d, f)                        # main arrière seule : elle passe derrière le corps
     pied = lambda q: (OX + q[0], SOL - q[1], q[2])
     jambe(im, (27 + bx, 36 + by), pied(pieds[1]), FOND); jambe(im, (33 + bx, 36 + by), pied(pieds[0]), CUIR)
     for y in range(35, 51):                                     # pan de tunique : rangées pleines, bordées de sombre
@@ -98,12 +130,12 @@ def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), g
         for x in range(min(xs) - 1, max(xs) + 2) if xs else ():
             if y + by < SOL: im.putpixel((round(x + bx + pan * (y - 35) / 8), y + by), PAN.get((x, y), hx('3a0a12')))
     for (x, y), c in BUSTE.items(): im.putpixel(b(x, y), c)
-    if arme: poser(im, *map(round, g), lame(angle))
-    bras(im, b(35, 21), md, 1 if md[0] > b(35, 21)[0] + 4 else -1)
-    for (mx, my) in ((md, mg) if libre is None or not arme else (md, mg)):
-        poser(im, round(mx), round(my), [(i, j, ACIER[(4 if j < 0 else 3 if j == 0 else 1)]) for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    da = bras(im, b(35, 21), md, 1 if md[0] > b(35, 21)[0] + 4 else -1)
+    if arme: poser(im, *map(round, g), lame(angle))                 # l'épée passe devant l'avant-bras, les mains devant l'épée
     hx0, hy0 = b(0, 17)
     for (x, y), c in TETE.items(): im.putpixel(((60 - x if derriere else x) + hx0 + tete[0], y + by + tete[1]), c)
+    if arme and libre is None: main(im, *mg, (math.cos(a), math.sin(a)), 'poing')
+    f, d = lire(fa, (math.cos(a), math.sin(a)) if arme else da); main(im, *md, d, f)
     return rouler(im, roule) if roule else im.crop((0, 0, L, H))
 
 
@@ -142,9 +174,9 @@ POSES = {
     'bloque': dict(bassin=(-2, 6), penche=-1, tete=(0, 1), pieds=((44, 0, 0), (16, 0, 15)), garde=(46, 34), angle=-82, vent=(110, 26, 2, 1.5)),
     'choc': dict(bassin=(-5, 5), penche=-7, tete=(2, 1), pieds=((44, 2, -25), (15, 0, 10)), garde=(42, 28), angle=-120, vent=(25, 25, 4, 3), pan=5),
     'vole': dict(bassin=(-3, 4), penche=-9, tete=(3, 2), pieds=((52, 5, -35), (30, 0, -15)), garde=(46, 20), arme=False, libre=(42, 27), vent=(15, 26, 5, 3), pan=6),
-    'glisse': dict(bassin=(-3, 11), penche=4, tete=(1, 1), pieds=((47, 0, -15), (12, 0, 25)), garde=(44, 40), arme=False, libre=(14, 44), vent=(35, 25, 1, 3), pan=4),
-    'genou0': dict(bassin=(-1, 14), penche=5, tete=(1, 2), pieds=((43, 0, 0), (15, 0, 55)), garde=(42, 34), arme=False, libre=(25, 44), vent=(100, 24, 2, 1)),
-    'genou1': dict(bassin=(-1, 14), penche=4, tete=(1, 1), pieds=((43, 0, 0), (15, 0, 55)), garde=(42, 34), arme=False, libre=(25, 44), vent=(102, 24, 3.5, 1)),
+    'glisse': dict(bassin=(-3, 11), penche=4, tete=(1, 1), pieds=((47, 0, -15), (12, 0, 25)), garde=(44, 40), arme=False, libre=(14, 44), vent=(35, 25, 1, 3), pan=4, mains=(('appui', 30), ('appui', 160))),
+    'genou0': dict(bassin=(-1, 14), penche=5, tete=(1, 2), pieds=((43, 0, 0), (15, 0, 55)), garde=(42, 34), arme=False, libre=(25, 44), vent=(100, 24, 2, 1), mains=(('appui', 20), ('appui', 10))),
+    'genou1': dict(bassin=(-1, 14), penche=4, tete=(1, 1), pieds=((43, 0, 0), (15, 0, 55)), garde=(42, 34), arme=False, libre=(25, 44), vent=(102, 24, 3.5, 1), mains=(('appui', 20), ('appui', 10))),
     # Duel au crépuscule : échange de coups, chute, relevée, boule de feu.
     'haut2': dict(bassin=(1, -7), penche=-3, pieds=((42, 13, 25), (24, 10, 60)), garde=(31, 7), angle=-140, vent=(155, 28, 2, 3), pan=-2),
     'recule': dict(bassin=(-3, 4), penche=-5, tete=(1, 0), pieds=((46, 3, -20), (17, 0, 0)), garde=(44, 28), angle=-72, vent=(50, 25, 3, 3), pan=4),
@@ -159,19 +191,19 @@ POSES = {
     'ejecte2': dict(bassin=(0, 0), penche=-3, tete=(1, 1), pieds=((44, 6, -20), (36, 0, 0)), garde=(52, 12), arme=False, libre=(44, 10), vent=(75, 26, 1, 3), pan=2, roule=-68),
     'couche0': dict(bassin=(0, 0), tete=(0, 0), pieds=((40, 4, 0), (29, 0, 20)), garde=(43, 36), arme=False, libre=(22, 8), vent=(98, 27, 1, 1), roule=-90),
     'couche1': dict(bassin=(0, 0), tete=(0, 0), pieds=((37, 1, 0), (29, 0, 20)), garde=(39, 38), arme=False, libre=(23, 9), vent=(98, 27, 1.6, 1), roule=-90),
-    'assis0': dict(bassin=(-2, 20), penche=-9, tete=(2, 2), pieds=((55, 0, -10), (48, 0, 0)), garde=(39, 37), arme=False, libre=(12, 38), vent=(115, 22, 1, 1), pan=2),
-    'assis1': dict(bassin=(-1, 19), penche=-3, tete=(2, 3), pieds=((53, 0, 0), (46, 0, 0)), garde=(47, 28), arme=False, libre=(15, 40), vent=(112, 22, 2, 1), pan=2),
-    'pousse0': dict(bassin=(-1, 14), penche=8, tete=(1, 3), pieds=((43, 0, 0), (15, 0, 55)), garde=(43, 34), arme=False, libre=(29, 45), vent=(102, 24, 2, 1)),
-    'pousse1': dict(bassin=(-1, 9), penche=9, tete=(1, 3), pieds=((43, 0, 0), (18, 0, 30)), garde=(43, 38), arme=False, libre=(24, 41), vent=(100, 25, 3, 1)),
-    'voute0': dict(bassin=(0, 4), penche=7, tete=(1, 3), pieds=((42, 0, 0), (21, 0, 0)), garde=(41, 40), arme=False, libre=(27, 38), vent=(99, 26, 3.5, 1)),
-    'voute1': dict(bassin=(0, 5), penche=7, tete=(1, 3), pieds=((42, 0, 0), (21, 0, 0)), garde=(41, 39), arme=False, libre=(27, 37), vent=(100, 26, 4.5, 1)),
-    'mage0': dict(bassin=(0, 4), penche=2, pieds=((43, 0, 0), (19, 0, 0)), garde=(51, 24), arme=False, libre=(17, 34), vent=(120, 26, 0, 2)),
-    'mage1': dict(bassin=(0, 5), penche=2, pieds=((43, 0, 0), (19, 0, 0)), garde=(51, 23), arme=False, libre=(17, 33), vent=(150, 28, 1.5, 3), pan=-1),
-    'mage2': dict(bassin=(0, 5), penche=3, pieds=((44, 0, 0), (18, 0, 0)), garde=(51, 23), arme=False, libre=(16, 33), vent=(165, 29, 3, 3.5), pan=-2),
-    'mage3': dict(bassin=(0, 6), penche=3, pieds=((44, 0, 0), (18, 0, 0)), garde=(51, 22), arme=False, libre=(16, 33), vent=(172, 30, 4.5, 3.5), pan=-3),
-    'lance0': dict(bassin=(-3, 6), penche=-4, pieds=((46, 0, -10), (16, 0, 0)), garde=(15, 10), arme=False, libre=(46, 24), vent=(120, 27, 1, 3.5), pan=1),
-    'lance1': dict(bassin=(-4, 7), penche=-6, pieds=((47, 3, -20), (16, 0, 0)), garde=(13, 9), arme=False, libre=(46, 22), vent=(112, 27, 2.5, 3.5), pan=2),
-    'fige0': dict(bassin=(-3, 6), penche=-3, pieds=((46, 0, 0), (16, 0, 0)), garde=(15, 12), arme=False, libre=(44, 27), vent=(104, 26, 3, 2), derriere=True),
+    'assis0': dict(bassin=(-2, 20), penche=-9, tete=(2, 2), pieds=((55, 0, -10), (48, 0, 0)), garde=(39, 37), arme=False, libre=(12, 38), vent=(115, 22, 1, 1), pan=2, mains=(('appui', 8), ('appui', 170))),
+    'assis1': dict(bassin=(-1, 19), penche=-3, tete=(2, 3), pieds=((53, 0, 0), (46, 0, 0)), garde=(47, 28), arme=False, libre=(15, 40), vent=(112, 22, 2, 1), pan=2, mains=('ouverte', ('appui', 170))),
+    'pousse0': dict(bassin=(-1, 14), penche=8, tete=(1, 3), pieds=((43, 0, 0), (15, 0, 55)), garde=(43, 34), arme=False, libre=(29, 45), vent=(102, 24, 2, 1), mains=(('appui', 20), ('appui', 10))),
+    'pousse1': dict(bassin=(-1, 9), penche=9, tete=(1, 3), pieds=((43, 0, 0), (18, 0, 30)), garde=(43, 38), arme=False, libre=(24, 41), vent=(100, 25, 3, 1), mains=(('appui', 20), ('appui', 10))),
+    'voute0': dict(bassin=(0, 4), penche=7, tete=(1, 3), pieds=((42, 0, 0), (21, 0, 0)), garde=(41, 40), arme=False, libre=(27, 38), vent=(99, 26, 3.5, 1), mains=(('appui', 35), ('appui', 35))),
+    'voute1': dict(bassin=(0, 5), penche=7, tete=(1, 3), pieds=((42, 0, 0), (21, 0, 0)), garde=(41, 39), arme=False, libre=(27, 37), vent=(100, 26, 4.5, 1), mains=(('appui', 35), ('appui', 35))),
+    'mage0': dict(bassin=(0, 4), penche=2, pieds=((43, 0, 0), (19, 0, 0)), garde=(51, 24), arme=False, libre=(17, 34), vent=(120, 26, 0, 2), mains=(('paume', -8), 'poing')),
+    'mage1': dict(bassin=(0, 5), penche=2, pieds=((43, 0, 0), (19, 0, 0)), garde=(51, 23), arme=False, libre=(17, 33), vent=(150, 28, 1.5, 3), pan=-1, mains=(('paume', -8), 'poing')),
+    'mage2': dict(bassin=(0, 5), penche=3, pieds=((44, 0, 0), (18, 0, 0)), garde=(51, 23), arme=False, libre=(16, 33), vent=(165, 29, 3, 3.5), pan=-2, mains=(('paume', -8), 'poing')),
+    'mage3': dict(bassin=(0, 6), penche=3, pieds=((44, 0, 0), (18, 0, 0)), garde=(51, 22), arme=False, libre=(16, 33), vent=(172, 30, 4.5, 3.5), pan=-3, mains=(('paume', -8), 'poing')),
+    'lance0': dict(bassin=(-3, 6), penche=-4, pieds=((46, 0, -10), (16, 0, 0)), garde=(15, 10), arme=False, libre=(46, 24), vent=(120, 27, 1, 3.5), pan=1, mains=(('paume', -150), 'ouverte')),
+    'lance1': dict(bassin=(-4, 7), penche=-6, pieds=((47, 3, -20), (16, 0, 0)), garde=(13, 9), arme=False, libre=(46, 22), vent=(112, 27, 2.5, 3.5), pan=2, mains=(('paume', -150), 'ouverte')),
+    'fige0': dict(bassin=(-3, 6), penche=-3, pieds=((46, 0, 0), (16, 0, 0)), garde=(15, 12), arme=False, libre=(44, 27), vent=(104, 26, 3, 2), derriere=True, mains=(('ouverte', -120), 'ouverte')),
     'fige1': dict(bassin=(-1, 4), penche=-1, pieds=((45, 0, 0), (18, 0, 0)), garde=(18, 28), arme=False, libre=(40, 36), vent=(100, 26, 4, 1.5), derriere=True),
     'fige2': dict(bassin=(-1, 5), penche=-1, pieds=((45, 0, 0), (18, 0, 0)), garde=(18, 29), arme=False, libre=(40, 37), vent=(101, 26, 5, 1.5), derriere=True),
 }
