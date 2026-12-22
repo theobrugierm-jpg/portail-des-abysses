@@ -46870,6 +46870,146 @@
    "usage": "Flammes du tranchant (Épée à lame fendue)"
   },
   {
+   "nom": "samson_f1_complet",
+   "famille": "personnages",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_f1_complet.png",
+   "largeur": 71,
+   "hauteur": 67,
+   "usage": "Samson, commandant d'Ardance (sprite entier 96×96, forme de base)"
+  },
+  {
+   "nom": "samson_f2_complet",
+   "famille": "personnages",
+   "source": "samson",
+   "forme": "F2",
+   "fichier": "nos-sprites/samson/samson_f2_complet.png",
+   "largeur": 79,
+   "hauteur": 72,
+   "usage": "Samson éveillé, armure et épée en flammes (sprite entier 96×96)"
+  },
+  {
+   "nom": "samson_tete",
+   "famille": "visage",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_tete.png",
+   "largeur": 19,
+   "hauteur": 18,
+   "usage": "Tête rousse à mèches franches, épi dressé, yeux d'ambre"
+  },
+  {
+   "nom": "samson_foulard",
+   "famille": "tissus",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_foulard.png",
+   "largeur": 14,
+   "hauteur": 6,
+   "usage": "Foulard cramoisi noué au col"
+  },
+  {
+   "nom": "samson_epauliere_gantelet",
+   "famille": "armure",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_epauliere_gantelet.png",
+   "largeur": 10,
+   "hauteur": 23,
+   "usage": "Bras baissé complet : épaulière, manche et gantelet à runes"
+  },
+  {
+   "nom": "samson_plastron_ceinture",
+   "famille": "armure",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_plastron_ceinture.png",
+   "largeur": 12,
+   "hauteur": 18,
+   "usage": "Plastron bleu nuit à runes, filet et ceinture d'or"
+  },
+  {
+   "nom": "samson_jambieres",
+   "famille": "armure",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_jambieres.png",
+   "largeur": 21,
+   "hauteur": 21,
+   "usage": "Genouillères et grèves bleu nuit cerclées d'or, runes"
+  },
+  {
+   "nom": "samson_cape",
+   "famille": "tissus",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_cape.png",
+   "largeur": 34,
+   "hauteur": 23,
+   "usage": "Cape cramoisie ouverte, ourlet d'or"
+  },
+  {
+   "nom": "samson_epee_en_main",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_epee_en_main.png",
+   "largeur": 38,
+   "hauteur": 37,
+   "usage": "Lame fendue à l'échelle du personnage, avec le poing"
+  },
+  {
+   "nom": "samson_feu_aura",
+   "famille": "effets",
+   "source": "samson",
+   "forme": "F2",
+   "fichier": "nos-sprites/samson/samson_feu_aura.png",
+   "largeur": 79,
+   "hauteur": 72,
+   "usage": "Feu et aura derrière le corps (forme éveillée)"
+  },
+  {
+   "nom": "lame_fendue_endormie",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 128",
+   "fichier": "nos-sprites/samson/lame_fendue_endormie.png",
+   "largeur": 120,
+   "hauteur": 120,
+   "usage": "Épée de Samson, lame fendue retenue, endormie (gros plan 128×128)"
+  },
+  {
+   "nom": "lame_fendue_eveillee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "objet 128",
+   "fichier": "nos-sprites/samson/lame_fendue_eveillee.png",
+   "largeur": 120,
+   "hauteur": 122,
+   "usage": "Épée de Samson, lame fendue retenue, éveillée (gros plan 128×128)"
+  },
+  {
+   "nom": "lame_fendue_lame",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/lame_fendue_lame.png",
+   "largeur": 95,
+   "hauteur": 94,
+   "usage": "Lame fendue seule"
+  },
+  {
+   "nom": "lame_fendue_garde_poignee",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "pièce",
+   "fichier": "nos-sprites/samson/lame_fendue_garde_poignee.png",
+   "largeur": 43,
+   "hauteur": 43,
+   "usage": "Garde, poignée et pommeau de la lame fendue"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -48742,8 +48882,8 @@
    "note": "Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume."
   },
   "samson": {
-   "nom": "Samson, frère de Tobie : premières épées",
-   "note": "Sprites d'objet 64×64 et leurs pièces (dessin : outils/samson/epee_samson.py). Essais non retenus pour Samson, réutilisables."
+   "nom": "Samson, frère de Tobie : forme de base, forme éveillée et épées",
+   "note": "Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/samson.py). Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",
