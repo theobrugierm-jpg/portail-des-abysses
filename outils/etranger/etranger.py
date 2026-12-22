@@ -36,11 +36,11 @@ TETE = """
 ..K433332vVhHGGHhhhK
 ..K33332vVhHGHhHGHhK
 .K433322vhHGhhHhhHhK
-.K43332vVhHhshhsshhK
-.K33332vVhhtsssssthK
-.K33322vhHhsseeesHhK
-.K33222vhhhssebssthK
-..K3322vhGhtseBssth.
+.K43332vVhHhsssssshK
+.K33332vVhhtseeesthK
+.K33322vhHhssebssHhK
+.K33222vhhhsseBssthK
+..K3322vhGhtsssssth.
 ..K3221vhHhSssssssh.
 ...K322vuHhhtssst...
 ...K3321vHhKKKKKK...
@@ -49,7 +49,7 @@ TETE = """
 """
 
 
-# tête nue : cheveux mi-longs et lisses, grande mèche de côté, pointes sur la nuque
+# tête nue : cheveux mi-longs, front dégagé, pointes sur la nuque (choix de Théo, 22/12)
 TETE_NUE = """
 ....................
 ...........K.K......
@@ -60,20 +60,16 @@ TETE_NUE = """
 ....KhGLGHHhHHHGGHhK
 ....KHGGHHhHHHhHGHhK
 ...KhHGHHhHHHhhHHhHK
-...KHHHHhHGHhsHHhhhK
-..KhHHHhHGHhssHhsHK.
-...KHHhHHGhsssHssh..
-...KHhHHHhtsssssst..
-..KhHhHHhSthseeest..
-.KhHhHHhHhhhsebsst..
-..KKhHHhHhhtseBsst..
+...KHHHHhHGHhHHHhhhK
+..KhHHHhHGHhsssssHK.
+...KHHhHHGhsssssth..
+...KHhHHHhtsseeest..
+..KhHhHHhSthsebsst..
+.KhHhHHhHhhhseBsst..
+..KKhHHhHhhtssssst..
 ...KhHhHhKhSssssss..
 ..KhKHhKHhKhtssst...
 """
-# même coiffure, front dégagé : la mèche centrale disparaît
-TETE_NUE_SANS = TETE_NUE.replace('KHHHHhHGHhsHHhhhK', 'KHHHHhHGHhHHHhhhK').replace('HGHhssHhsHK', 'HGHhsssssHK').replace('HGhsssHssh', 'HGhsssssth')
-MECHE = {'courte': TETE_NUE, 'sans': TETE_NUE_SANS}
-
 # capuche rabattue, en bourrelet derrière la nuque, doublure visible
 CAPUCHE_BAS = """
 ...KKKK.............
@@ -151,7 +147,7 @@ def robe(im):
 def finir(im, broche=(31, 25), nue=False):
     if nue:
         grille(im, 20, 20, CAPUCHE_BAS)
-        grille(im, 21, 5, MECHE[nue])
+        grille(im, 21, 5, TETE_NUE)
     else: grille(im, 21, 5, TETE)
     grille(im, broche[0], broche[1], '.aA.\naAZa\n.aa.')
     return im
@@ -237,8 +233,8 @@ def depart(nue=False):
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else SPR; os.makedirs(d, exist_ok=True)
     for f in (geste, clos, depart):
-        for nue in (False, 'courte', 'sans'):
-            im = f(nue); nom = os.path.join(d, 'etranger-%s%s' % (f.__name__, '-sans-capuche-meche-' + nue if nue else '')); im.save(nom + '.png')
+        for nue in (False, True):
+            im = f(nue); nom = os.path.join(d, 'etranger-%s%s' % (f.__name__, '-sans-capuche' if nue else '')); im.save(nom + '.png')
             style64.sauver_gif(style64.attente(im, 45), [12] * 4, nom + '-attente.gif', 6)
 
 
