@@ -1,6 +1,7 @@
 """Animation d'attaque de Samson : l'estoc (Théo, 22/12). 16 images 184x96, même sprite que variantes.retenu.
 Samson arrache l'épée du sol, l'arme contre sa hanche, se fend et transperce, puis revient planter l'épée.
 Le torse, la tête et les bottes sont les pixels du sprite validé ; jambes, bras et cape sont articulés et redessinés à chaque image.
+L'épée et les poings forment une seule pièce : les mains sont toujours sur la fusée, et les bras viennent les rejoindre.
 Usage : python3 outils/samson/estoc.py [dossier]  -> samson-estoc.png (16 images côte à côte) ; durées dans DUREES (ms)."""
 import math, os, sys
 from PIL import Image
@@ -61,6 +62,47 @@ o2321
 .110.""", V.POING)
 
 
+GANT = {k: hx(v) for k, v in V.POING.items()}
+DOIGTS = (".000.", "05550", "45454", "34343", "02320", ".000.")       # poing fermé sur la fusée : quatre doigts en travers
+PRISE = (-3, -9)                                                # place des deux mains sur la fusée, depuis la garde
+
+
+def arme(im, x, y, angle, mains, vif, t):
+    """Épée tenue : (x, y) = milieu de la garde, angle = 0 pointée devant, 90 vers le sol ; mains = 1 ou 2 poings sur la fusée."""
+    n = 80; o = 40; g = Image.new('RGBA', (L, L)); V.epee(g, o, o, 33, 'droite', vif, t); p = g.load()
+    for i in range(1, 14 if mains == 2 else 9):                 # fusée à deux mains, puis pommeau ; à une main, l'avant-bras cache le reste
+        for d in (-1, 0, 1): p[o - i, o + d] = (0, 0, 0, 0)
+        if i < 12 and mains == 2:
+            p[o - i, o] = hx('8a4a30' if i % 2 else '5a2822'); p[o - i, o + 1] = hx('5a2822' if i % 2 else '38160e')
+        elif mains == 2:
+            for d in (-1, 0, 1): p[o - i, o + d] = OR[(3, 2, 1)[d + 1] if i == 12 else (2, 3, 1)[d + 1]]
+        elif i in (6, 7): p[o - i, o + 2] = OR[2 if i == 6 else 1]                 # le pommeau dépasse sous le poignet
+    for m in PRISE[:mains]:
+        for v, l in enumerate(DOIGTS):
+            for u, k in enumerate(l):
+                if k != '.': p[o + m - 2 + u, o - 2 + v] = GANT[k]
+    if angle:                                                   # rotation nette : agrandie par Scale2x, tournée, puis relue pixel par pixel
+        g = g.crop((0, 0, n, n))
+        for _ in range(3): g = double(g)
+    q = g.load(); a = math.radians(angle); ca, sa = math.cos(a), math.sin(a); k = 8 if angle else 1
+    for i in range(-40, 40):
+        for j in range(-40, 40):
+            u, v = (i * ca + j * sa + o + .5) * k, (-i * sa + j * ca + o + .5) * k
+            if 0 <= u < n * k and 0 <= v < n * k and q[int(u), int(v)][3] and 0 <= x + i < L and 0 <= y + j < L: im.putpixel((x + i, y + j), q[int(u), int(v)])
+
+
+def double(g):
+    """Scale2x : double la taille en gardant les diagonales nettes."""
+    w, h = g.size; p = g.load(); r = Image.new('RGBA', (2 * w, 2 * h)); q = r.load(); vide = (0, 0, 0, 0)
+    for x in range(w):
+        for y in range(h):
+            e = p[x, y]; b = p[x, y - 1] if y else vide; d = p[x - 1, y] if x else vide
+            f = p[x + 1, y] if x < w - 1 else vide; c = p[x, y + 1] if y < h - 1 else vide; ok = b != c and d != f
+            q[2 * x, 2 * y] = d if ok and d == b else e; q[2 * x + 1, 2 * y] = f if ok and b == f else e
+            q[2 * x, 2 * y + 1] = d if ok and d == c else e; q[2 * x + 1, 2 * y + 1] = f if ok and c == f else e
+    return r
+
+
 def cape(im, x, y, angle, lon, phase, amp):
     """Cape au vent : `angle` 90 = pend, 180 = à l'horizontale derrière lui."""
     p = im.load(); a = math.radians(angle); ux, uy = math.cos(a), math.sin(a)
@@ -75,25 +117,22 @@ def cape(im, x, y, angle, lon, phase, amp):
             p[px, py] = OR[3 if t > -.2 else 2] if u > bout - 1.6 / lon else CAPE[3] if t > .72 or pl > .86 else CAPE[2] if pl > .25 else CAPE[1] if pl > -.7 else CAPE[0]
 
 
-def pose(bassin, penche, tete, pieds, mains, epee, vent, vif=False, t=0):
-    """Une image. bassin = (dx, dy) depuis le repos ; penche = décalage du haut du buste ; pieds, mains = positions absolues (repos : X0 ajouté)."""
+def pose(bassin, penche, tete, pieds, garde, angle, libre, vent, vif=False, t=0):
+    """Une image. bassin = (dx, dy) depuis le repos ; penche = décalage du haut du buste ; pieds, garde = positions absolues (repos : X0 ajouté).
+    libre = place de la main gauche quand elle lâche l'épée, sinon None (deux mains sur la fusée)."""
     im = Image.new('RGBA', (L, L)); bx, by = X0 + bassin[0], bassin[1]
     buste = lambda x, y: (x + bx + round(penche * (45 - y) / 19), y + by)
-    ang, lon, ph, amp = vent; ex, ey = buste(29, 30); cape(im, ex, ey, ang, lon, ph, amp)
-    (av, ar), (md, mg) = pieds, mains
-    if mg: bras_g = lambda: bras(im, buste(28, 32), mg, V.PLATES, 1)
-    jambe(im, (34 + bx, 47 + by), ar, ARRIERE)
-    jambe(im, (41 + bx, 47 + by), av, V.PLATES)
+    ang, lon, ph, amp = vent; ex, ey = buste(29, 30); cape(im, ex, ey, ang, lon, ph, amp); a = math.radians(angle)
+    md, mg = [(garde[0] + i * math.cos(a), garde[1] + i * math.sin(a)) for i in PRISE]; mg = libre or mg
+    jambe(im, (34 + bx, 47 + by), pieds[1], ARRIERE)
+    jambe(im, (41 + bx, 47 + by), pieds[0], V.PLATES)
     for (x, y), c in TORSE.items(): im.putpixel(buste(x, y), c)
-    lame = []
-    if mg and not tete[2]: bras_g()
-    if epee[3] == 'garde' or epee[3] == 'droite': lame = V.epee(im, *epee[:4], vif, t)
-    bras(im, buste(46, 31), md, V.PLATES, 1 if md[0] > buste(46, 31)[0] + 3 else -1)     # coude en arrière quand le bras est replié
-    if mg and tete[2]: bras_g(); poing(im, *mg)
-    elif mg: poing(im, *mg)
-    poing(im, *md)
+    bras(im, buste(28, 32), mg, V.PLATES, 1)
+    bras(im, buste(46, 31), md, V.PLATES, 1 if md[0] > buste(46, 31)[0] + 5 else -1)     # coude vers l'extérieur quand la main revient devant le corps
+    if libre: poing(im, *mg)
+    arme(im, *garde, angle, 1 if libre else 2, vif, t)
     hx0, hy0 = buste(22, 26); V.tete(im, hx0 + tete[0], 5 + by + tete[1])
-    return im, lame
+    return im
 
 
 def repos(dy=0, leve=0):
@@ -145,31 +184,32 @@ def poussiere(im, x, k, sens=1):
 
 SOL = 73
 # Une ligne par image : durée (ms), bassin, inclinaison du buste, pied avant et pied arrière (x, hauteur, angle),
-# main droite et main gauche, épée (x, y, sens), cape (angle, longueur, phase, ondulation), lame en feu. Mains et épée : repère du corps.
+# garde de l'épée (x, y), angle de l'épée, main gauche si elle lâche, cape (angle, longueur, phase, ondulation), lame en feu.
+# La garde et la main sont dans le repère du corps.
 POSES = [
-    (80, (0, 2), 1, (44, 0, 0), (29, 0, 0), (44, 38), (38, 36), (48, 42, 'garde'), (112, 34, .5, 2), 0),            # 1 il se ramasse
-    (65, (-1, 1), 1, (45, 0, 0), (25, 4, 28), (44, 37), (38, 36), (48, 40, 'garde'), (120, 34, 1.2, 2.5), 0),       # 2 le pied arrière recule
-    (70, (-4, 4), 0, (46, 0, 0), (20, 0, 0), (41, 37), (35, 38), (48, 37, 'droite'), (114, 34, 1.9, 2.5), 0),       # 3 il se pose
-    (80, (-8, 6), -2, (46, 0, 18), (19, 0, 0), (38, 35), (32, 36), (47, 35, 'droite'), (106, 34, 2.6, 2), 0),       # 4 le poids passe derrière
-    (140, (-9, 8), -3, (45, 0, 32), (19, 0, 0), (38, 34), (32, 35), (47, 34, 'droite'), (102, 34, 3.2, 1.5), 1),    # 5 armé, tenu
-    (55, (-4, 4), 0, (50, 8, -8), (19, 0, 10), (42, 35), (36, 36), (50, 35, 'droite'), (126, 35, 3.7, 2.5), 1),     # 6 genou levé
-    (45, (7, 3), 3, (66, 6, -24), (20, 0, 28), (54, 35), (20, 40), (59, 35, 'droite'), (158, 36, 4.2, 3), 1),       # 7 il se jette en avant
-    (60, (16, 8), 5, (75, 0, 0), (22, 0, 42), (67, 31), (22, 39), (72, 31, 'droite'), (174, 38, 5, 3), 1),          # 8 impact, le pied claque
-    (120, (18, 11), 5, (75, 0, 0), (24, 0, 50), (66, 28), (20, 37), (71, 28, 'droite'), (170, 38, 5.8, 3), 1),      # 9 la fente s'enfonce
-    (100, (17, 9), 5, (75, 0, 0), (28, 0, 40), (65, 30), (21, 39), (70, 30, 'droite'), (166, 38, 6.6, 3), 1),       # 10 le pied arrière glisse
-    (70, (10, 5), 2, (71, 0, -24), (30, 0, 8), (55, 35), (24, 40), (60, 35, 'droite'), (146, 36, 7.3, 3), 0),       # 11 il repousse le sol
-    (70, (4, 2), 0, (57, 6, 16), (30, 0, 0), (48, 37), (38, 38), (54, 38, 'droite'), (128, 35, 7.9, 3), 0),         # 12 le pied avant revient
-    (70, (2, 4), 0, (48, 0, 0), (28, 0, 14), (45, 38), (39, 36), (49, 41, 'garde'), (116, 34, 8.5, 2.5), 0),        # 13 il se pose
-    (70, (1, 2), 0, (45, 0, 0), (30, 4, 24), (45, 38), (39, 36), (48, 42, 'garde'), (108, 34, 9.1, 2), 0),          # 14 le pied arrière rejoint
+    (80, (0, 2), 1, (44, 0, 0), (29, 0, 0), (41, 41), 57, None, (112, 34, .5, 2), 0),              # 1 il se ramasse et tire l'épée du sol
+    (65, (-1, 1), 1, (45, 0, 0), (25, 4, 28), (43, 41), 38, None, (120, 34, 1.2, 2.5), 0),         # 2 le pied arrière recule, la pointe monte
+    (70, (-4, 4), 0, (46, 0, 0), (20, 0, 0), (44, 41), 16, None, (114, 34, 1.9, 2.5), 0),          # 3 il se pose
+    (80, (-8, 6), -2, (46, 0, 18), (19, 0, 0), (42, 41), 0, None, (106, 34, 2.6, 2), 0),           # 4 l'épée recule contre la hanche
+    (140, (-9, 8), -3, (45, 0, 32), (19, 0, 0), (40, 41), 0, None, (102, 34, 3.2, 1.5), 1),        # 5 armé, tenu
+    (55, (-4, 4), 0, (50, 8, -8), (19, 0, 10), (45, 40), 0, None, (126, 35, 3.7, 2.5), 1),         # 6 genou levé
+    (45, (7, 3), 3, (66, 6, -24), (20, 0, 28), (59, 37), 0, (27, 44), (158, 36, 4.2, 3), 1),       # 7 il se jette en avant, la main gauche lâche
+    (60, (16, 8), 5, (75, 0, 0), (22, 0, 42), (70, 33), 0, (20, 40), (174, 38, 5, 3), 1),          # 8 impact, le pied claque
+    (120, (18, 11), 5, (75, 0, 0), (24, 0, 50), (70, 31), 0, (18, 38), (170, 38, 5.8, 3), 1),      # 9 la fente s'enfonce
+    (100, (17, 9), 5, (75, 0, 0), (28, 0, 40), (69, 32), 0, (19, 39), (166, 38, 6.6, 3), 1),       # 10 le pied arrière glisse
+    (70, (10, 5), 2, (71, 0, -24), (30, 0, 8), (59, 37), 0, (27, 44), (146, 36, 7.3, 3), 0),       # 11 il repousse le sol
+    (70, (4, 2), 0, (57, 6, 16), (30, 0, 0), (46, 40), 14, None, (128, 35, 7.9, 3), 0),            # 12 le pied avant revient, la main gauche reprend la fusée
+    (70, (2, 4), 0, (48, 0, 0), (28, 0, 14), (44, 41), 42, None, (116, 34, 8.5, 2.5), 0),          # 13 il se pose, la pointe descend
+    (70, (1, 2), 0, (45, 0, 0), (30, 4, 24), (41, 41), 57, None, (108, 34, 9.1, 2), 0),            # 14 le pied arrière rejoint
 ]
 DUREES = [420] + [q[0] for q in POSES] + [90]
 
 
 def images():
     f = [repos()]
-    for n, (_, b, penche, av, ar, md, mg, ep, vent, feu) in enumerate(POSES, 1):
-        pied = lambda q: (X0 + q[0], SOL - q[1], q[2]); m = lambda q: (X0 + q[0] + b[0], q[1] + b[1]); ex, ey = m(ep)
-        im, _ = pose(b, penche, (0, 1 if n in (1, 9) else 0, 0), (pied(av), pied(ar)), (m(md), m(mg)), (ex, ey, 30 if ep[2] == 'garde' else 33, ep[2]), vent, bool(feu), n)
+    for n, (_, b, penche, av, ar, garde, angle, libre, vent, feu) in enumerate(POSES, 1):
+        pied = lambda q: (X0 + q[0], SOL - q[1], q[2]); m = lambda q: (X0 + q[0] + b[0], q[1] + b[1]); ex, ey = m(garde)
+        im = pose(b, penche, (0, 1 if n in (1, 9) else 0, 0), (pied(av), pied(ar)), (ex, ey), angle, libre and m(libre), vent, bool(feu), n)
         if n == 1: gravats(im, X0 + 37, 2)
         if n in (3, 4): poussiere(im, X0 + 18, n - 3, -1)
         if n == 5: eclat(im, ex + 33, ey, 4, 0)
