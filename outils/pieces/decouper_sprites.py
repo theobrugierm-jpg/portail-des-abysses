@@ -488,7 +488,7 @@ def definitions():
            couper(r1, [(26, 55, 33, 75), (24, 68, 33, 75), (40, 55, 46, 73), (40, 67, 50, 73)], R_PLATES + S_OR[1:] + S_RUNES, encre=False))
     ajoute('samson', 'samson_cape', 'tissus', 'Cape sombre ouverte, ourlet d\'or', 'F1', r1,
            couper(r1, [(18, 45, 54, 70)], R_CAPE, encre=False) | couper(r1, [(18, 63, 25, 70), (47, 58, 54, 68)], S_OR, encre=False))
-    ajoute('samson', 'samson_epee_plantee', 'armes', 'Lame fendue plantée, pointe en bas, à l\'échelle du personnage', 'F1', r1,
+    ajoute('samson', 'samson_epee_plantee', 'armes', 'Aubefendue plantée, pointe en bas, à l\'échelle du personnage', 'F1', r1,
            couper(r1, [(35, 49, 39, 77), (33, 47, 41, 48)], ['dce6f0', '8494b4', '49557a', '15131f', 'ec5040'] + S_OR + S_RUNES, encre=False))
     ajoute('samson', 'samson_feu_aura', 'effets', 'Feu et aura derrière le corps (forme éveillée)', 'F2', r2, {q for q in tout(r2, a2) if a1[q][3] == 0})
     # première version de Samson, en acier bleu nuit (dessin : outils/samson/samson.py)
@@ -511,11 +511,11 @@ def definitions():
     # son épée en gros plan 128x128 (dessin : outils/samson/epee_samson_fine.py)
     for etat, txt in (('endormie', 'endormie'), ('eveillee', 'éveillée')):
         c = ouvre('samson-lame-fendue-' + etat)
-        ajoute('samson', 'lame_fendue_' + etat, 'armes', 'Épée de Samson, lame fendue retenue, %s (gros plan 128×128)' % txt, 'objet 128', c, tout(c, c.load()))
+        ajoute('samson', 'lame_fendue_' + etat, 'armes', 'Aubefendue, l\'épée de Samson, %s (gros plan 128×128)' % txt, 'objet 128', c, tout(c, c.load()))
     c = ouvre('samson-lame-fendue-endormie'); q = tout(c, c.load())
     garde = {(x, y) for x, y in q if x - y <= -62 or (x - y < -46 and abs(x + y - 127) > 13) or (x - y < -54 and abs(x + y - 127) > 8)}      # diagonale x - y ; les ailes débordent sur la lame
-    ajoute('samson', 'lame_fendue_lame', 'armes', 'Lame fendue seule', 'pièce', c, q - garde)
-    ajoute('samson', 'lame_fendue_garde_poignee', 'armes', 'Garde, poignée et pommeau de la lame fendue', 'pièce', c, garde)
+    ajoute('samson', 'lame_fendue_lame', 'armes', 'Lame d\'Aubefendue seule', 'pièce', c, q - garde)
+    ajoute('samson', 'lame_fendue_garde_poignee', 'armes', 'Garde, poignée et pommeau d\'Aubefendue', 'pièce', c, garde)
     return P
 
 

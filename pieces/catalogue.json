@@ -46957,7 +46957,7 @@
    "fichier": "nos-sprites/samson/samson_epee_plantee.png",
    "largeur": 7,
    "hauteur": 30,
-   "usage": "Lame fendue plantée, pointe en bas, à l'échelle du personnage"
+   "usage": "Aubefendue plantée, pointe en bas, à l'échelle du personnage"
   },
   {
    "nom": "samson_feu_aura",
@@ -47067,7 +47067,7 @@
    "fichier": "nos-sprites/samson/lame_fendue_endormie.png",
    "largeur": 120,
    "hauteur": 120,
-   "usage": "Épée de Samson, lame fendue retenue, endormie (gros plan 128×128)"
+   "usage": "Aubefendue, l'épée de Samson, endormie (gros plan 128×128)"
   },
   {
    "nom": "lame_fendue_eveillee",
@@ -47077,7 +47077,7 @@
    "fichier": "nos-sprites/samson/lame_fendue_eveillee.png",
    "largeur": 120,
    "hauteur": 122,
-   "usage": "Épée de Samson, lame fendue retenue, éveillée (gros plan 128×128)"
+   "usage": "Aubefendue, l'épée de Samson, éveillée (gros plan 128×128)"
   },
   {
    "nom": "lame_fendue_lame",
@@ -47087,7 +47087,7 @@
    "fichier": "nos-sprites/samson/lame_fendue_lame.png",
    "largeur": 95,
    "hauteur": 94,
-   "usage": "Lame fendue seule"
+   "usage": "Lame d'Aubefendue seule"
   },
   {
    "nom": "lame_fendue_garde_poignee",
@@ -47097,7 +47097,7 @@
    "fichier": "nos-sprites/samson/lame_fendue_garde_poignee.png",
    "largeur": 43,
    "hauteur": 43,
-   "usage": "Garde, poignée et pommeau de la lame fendue"
+   "usage": "Garde, poignée et pommeau d'Aubefendue"
   },
   {
    "nom": "carte_varennes_v5",
