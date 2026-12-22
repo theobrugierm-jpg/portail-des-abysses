@@ -17,7 +17,7 @@ _PE, _PT = {}, {}
 def elodie(nom, vif=0, yeux=0):
     if (nom, vif, yeux) not in _PE: im, r = M.pose(**M.POSES[nom], vif=vif, yeux=yeux); _PE[nom, vif, yeux] = D.au_couchant(np.array(im), 1), r
     return _PE[nom, vif, yeux]
-FACE = {'pivot', 'fige1', 'fige2', 'fige3'}                       # à la fin, tout son corps se tourne vers la voix, à droite
+FACE = {'tour1', 'tour2', 'fige1', 'fige2', 'fige3'}                       # à la fin, tout son corps se tourne vers la voix, à droite
 def tobie(nom):
     if nom not in _PT: im = T.pose(**T.POSES[nom]); _PT[nom] = D.au_couchant(np.roll(np.array(im), AT - T.CENTRE, 1) if nom in FACE else np.array(T.gauche(im)), -1)
     return _PT[nom]
@@ -59,7 +59,7 @@ R = [*[(190, f'combat{k // 2 % 2}', DE, f'garde{k % 4}', DT, ('Face à face', 'U
      *[(d, f'toise{k // 2 % 2}', XE[5] - 2, p, x, ('Se relever', 'Un coude, un genou, puis les jambes. Rien n’est facile.') if k == 0 else None) for k, (d, p, x) in enumerate(((360, 'assis0', FINT + 4), (260, 'assis1', FINT + 3), (170, 'assis0', FINT + 4), (260, 'assis1', FINT + 3), (330, 'genou0', FINT + 2), (260, 'genou1', FINT + 2), (260, 'pousse0', FINT + 1), (230, 'pousse1', FINT), (170, 'pousse0', FINT), (300, 'pousse1', FINT), (330, 'voute0', FINT), (330, 'voute1', FINT)))],
      *[(120, f'toise{k // 4 % 2}' if k < 6 else 'combat1' if k < 9 else f'mage{k % 3}', XE[5] - 2 if k < 6 else XE[5] - 6 if k < 9 else XE[5] - 9, 'mage0' if k < 4 else f'mage{1 + k % 3}', FINT, ('La boule de feu', 'Une flamme dans la main. Elle grossit, et l’aura de Tobie avec elle.') if k == 0 else ('Elodie sur ses gardes', 'Autour d’elle, la terre se met à briller.') if k == 9 else None) for k in range(27)],
      *[(110, f'mage{k % 3}', XE[5] - 9, f'lance{min(k, 1 + k % 2) if k else 0}' if k < 2 else 'lance1', FINT + 1, ('Prêt à lancer', 'Tout le feu est dans son bras.') if k == 0 else None) for k in range(5)],
-     (420, 'mage1', XE[5] - 9, 'lance1', FINT + 1, ('« Arrêtez ça ! »', 'Une voix, hors champ. Le duel s’arrête net.')), (240, 'mage0', XE[5] - 9, 'fige0', FINT, None), (130, 'mage0', XE[5] - 9, 'pivot', FINT, None), (350, 'combat0', XE[5] - 9, 'fige1', FINT, None), *[(300, f'combat{1 - k % 2}', XE[5] - 9, f'fige{2 + k % 2}', FINT, None) for k in range(5)]]
+     (420, 'mage1', XE[5] - 9, 'lance1', FINT + 1, ('« Arrêtez ça ! »', 'Une voix, hors champ. Le duel s’arrête net.')), (220, 'mage0', XE[5] - 9, 'fige0', FINT, None), (130, 'mage0', XE[5] - 9, 'tour1', FINT, None), (170, 'mage0', XE[5] - 9, 'tour2', FINT, None), (300, 'combat0', XE[5] - 9, 'fige1', FINT, None), *[(280, f'combat{1 - k % 2}', XE[5] - 9, f'fige{2 + k % 2}', FINT, None) for k in range(5)]]
 E_, T_ = C.Piste(*[(r[0], r[1], r[2]) for r in R]), C.Piste(*[(r[0], r[3], r[4]) for r in R]); FIN = E_.fin
 PHASES, INST = [], []; _t = 0
 for r in R:

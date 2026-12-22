@@ -14,6 +14,48 @@ _rouge = lambda c: c[3] and c[0] > 1.8 * c[1] and c[0] > 90 or (c[0] > 200 and c
 TETE = {(x, y): _p[x, y] for y in range(0, 17) for x in range(20, 40) if _p[x, y][3]}
 BUSTE = {(x, y): _p[x, y] for y in range(17, 37) for x in range(24, 35) if _p[x, y][3]}
 PAN = {(x, y): _p[x, y] for y in range(35, 51) for x in range(28, 38) if _rouge(_p[x, y])}
+_T = dict(zip('abcdefghijklm', map(hx, '1e0e0c 38201e 7c2410 b23e16 e2601e e88a10 c86a52 f27a2a c47e5a ffa040 da9775 f8d2ae fff6e8'.split())))
+_B = dict(zip('acdfgiklo', map(hx, '1e0e0c 7a1420 7c2410 474343 a81c2a 786059 e0a020 8a878f f2f2fa'.split())))
+_grille = lambda t, x0, y0, c: {(x0 + i, y0 + j): c[v] for j, l in enumerate(t.split()) for i, v in enumerate(l) if v != '.'}
+# Tête et buste de face, avec les couleurs du sprite : étapes d'un demi-tour (la tête ne tourne jamais de plus d'un quart de tour par rapport au buste).
+TETE_FACE = _grille("""
+........d..j........
+......jdc.ej.c......
+....d.ceedehcb.j....
+....ceeedehheejc....
+...dceeeehheeedec...
+..cdeeeeeehdeeedb...
+..deeeeedeeedeeec...
+..beeedceedcedecb...
+...bdcclddllccdb....
+...bglaalllaalgb....
+....glamlllamlg.....
+....glafllllaflg....
+.....lllllklll......
+.....glllllllg......
+......bglllgb.......
+.......akkka........""", 21, 1, _T)
+BUSTE_FACE = _grille("""
+...aacccaa...
+..agggggcca..
+.aacgggccaaa.
+.acaaaaaaaca.
+.acalllllaca.
+.aalloollfaa.
+.aalooollfaa.
+.aalollllfaa.
+.aalllllffaa.
+.acallllfaca.
+.accalffacca.
+.acccaaaccca.
+.acgcccccgca.
+.acggcccggca.
+.aaaaaaaaaaa.
+.adiidaadiia.
+.adiidkkdiia.
+.aaaaallaaaa.
+.accccccccca.
+.accccccccca.""", 24, 17, _B)
 CUIR = V.Matiere('1e0e0c', '241a1c', '2e252b', '3e363c', '5a4c4e', '7d6a68', '9a8884')
 FOND = V.Matiere('140a0a', '1a1214', '221a1f', '2e262b', '3e3436', '4e4444', '5a5050')            # jambe du fond, plus sombre
 PEAU = V.Matiere('5a2018', '7a3428', 'c0694c', 'e39a76', 'f8d2ae', 'f8d2ae', 'f8d2ae')
@@ -21,11 +63,11 @@ ACIER = V.Matiere('1e0e0c', '34333a', '55555e', '85838f', 'a9a8b4', 'dfe2ee', 'f
 CAPE = [hx(c) for c in ('3a0a12', '6a101c', '86131f', 'a81c2a')]
 
 
-def jambe(im, hanche, pied, m):
-    """pied = (x, y, angle) : talon levé si angle > 0."""
-    x, y, ang = pied; a = math.radians(ang); chev = (x - 6 * math.sin(a), y - 4 * math.cos(a)); g = E.pli(hanche, chev, 11.5, 12, -1)
+def jambe(im, hanche, pied, m, sens=1, bout=5):
+    """pied = (x, y, angle) : talon levé si angle > 0. sens : côté où pointent le genou et le pied ; bout : longueur visible du pied (5 de profil, 2 de face)."""
+    x, y, ang = pied; a = math.radians(ang); chev = (x - 6 * math.sin(a), y - 4 * math.cos(a)); g = E.pli(hanche, chev, 11.5, 12, -sens)
     V.membre(im, [(*hanche, 3.3), (*g, 2.7)], m); V.membre(im, [(*g, 2.7), (*chev, 2.2)], m)
-    V.membre(im, [(chev[0] - .5, chev[1] + 1.5, 2.2), (x + 5, y - .8 + (1 if ang < 0 else 0) * ang / 12, 1.6)], m)
+    V.membre(im, [(chev[0] - .5, chev[1] + 1.5, 2.2), (x + bout * sens, y - .8 + (1 if ang < 0 else 0) * ang / 12, 1.6)], m)
     if m is CUIR: E.points(im, round(g[0]), round(g[1]) + 1, [(i, 0, hx('7d6a68')) for i in (-1, 0, 1)])
 
 
@@ -110,10 +152,10 @@ def cape(im, x, y, angle, lon, phase, amp):
             pl = math.sin(4 * t + 1.6 * u + .5 * phase); p[px, py] = hx('1e0a0e') if abs(t) > .86 else CAPE[3 if pl > .6 else 2 if pl > -.1 else 1 if pl > -.8 else 0]
 
 
-def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), garde=(47, 36), angle=-35, libre=None, vent=(100, 26, 0, 1.5), arme=True, pan=0, derriere=False, roule=0, mains=None, coudes=(None, 1)):
+def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), garde=(47, 36), angle=-35, libre=None, vent=(100, 26, 0, 1.5), arme=True, pan=0, regard=TETE, de_face=False, roule=0, mains=None, coudes=(None, 1)):
     """Une pose, dans le repère du sprite 64x64. bassin : décalage depuis le repos ; penche : avancée des épaules ; pieds avant et arrière (x, hauteur, angle) ;
     garde et libre (main arrière, None = deux mains sur l'épée) suivent le bassin ; vent = cape (angle, longueur, phase, ondulation).
-    derriere : il tourne la tête vers l'arrière ; mains : forme de la main avant et de la main arrière (FORMES), avec leur direction en degrés si elle ne suit pas l'avant-bras ;
+    regard : TETE (profil) ou TETE_FACE ; de_face : buste et jambes de face ; mains : forme de la main avant et de la main arrière (FORMES), avec leur direction en degrés si elle ne suit pas l'avant-bras ;
     coudes : côté où plient le coude avant et le coude arrière (1 = vers l'arrière quand la main est basse, -1 = l'inverse) ;
     roule : le corps entier bascule (degrés, négatif = sur le dos), puis on le repose au sol."""
     im = Image.new('RGBA', (L, L)); bx, by = OX + bassin[0], OY + bassin[1]
@@ -123,20 +165,20 @@ def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), g
     md, mg = prise(3.6), prise(7.8) if libre is None else (libre[0] + bx, libre[1] + by)
     if not arme: md = g
     MAINS.clear(); fa, fr = mains or (('poing' if arme else 'ouverte'), 'ouverte'); lire = lambda f, d: (f, d) if isinstance(f, str) else (f[0], (math.cos(math.radians(f[1])), math.sin(math.radians(f[1]))))
-    deux = arme and libre is None                               # deux mains sur l'épée : l'épaule arrière vient vers l'avant
-    dr = bras(im, b(28 if deux else 26, 21), mg, coudes[1], True)
+    ea, er = (37, 23) if de_face else (35, 26); deux = arme and libre is None                               # deux mains sur l'épée : l'épaule arrière vient vers l'avant
+    dr = bras(im, b(28 if deux else er, 21), mg, coudes[1], True)
     if libre is not None: f, d = lire(fr, dr); main(im, *mg, d, f)                        # main arrière seule : elle passe derrière le corps
     pied = lambda q: (OX + q[0], SOL - q[1], q[2])
-    jambe(im, (27 + bx, 36 + by), pied(pieds[1]), FOND); jambe(im, (33 + bx, 36 + by), pied(pieds[0]), CUIR)
+    jambe(im, (27 + bx, 36 + by), pied(pieds[1]), FOND, *((-1, 2) if de_face else ())); jambe(im, (33 + bx, 36 + by), pied(pieds[0]), CUIR, *((1, 2) if de_face else ()))
     for y in range(35, 51):                                     # pan de tunique : rangées pleines, bordées de sombre
         xs = [x for x, v in PAN if v == y]
         for x in range(min(xs) - 1, max(xs) + 2) if xs else ():
-            if y + by < SOL: im.putpixel((round(x + bx + pan * (y - 35) / 8), y + by), PAN.get((x, y), hx('3a0a12')))
-    for (x, y), c in BUSTE.items(): im.putpixel(b(x, y), c)
-    da = bras(im, b(35, 21), md, coudes[0] or (1 if arme or md[0] > b(35, 21)[0] + 4 else -1))
+            if y + by < SOL: im.putpixel((round(x - 2 * de_face + bx + pan * (y - 35) / 8), y + by), PAN.get((x, y), hx('3a0a12')))
+    for (x, y), c in (BUSTE_FACE if de_face else BUSTE).items(): im.putpixel(b(x, y), c)
+    da = bras(im, b(ea, 21), md, coudes[0] or (1 if arme or md[0] > b(ea, 21)[0] + 4 else -1))
     if arme: poser(im, *map(round, g), lame(angle))                 # l'épée passe devant l'avant-bras, les mains devant l'épée
     hx0, hy0 = b(0, 17)
-    for (x, y), c in TETE.items(): im.putpixel(((60 - x if derriere else x) + hx0 + tete[0], y + by + tete[1]), c)
+    for (x, y), c in regard.items(): im.putpixel((x + hx0 + tete[0], y + by + tete[1]), c)
     if arme and libre is None: main(im, *mg, (math.cos(a), math.sin(a)), 'poing')
     f, d = lire(fa, (math.cos(a), math.sin(a)) if arme else da); main(im, *md, d, f)
     return rouler(im, roule) if roule else im.crop((0, 0, L, H))
@@ -213,9 +255,11 @@ POSES = {
     'mage3': dict(bassin=(0, 6), penche=3, pieds=((44, 0, 0), (18, 0, 0)), garde=(51, 22), arme=False, libre=(16, 33), vent=(172, 30, 4.5, 3.5), pan=-3, mains=(('paume', -8), 'poing')),
     'lance0': dict(bassin=(-3, 6), penche=-4, pieds=((46, 0, -10), (16, 0, 0)), garde=(15, 10), arme=False, libre=(46, 24), vent=(120, 27, 1, 3.5), pan=1, mains=(('paume', -150), 'ouverte')),
     'lance1': dict(bassin=(-4, 7), penche=-6, pieds=((47, 3, -20), (16, 0, 0)), garde=(13, 9), arme=False, libre=(46, 22), vent=(112, 27, 2.5, 3.5), pan=2, mains=(('paume', -150), 'ouverte')),
-    'fige0': dict(bassin=(-3, 6), penche=-3, pieds=((46, 0, 0), (16, 0, 0)), garde=(15, 12), arme=False, libre=(44, 27), vent=(104, 26, 3, 2), derriere=True, mains=(('ouverte', -120), 'ouverte')),
-    'pivot': dict(bassin=(0, 5), penche=-2, tete=(0, 0), pieds=((42, 0, 0), (21, 0, 20)), garde=(47, 17), arme=False, libre=(20, 34), vent=(62, 25, 3, 3), pan=3, mains=(('ouverte', -50), 'ouverte')),      # il se tourne vers la voix : ces poses se dessinent sans retournement
-    'fige1': dict(bassin=(0, 0), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(45, 28), arme=False, libre=(23, 36), vent=(88, 26, 4, 2), pan=1, mains=(('ouverte', 15), ('ouverte', 95))),
+    'fige0': dict(bassin=(-3, 6), penche=-3, pieds=((46, 0, 0), (16, 0, 0)), garde=(15, 12), arme=False, libre=(44, 27), vent=(104, 26, 3, 2), regard=TETE_FACE, mains=(('ouverte', -120), 'ouverte')),
+    # Il se tourne vers la voix, un quart de tour à la fois : la tête (fige0), le buste (tour1), la tête (tour2), le buste (fige1). Dessinées sans retournement à partir de tour1.
+    'tour1': dict(bassin=(0, 1), pieds=((38, 0, 0), (21, 0, 0)), garde=(48, 15), arme=False, libre=(17, 33), vent=(48, 27, 3, 3), regard=TETE_FACE, de_face=True, mains=(('ouverte', -60), ('ouverte', 110))),
+    'tour2': dict(bassin=(0, 0), pieds=((37, 0, 0), (22, 0, 0)), garde=(48, 21), arme=False, libre=(19, 35), vent=(62, 27, 3.6, 3), de_face=True, mains=(('ouverte', -20), ('ouverte', 100))),
+    'fige1': dict(bassin=(0, -1), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(45, 28), arme=False, libre=(23, 36), vent=(88, 26, 4, 2), pan=1, mains=(('ouverte', 15), ('ouverte', 95))),
     'fige2': dict(bassin=(0, -2), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(40, 35), arme=False, libre=(24, 36), vent=(97, 26, 5, 1.5), mains=(('ouverte', 70), ('ouverte', 95))),
     'fige3': dict(bassin=(0, -1), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(40, 35), arme=False, libre=(24, 36), vent=(100, 26, 6.2, 1.5), mains=(('ouverte', 70), ('ouverte', 95))),
 }
