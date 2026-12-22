@@ -21,7 +21,7 @@
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |
 
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
-- Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`.
+- Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemple : Fondebraise).
 - Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
 - Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.

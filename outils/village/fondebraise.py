@@ -154,7 +154,7 @@ for passe, lot in ((0, CAT), (1, CAT), (2, petites)):
 print(NB, 'maisons')
 
 # mobilier des rues
-for x, y in ((494, 372), (532, 372), (494, 424), (532, 424), (424, 288), (600, 288), (446, 342), (578, 342), (622, 262), (690, 196), (780, 186), (396, 256), (330, 214), (240, 280), (300, 312), (740, 314), (820, 300)): poser(flambeau(), x, y)
+for x, y in ((494, 372), (532, 372), (494, 424), (532, 424), (424, 288), (600, 288), (446, 342), (578, 342), (622, 262), (690, 196), (780, 186), (396, 256), (330, 214), (240, 280), (300, 312), (740, 314), (820, 300)): poser(flambeau(x + y), x, y)
 def place_verte(f, x, y, *a):
     if d_rue[y, x] > 3 and d_pla[y, x] > 4 and not any(p - 3 < x < r + 3 and q + 10 < y < s + 5 for p, q, r, s in OCC): arbre_a(f, x, y, *a); OCC.append((x - 7, y - 16, x + 7, y + 3)); return True
 nv = 0; INTERDIT = [(210, 176, 326, 234), (630, 176, 812, 300), (320, 354, 426, 404), (416, 240, 610, 350)]   # rien ne pousse devant les lieux importants
@@ -218,11 +218,15 @@ d = ImageDraw.Draw(img, 'RGBA')
 for k, (x, y, c) in enumerate(FUMEES):
     if y < 70 and c == 0: continue
     n = (8, 15, 13)[c]; col = ((250, 236, 220), (92, 70, 84), (196, 178, 176))[c]
-    for i in range(n): q = i / n; r = 1.5 + i * (.55, .62, .6)[c]; cx = x + math.sin(i * .7 + k) * 1.8 + i * i * .16; cy = y - i * 3.5; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*col, int((130, 150, 120)[c] * (1 - q) ** 1.2)))
+    v = (3, 5, 4)[c]                                       # bouffées franchies par boucle ; une grosse toutes les v, pour qu'on voie la fumée monter
+    for i, j in sorted(((j + v * P) % (n + v - n % v), j) for j in range(n + v - n % v)):
+        if i >= n: continue
+        g = .5 + .5 * math.cos(6.2832 * j / v); q = i / n; r = (1.5 + i * (.55, .62, .6)[c]) * (.55 + .6 * g); cx = x + math.sin(i * .7 + k) * 1.8 + i * i * .16; cy = y - i * 3.5; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*col, int((150, 185, 150)[c] * (.35 + .65 * g) * (1 - q) ** 1.1)))
 for k, (x, y) in enumerate(VAPEURS):
-    for i in range(6): r = 2 + i * .7; d.ellipse([x + math.sin(i + k) * 3 - r, y - i * 4 - r, x + math.sin(i + k) * 3 + r, y - i * 4 + r], fill=(255, 250, 240, int(90 * (1 - i / 6))))
+    for i in sorted((i + P) % 6 for i in range(6)): r = 2 + i * .7; d.ellipse([x + math.sin(i + k) * 3 - r, y - i * 4 - r, x + math.sin(i + k) * 3 + r, y - i * 4 + r], fill=(255, 250, 240, int(90 * (1 - i / 6))))
 for _ in range(90):                                        # étincelles au-dessus du Reliquaire et des forges
-    x, y, f = rng.choice([l for l in LUEURS if l[2] > 1.1]); x += rng.gauss(0, 7); y -= abs(rng.gauss(0, 16)); d.point((int(x), int(y)), tuple(int(v) for v in BRAISE[rng.choice((3, 4, 4, 5))]))
+    x, y, f = rng.choice([l for l in LUEURS if l[2] > 1.1]); x += rng.gauss(0, 6); q = (P + rng.random()) % 1; y -= q * rng.uniform(14, 34); x += math.sin(q * 6 + x) * 2 + q * 5
+    if q < .9: d.point((int(x), int(y)), tuple(int(v) for v in BRAISE[5 if q < .25 else 4 if q < .6 else 3]))
 for x, y in ((604, 40), (616, 34), (628, 42), (300, 60), (312, 66)): d.line([(x - 3, y - 2), (x, y), (x + 3, y - 2)], fill=ENCRE)
 
 # lumière : or rasant à gauche, violet chaud à droite, halos de braise (paliers tramés)
@@ -233,7 +237,8 @@ a = (a * np.array([262, 246, 226])) >> 8
 u = PX * .72 + PY * .69; voile(np.clip(np.sin(u / 52) * .6 + np.sin(u / 19 + 1.3) * .4, 0, 1) * np.clip(1.1 - (PX + PY * .8) / 820, 0, 1), (255, 220, 130), 66)
 voile(np.clip((PX + PY * .5 - 640) / 700, 0, 1), (96, 40, 92), 74); voile(np.clip(1 - PY / 84, 0, 1) * .8, (255, 206, 150), 80)
 for x, y, f in LUEURS:
-    r = int(9 + f * 9); x0, x1, y0, y1 = max(0, int(x) - r), min(W, int(x) + r + 1), max(0, int(y) - r), min(H, int(y) + r + 1)
+    r = int(9 + f * 9); p0 = float(alea(int(x), int(y), 3)); f *= 1 + (f >= 1) * (.24 * float(onde(1 + int(p0 * 2), p0)) + .13 * float(onde(3, p0 * 3)))      # les feux vacillent, les fenêtres restent calmes
+    x0, x1, y0, y1 = max(0, int(x) - r), min(W, int(x) + r + 1), max(0, int(y) - r), min(H, int(y) + r + 1)
     if x1 <= x0 or y1 <= y0: continue
     z = np.s_[y0:y1, x0:x1]; voile(np.clip(1 - np.hypot(PX[z] - x, (PY[z] - y) * 1.2) / r, 0, 1) ** 1.3 * min(1, .5 + f * .25), (255, 140, 48), 118, z)
 img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))

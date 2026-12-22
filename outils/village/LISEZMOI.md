@@ -14,6 +14,7 @@ Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans
 | `combe_aux_hetres.py` | Combe-aux-Hêtres, matin de printemps, 1920 × 1080 : plan, sol, forêt, habitants, `zones.json` (lieux cliquables en %) |
 | `batiments_foret.py` / `pinceaux_foret.py` | Style forêt, plus fin : bâtiments à colombages, maison d'Elodie, arbres, habitants / palettes et textures |
 | `fondebraise.py` | Fondebraise (Ardance), fin d'après-midi d'été, 1920 × 1080 : plan, rempart, îlots remplis automatiquement, habitants, `zones.json` |
+| `animer_fondebraise.py` | Version animée de Fondebraise (fumées, feux, bannières, eau) : 16 images en boucle → WebP |
 | `batiments_ardance.py` | Style Ardance : Reliquaire des Cinq, forges, thermes, auberge, maisons de grès, remparts, Monts Solaires, meules (s'appuie sur `pinceaux_foret.py`) |
 | `interieur_elodie.py` / `mobilier.py` | Intérieur de la maison d'Elodie, toit retiré (rez-de-chaussée + chambre), zones en % / une trentaine de meubles et objets réutilisables, à l'échelle des sprites 64×64 |
 | `decouper_planche_ia.py` | Découpe `ia/planche-batiments.svg` (générée par Théo sur sprite-ai.art) : un PNG par bâtiment + version enneigée |

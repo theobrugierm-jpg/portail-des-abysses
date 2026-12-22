@@ -1,6 +1,13 @@
 # Bâtiments d'Ardance (Fondebraise, Monts Solaires) : grès ocre, soubassements de basalte, tuiles rouges, toits-terrasses, or et braise.
 # Même principe que batiments_foret.py : chaque fonction renvoie une Toile dont l'origine est le pied de la façade.
+import os
 from batiments_foret import *
+
+# Animation : IMAGE va de 0 à NB_IMAGES - 1, P est la phase (0 à 1). Tout ce qui bouge est périodique, donc la boucle n'a pas de coupure.
+NB_IMAGES = 16
+IMAGE = int(os.environ.get('IMAGE', 0)); P = IMAGE / NB_IMAGES
+def onde(k=1, dec=0.0): return np.sin(2 * np.pi * (k * P + dec))
+def graine(g, n=8): return g + 100 * (IMAGE * n // NB_IMAGES)      # hasard qui change n fois par boucle (flammes)
 
 R.update({
     'gres':    rampe('7d4a3a a2684a c48a5f dfae7c f0cd9c fae5bd'),
@@ -161,8 +168,10 @@ def dome(t, cx, y, r, ramp='cuivre', ht=1.0):
 def banniere(t, x, y, h=20, w=8):
     """Bannière rouge à flamme d'or."""
     t.rect(x - 1, y - 1, x + w, y - 1, R['or'][3]); m = t.boite(x, y, x + w - 1, y + h) & (t.Y - y < h - np.abs(t.X - x - w / 2 + .5) * -.8 - 3)
-    t.peindre(m, tons('rouge', .5 - (t.X - x) / w * .2)); c = x + w // 2
-    for i, l in enumerate((0, 0, 1, 1, 2, 2, 1)): t.rect(c - l, y + 3 + i, c + max(0, l - 1), y + 3 + i, R['or'][4 if i < 4 else 5])
+    dy = t.Y - y; pli = onde(1, -dy / 15 - (t.X - x) / 22); de = np.round(onde(1, -dy / 26) * np.clip(dy / h, 0, 1) * 1.4).astype(int)      # l'étoffe ondule, surtout en bas
+    m = (t.X - de >= x) & (t.X - de <= x + w - 1) & (dy >= 0) & (dy <= h) & (dy < h - np.abs(t.X - de - x - w / 2 + .5) * -.8 - 3)
+    t.peindre(m, tons('rouge', np.clip(.46 - (t.X - x) / w * .16 + pli * .15 * np.clip(dy / 6, 0, 1), 0, .99))); c = x + w // 2
+    for i, l in enumerate((0, 0, 1, 1, 2, 2, 1)): s = int(round(float(onde(1, -(3 + i) / 26)) * (3 + i) / h * 1.4)); t.rect(c - l + s, y + 3 + i, c + max(0, l - 1) + s, y + 3 + i, R['or'][4 if i < 4 else 5])
 
 
 # ---------------- le Reliquaire des Cinq ----------------
@@ -189,11 +198,11 @@ def reliquaire():
     mur_ardance(t, m, 'basalte', 8); t.peindre(m & (t.X < -dem * .45), tons('basalte', .78 + (alea(t.X // 4, t.Y // 5, 2) - .5) * .25)); t.ombrer(m & (t.X > dem * .4), .4)
     for y in (-92, -124, -156): b = m & (t.Y >= y) & (t.Y <= y + 3); t.peindre(b, tons('or', np.clip(.72 - t.X / 30 - (t.Y == y + 3) * .3, 0, .99)))
     for y, x in ((-108, 0), (-140, 0)):                   # veines de runes incandescentes
-        for dx, dy in ((0, -6), (0, -5), (-1, -4), (1, -4), (-2, -3), (2, -3), (0, -2), (0, -1), (0, 0), (-1, 1), (1, 1), (-2, 2), (2, 2), (0, 3), (0, 4), (0, 5)): t.pt(x + dx, y + dy, BRAISE[4])
+        for dx, dy in ((0, -6), (0, -5), (-1, -4), (1, -4), (-2, -3), (2, -3), (0, -2), (0, -1), (0, 0), (-1, 1), (1, 1), (-2, 2), (2, 2), (0, 3), (0, 4), (0, 5)): t.pt(x + dx, y + dy, BRAISE[int(np.clip(round(3.9 + 1.1 * float(onde(1, dy / 14 + y / 60))), 3, 5))])
         t.lueurs.append((x, y, 1.1))
     t.rect(-16, -172, 16, -166, B0[3]); t.rect(-16, -172, 4, -172, B0[5]); t.rect(8, -171, 16, -166, B0[1])
     for x in range(-16, 14, 7): t.rect(x, -178, x + 4, -172, B0[3]); t.rect(x, -178, x, -172, B0[5])
-    f = (np.abs(t.X) + np.abs(t.Y + 175) * .62 + (alea(t.X // 2, t.Y // 3, 5) - .5) * 4 < 10) & (t.Y > -188) & (t.Y <= -173); t.peindre(f, tons(BRAISE, np.clip(1.02 - np.abs(t.X) / 13 + (t.Y + 172) / 30, .3, .99)))
+    f = (np.abs(t.X) + np.abs(t.Y + 175) * (.60 + .13 * onde(2)) + (alea(t.X // 3, t.Y // 3, graine(5)) - .5) * 7 - onde(1, .3) * (t.Y + 175) * .14 * np.sign(t.X) < 10.5) & (t.Y > -188) & (t.Y <= -173); t.peindre(f, tons(BRAISE, np.clip(1.02 - np.abs(t.X) / 13 + (t.Y + 172) / 30 + (alea(t.X // 2, t.Y // 2, graine(6)) - .5) * .3, .3, .99)))
     t.lueurs += [(0, -178, 3.0)]
     # ailes
     for s in (-1, 1):
@@ -201,7 +210,7 @@ def reliquaire():
         facade(t, a, b, -32, -8, 'sable', 5 + s, 5)
         for x in (a + 8, b - 17):                         # hauts vitraux couleur de braise
             q = t.boite(x, -29, x + 8, -14) & (t.Y >= -29 + ((t.X - x - 4) / 4.5) ** 2 * 3.5 - .5); c = t.boite(x - 1, -30, x + 9, -14) & (t.Y >= -30 + ((t.X - x - 4) / 5.5) ** 2 * 3.5 - .5)
-            t.peindre(c, R['or'][3]); t.peindre(q, tons(BRAISE, np.clip(.86 - np.abs(t.X - x - 4) * .05 - (t.Y + 14) * -.022 + (alea(t.X // 2, t.Y // 3, 6) - .5) * .28, .3, .9)))
+            t.peindre(c, R['or'][3]); t.peindre(q, tons(BRAISE, np.clip(.86 - np.abs(t.X - x - 4) * .05 - (t.Y + 14) * -.022 + (alea(t.X // 2, t.Y // 3, 6) - .5) * .28 + .09 * onde(1, x / 37), .3, .9)))
             t.peindre(q & ((t.X == x + 4) | (np.mod(t.Y, 5) == 0)), B0[1]); t.rect(x - 2, -13, x + 10, -12, R['or'][4]); t.lueurs.append((x + 4, -20, .7))
         for x in (a + 1, b - 4): t.rect(x, -31, x + 3, -13, R['sable'][5]); t.rect(x + 3, -31, x + 3, -13, R['sable'][2]); t.rect(x - 1, -32, x + 4, -31, R['or'][4])
         toit_long(t, a, b, -32, 23, 'sombre', 11, None, .4, 4, 0, 4); t.rect(a + 8, -56, b - 8, -56, R['or'][4]); t.rect(a - 4, -32, b + 4, -32, R['or'][3])
@@ -219,7 +228,7 @@ def reliquaire():
     for x in (-58, 51): banniere(t, x, -30, 18, 8)
     for x in (-32, 32):                                   # vasques de feu
         t.rect(x - 3, -4, x + 3, 0, B0[3]); t.rect(x - 1, -10, x + 1, -4, B0[2]); t.rect(x - 5, -13, x + 5, -10, R['or'][3]); t.rect(x - 5, -13, x + 5, -13, R['or'][5])
-        v = (np.abs(t.X - x) + (-13 - t.Y) * .5 < 4.6) & (t.Y < -13); t.peindre(v, tons(BRAISE, np.clip(.95 - np.abs(t.X - x) / 7 + (t.Y + 13) / 22, .3, .99))); t.lueurs.append((x, -16, 1.8))
+        v = (np.abs(t.X - x - onde(2, x / 90) * (-13 - t.Y) * .16) + (-13 - t.Y) * (.5 + .09 * onde(3, x / 50)) + (alea(t.X, t.Y // 2, graine(x)) - .5) * 1.4 < 4.6) & (t.Y < -13); t.peindre(v, tons(BRAISE, np.clip(.95 - np.abs(t.X - x) / 7 + (t.Y + 13) / 22, .3, .99))); t.lueurs.append((x, -16, 1.8))
     for x in (-80, 80): pot(t, x, -1, 0)
     return t.contour()
 
@@ -237,11 +246,11 @@ def forge(g=0, w=60):
     t = Toile(w + 60, 130, None, 112); x0, x1 = -w // 2, w // 2; s = 1 if g % 2 else -1; cx = s * (w // 2 - 13)
     dem = 9 - np.clip((-30 - t.Y) / 50, 0, 1) * 3.5; m = (np.abs(t.X - cx) <= dem) & (t.Y >= -80) & (t.Y <= -24); mur_ardance(t, m, 'terracotta' if g % 3 else 'basalte', g); t.ombrer(m & (t.X > cx + 3), .35)
     for y in (-60, -44): t.peindre(m & (t.Y == y), R['cuivre'][3])
-    t.rect(cx - 7, -83, cx + 7, -80, R['basalte'][3]); t.rect(cx - 7, -83, cx, -83, R['basalte'][5]); t.rect(cx - 4, -84, cx + 4, -84, BRAISE[3]); t.lueurs.append((cx, -85, 1.2)); t.fumees.append((cx, -87, 1))
+    t.rect(cx - 7, -83, cx + 7, -80, R['basalte'][3]); t.rect(cx - 7, -83, cx, -83, R['basalte'][5]); t.rect(cx - 4, -84, cx + 4, -84, BRAISE[3 + (float(onde(2, g / 5)) > .3)]); t.lueurs.append((cx, -85, 1.2)); t.fumees.append((cx, -87, 1))
     facade(t, x0, x1, -24, 0, 'gres' if g % 2 else 'terracotta', g, 6)
     a, b = (-24 + (w - 60) // -2, 8) if s > 0 else (-8, 24 + (w - 60) // 2)        # grande baie ouverte sur le foyer
     q = t.boite(a, -19, b, 0); t.peindre(q, tons(BRAISE, np.clip(.62 - np.hypot((t.X - (a + b) / 2) / 26, (t.Y + 8) / 15) * .62, .02, .6)))
-    h = np.hypot((t.X - (a + b) / 2) / 7, (t.Y + 7) / 6); f = q & (h < 1) & (t.Y < -4); t.rect((a + b) // 2 - 9, -14, (a + b) // 2 + 9, -3, R['basalte'][2]); t.peindre(f, tons(BRAISE, 1.05 - h * .55)); t.rect((a + b) // 2 - 9, -4, (a + b) // 2 + 9, -3, R['basalte'][4])
+    h = np.hypot((t.X - (a + b) / 2) / 7, (t.Y + 7) / 6); f = q & (h < 1) & (t.Y < -4); t.rect((a + b) // 2 - 9, -14, (a + b) // 2 + 9, -3, R['basalte'][2]); t.peindre(f, tons(BRAISE, np.clip(1.0 + .13 * onde(2, g / 3) - h * .55 + (alea(t.X // 2, t.Y // 2, graine(g)) - .5) * .26, .3, .99))); t.rect((a + b) // 2 - 9, -4, (a + b) // 2 + 9, -3, R['basalte'][4])
     t.lueurs += [((a + b) / 2, -8, 2.6), ((a + b) / 2, 4, 2.2)]
     t.rect(a - 2, -21, b + 2, -20, R['bois'][3]); t.rect(a - 2, -21, a, 0, R['bois'][2]); t.rect(b, -21, b + 2, 0, R['bois'][1])
     for i in range(3): arme(t, a + 5 + i * 3, -7, i % 3) if i < 2 else None
@@ -266,7 +275,7 @@ def bains():
     portail(t, -6, 12, 18, VOLETS['bleu'], 0)
     # bassin devant
     m = t.boite(-46, 5, 46, 30); t.peindre(m, tons('dalle', .84 - ((t.X // 6 + t.Y // 5) % 2) * .08)); e = t.boite(-40, 9, 40, 26)
-    t.peindre(e, tons('bain', np.clip(.55 + np.sin(t.X / 4 + t.Y * 1.3) * .13 + (alea(t.X // 3, t.Y, 4) - .5) * .28 + (t.Y - 18) * .012, 0, .99))); t.rect(-40, 9, 40, 11, R['bain'][0]); t.rect(-41, 8, 41, 8, R['chaux'][5]); t.rect(-46, 30, 46, 32, R['dalle'][1])
+    t.peindre(e, tons('bain', np.clip(.55 + np.sin(t.X / 4 + t.Y * 1.3 + 2 * np.pi * P) * .15 + (alea(t.X // 3, t.Y, 4) - .5) * .28 + (t.Y - 18) * .012, 0, .99))); t.rect(-40, 9, 40, 11, R['bain'][0]); t.rect(-41, 8, 41, 8, R['chaux'][5]); t.rect(-46, 30, 46, 32, R['dalle'][1])
     for x, y, c in ((-24, 18, '432a26'), (-14, 21, 'b5502a'), (16, 17, '2e1c26'), (27, 22, '7a4a34')): t.rect(x - 1, y - 4, x + 1, y - 3, hexa(c)); t.rect(x - 1, y - 2, x + 1, y - 1, hexa('d99c74')); t.rect(x - 3, y, x + 3, y, R['bain'][5])
     for x in (-44, 44): pot(t, x, 28, 1)
     t.vapeurs = [(-28, 14), (4, 16), (24, 13)]
@@ -306,7 +315,8 @@ def tour(r=13, h=46, toit=True, g=0):
     if toit:
         H = r * 1.9; k = (-h - 1 - t.Y) / H; m = (k >= -.12) & (k <= 1) & (np.abs(t.X) <= (r + 5) * (1 - np.clip(k, 0, 1)) + .4) & (t.Y <= -h - 1 + e * .8)
         rg = (t.Y - (e * .8).astype(int)) % 4; t.peindre(m, tons('rouge', np.clip(.6 - t.X / r * .3 - (rg == 3) * .2 + (alea(t.X // 3, t.Y // 4, g) - .5) * .16, 0, .99)))
-        y = int(-h - 1 - H); t.rect(0, y - 9, 0, y, R['or'][4]); t.rect(1, y - 9, 8, y - 5, R['rouge'][3]); t.rect(1, y - 9, 6, y - 9, R['rouge'][5]); t.pt(8, y - 7, (*R['rouge'][3],))
+        y = int(-h - 1 - H); t.rect(0, y - 9, 0, y, R['or'][4]); 
+        for i in range(1, 9): o = int(round(float(onde(1, g / 7 - i / 8)) * min(1.2, i / 4))); q = R['rouge'][3 if onde(1, g / 7 - i / 8 + .2) > -.3 else 2]; t.rect(i, y - 9 + o, i, y - 5 + o, q); t.pt(i, y - 9 + o, R['rouge'][5])
     else:
         for x in range(-r - 2, r, 6): t.rect(x, -h - 8, x + 3, -h - 3, R['gres'][4]); t.rect(x, -h - 8, x, -h - 3, R['gres'][5])
     return t.contour()
@@ -387,7 +397,7 @@ def meule(r=19, g=0):
     """Meule de charbonnier : dôme de terre fumant, évents rougeoyants."""
     t = Toile(r * 2 + 20, r + 24, None, r + 14); m = ((t.X / r) ** 2 + (t.Y / (r * .88)) ** 2 < 1) & (t.Y <= 0) | (((t.X / r) ** 2 + (t.Y / (r * .28)) ** 2 < 1) & (t.Y > 0))
     t.peindre(m, tons(rampe('241a20 3a2a2a 543c34 704e3e 8c664c a8805e'), np.clip(.5 - t.X / r * .3 - (t.Y + r * .4) / r * .3 + (alea(t.X // 2, t.Y // 2, g) - .5) * .32, 0, .99)))
-    for x, y in ((-r * .5, -4), (0, -3), (r * .5, -5), (-r * .2, -r * .5), (r * .3, -r * .48)): t.rect(int(x), int(y) - 1, int(x) + 1, int(y), BRAISE[3]); t.pt(int(x), int(y) - 1, BRAISE[4]); t.lueurs.append((x, y, .7))
+    for x, y in ((-r * .5, -4), (0, -3), (r * .5, -5), (-r * .2, -r * .5), (r * .3, -r * .48)): e = float(onde(1, x / 17 + g / 7)); t.rect(int(x), int(y) - 1, int(x) + 1, int(y), BRAISE[3 if e > -.5 else 2]); t.pt(int(x), int(y) - 1, BRAISE[4 if e > 0 else 3]); t.lueurs.append((x, y, .7))
     t.rect(-2, int(-r * .88) - 1, 2, int(-r * .88) + 1, ENCRE); t.rect(-1, int(-r * .88), 1, int(-r * .88), BRAISE[3]); t.fumees.append((0, int(-r * .88) - 3, 2)); t.fumees.append((r // 3, int(-r * .6), 0)); return t.contour()
 
 
@@ -406,8 +416,9 @@ def wagonnet():
     t = Toile(28, 24, None, 18); t.rect(-8, -9, 8, -3, R['ardoise'][2]); t.rect(-8, -9, 8, -9, R['ardoise'][4]); t.rect(-7, -12, 7, -10, R['roc'][2]); [t.rect(x, -13 - (x % 3 == 0), x + 2, -11, R['roc'][3 + (x // 3) % 2]) for x in range(-6, 5, 3)]; t.rect(-6, -2, -3, 0, ENCRE); t.rect(3, -2, 6, 0, ENCRE); return t.contour()
 
 
-def flambeau():
-    t = Toile(16, 40, None, 32); t.rect(0, -20, 1, 0, R['basalte'][2]); t.rect(0, -20, 0, 0, R['basalte'][4]); t.rect(-1, -1, 2, 0, R['basalte'][3]); t.rect(-2, -22, 3, -20, R['cuivre'][3]); t.rect(-1, -25, 2, -23, BRAISE[3]); t.rect(0, -27, 1, -24, BRAISE[4]); t.lueurs.append((0, -24, 1.2)); return t.contour()
+def flambeau(g=0):
+    t = Toile(16, 40, None, 32); t.rect(0, -20, 1, 0, R['basalte'][2]); t.rect(0, -20, 0, 0, R['basalte'][4]); t.rect(-1, -1, 2, 0, R['basalte'][3]); t.rect(-2, -22, 3, -20, R['cuivre'][3]); t.rect(-1, -25, 2, -23, BRAISE[3])
+    e = (IMAGE + int(g * 5)) % NB_IMAGES // 2; s = (0, 1, 0, 0, -1, 0, 1, 0)[e]; hf = (3, 2, 3, 4, 3, 2, 3, 4)[e]; t.rect(0 + (s > 0), -24 - hf, 1 - (s < 0), -24, BRAISE[4]); t.pt(0 + (s > 0), -24, BRAISE[5]); t.pt((1, 0)[s < 0], -25 - hf, BRAISE[3]); t.lueurs.append((0, -24, 1.2)); return t.contour()
 
 
 def soldat(lance=True):
@@ -422,5 +433,5 @@ def forgeron(q='2e1c26'):
 
 def fontaine():
     t = Toile(56, 44, None, 32); e = lambda a, b, y: (t.X / a) ** 2 + ((t.Y - y) / b) ** 2 < 1
-    m = e(20, 8, 0) | e(20, 8, -5) | t.boite(-20, -5, 19, 0); mur_ardance(t, m, 'basalte', 3); t.peindre(e(20, 8, -5), R['basalte'][5]); t.peindre(e(17, 6, -5), tons('bain', .5 + (alea(t.X // 3, t.Y, 3) - .5) * .5))
-    t.rect(-2, -18, 1, -5, R['basalte'][3]); t.rect(-6, -19, 5, -17, R['cuivre'][4]); [t.pt(x, y, R['bain'][5]) for x in (-6, 5) for y in range(-16, -6)]; [t.pt(x, y, R['bain'][4]) for x in (-5, 4) for y in range(-16, -6)]; t.rect(-1, -23, 0, -19, R['bain'][5]); return t.contour()
+    m = e(20, 8, 0) | e(20, 8, -5) | t.boite(-20, -5, 19, 0); mur_ardance(t, m, 'basalte', 3); t.peindre(e(20, 8, -5), R['basalte'][5]); t.peindre(e(17, 6, -5), tons('bain', .5 + (alea(t.X // 3, t.Y, 3) - .5) * .4 + np.sin(np.hypot(t.X, (t.Y + 5) * 2.4) * .9 - 4 * np.pi * P) * .14))
+    t.rect(-2, -18, 1, -5, R['basalte'][3]); t.rect(-6, -19, 5, -17, R['cuivre'][4]); [t.pt(x, y, R['bain'][(5, 5, 4, 3)[(y - IMAGE + x) % 4]]) for x in (-6, -5, 4, 5) for y in range(-16, -6)]; t.rect(-1, -23, 0, -19, R['bain'][5]); return t.contour()

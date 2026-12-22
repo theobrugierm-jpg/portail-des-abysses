@@ -33,6 +33,7 @@ const PERSOS = {
 // Lieux qui ont leur propre image : on y entre en cliquant sur leur icône.
 // zone = [gauche, haut, largeur, hauteur] en % de l'image.
 // Facultatif : nomEnHaut (étiquette au-dessus du bâtiment), vers (adresse d'un autre lieu de la carte à ouvrir au clic),
+// animee (sur le lieu : version animée de l'image, remplacée par l'image fixe si le visiteur a désactivé les animations),
 // interieur (clé de INTERIEURS : on entre dans le bâtiment), remonte (true : on ressort vers l'image d'avant).
 const SCENES = {
   champirault: {
@@ -84,7 +85,7 @@ const SCENES = {
     ]
   },
   fondebraise: {
-    image: 'plateforme/img/lieux/fondebraise.png', largeur: 1920, hauteur: 1080,
+    image: 'plateforme/img/lieux/fondebraise.png', animee: 'plateforme/img/lieux/fondebraise-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Une fin d’après-midi d’été, au pied des Monts Solaires',
     batiments: [
       { id: 'reliquaire', nom: 'Le Reliquaire des Cinq', zone: [44.1, 13.7, 18.5, 36.6], nomEnHaut: true,
