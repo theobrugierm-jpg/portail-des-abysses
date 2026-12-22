@@ -25,7 +25,7 @@
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
 - Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemple : Fondebraise).
 - Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur. Gros plan en plein air (exemples : le marché et la Rue des Forges de Fondebraise) : même principe, image dans `plateforme/img/lieux/` et `dehors: true`.
-- Ajouter une scène animée : déposer la planche et l'affiche dans `plateforme/films/`, la décrire dans `FILMS` (`donnees/lieux.js`) avec le bâtiment dans `lieu`. Exemple : « Elodie fend la bûche », sur sa maison.
+- Ajouter une scène animée : déposer la planche et l'affiche dans `plateforme/films/`, la décrire dans `FILMS` (`donnees/lieux.js`) avec le lieu ou le bâtiment dans `lieu`. Exemples : « Elodie fend la bûche », sur sa maison ; « Le duel au crépuscule », sur la fiche de la Clairière du Couchant.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
 - Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
 

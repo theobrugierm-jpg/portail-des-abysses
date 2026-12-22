@@ -313,6 +313,7 @@ L_('combe', 'Combe-aux-Hêtres', 'Erigne', 'La Forêt de Vervaille', 'village', 
 L_('ranch', 'Le Ranch', 'Erigne', 'La Forêt de Vervaille', 'ranch', 82, 90)
 L_('bosquet', 'Le Bosquet', 'Erigne', 'La Forêt de Vervaille', 'faille', 104, 106)
 L_('chene-premier', 'Chêne-Premier', 'Erigne', 'La Forêt de Vervaille', 'arbre', 64, 82)
+L_('clairiere-couchant', 'Clairière du Couchant', 'Erigne', 'La Forêt de Vervaille', 'clairiere', 87.5, 130)
 L_('roc-aux-cerfs', 'Roc-aux-Cerfs', 'Erigne', 'Les Monts du Levant', 'village', 120, 112)
 L_('col-levant', 'Col du Levant', 'Erigne', 'Les Monts du Levant', 'memorial', 130, 116)
 L_('fort-veneur', 'Fort-Veneur', 'Erigne', 'Les Monts du Levant', 'fort', 93, 124, False)   # caché
@@ -346,7 +347,7 @@ L_('cite-engloutie', '?', 'Morne', 'Le Voile', 'inconnu', 152, 20)
 L_('camp-exiles', 'Camp des Exilés', 'Morne', 'Les Marches de Morne', 'camp', 104, 31)
 
 
-RAYON = {'lac': 7, 'capitale': 9, 'citadelle': 5, 'forteresse': 6, 'ville': 7, 'village': 6, 'volcan': 0, 'zone': 0, 'inconnu': 0, 'dans-ville': 0}
+RAYON = {'lac': 7, 'capitale': 9, 'citadelle': 5, 'forteresse': 6, 'ville': 7, 'village': 6, 'clairiere': 0, 'volcan': 0, 'zone': 0, 'inconnu': 0, 'dans-ville': 0}
 for l in LIEUX:
     rv = RAYON.get(l['type'], 4)
     if rv and l['visible']:
@@ -521,6 +522,14 @@ def lieu_icone(l):
         montagne(x, y, 9, 10, PAL_M, False, 7); rect(x - 2, y - 4, x + 2, y, (24, 20, 20))
         rect(x - 3, y - 5, x + 3, y - 5, (110, 76, 46)); rect(x - 3, y - 4, x - 3, y, (110, 76, 46)); rect(x + 3, y - 4, x + 3, y, (110, 76, 46))
         for (dx, dy) in [(-6, -12), (5, -14), (7, -6)]: put(x + dx, y + dy, (170, 220, 255))
+    elif t == 'clairiere':                                       # herbe claire, et au milieu une tache d'herbe roussie
+        for dy in range(-7, 5):
+            for dx in range(-11, 12):
+                e = (dx / 11) ** 2 + ((dy + 1.5) / 6) ** 2 + (fine[y + dy, x + dx] - .5) * .5; b = (dx / 6) ** 2 + ((dy + 1) / 2.6) ** 2 + (fine[y + dy + 40, x + dx] - .5) * .7
+                if b < .45: put(x + dx, y + dy, (92, 66, 40))
+                elif b < 1: put(x + dx, y + dy, (150, 118, 58))
+                elif e < .9: put(x + dx, y + dy, (142, 190, 84) if (dx * 3 + dy * 5) % 7 else (176, 212, 104))
+        for dx, dy in ((-8, -2), (8, -3), (-5, 3), (6, 3)): put(x + dx, y + dy, (62, 110, 48)); put(x + dx, y + dy - 1, (100, 156, 62))
     elif t == 'memorial':
         for (dx, h) in [(-6, 7), (-2, 9), (2, 9), (6, 7)]: rect(x + dx, y - h, x + dx + 1, y, (186, 182, 176)); put(x + dx, y - h - 1, INK)
         rect(x - 6, y - 10, x + 7, y - 10, (150, 146, 140))
@@ -540,6 +549,10 @@ def lieu_icone(l):
                 put(int(x + rr * 1.5 * math.cos(tt)), int(y + rr * math.sin(tt)), (190, 90, 240) if rr < 9 else ((120, 50, 170) if rr < 13 else (70, 30, 100)))
         rect(x - 1, y - 1, x + 1, y + 1, (255, 236, 255))
 
+# clairières : on retire les arbres après coup, pour ne pas décaler le hasard du reste de la carte
+for l in LIEUX:
+    if l['type'] == 'clairiere':
+        px, py = fv(l['x'], l['y']); OBJ = [o for o in OBJ if not (o[1] is arbre and (o[0] - py - 1) ** 2 * 1.7 + (o[2][0] - px) ** 2 < 14 ** 2)]
 for l in LIEUX:
     if l['visible'] and l['type'] not in ('dans-ville', 'volcan', 'zone', 'inconnu'):
         OBJ.append((fv(l['x'], l['y'])[1] + 0.5, lambda l=l: lieu_icone(l), ()))
@@ -630,7 +643,7 @@ OFF = {  # décalage du nom par rapport à l'icône (en unités v3) et ancrage
     'port-salvene': (4, 2, 'lt'), 'anse-mouettes': (4, 1, 'lm'), 'atelier-marees': (4, -1, 'lm'), 'salines': (5, -2, 'lm'),
     'bouche-orbe': (4, 3, 'lt'), 'pierres-levees': (4, -1, 'lm'), 'phare-brumes': (-9, 3, 'lt'), 'iles-blanches': (0, 0, 'mm'),
     'ile-contrebandiers': (-5, 3, 'lt'),
-    'hautbrasier': (0, 2, 'mt'), 'academie': (5, -1, 'lm'), 'mont-ardent': (0, 2, 'mt'), 'terres-cendrees': (14, -3, 'mm'),
+    'hautbrasier': (0, 2, 'mt'), 'academie': (5, -1, 'lm'), 'mont-ardent': (0, 2, 'mt'), 'terres-cendrees': (14, -3, 'mm'), 'clairiere-couchant': (-4, 0, 'rm'),
     'fondebraise': (4, -4, 'lm'), 'rougecol': (5, -2, 'lm'),
     'lumen': (0, 2, 'mt'), 'clairval': (0, 3, 'mt'), 'observatoire': (-2, 3, 'rt'),
     'portail': (8, 0, 'lm'), 'cite-engloutie': (0, 0, 'mm'), 'camp-exiles': (-4, -1, 'rm'),

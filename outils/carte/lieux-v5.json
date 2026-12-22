@@ -204,6 +204,18 @@
   "y_pct": 48.24
  },
  {
+  "id": "clairiere-couchant",
+  "nom": "Clairière du Couchant",
+  "royaume": "Erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "clairiere",
+  "x": 87.5,
+  "y": 130,
+  "visible": true,
+  "x_pct": 36.46,
+  "y_pct": 76.47
+ },
+ {
   "id": "roc-aux-cerfs",
   "nom": "Roc-aux-Cerfs",
   "royaume": "Erigne",

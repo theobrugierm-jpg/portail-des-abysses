@@ -238,5 +238,11 @@ const FILMS = {
     planche: 'plateforme/films/elodie-bois.webp', affiche: 'plateforme/films/elodie-bois-affiche.png',
     largeur: 288, hauteur: 162, colonnes: 16, images: 406,
     description: 'Elodie frappe trois fois une grosse bûche ; au troisième coup, une énergie verte gagne sa hache et la bûche se fend net.'
+  },
+  'duel-crepuscule': {
+    titre: 'Le duel au crépuscule', sousTitre: 'Tobie contre Elodie, au coucher du soleil', lieu: 'clairiere-couchant',
+    planche: 'plateforme/films/duel-crepuscule.webp', affiche: 'plateforme/films/duel-crepuscule-affiche.png',
+    largeur: 320, hauteur: 180, colonnes: 16, images: 612,
+    description: 'Tobie et Elodie échangent quatre coups ; au cinquième, Elodie désarme Tobie et le projette au sol. Il se relève et prépare une boule de feu, quand une voix crie « Arrêtez ça ! ».'
   }
 };

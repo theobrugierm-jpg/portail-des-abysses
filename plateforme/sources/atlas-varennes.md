@@ -70,6 +70,7 @@ Immense forêt de chênes, de hêtres et de châtaigniers, traversée par la Ver
 - **Le Ranch** : le refuge de la mère d’Elodie, où vivent les bêtes rescapées de la contamination.
 - **Le Bosquet** : coin de forêt autrefois paisible, aujourd’hui première faille ; on y rencontre Lisa. *Elodie, Lisa.*
 - **Le Chêne-Premier** : le plus vieux des Anciens Arbres, où la reine Aldegonde serait née ; lieu sacré.
+- **Clairière du Couchant** : trouée d’herbe au bord de la Vervonne, à quelques pas de la frontière d’Ardance. Le soir, le soleil se couche juste entre les arbres. *Tobie, Elodie.*
 
 ### Région 6 · Les Monts du Levant (sud, face à Ardance)
 

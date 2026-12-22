@@ -287,6 +287,19 @@ const ATLAS = {
        "y": 48.24,
        "texte": "Le plus vieux des Anciens Arbres, où la reine Aldegonde serait née ; lieu sacré.",
        "persos": []
+      },
+      {
+       "id": "clairiere-couchant",
+       "nom": "Clairière du Couchant",
+       "etiquette": "Clairière du Couchant",
+       "type": "clairiere",
+       "x": 36.46,
+       "y": 76.47,
+       "texte": "Trouée d'herbe au bord de la Vervonne, à quelques pas de la frontière d'Ardance. Le soir, le soleil se couche juste entre les arbres.",
+       "persos": [
+        "Tobie",
+        "Elodie"
+       ]
       }
      ]
     },
