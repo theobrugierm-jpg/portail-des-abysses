@@ -1,0 +1,226 @@
+# Guide des scènes de combat animées
+
+À lire avant de créer une scène animée. Première version : 22/12/2026, étude Web puis essai sur un duel
+(`essai_duel.py`, hors histoire). Complète `outils/sprites-ia/GUIDE-STYLE.md`, qui fixe le dessin des personnages.
+
+Repères : **[S]** = règle tirée d'une source (liste à la fin), **[M]** = notre choix, vérifié sur l'essai et à ajuster
+au fil des scènes. Les valeurs en pixels valent pour une vue de 320×180 et des personnages de 60 à 75 px.
+
+## L'essentiel en dix règles
+
+1. **Une scène raconte un changement.** Après chaque échange, quelqu'un a gagné ou perdu quelque chose. [S1, S2]
+2. **Préparer longtemps, frapper vite, se remettre longtemps.** Le geste du coup tient en 1 ou 2 images. [S3, S4]
+3. **Des poses fortes, tenues.** Pas d'image intermédiaire molle : elle retire de l'énergie. [S5, S6]
+4. **Le contact est exact.** Lame, corps et effet partagent le même point, calculé avant de dessiner. [M]
+5. **Tout s'arrête à l'impact**, puis tout repart d'un coup. [S7]
+6. **Celui qui reçoit joue plus que celui qui frappe.** Peu d'images pour le trajet, beaucoup pour la réaction. [S8]
+7. **Un seul grand moment par scène.** Les autres coups restent en dessous. [M]
+8. **Le calme fait la force du coup.** On retire du mouvement et de la lumière juste avant. [M]
+9. **Le lieu réagit** : poussière, tissu, lumière, objets. Il ne vole jamais la vedette. [S9]
+10. **On doit tout comprendre sans les effets.** Vérifier la version sans effets avant d'en ajouter. [M]
+
+## 1. Avant de dessiner
+
+Répondre à ces questions. Si l'histoire ne donne pas la réponse, demander à Théo : ne pas inventer un fait du récit.
+
+- Qui veut quoi, et pourquoi ne peuvent-ils pas l'éviter ?
+- Qui domine au début ? Qui domine à la fin ? Qu'est-ce qui est perdu (terrain, arme, sang-froid, blessure) ?
+- Comment chacun se bat-il selon son caractère ? Le geste est du jeu d'acteur. [S10]
+- Quel est **le** moment à retenir ? Construire la scène à rebours depuis cette image. [S11]
+- Quel élément du lieu sert dans le combat ? [S12]
+- Où sont-ils ? Faire un plan vu de dessus et garder le même côté pour chacun (règle des 180°). [S1]
+
+Écrire ensuite une **partition** : une ligne par temps, avec durée, pose de A, pose de B, caméra, effet, ce que l'on comprend.
+
+| Temps | Rôle | Durée dans l'essai |
+|---|---|---|
+| Installer | lieu, distance, caractères | 1,2 s |
+| Échange 1 | révèle le rapport de force | 1,4 s |
+| Silence | suspend, annonce | 0,45 s |
+| Coup décisif | le moment à retenir | 0,14 s + arrêt |
+| Conséquence | ce qui a changé | 1 s |
+| Retomber | respiration, émotion | 2 à 3 s |
+
+Un vrai combat alterne tentatives et silences : une ou deux feintes, puis un échange franc. Une attaque parée est abandonnée,
+on ne pousse pas sans fin. On vise l'adversaire, pas son épée. La fatigue et les blessures restent jusqu'au bout. [S2, S13]
+
+## 2. Décomposer un coup
+
+| Étape | Images | Ce que fait le corps |
+|---|---|---|
+| Garde | tenue | silhouette claire, poids réparti |
+| Préparation | 1 à 3, tenue | part **à l'opposé** du coup, genoux fléchis, arme en arrière |
+| Départ | 1 | les hanches partent, l'arme est encore en retard |
+| Trajet | 0 ou 1 | traînée ou forme étirée, jamais une pose détaillée |
+| Impact | 1, tenue | extension maximale, bras et lame allongés de 1 ou 2 px |
+| Dépassement | 1 | 1 px plus loin, tissus et cheveux continuent |
+| Retour | 2 à 4 | lent, puis petit dépassement inverse de 1 px |
+
+- **Ordre du mouvement** : pied, hanche, épaule, main, pointe. Cape et cheveux arrivent une image plus tard. [S4, S14]
+- **Coup lourd** : le corps accélère puis se bloque presque, et la lame part ensuite. **Coup vif** : le corps part dans l'autre sens. [S15]
+- **Tête** : descend de 1 ou 2 px ; **buste** : s'incline de 2 ou 3 px ; **talon arrière** : se lève. [S14]
+- La traînée se dessine **sur l'image de l'impact**, pas avant : sinon l'effet précède la lame. [S16, essai]
+- Un coup plus lourd allonge la préparation et le retour, **jamais** le trajet. [S4]
+
+### Durées de départ (ms) [S3]
+
+| Arme | Préparation | Trajet (3 images) | Suite | Retour | Total |
+|---|---|---|---|---|---|
+| Épée | 100 | 50 / 50 / 50 | 100 | 50 | 400 |
+| Lance | 200 | 50 / 50 / 50 | 150 | 50 | 550 |
+| Marteau, hache | 250 | 50 / 50 / 50 | 300 | 100 | 800 |
+
+Ces durées conviennent à un coup de jeu. Pour un coup **décisif** dans une scène, tenir la préparation 300 à 500 ms
+et l'extension 300 ms environ (essai : 450 et 330). [M]
+
+Autres cycles : attente 8 images, montée 100 ms et descente 50 ms, tête en retard d'une image [S17] ; course 6 images [S5] ;
+dans une scène, 3 poses de course suffisent pour un élan court [M]. K.-O. : environ 14 images sur la planche de référence de Théo.
+
+## 3. Réussir l'impact
+
+Ordre exact, image par image à 30 images/s : contact et éclat, 1 ou 2 images contrastées si c'est **le** grand coup, arrêt,
+étincelles, onde, recul, poussière.
+
+| Force | Arrêt | Vibration de la victime | Caméra (force dans `secousse`) | Réservé à |
+|---|---|---|---|---|
+| Léger | 0 à 50 ms | 1 px | aucune | touches, feintes |
+| Fort | 60 à 100 ms | 2 ou 3 px | 0,5 | parade, choc de lames |
+| Décisif | 150 à 200 ms, puis court ralenti | 3 px | 0,95 | une fois par scène |
+
+- Les sources donnent 20 à 120 ms pour un jeu [S18] ; nos 200 ms sont un choix de mise en scène. [M]
+- Pendant l'arrêt, les deux personnages se figent, la victime vibre fort et l'attaquant à peine. La vibration diminue. [S7]
+- Vibration horizontale au sol, dans tous les sens en l'air. [S7]
+- **Étincelles, lumière et décor continuent** pendant l'arrêt, sinon on croit à un blocage de la lecture. [M]
+- Le recul commence **après** l'arrêt, vite, puis freine. [S18]
+- La caméra part dans le sens du coup, tremble et s'éteint en 0,4 s environ : force au carré, décalage en pixels entiers. [S19]
+- Coup critique : arrêt d'une image, puis quelques dixièmes de ralenti. [S20]
+- Parade : étincelles d'acier, froides puis chaudes. Coup qui porte : lumière de l'élément de l'attaquant. On doit distinguer les deux sans texte. [M]
+
+## 4. Recettes d'effets (`scene.py`)
+
+| Effet | Fonction | Réglage qui marche | Piège |
+|---|---|---|---|
+| Éclat | `etoile` | 120 à 190 ms, grande branche dans l'axe du coup | placé entre les deux corps au lieu du contact |
+| Étincelles | `etincelles` | 16 à 34 traits, vifs puis points qui retombent | toutes de la même longueur |
+| Traînée de taille | `croissant` | un croissant net, queue fine, 1 ou 2 images [S21] | commencée avant la pose de frappe |
+| Estoc | `filets` | lignes couchées dans l'axe, 110 ms | arc de cercle sur un coup droit |
+| Onde | `anneau` | après l'image d'impact, aplatie (`serre` 0,6), se casse vite | cercle parfait qui cache les corps |
+| Poussière | `poussiere` | à chaque appui, départ et freinage ; se vide par le centre [S22] | même bouffée partout |
+| Lumière | `lumiere` | en paliers, avec `masque` et `bloc` | disque qui déborde sur le ciel |
+| Nuit | `assombrir` | monte en 220 ms avant le coup, part en 700 ms | reste trop longtemps |
+
+- Une couleur de lumière par combattant : on sait toujours qui agit. [S23]
+- Un reflet sur l'arme annonce le coup, les étincelles le confirment. [S23]
+- Effet = apparaître, changer de forme, se trouer, s'étaler, disparaître. L'éclat central est très bref. [S22]
+- Tout reste sur la grille : pas de flou, pas de transparence douce, **pas de zoom ni de rotation de l'image finie**.
+  Un gros plan demande un nouveau dessin. [M]
+
+## 5. Faire vivre la scène
+
+- **Trois plans** au moins : ciel et lointain, lieu, sol. Les lointains bougent moins que la caméra. [S24]
+- **Trois vitesses** : lente (nuages, braises), moyenne (bannières, 0,2 s par image), vive (flammes). [M]
+- Le **vent** est une seule valeur partagée par bannières, cape, cheveux et braises. Il monte avant le grand coup. [M]
+- Une onde naît petite près de l'attache et grandit vers le bout libre, avec un espacement constant. [S9]
+- Pour un mouvement plus petit qu'un pixel, changer la **couleur**, pas la position. [S25]
+- Le fond est moins contrasté que les personnages, et les teintes vives leur sont réservées. [S26]
+- Laisser des traces : arme plantée, poussière, dalle fendue. Le lieu n'est plus le même à la fin. [M]
+- Respirer : même immobile, un personnage en attente bouge. Sauf dans le silence, où l'immobilité est voulue. [M]
+
+## 6. Cadrer
+
+- Les deux combattants sont visibles au moment du coup : l'action et la réaction dans la même image. [S12]
+- Vue large pour situer, serrée pour l'émotion, large de nouveau pour la conséquence. [S10]
+- La caméra suit avec un léger retard (11 % de l'écart par image dans l'essai) et ne bouge pas pendant la préparation. [M]
+- Contrôle en silhouette : remplir les personnages d'une seule couleur. Si le geste ne se lit plus, changer la pose. [S6]
+- Regard et arme pointent dans le sens de l'action, avec de l'espace libre devant. [M]
+
+## 7. Confort et sécurité
+
+- Jamais plus de **3 éclairs par seconde**, ni de rouge vif clignotant en grand. [S27]
+- Une seule image contrastée par grand coup, pendant 2 images au plus. [M]
+- Sur la plateforme, respecter `prefers-reduced-motion` : démarrer en pause, avec un bouton de lecture. [M]
+- Contrôle fait sur l'essai : une seule impulsion lumineuse, 11 % de l'image au plus.
+
+## 8. Fabriquer une scène avec nos outils
+
+1. Écrire la partition (partie 1).
+2. Prendre les personnages articulés : `tobie_combat.py` (Tobie forme 2), `../samson/estoc.py` (Samson).
+   Pour un nouveau : tête et buste = pixels du sprite validé ; jambes, bras, cape et arme redessinés à chaque pose.
+   **Poings + arme = une seule pièce qui tourne**, les bras viennent la rejoindre.
+3. Dessiner la planche des poses et la regarder **avant** toute animation : `python3 outils/combat/tobie_combat.py planche.png`.
+4. Monter les pistes avec `Piste((durée, pose, x), …)`. Une glissade s'écrit `(x0, x1)`.
+5. Régler les arrêts et ralentis avec `Temps(arrets, ralentis)`. Les poses suivent le temps de l'action,
+   les effets et le décor suivent le temps réel.
+6. Rendre **sans effets**, corriger poses et durées, puis ajouter les effets un par un.
+7. Regarder les images autour de chaque coup : `python3 outils/combat/essai_duel.py DOSSIER 3200 3233 3266`.
+8. Produire : `python3 outils/combat/essai_duel.py DOSSIER` (environ 16 s pour 220 images). `cour.py` montre comment faire un décor à plusieurs plans.
+
+Format : 320×180 agrandi ×2, 30 images/s pour les effets et la caméra, poses tenues plus longtemps, WebP sans perte.
+L'essai pèse 0,8 Mo pour 7 secondes.
+
+## 9. Erreurs déjà faites
+
+| Erreur | Correction |
+|---|---|
+| La lame de Tobie touchait le bras de Samson à la parade | calculer le point de contact, y placer les deux lames et l'effet |
+| Halo en disque parfait sur le ciel | masquer au mur, au sol et aux corps ; bord qui suit les pierres |
+| Arc dessiné avant la pose de frappe | le dessiner sur l'image de frappe |
+| Onde trop grande qui cachait les corps | aplatie, plus petite, après l'image d'impact |
+| Secousse verticale qui faisait revenir le bas de l'image en haut | recopier la ligne du bord |
+| Jambes fixes pendant l'estoc (retour de Théo) | vrai jeu de jambes : recul, genou levé, fente, retour en deux pas |
+| Mains qui glissent sur l'épée (retour de Théo) | poings et arme en une seule pièce |
+| Animation trop lente (retour de Théo) | préférer la version rapide |
+| Personnage dessiné de zéro (retour de Théo) | partir d'un sprite validé |
+
+## 10. Contrôle avant de montrer à Théo
+
+- [ ] On comprend qui gagne, et ce qui a changé, sans texte.
+- [ ] Chaque coup a une préparation à l'opposé, un contact exact et une réaction.
+- [ ] Le grand coup est le seul à cumuler image contrastée, arrêt long et ralenti.
+- [ ] Pieds sur la même ligne, aucun glissement involontaire, mains sur l'arme.
+- [ ] Cape, cheveux et tissus arrivent en retard et finissent après le corps.
+- [ ] Les silhouettes se lisent, le fond ne gêne pas.
+- [ ] Moins de 3 éclairs par seconde.
+- [ ] La scène est regardée **à vitesse réelle**, pas seulement image par image.
+- [ ] Aucun fait d'histoire inventé sans le signaler.
+- [ ] Aucun pixel copié d'un jeu ou d'une planche de licence inconnue.
+
+Après chaque scène, reporter ici le retour de Théo : une ligne dans la partie 9, ou une valeur corrigée.
+
+## Limites de cette étude
+
+- Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés.
+- Les sources n'ont pas toutes le même poids : créateurs reconnus (Sakurai, Motomura, Slynyrd) et blogs plus modestes.
+- L'essai a été contrôlé sur images fixes et par mesures. Le rythme à vitesse réelle reste à juger par Théo.
+- Un seul type de scène testé : duel à l'épée, vu de côté. Magie, foule, bêtes et vue de dessus restent à éprouver.
+- Pas de son étudié ni produit.
+
+## Sources
+
+- S1. Lisibilité d'un combat filmé : https://macmyths.com/how-to-make-a-fight-scene-read-clearly-on-camera/ et https://www.studiobinder.com/blog/how-to-storyboard-a-fight-scene/
+- S2. Actions et réactions en combat de scène : https://theatrefolk.com/blog/stage-combat-101-actions-reactions
+- S3. Slynyrd 56, durées par arme : https://www.slynyrd.com/blog/2025/5/23/pixelblog-56-top-down-character-attack-animation
+- S4. Slynyrd 9, attaques de mêlée : https://slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks
+- S5. Slynyrd 8, bases de l'animation : https://slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation
+- S6. Skullgirls (M. Cartwright) : https://80.lv/articles/tips-on-making-fluid-and-powerful-animations ; Guilty Gear Xrd (J. Motomura) : https://www.ggxrd.com/Motomura_Junya_GuiltyGearXrd.pdf
+- S7. Sakurai, arrêt sur impact : https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/ et https://nintendowire.com/news/2022/12/12/this-week-in-sakurai-12-5-12-11-fine-tuning-hit-stop-and-cheating-the-system/
+- S8. Anticipation et impacts (cours ART 379) : https://sites.google.com/view/art379/lessons/anticipation-impacts
+- S9. Slynyrd 33, vent : https://www.slynyrd.com/blog/2021/7/16/pixelblog-33-wind-effects
+- S10. Satoru Utsunomiya, le combat comme jeu d'acteur : https://fullfrontal.moe/sakuga-espresso-dirty-pair-satoru-utsunomiya/
+- S11. Final Fantasy Resonance, mise en scène en pixel art : https://80.lv/articles/interview-how-final-fantasy-resonance-turns-hd-2d-pixel-art-into-a-cinematic-experience/
+- S12. Jackie Chan, neuf principes : https://nofilmschool.com/2014/12/jackie-chans-9-principles-action-comedy
+- S13. Escrime historique et spectacle : https://www.academieduello.com/blog/swords-fighting-not-sword-fight ; combats à l'épée animés : https://www.animationmentor.com/blog/tutorial-animate-sword-fights-battle-sequences/
+- S14. Slynyrd 53, poings et pieds : https://www.slynyrd.com/blog/2024/11/25/pixelblog-53-punches-and-kicks
+- S15. Séparation et compensation : https://80.lv/articles/separation-compensation-principle-in-strikes-animation
+- S16. Principes de Lasseter et traînées : https://wikidocs.net/461486 ; attaque en 3, 5 ou 8 images : https://loopixel.com/blog/pixel-art-attack-animation
+- S17. Slynyrd 52, garde de combat : https://slynyrd.com/blog/2024/9/26/pixelblog-52-idle-fighting-stance
+- S18. Arrêts et sensations de jeu : https://sharik.fr/game-feel/blog/en/hit-stop-game-feel/ ; attaque dynamique : https://www.gdquest.com/library/juicy_attack/
+- S19. Secousse de caméra : https://kidscancode.org/godot_recipes/3.x/2d/screen_shake/ et https://gamedeveloper.com/design/vlambeer-co-founder-shares-advice-on-building-better-action-games
+- S20. Dead Cells, 50 armes : https://www.gamedeveloper.com/design/designing-each-of-the-50-weapons-in-i-dead-cells-i-to-feel-distinctive
+- S21. Formes de traînée : https://jasontomlee.itch.io/slashfx/devlog/629732/tutorial-2-slash-shape-fundamentals
+- S22. Explosions : https://design.tutsplus.com/tutorials/how-to-animate-explosion-effects--cms-30960
+- S23. Grammaire visuelle de Demon Slayer : https://jbsiraudin.github.io/blog/demon-slayer-visual-grammar
+- S24. Slynyrd 23, plans et parallaxe : https://www.slynyrd.com (Pixelblog 23)
+- S25. Animation plus fine que le pixel : https://someanimatorwannabe.substack.com/p/animator-techniques-sub-pixel-animation
+- S26. Lisibilité dans les jeux de combat : https://moldy-skull-games.itch.io/zeitgeist/devlog/577786/3-fighting-game-readability-and-you
+- S27. WCAG 2.3.1, trois éclairs : https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
