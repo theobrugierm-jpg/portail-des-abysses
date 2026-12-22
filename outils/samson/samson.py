@@ -288,7 +288,24 @@ def elargir(im, cols, y0):
             for _ in range(2 if x in cols else 1): q[x2, y] = p[x, y]; x2 += 1
     return out
 
-def samson(tete='A', vif=False, t=0):
+# gantelet du bras baissé, affiné : il se resserre au poignet et la main est plus petite (x 23 à 31, y 39 à 50)
+GANTELET = """
+..666766c
+..oYYOOoc
+..354522c
+..353r31c
+..2553R1c
+..135r3cc
+..1533rcc
+...35r2cc
+...2553cc
+...35351C
+..c2553CC
+.cC1332CC"""
+GANT = {'c': '7a1420', 'C': 'a81c2a', '1': '181926', '2': '1f2233', '3': '272b3e', '4': '363c54', '5': '49526e', '6': '8f9dbb', '7': 'ccd8e6',
+        'o': 'b87414', 'O': 'e0a028', 'Y': 'fcd45c', 'r': 'd8641c', 'R': 'ff9a34'}
+
+def samson(tete='I', vif=False, t=0):
     im = etirer(Image.open(os.path.join(SPR, 'samson-corps-tobie.png')).convert('RGBA')); p = im.load()
     def pts(l, c):
         for q in l: p[q] = c
@@ -316,6 +333,8 @@ def samson(tete='A', vif=False, t=0):
     pts([(29, 62), (30, 63), (29, 64)], RU[0])
     pts([(28, 30)], RU[1])
     im = elargir(im, (26, 47), OY + 15); p = im.load()
+    for j, l in enumerate(GANTELET.split('\n')[1:]):
+        for i, ch in enumerate(l): p[23 + i, 39 + j] = (0, 0, 0, 0) if ch == '.' else hx(GANT[ch])
     if tete in TETES3: grille, ox, oy, cles = TETES3[tete][0].split('\n')[1:], -6, -6, TETES3[tete][1]
     elif tete in TETES2: grille, ox, oy, cles = TETES2[tete], -4, -3, {**PEAU, **CRIN}
     else: grille, ox, oy, cles = TETES[tete].split('\n')[1:], 0, 0, {**CHEVEUX, **PEAU}
