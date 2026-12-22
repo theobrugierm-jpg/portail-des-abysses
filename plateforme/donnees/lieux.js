@@ -27,7 +27,8 @@ const PERSOS = {
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
   'Tobie':    { img: 'plateforme/img/persos/tobie.png' },
   'Robin':    { img: 'plateforme/img/persos/robin.png' },
-  'Crouti':   { img: 'plateforme/img/persos/crouti.png' }
+  'Crouti':   { img: 'plateforme/img/persos/crouti.png' },
+  'L’étranger': { img: 'plateforme/img/persos/etranger.png' }
 };
 
 // Lieux qui ont leur propre image : on y entre en cliquant sur leur icône.

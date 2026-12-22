@@ -21,6 +21,7 @@ const App = (() => {
   function persos(liste) {
     if (!liste || !liste.length) return '';
     return '<h3>Personnages</h3><div class="persos">' + liste.map(n => {
+      n = n[0].toUpperCase() + n.slice(1).replace(/'/g, '’');   // « l'étranger » -> « L’étranger »
       const p = PERSOS[n.replace(/\s*\(.*\)/, '')];
       return `<span class="perso">${p ? `<img src="${echapper(p.img)}" alt="">` : `<i class="sans-portrait">${echapper(n[0].toUpperCase())}</i>`}${echapper(n)}</span>`;
     }).join('') + '</div>';

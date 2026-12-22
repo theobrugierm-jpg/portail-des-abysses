@@ -516,6 +516,28 @@ def definitions():
     garde = {(x, y) for x, y in q if x - y <= -62 or (x - y < -46 and abs(x + y - 127) > 13) or (x - y < -54 and abs(x + y - 127) > 8)}      # diagonale x - y ; les ailes débordent sur la lame
     ajoute('samson', 'lame_fendue_lame', 'armes', 'Lame d\'Aubefendue seule', 'pièce', c, q - garde)
     ajoute('samson', 'lame_fendue_garde_poignee', 'armes', 'Garde, poignée et pommeau d\'Aubefendue', 'pièce', c, garde)
+    # ---------------- L'étranger (X), validé le 22/12/2026 (dessin : outils/etranger/etranger.py) ----------------
+    for pose, txt in (('geste', 'main gantée levée, sprite de base'), ('clos', 'manteau refermé, mains cachées'), ('depart', 'il s\'en va, manteau au vent')):
+        for fin, tete in (('', 'capuche mise'), ('-sans-capuche', 'tête nue')):
+            c = ouvre('etranger-' + pose + fin)
+            ajoute('etranger', 'etranger_%s%s_complet' % (pose, fin.replace('-', '_')), 'personnages', 'L\'étranger, %s, %s (sprite entier)' % (txt, tete), pose, c, tout(c, c.load()))
+    for nom, fam, usage, forme in (
+            ('tete_capuche', 'visage', 'Tête sous la capuche : cheveux noirs, yeux bleus', 'geste'),
+            ('tete_nue', 'visage', 'Tête nue : cheveux noirs mi-longs, front dégagé, yeux bleus', 'tête nue'),
+            ('capuche_rabattue', 'tissus', 'Capuche rabattue derrière la nuque, col montant', 'tête nue'),
+            ('fermoir', 'accessoires', 'Fermoir d\'argent', 'geste'),
+            ('pelerine', 'tissus', 'Pèlerine sombre à liseré violet', 'geste'),
+            ('main_gantee', 'mains', 'Main gantée ouverte, levée', 'geste'),
+            ('manche_large', 'tissus', 'Bras levé dans une large manche doublée de violet', 'geste'),
+            ('manches_jointes', 'mains', 'Mains cachées dans les manches jointes', 'clos'),
+            ('bras_baisse', 'mains', 'Bras le long du corps, large manche et main gantée', 'depart'),
+            ('ceinture', 'accessoires', 'Ceinture violette nouée, boucle d\'argent', 'geste'),
+            ('robe', 'tissus', 'Longue robe noire fendue, ourlet violet', 'geste'),
+            ('manteau', 'tissus', 'Grand manteau noir et violet tombant aux chevilles', 'geste'),
+            ('manteau_ferme', 'tissus', 'Manteau refermé, deux pans', 'clos'),
+            ('manteau_vent', 'tissus', 'Manteau soulevé par le vent, doublure violette', 'depart'),
+            ('bottes', 'pieds', 'Bottes de cuir noir', 'geste')):
+        c = ouvre('etranger-pieces/' + nom); ajoute('etranger', 'etranger_' + nom, fam, usage, forme, c, tout(c, c.load()))
     return P
 
 
@@ -553,6 +575,8 @@ def main():
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
                    'note': 'Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables.'},
+        'etranger': {'nom': 'L\'étranger (X) : trois poses, avec et sans capuche',
+                     'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base validé par Théo le 22/12 : main gantée levée, capuche mise.'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',

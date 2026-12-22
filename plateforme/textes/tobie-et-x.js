@@ -32,6 +32,8 @@ Tobie ouvrit la bouche, puis la referma. Il n'avait pas de réponse qui ne soit 
 
 L'étranger leva une main gantée et suivit dans le vide les contours de la lame, sans jamais toucher le verre.
 
+[[image: plateforme/img/persos/etranger.png | L’étranger | perso]]
+
 **L'étranger :** Beaucoup s'arrêtent à l'aspect. Ils voient une belle épée, et ce qui la rend belle à leurs yeux, c'est surtout ce qu'on leur a raconté sur elle. Ils sont impressionnés par la légende qu'ils collent dessus, pas par l'objet lui-même. Ils sont incapables de voir la justesse d'une chose, même quand elle est juste devant eux.
 
 Tobie restait immobile et l'écoutait d'une oreille distraite. En l'observant mieux, il remarqua des traits qui n'étaient pas d'ici : une peau trop pâle pour les Monts Solaires, des pommettes hautes, des yeux d'un gris délavé.
