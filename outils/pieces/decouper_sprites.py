@@ -473,25 +473,42 @@ def definitions():
         for k, fam, usage in (('lame', 'armes', 'Lame seule'), ('garde', 'armes', 'Garde seule'), ('poignee', 'armes', 'Poignée et pommeau seuls'), ('flammes', 'effets', 'Flammes du tranchant')):
             c = ouvre('samson-epees/%s-piece-%s' % (v, k))
             ajoute('samson', 'epee_%s_%s' % (nom, k), fam, '%s (%s)' % (usage, txt.split(' : ')[0]), 'pièce', c, tout(c, c.load()))
-    # Samson lui-même, 96x96, et son épée en gros plan 128x128 (dessin : outils/samson/samson.py et epee_samson_fine.py)
-    s1, s2 = ouvre('samson-f1'), ouvre('samson-f2'); p1, p2 = s1.load(), s2.load()
-    S_ACIER = ['181926', '1f2233', '272b3e', '363c54', '49526e', '6f7d9c', '8f9dbb', 'ccd8e6']
+    # Samson, version retenue : plates rouges, cape sombre, épée plantée (dessin : outils/samson/variantes.py)
+    r1, r2 = ouvre('samson-f1'), ouvre('samson-f2'); a1, a2 = r1.load(), r2.load()
     S_OR = ['7a4408', 'b87414', 'e0a028', 'fcd45c', 'fff2b8']; S_RUNES = ['8a3410', 'd8641c', 'ff9a34', 'e5620b', 'f06818']
+    R_PLATES = ['220a10', '42101a', '5e1620', '74202a', '86202a', 'a82c32', 'ac2c32', 'd04c44', 'ee8468', 'ffc8a4']; R_CAPE = ['2a2740', '423d5c', '625c82']
+    ajoute('samson', 'samson_f1_complet', 'personnages', 'Samson, commandant d\'Ardance : plates rouges, épée plantée (sprite entier 96×96, forme de base)', 'F1', r1, tout(r1, a1))
+    ajoute('samson', 'samson_f2_complet', 'personnages', 'Samson éveillé, armure et épée en flammes (sprite entier 96×96)', 'F2', r2, tout(r2, a2))
+    ajoute('samson', 'samson_tete', 'visage', 'Tête rousse à mèches franches, épi dressé, yeux d\'ambre', 'F1', r1, couper(r1, [(22, 5, 47, 25)]))
+    ajoute('samson', 'samson_foulard', 'tissus', 'Foulard sombre noué au col', 'F1', r1, couper(r1, [(28, 26, 42, 31)], R_CAPE, encre=False))
+    ajoute('samson', 'samson_epauliere', 'armure', 'Épaulière de plates rouges à liseré d\'or et runes', 'F1', r1, couper(r1, [(23, 27, 32, 36)], R_PLATES + S_OR + S_RUNES, encre=False))
+    ajoute('samson', 'samson_mains_epee_plantee', 'mains', 'Deux gantelets d\'acier refermés sur la fusée, avant-bras et coudières d\'or', 'F1', r1,
+           couper(r1, [(23, 37, 32, 46), (33, 34, 41, 45), (42, 36, 49, 44)], ['12142a', '1f2233', '2f3650', '49526e', '6f7d9c', 'a4b2cc'] + S_OR + S_RUNES, encre=False))
+    ajoute('samson', 'samson_jambieres', 'armure', 'Genouillères et grèves rouges cerclées d\'or, runes', 'F1', r1,
+           couper(r1, [(26, 55, 33, 75), (24, 68, 33, 75), (40, 55, 46, 73), (40, 67, 50, 73)], R_PLATES + S_OR[1:] + S_RUNES, encre=False))
+    ajoute('samson', 'samson_cape', 'tissus', 'Cape sombre ouverte, ourlet d\'or', 'F1', r1,
+           couper(r1, [(18, 45, 54, 70)], R_CAPE, encre=False) | couper(r1, [(18, 63, 25, 70), (47, 58, 54, 68)], S_OR, encre=False))
+    ajoute('samson', 'samson_epee_plantee', 'armes', 'Lame fendue plantée, pointe en bas, à l\'échelle du personnage', 'F1', r1,
+           couper(r1, [(35, 49, 39, 77), (33, 47, 41, 48)], ['dce6f0', '8494b4', '49557a', '15131f', 'ec5040'] + S_OR + S_RUNES, encre=False))
+    ajoute('samson', 'samson_feu_aura', 'effets', 'Feu et aura derrière le corps (forme éveillée)', 'F2', r2, {q for q in tout(r2, a2) if a1[q][3] == 0})
+    # première version de Samson, en acier bleu nuit (dessin : outils/samson/samson.py)
+    s1, s2 = ouvre('samson-acier-f1'), ouvre('samson-acier-f2'); p1, p2 = s1.load(), s2.load()
+    S_ACIER = ['181926', '1f2233', '272b3e', '363c54', '49526e', '6f7d9c', '8f9dbb', 'ccd8e6']
     S_ROUGE = ['7a1420', 'a81c2a', 'd03238']
-    ajoute('samson', 'samson_f1_complet', 'personnages', 'Samson, commandant d\'Ardance (sprite entier 96×96, forme de base)', 'F1', s1, tout(s1, p1))
-    ajoute('samson', 'samson_f2_complet', 'personnages', 'Samson éveillé, armure et épée en flammes (sprite entier 96×96)', 'F2', s2, tout(s2, p2))
-    ajoute('samson', 'samson_tete', 'visage', 'Tête rousse à mèches franches, épi dressé, yeux d\'ambre', 'F1', s1, couper(s1, [(22, 5, 47, 25)]))
-    ajoute('samson', 'samson_foulard', 'tissus', 'Foulard cramoisi noué au col', 'F1', s1, couper(s1, [(28, 26, 42, 31)], S_ROUGE, encre=False))
-    ajoute('samson', 'samson_epauliere_gantelet', 'armure', 'Bras baissé complet : épaulière, manche et gantelet à runes', 'F1', s1,
+    ajoute('samson', 'samson_acier_f1_complet', 'personnages', 'Samson en acier bleu nuit, première version (sprite entier 96×96, forme de base)', 'F1', s1, tout(s1, p1))
+    ajoute('samson', 'samson_acier_f2_complet', 'personnages', 'Samson en acier bleu nuit, première version éveillée (sprite entier 96×96)', 'F2', s2, tout(s2, p2))
+    ajoute('samson', 'samson_acier_foulard', 'tissus', 'Foulard cramoisi noué au col', 'F1', s1, couper(s1, [(28, 26, 42, 31)], S_ROUGE, encre=False))
+    ajoute('samson', 'samson_acier_epauliere_gantelet', 'armure', 'Bras baissé complet : épaulière, manche et gantelet à runes', 'F1', s1,
            couper(s1, [(24, 28, 33, 35), (24, 36, 30, 50)], S_ACIER + S_OR + S_RUNES, encre=False))
-    ajoute('samson', 'samson_plastron_ceinture', 'armure', 'Plastron bleu nuit à runes, filet et ceinture d\'or', 'F1', s1,
+    ajoute('samson', 'samson_acier_plastron_ceinture', 'armure', 'Plastron bleu nuit à runes, filet et ceinture d\'or', 'F1', s1,
            couper(s1, [(32, 28, 43, 45)], S_ACIER + S_OR + S_RUNES))
-    ajoute('samson', 'samson_jambieres', 'armure', 'Genouillères et grèves bleu nuit cerclées d\'or, runes', 'F1', s1,
+    ajoute('samson', 'samson_acier_jambieres', 'armure', 'Genouillères et grèves bleu nuit cerclées d\'or, runes', 'F1', s1,
            couper(s1, [(26, 54, 33, 82), (39, 54, 46, 73), (39, 74, 50, 82)], S_ACIER + S_OR[1:] + S_RUNES, encre=False))
-    ajoute('samson', 'samson_cape', 'tissus', 'Cape cramoisie ouverte, ourlet d\'or', 'F1', s1,
+    ajoute('samson', 'samson_acier_cape', 'tissus', 'Cape cramoisie ouverte, ourlet d\'or', 'F1', s1,
            couper(s1, [(18, 46, 54, 74)], S_ROUGE, encre=False) | couper(s1, [(18, 68, 54, 74)], S_OR, encre=False))
-    ajoute('samson', 'samson_epee_en_main', 'armes', 'Lame fendue à l\'échelle du personnage, avec le poing', 'F1', s1, couper(s1, [(52, 8, 95, 54)]))
-    ajoute('samson', 'samson_feu_aura', 'effets', 'Feu et aura derrière le corps (forme éveillée)', 'F2', s2, {q for q in tout(s2, p2) if p1[q][3] == 0})
+    ajoute('samson', 'samson_acier_epee_en_main', 'armes', 'Lame fendue à l\'échelle du personnage, avec le poing', 'F1', s1, couper(s1, [(52, 8, 95, 54)]))
+    ajoute('samson', 'samson_acier_feu_aura', 'effets', 'Feu et aura derrière le corps (forme éveillée)', 'F2', s2, {q for q in tout(s2, p2) if p1[q][3] == 0})
+    # son épée en gros plan 128x128 (dessin : outils/samson/epee_samson_fine.py)
     for etat, txt in (('endormie', 'endormie'), ('eveillee', 'éveillée')):
         c = ouvre('samson-lame-fendue-' + etat)
         ajoute('samson', 'lame_fendue_' + etat, 'armes', 'Épée de Samson, lame fendue retenue, %s (gros plan 128×128)' % txt, 'objet 128', c, tout(c, c.load()))
@@ -535,7 +552,7 @@ def main():
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
-                   'note': 'Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/samson.py). Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables.'},
+                   'note': 'Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables.'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',

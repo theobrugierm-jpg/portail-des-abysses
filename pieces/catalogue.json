@@ -46875,9 +46875,9 @@
    "source": "samson",
    "forme": "F1",
    "fichier": "nos-sprites/samson/samson_f1_complet.png",
-   "largeur": 71,
-   "hauteur": 67,
-   "usage": "Samson, commandant d'Ardance (sprite entier 96×96, forme de base)"
+   "largeur": 34,
+   "hauteur": 70,
+   "usage": "Samson, commandant d'Ardance : plates rouges, épée plantée (sprite entier 96×96, forme de base)"
   },
   {
    "nom": "samson_f2_complet",
@@ -46885,8 +46885,8 @@
    "source": "samson",
    "forme": "F2",
    "fichier": "nos-sprites/samson/samson_f2_complet.png",
-   "largeur": 79,
-   "hauteur": 72,
+   "largeur": 70,
+   "hauteur": 77,
    "usage": "Samson éveillé, armure et épée en flammes (sprite entier 96×96)"
   },
   {
@@ -46907,27 +46907,27 @@
    "fichier": "nos-sprites/samson/samson_foulard.png",
    "largeur": 14,
    "hauteur": 6,
-   "usage": "Foulard cramoisi noué au col"
+   "usage": "Foulard sombre noué au col"
   },
   {
-   "nom": "samson_epauliere_gantelet",
+   "nom": "samson_epauliere",
    "famille": "armure",
    "source": "samson",
    "forme": "F1",
-   "fichier": "nos-sprites/samson/samson_epauliere_gantelet.png",
-   "largeur": 10,
-   "hauteur": 23,
-   "usage": "Bras baissé complet : épaulière, manche et gantelet à runes"
+   "fichier": "nos-sprites/samson/samson_epauliere.png",
+   "largeur": 9,
+   "hauteur": 10,
+   "usage": "Épaulière de plates rouges à liseré d'or et runes"
   },
   {
-   "nom": "samson_plastron_ceinture",
-   "famille": "armure",
+   "nom": "samson_mains_epee_plantee",
+   "famille": "mains",
    "source": "samson",
    "forme": "F1",
-   "fichier": "nos-sprites/samson/samson_plastron_ceinture.png",
-   "largeur": 12,
-   "hauteur": 18,
-   "usage": "Plastron bleu nuit à runes, filet et ceinture d'or"
+   "fichier": "nos-sprites/samson/samson_mains_epee_plantee.png",
+   "largeur": 27,
+   "hauteur": 12,
+   "usage": "Deux gantelets d'acier refermés sur la fusée, avant-bras et coudières d'or"
   },
   {
    "nom": "samson_jambieres",
@@ -46935,9 +46935,9 @@
    "source": "samson",
    "forme": "F1",
    "fichier": "nos-sprites/samson/samson_jambieres.png",
-   "largeur": 21,
-   "hauteur": 21,
-   "usage": "Genouillères et grèves bleu nuit cerclées d'or, runes"
+   "largeur": 27,
+   "hauteur": 20,
+   "usage": "Genouillères et grèves rouges cerclées d'or, runes"
   },
   {
    "nom": "samson_cape",
@@ -46946,18 +46946,18 @@
    "forme": "F1",
    "fichier": "nos-sprites/samson/samson_cape.png",
    "largeur": 34,
-   "hauteur": 23,
-   "usage": "Cape cramoisie ouverte, ourlet d'or"
+   "hauteur": 24,
+   "usage": "Cape sombre ouverte, ourlet d'or"
   },
   {
-   "nom": "samson_epee_en_main",
+   "nom": "samson_epee_plantee",
    "famille": "armes",
    "source": "samson",
    "forme": "F1",
-   "fichier": "nos-sprites/samson/samson_epee_en_main.png",
-   "largeur": 38,
-   "hauteur": 37,
-   "usage": "Lame fendue à l'échelle du personnage, avec le poing"
+   "fichier": "nos-sprites/samson/samson_epee_plantee.png",
+   "largeur": 7,
+   "hauteur": 30,
+   "usage": "Lame fendue plantée, pointe en bas, à l'échelle du personnage"
   },
   {
    "nom": "samson_feu_aura",
@@ -46965,6 +46965,96 @@
    "source": "samson",
    "forme": "F2",
    "fichier": "nos-sprites/samson/samson_feu_aura.png",
+   "largeur": 70,
+   "hauteur": 77,
+   "usage": "Feu et aura derrière le corps (forme éveillée)"
+  },
+  {
+   "nom": "samson_acier_f1_complet",
+   "famille": "personnages",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_f1_complet.png",
+   "largeur": 71,
+   "hauteur": 67,
+   "usage": "Samson en acier bleu nuit, première version (sprite entier 96×96, forme de base)"
+  },
+  {
+   "nom": "samson_acier_f2_complet",
+   "famille": "personnages",
+   "source": "samson",
+   "forme": "F2",
+   "fichier": "nos-sprites/samson/samson_acier_f2_complet.png",
+   "largeur": 79,
+   "hauteur": 72,
+   "usage": "Samson en acier bleu nuit, première version éveillée (sprite entier 96×96)"
+  },
+  {
+   "nom": "samson_acier_foulard",
+   "famille": "tissus",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_foulard.png",
+   "largeur": 14,
+   "hauteur": 6,
+   "usage": "Foulard cramoisi noué au col"
+  },
+  {
+   "nom": "samson_acier_epauliere_gantelet",
+   "famille": "armure",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_epauliere_gantelet.png",
+   "largeur": 10,
+   "hauteur": 23,
+   "usage": "Bras baissé complet : épaulière, manche et gantelet à runes"
+  },
+  {
+   "nom": "samson_acier_plastron_ceinture",
+   "famille": "armure",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_plastron_ceinture.png",
+   "largeur": 12,
+   "hauteur": 18,
+   "usage": "Plastron bleu nuit à runes, filet et ceinture d'or"
+  },
+  {
+   "nom": "samson_acier_jambieres",
+   "famille": "armure",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_jambieres.png",
+   "largeur": 21,
+   "hauteur": 21,
+   "usage": "Genouillères et grèves bleu nuit cerclées d'or, runes"
+  },
+  {
+   "nom": "samson_acier_cape",
+   "famille": "tissus",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_cape.png",
+   "largeur": 34,
+   "hauteur": 23,
+   "usage": "Cape cramoisie ouverte, ourlet d'or"
+  },
+  {
+   "nom": "samson_acier_epee_en_main",
+   "famille": "armes",
+   "source": "samson",
+   "forme": "F1",
+   "fichier": "nos-sprites/samson/samson_acier_epee_en_main.png",
+   "largeur": 38,
+   "hauteur": 37,
+   "usage": "Lame fendue à l'échelle du personnage, avec le poing"
+  },
+  {
+   "nom": "samson_acier_feu_aura",
+   "famille": "effets",
+   "source": "samson",
+   "forme": "F2",
+   "fichier": "nos-sprites/samson/samson_acier_feu_aura.png",
    "largeur": 79,
    "hauteur": 72,
    "usage": "Feu et aura derrière le corps (forme éveillée)"
@@ -48883,7 +48973,7 @@
   },
   "samson": {
    "nom": "Samson, frère de Tobie : forme de base, forme éveillée et épées",
-   "note": "Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/samson.py). Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables."
+   "note": "Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

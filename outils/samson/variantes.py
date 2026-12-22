@@ -1,6 +1,7 @@
-"""Samson, trois variantes d'armure et de pose (Théo, 22/12) : même tête, même lame fendue que samson.py.
-Chaque corps part d'un sprite validé de Tobie (formes 2 et 3), agrandi et recolorié ; seuls les bras et les parures sont ajoutés.
-Usage : python3 outils/samson/variantes.py <dossier de sortie>"""
+"""Samson, version retenue par Théo (22/12) : plates rouges, cape sombre, épée plantée (fonction `retenu`), et les trois propositions d'où elle vient.
+Même tête et même lame fendue que samson.py ; les corps partent de sprites validés de Tobie (formes 3 et 4), agrandis et recoloriés.
+Usage : python3 outils/samson/variantes.py             -> outils/sprites-ia/samson-f1.png, samson-f2.png, samson-f2-anim.png
+        python3 outils/samson/variantes.py <dossier>   -> les mêmes, plus les trois propositions, dans <dossier>"""
 import math, os, sys
 from PIL import Image
 import samson as S
@@ -330,10 +331,11 @@ oOYO0.""", POING)                                             # cubitières d'or
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '.'
+    out = sys.argv[1] if len(sys.argv) > 1 else SPR
     os.makedirs(out, exist_ok=True)
-    for i, f in enumerate((serment, charge, garde_basse), 1): f().save(os.path.join(out, 'samson-variante-%d.png' % i))
-    retenu().save(os.path.join(out, 'samson-serment-f1.png')); ims = [retenu(True, t) for t in range(S.NI)]; ims[0].save(os.path.join(out, 'samson-serment-f2.png'))
+    if len(sys.argv) > 1:                                     # propositions non retenues : seulement si un dossier est donné
+        for i, f in enumerate((serment, charge, garde_basse), 1): f().save(os.path.join(out, 'samson-variante-%d.png' % i))
+    retenu().save(os.path.join(out, 'samson-f1.png')); ims = [retenu(True, t) for t in range(S.NI)]; ims[0].save(os.path.join(out, 'samson-f2.png'))
     pl = Image.new('RGBA', (N * S.NI, N))                       # planche d'animation : 8 images côte à côte
     for t, im in enumerate(ims): pl.paste(im, (t * N, 0))
-    pl.save(os.path.join(out, 'samson-serment-f2-anim.png'))
+    pl.save(os.path.join(out, 'samson-f2-anim.png'))

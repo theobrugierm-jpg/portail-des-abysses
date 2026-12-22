@@ -1,7 +1,8 @@
 """Samson, frère de Tobie, commandant d'Ardance : sprite de combat 96x96, tiré du corps de la dernière forme de Tobie
 (outils/sprites-ia/samson-corps-tobie.png = Tobie F4 sans aura, sans carnet ni épée). Même dessin, mêmes proportions fines ;
 corps agrandi et étoffé, tête retouchée, armure bleu nuit à filets d'or et runes, cape ourlée, lame fendue en main.
-Usage : python3 outils/samson/samson.py [dossier de sortie]  -> outils/sprites-ia/samson-f1.png"""
+Usage : python3 outils/samson/samson.py [dossier de sortie]  -> samson-acier-f1.png, -f2.png, -f2-anim.png
+Ce Samson en acier bleu nuit est la première version ; la version retenue (plates rouges, épée plantée) est dans variantes.py."""
 import os, sys, math
 from PIL import Image
 N = 96
@@ -362,8 +363,8 @@ def samson(tete='I', vif=False, t=0, arme=True):
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else SPR
-    os.makedirs(out, exist_ok=True); samson().save(os.path.join(out, 'samson-f1.png'))
-    ims = [samson(vif=True, t=t) for t in range(NI)]; ims[0].save(os.path.join(out, 'samson-f2.png'))
+    os.makedirs(out, exist_ok=True); samson().save(os.path.join(out, 'samson-acier-f1.png'))
+    ims = [samson(vif=True, t=t) for t in range(NI)]; ims[0].save(os.path.join(out, 'samson-acier-f2.png'))
     pl = Image.new('RGBA', (N * NI, N))                         # planche d'animation : 8 images côte à côte
     for t, im in enumerate(ims): pl.paste(im, (t * N, 0))
-    pl.save(os.path.join(out, 'samson-f2-anim.png'))
+    pl.save(os.path.join(out, 'samson-acier-f2-anim.png'))
