@@ -15,14 +15,14 @@
 | `plateforme/donnees/lieux.js` | À la main : intro du continent, couleurs, portraits (`PERSOS`), lieux avec image et bâtiments cliquables (`SCENES`), intérieurs (`INTERIEURS`) |
 | `plateforme/textes/*.js` | Un fichier par scène : `LIVRE({id, titre, lieux: ['lieu' ou 'lieu/bâtiment'], corps})`. Images : `[[image: chemin \| légende \| objet]]` |
 | `plateforme/js/carte.js` | Zoom animé, zones surlignées, icônes des lieux |
-| `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise) ou intérieur (maison d'Elodie) |
+| `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise) ou intérieur (maison d'Elodie, marché de Fondebraise) |
 | `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
 | `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |
 
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
 - Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemple : Fondebraise).
-- Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur.
+- Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur. Gros plan en plein air (exemple : le marché de Fondebraise) : même principe, image dans `plateforme/img/lieux/` et `dehors: true`.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
 - Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
 

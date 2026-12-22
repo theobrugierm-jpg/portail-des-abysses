@@ -94,8 +94,7 @@ const SCENES = {
         texte: 'Cinq rayons de cuivre partent du Reliquaire et traversent les pavés, autour de la statue du maître.' },
       { id: 'forges', nom: 'La Rue des Forges', zone: [65.6, 14.1, 19.2, 36.3], nomEnHaut: true,
         texte: 'Les foyers y rougeoient du matin au soir. L’été, il fait si chaud que les forgerons travaillent torse nu.' },
-      { id: 'marche', nom: 'Le marché', zone: [59.6, 62.6, 15.2, 17.4],
-        texte: 'Des étals serrés sous leurs toiles rayées, entre la Grande Place et le rempart.' },
+      { id: 'marche', nom: 'Le marché', zone: [59.6, 62.6, 15.2, 17.4], interieur: 'marche-fondebraise' },
       { id: 'auberge', nom: 'L’auberge des pèlerins', zone: [33.3, 52, 11.8, 14.6],
         texte: 'Elle loge les visiteurs venus voir les œuvres du maître. Depuis la guerre, les voyageurs étrangers s’y font rares.' },
       { id: 'thermes', nom: 'Les thermes', zone: [22.9, 20.6, 10, 18.1],
@@ -111,8 +110,49 @@ const SCENES = {
 };
 
 // Intérieurs : même principe que SCENES, ouverts depuis un bâtiment (ou une pièce) qui porte « interieur: 'clé' ».
-// Images dessinées par outils/village/interieur_elodie.py, qui écrit aussi les zones en % (zones-interieur.json).
+// dehors: true = gros plan sur un endroit en plein air (marché, place…) plutôt qu'une pièce.
+// Images et zones en % : outils/village/interieur_elodie.py (zones-interieur.json) et marche_fondebraise.py (zones-marche.json).
 const INTERIEURS = {
+  'marche-fondebraise': {
+    nom: 'Le marché de Fondebraise', dehors: true, image: 'plateforme/img/lieux/marche-fondebraise.png', animee: 'plateforme/img/lieux/marche-fondebraise-animee.webp', largeur: 1920, hauteur: 1080,
+    ambiance: 'Une fin d’après-midi d’été, derrière la Grande Place',
+    texte: 'Des étals serrés sous leurs toiles rayées, l’odeur du pain, des épices et de la braise. Par l’arche, on aperçoit la statue du maître.',
+    batiments: [
+      { id: 'grande-place', nom: 'Vers la Grande Place ↑', zone: [45.4, 0, 12.9, 24.8], remonte: true },
+      { id: 'boulanger', nom: 'Le boulanger', zone: [0.1, 16.3, 13.5, 24.3],
+        texte: 'Miches rondes, pains fendus et baguettes encore tièdes. En fin d’après-midi, il ne reste que les plus belles.' },
+      { id: 'epices', nom: 'Les épices', zone: [14.4, 17, 14.6, 24.3],
+        texte: 'Des cônes rouges, ocre et verts dans leurs coupes de cuivre, et des tresses de piments et d’ail au-dessus du comptoir. Tout se pèse à la petite balance.' },
+      { id: 'etoffes', nom: 'Les étoffes', zone: [29.6, 16.3, 14.6, 24.3],
+        texte: 'Rouleaux, coupons pliés et voiles qui flottent au vent. La marchande devine la couleur que tu cherches avant toi.' },
+      { id: 'cuivres', nom: 'Le chaudronnier', zone: [59.1, 16.7, 14, 24.3],
+        texte: 'Poêles, bassines et aiguières battues à deux pas d’ici, dans la Rue des Forges. Elles tintent dès que le vent se lève.' },
+      { id: 'livres', nom: 'Le bouquiniste', zone: [73.9, 16.3, 14.4, 24.3],
+        texte: 'Des livres d’occasion, des cartes et un vieux marchand qui lit plus qu’il ne vend.' },
+      { id: 'fleurs', nom: 'La fleuriste', zone: [88.4, 17, 11.6, 24.3],
+        texte: 'Seaux de fleurs fraîches et couronnes tressées. Une tache de fraîcheur dans une ville de pierre et de feu.' },
+      { id: 'fruits', nom: 'Les fruits', zone: [1.4, 48.5, 16.5, 24.3],
+        texte: 'Oranges, figues, citrons, grenades et grappes de raisin, montés en pyramides dès le matin.' },
+      { id: 'fromages', nom: 'Fromages et olives', zone: [20.2, 49.3, 14.2, 24.3],
+        texte: 'Grosses meules, petits chèvres et jattes d’olives. On goûte d’abord, on discute le prix ensuite.' },
+      { id: 'fontaine', nom: 'La fontaine du marché', zone: [43.1, 59.1, 13.8, 21.9],
+        texte: 'Une flamme dorée posée sur l’eau. On y remplit les jarres, on s’y donne rendez-vous, et les pigeons surveillent les miettes.' },
+      { id: 'souvenirs', nom: 'Les souvenirs du Reliquaire', zone: [65.6, 49.3, 14.2, 24.3],
+        texte: 'Cierges, médailles, petits Reliquaires de pierre et Cendrelame en bois peint. Les enfants les essaient aussitôt, juste devant l’étal.' },
+      { id: 'grillades', nom: 'Les grillades', zone: [82.2, 48.5, 15.6, 24.3],
+        texte: 'Des brochettes sur la braise, servies dans une galette chaude. On les sent depuis la Grande Place.' },
+      { id: 'tapis', nom: 'Les tapis', zone: [19.3, 80.6, 15.6, 17.2], nomEnHaut: true,
+        texte: 'Losanges, franges et laine épaisse. Le chat roux dort sur le plus beau, et personne n’ose le déplacer.' },
+      { id: 'poteries', nom: 'Le potier', zone: [0.9, 84.4, 15.4, 12.8], nomEnHaut: true,
+        texte: 'Amphores, cruches et bols de terre cuite, posés à même le sol sur une grande toile.' },
+      { id: 'conteur', nom: 'Le conteur', zone: [40.2, 78.6, 8.5, 17.7], nomEnHaut: true,
+        texte: 'Un luth, une caisse pour s’asseoir et toujours quelques enfants autour de lui.' },
+      { id: 'melons', nom: 'La charrette de pastèques', zone: [61.4, 83.9, 13.4, 12.4], nomEnHaut: true,
+        texte: 'Arrivée pleine ce matin. Le marchand en ouvre une de temps en temps, pour convaincre les passants.' },
+      { id: 'charbon', nom: 'Le charbon de bois', zone: [78.2, 80.8, 19.3, 16.3], nomEnHaut: true,
+        texte: 'Les charbonniers des meules descendent encore vendre leurs sacs, à dos d’âne, comme au temps du hameau.' }
+    ]
+  },
   'maison-elodie': {
     nom: 'La maison d’Elodie', image: 'plateforme/img/interieurs/maison-elodie-rdc.png', largeur: 1920, hauteur: 1080,
     ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'ses parents'],
