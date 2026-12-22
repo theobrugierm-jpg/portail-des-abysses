@@ -230,3 +230,13 @@ const INTERIEURS = {
     ]
   }
 };
+
+// Scènes animées : lieu = clé du bâtiment (comme pour les livres). La planche range toutes les images côte à côte, à 30 images par seconde.
+const FILMS = {
+  'elodie-bois': {
+    titre: 'Elodie fend la bûche', sousTitre: 'Une clairière, une hache et une bûche têtue', lieu: 'combe/maison-elodie',
+    planche: 'plateforme/films/elodie-bois.webp', affiche: 'plateforme/films/elodie-bois-affiche.png',
+    largeur: 288, hauteur: 162, colonnes: 16, images: 406,
+    description: 'Elodie frappe trois fois une grosse bûche ; au troisième coup, une énergie verte gagne sa hache et la bûche se fend net.'
+  }
+};

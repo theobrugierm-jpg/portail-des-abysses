@@ -18,11 +18,14 @@
 | `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise) ou intérieur (maison d'Elodie, marché et Rue des Forges de Fondebraise) |
 | `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
 | `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
+| `plateforme/js/film.js` | Lecteur des scènes animées (pause, ralenti, relecture), ouvert par `?film=id` |
+| `plateforme/films/` | Une planche WebP par scène animée (toutes les images côte à côte) et son affiche |
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |
 
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
 - Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemple : Fondebraise).
 - Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur. Gros plan en plein air (exemples : le marché et la Rue des Forges de Fondebraise) : même principe, image dans `plateforme/img/lieux/` et `dehors: true`.
+- Ajouter une scène animée : déposer la planche et l'affiche dans `plateforme/films/`, la décrire dans `FILMS` (`donnees/lieux.js`) avec le bâtiment dans `lieu`. Exemple : « Elodie fend la bûche », sur sa maison.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
 - Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
 
@@ -51,7 +54,7 @@
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
 | `outils/lisa/` | Lignée de Lisa validée le 21/12/2026 : `arc_lisa.py` (arc « Branche vivante », un par forme) et `lignee_lisa.py` (tenues des formes 2 à 4 posées sur la forme 1). Puis relancer `integrer_da.py` et `decouper_sprites.py` |
-| `outils/combat/` | Scènes de combat animées : `GUIDE-COMBAT.md` (**à lire avant toute scène animée**), `scene.py` (moteur : poses tenues, arrêts, caméra, effets), `tobie_combat.py` (Tobie articulé), `cour.py` (décor), `essai_duel.py` (duel d'essai, hors histoire) |
+| `outils/combat/` | Scènes de combat animées : `GUIDE-COMBAT.md` (**à lire avant toute scène animée**), `scene.py` (moteur : poses tenues, arrêts, caméra, effets), `tobie_combat.py` (Tobie articulé), `cour.py` (décor), `essai_duel.py` (duel d'essai, hors histoire), `elodie_combat.py` (Elodie articulée), `clairiere.py` (décor de forêt), `elodie_bois.py` (Elodie fend la bûche) |
 | `outils/carte/` | Carte de Varennes v5 (`carte_v5.py`, positions des lieux `lieux-v5.json`) ; images et décor dans `pieces/nos-sprites/carte/` |
 | `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 | `pieces/` | Bibliothèque de pièces de pixel art (visages, mèches, mains, bottes, plaques) : `catalogue.json` = source, `png/` généré par `outils/pieces/generer.py`, `index.html` = page pour la parcourir. `externes/` = 3 250 pièces libres (personnages, décors, bateaux, architecture antique, animaux, objets, créatures, effets, fonds) importées par `outils/pieces/importer_externes.py`, `importer_decors.py` et `importer_opengameart.py`, auteurs dans `CREDITS.md` (CC-BY / OGA-BY utilisés = écran « Crédits » obligatoire). `nos-sprites/` = pièces découpées dans Tobie (généré par Théo), Lisa et Elodie par `outils/pieces/decouper_sprites.py` |
