@@ -15,7 +15,7 @@ C = {
     # doublure, liseré et ceinture : violet franc
     'u': '34175c', 'v': '54288e', 'V': '7c44c0', 'W': 'ac78e4',
     # cheveux noirs à reflet bleuté
-    'h': '0c0b14', 'H': '1d1e30', 'G': '3a4060',
+    'h': '0c0b14', 'H': '1d1e30', 'G': '3a4060', 'L': '66709a',
     # peau pâle, yeux bleus
     'S': '9c5c66', 't': 'd8a09c', 's': 'f2d6ca', 'e': '100c18', 'w': 'f6faff', 'b': '9cdcff', 'B': '1f78f0',
     # argent (fermoir, boucle) et gants
@@ -46,6 +46,41 @@ TETE = """
 ...K3321vHhKKKKKK...
 ..K433211vhK12332K..
 .K44333211vK11221K..
+"""
+
+
+# tête nue : cheveux mi-longs et lisses, grande mèche de côté, pointes sur la nuque
+TETE_NUE = """
+....................
+...........K.K......
+........KKKhKHKKK...
+.......KHHHhHHHhhK..
+......KHGGHHhGHHHhK.
+.....KHGLGHHhHGGHHhK
+....KhGLGHHhHHHGGHhK
+....KHGGHHhHHHhHGHhK
+...KhHGHHhHHHhhHHhHK
+...KHHHHhHGHhsHHhhhK
+..KhHHHhHGHhssHhsHK.
+...KHHhHHGhsssHssh..
+...KHhHHHhthHhsssK..
+..KhHhHHhSthsseest..
+.KhHhHHhHhhhsebsst..
+..KKhHHhHhhtseBsst..
+...KhHhHhKhSssssss..
+..KhKHhKHhKhtssst...
+"""
+# capuche rabattue, en bourrelet derrière la nuque, doublure visible
+CAPUCHE_BAS = """
+...KKKK.............
+.KK4433KK...........
+K4443332vK..........
+K4433332vVKKKKKKK...
+K43333221vVVv12332K.
+K333222111vv211221K.
+.K3322111111........
+..KK221111..........
+....KKKK............
 """
 
 
@@ -109,8 +144,11 @@ def robe(im):
     grille(im, 31, 37, 'vVVVVVK\nuvAZvuK\n.uAauK.\n..uvK..\n..vVK..\n..uvK..\n...vK..\n...uK..')
 
 
-def finir(im, broche=(31, 25)):
-    grille(im, 21, 5, TETE)
+def finir(im, broche=(31, 25), nue=False):
+    if nue:
+        grille(im, 20, 20, CAPUCHE_BAS)
+        grille(im, 21, 5, TETE_NUE)
+    else: grille(im, 21, 5, TETE)
     grille(im, broche[0], broche[1], '.aA.\naAZa\n.aa.')
     return im
 
@@ -122,7 +160,7 @@ def contour(im):
     return o
 
 
-def geste():
+def geste(nue=False):
     """La main gantée suit dans le vide les contours de la lame, sans toucher le verre."""
     im = Image.new('RGBA', (N, N))
     forme(im, [(25, 30), (37, 30), (43, 57), (38, 58), (19, 57)], 'u', [('v', (40, 47), (42, 56)), ('v', (39, 46), (40, 57))])
@@ -150,10 +188,10 @@ def geste():
 ..KggKK.....
 """)
     pelerine(im)
-    return contour(finir(im))
+    return contour(finir(im, nue=nue))
 
 
-def clos():
+def clos(nue=False):
     """Couvert de la tête aux pieds : manteau refermé, mains cachées dans les manches."""
     im = Image.new('RGBA', (N, N))
     bottes(im); robe(im)
@@ -170,10 +208,10 @@ def clos():
           [('4', (25, 33), (30, 35), (34, 37)), ('3', (25, 35), (30, 37), (34, 39)), ('3', (26, 34), (31, 37)), ('1', (27, 39), (31, 42)), ('0', (28, 41), (32, 43))])
     forme(im, [(34, 36), (37, 36), (37, 43), (33, 45), (33, 40)], 'u', [('0', (35, 38), (35, 42))], 'V')
     pelerine(im)
-    return contour(finir(im))
+    return contour(finir(im, nue=nue))
 
 
-def depart():
+def depart(nue=False):
     """Il s'en va déjà : le vent soulève le manteau et montre toute la doublure."""
     im = Image.new('RGBA', (N, N))
     forme(im, [(25, 28), (32, 28), (33, 42), (28, 50), (22, 54), (15, 53), (10, 57), (6, 53), (1, 54), (7, 46), (14, 40), (19, 33)], 'v',
@@ -189,14 +227,15 @@ def depart():
           [('4', (37, 32), (39, 38), (39, 42)), ('3', (36, 32), (38, 38), (38, 43)), ('1', (34, 33), (34, 43)), ('0', (35, 36), (35, 44))])
     lisere(im, [(32, 43), (36, 45), (40, 43)])
     pelerine(im)
-    return contour(finir(im))
+    return contour(finir(im, nue=nue))
 
 
 def main():
     d = sys.argv[1] if len(sys.argv) > 1 else SPR; os.makedirs(d, exist_ok=True)
     for f in (geste, clos, depart):
-        im = f(); im.save(os.path.join(d, 'etranger-%s.png' % f.__name__))
-        style64.sauver_gif(style64.attente(im, 45), [12] * 4, os.path.join(d, 'etranger-%s-attente.gif' % f.__name__), 6)
+        for nue in (False, True):
+            im = f(nue); nom = os.path.join(d, 'etranger-%s%s' % (f.__name__, '-sans-capuche' if nue else '')); im.save(nom + '.png')
+            style64.sauver_gif(style64.attente(im, 45), [12] * 4, nom + '-attente.gif', 6)
 
 
 if __name__ == '__main__': main()
