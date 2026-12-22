@@ -16,12 +16,18 @@
   .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
   .carte { background: #302d40; border-radius: 10px; padding: 12px; }
   .carte canvas { image-rendering: pixelated; background: #3c3a4c; border-radius: 6px; display: block; margin-bottom: 8px; }
-  .nom { font-weight: 600; font-size: 14px; }
+  .nom { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
   .info { font-size: 12px; color: #b8b0c8; margin-top: 3px; }
   .reel { margin-left: 6px; vertical-align: middle; }
   .regles { font-size: 13px; color: #b8b0c8; padding: 0 20px 20px; }
   .regles li { margin: 2px 0; }
   .source-note { font-size: 13px; color: #b8b0c8; margin: 0 0 6px; max-width: 760px; }
+  .puces { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 20px 12px; }
+  .puces button { cursor: pointer; padding: 5px 10px; font-size: 13px; }
+  .puces button.actif { background: #ffc870; color: #24222e; border-color: #ffc870; }
+  .externes-titre { font-size: 18px; margin: 24px 20px 4px; }
+  .externes-aide { font-size: 13px; color: #b8b0c8; margin: 0 20px 10px; max-width: 760px; }
+  input[type=search] { background: #36334a; color: #ece4d0; border: 1px solid #55507a; border-radius: 6px; padding: 6px 10px; font: inherit; width: 220px; }
   .lic { font-size: 11px; color: #8fd0a0; margin-top: 3px; word-break: break-word; }
 </style>
 </head>
@@ -32,17 +38,26 @@
      on les colle pour monter un personnage. Toutes regardent vers la droite.</p>
   <p>Ensuite : les pièces découpées dans nos propres sprites (Tobie généré par Théo, Lisa et Elodie formes 1 à 4).
      Pour les formes 2 à 4, seulement ce que la forme ajoute (cape, or, armure, armes, aura).</p>
-  <p>Plus bas : des pièces externes sous licence libre (CC0, CC-BY, OGA-BY), avec leurs auteurs.
+  <p>Plus bas : des pièces externes sous licence libre (CC0, CC-BY, OGA-BY), avec leurs auteurs. Elles s'affichent
+     famille par famille (meubles, nature, créatures, fonds…) ou en cherchant un mot, par exemple « tonneau ».
      Choisir une matière les recolore avec nos rampes pour voir si elles s'accordent. Crédits complets : <a href="CREDITS.md" style="color:#ffc870">CREDITS.md</a>.</p>
 </header>
 <div class="outils">
   <label>Matière : <select id="mat"><option value="">couleur d'origine</option></select></label>
   <label>Zoom : <select id="zoom"><option>6</option><option selected>8</option><option>12</option></select></label>
   <button id="flip">Retourner (gauche)</button>
-  <label>Pièces externes : <select id="src"><option value="">toutes les sources</option><option value="aucune">masquer</option></select></label>
+  <label>Chercher : <input type="search" id="mot" placeholder="tonneau, dragon, forge…"></label>
+  <a href="#titre-externes" style="color:#ffc870">Aller aux pièces externes</a>
 </div>
 <div id="liste"></div>
 <div id="nos"></div>
+<h2 class="externes-titre" id="titre-externes">Pièces externes libres</h2>
+<p class="externes-aide">Choisis une famille. « Planche » = l'image d'origine avec toutes ses couleurs ; les objets numérotés en sont découpés.</p>
+<div class="outils">
+  <label>Source : <select id="src"><option value="">toutes les sources</option></select></label>
+  <label>Montrer : <select id="genre"><option value="">tout</option><option value="planche">planches et animations</option><option value="objet">objets séparés</option></select></label>
+</div>
+<div class="puces" id="puces"></div>
 <div id="externes"></div>
 <div class="regles"><h2 style="font-size:15px;color:#ffc870">Règles</h2><ul id="regles"></ul></div>
 <script>
@@ -64,11 +79,11 @@ function dessiner(cv, p, zoom, mat) {
 function afficher() {
   const zoom = +document.getElementById('zoom').value, mat = document.getElementById('mat').value;
   const liste = document.getElementById('liste'); liste.innerHTML = '';
-  const fams = [...new Set(CAT.pieces.map(p => p.famille))];
+  const pieces = CAT.pieces.filter(correspond), fams = [...new Set(pieces.map(p => p.famille))];
   fams.forEach(f => {
     const sec = document.createElement('div'); sec.className = 'famille';
     sec.innerHTML = `<h2>${f}</h2><div class="grille"></div>`;
-    CAT.pieces.filter(p => p.famille === f).forEach(p => {
+    pieces.filter(p => p.famille === f).forEach(p => {
       const c = document.createElement('div'); c.className = 'carte';
       const big = document.createElement('canvas'), small = document.createElement('canvas');
       dessiner(big, p, zoom, mat); dessiner(small, p, 1, mat); small.className = 'reel';
@@ -109,36 +124,65 @@ function dessinerImage(cv, p, zoom, mat) {
   const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   ctx.drawImage(tmp, 0, 0, w * zoom, h * zoom);
 }
-function afficherImages(zoneId, liste, sources, filtre) {
+// Les images ne sont chargées et dessinées que lorsque leur carte arrive à l'écran (il y en a des milliers).
+const VEILLE = new IntersectionObserver(vues => vues.forEach(v => {
+  if (v.isIntersecting) { VEILLE.unobserve(v.target); v.target.dessiner(); }
+}), { rootMargin: '400px' });
+function sansAccents(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function correspond(p) {
+  const mots = sansAccents(document.getElementById('mot').value).split(/[\s_]+/).filter(Boolean);
+  const texte = sansAccents([p.nom, p.famille, p.usage || '', p.auteurs || ''].join(' '));
+  return mots.every(m => texte.includes(m) || (m.length > 3 && /[sx]$/.test(m) && texte.includes(m.slice(0, -1))));
+}
+function carteImage(p, zmax, mat) {
+  const c = document.createElement('div'); c.className = 'carte';
+  const big = document.createElement('canvas'), small = document.createElement('canvas');
+  c.append(big);
+  const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom.replace(/^(lpc|dcss)_/, ''); small.className = 'reel'; t.append(small); c.append(t);
+  const bas = p.licence ? `<div class="lic">${p.licence} · ${p.auteurs}</div>` : `<div class="info">${p.forme} · ${p.usage}</div>`;
+  c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px${p.type ? ' · ' + p.type : ''}</div>${bas}`);
+  const grande = Math.max(p.largeur, p.hauteur) > 168;   // carte entière : taille réelle, réduite à la largeur de la case
+  const zoom = grande ? 1 : Math.max(1, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
+  big.width = p.largeur * zoom; big.height = p.hauteur * zoom;   // place réservée avant le chargement
+  if (grande) {
+    if (p.largeur > 700 || !p.licence) c.style.gridColumn = '1 / -1'; else c.style.gridColumn = 'span 2';
+    big.style.maxWidth = '100%'; big.style.height = 'auto'; if (!p.licence) big.style.width = '100%';
+    c.style.minWidth = '0'; big.style.cursor = 'zoom-in'; big.title = 'Ouvrir en grand'; big.onclick = () => window.open(p.fichier);
+  }
+  if (zoom === 1) small.style.display = 'none';
+  const go = () => { dessinerImage(big, p, zoom, mat); dessinerImage(small, p, 1, mat); };
+  c.dessiner = () => { if (IMGS[p.nom]) go(); else { const im = new Image(); im.onload = () => { IMGS[p.nom] = im; go(); }; im.src = p.fichier; } };
+  VEILLE.observe(c);
+  return c;
+}
+function afficherImages(zoneId, liste, sources) {
   const zone = document.getElementById(zoneId); zone.innerHTML = '';
-  if (!liste || filtre === 'aucune') return;
   const zmax = +document.getElementById('zoom').value, mat = document.getElementById('mat').value;
   Object.entries(sources).forEach(([cle, info]) => {
-    if (filtre && filtre !== cle) return;
     const lst = liste.filter(p => p.source === cle);
     [...new Set(lst.map(p => p.famille))].forEach(f => {
       const sec = document.createElement('div'); sec.className = 'famille';
-      sec.innerHTML = `<h2>${f} · ${info.nom}</h2><p class="source-note">${info.note}</p><div class="grille"></div>`;
-      lst.filter(p => p.famille === f).forEach(p => {
-        const c = document.createElement('div'); c.className = 'carte';
-        const big = document.createElement('canvas'), small = document.createElement('canvas');
-        c.append(big);
-        const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom.replace(/^(lpc|dcss)_/, ''); small.className = 'reel'; t.append(small); c.append(t);
-        const bas = p.licence ? `<div class="lic">${p.licence} · ${p.auteurs}</div>` : `<div class="info">${p.forme} · ${p.usage}</div>`;
-        c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px</div>${bas}`);
-        sec.querySelector('.grille').append(c);
-        const grande = Math.max(p.largeur, p.hauteur) > 168;   // carte entière : taille réelle, réduite à la largeur de la case
-        const zoom = grande ? 1 : Math.max(2, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
-        if (grande) { c.style.gridColumn = '1 / -1'; big.style.width = '100%'; big.style.maxWidth = '100%'; big.style.height = 'auto'; c.style.minWidth = '0'; small.style.display = 'none'; big.style.cursor = 'zoom-in'; big.title = 'Ouvrir en grand'; big.onclick = () => window.open(p.fichier); }
-        const go = () => { dessinerImage(big, p, zoom, mat); dessinerImage(small, p, 1, mat); };
-        if (IMGS[p.nom]) go(); else { const im = new Image(); im.onload = () => { IMGS[p.nom] = im; go(); }; im.src = p.fichier; }
-      });
+      sec.innerHTML = `<h2>${f.replace(/_/g, ' ')} · ${info.nom}</h2><p class="source-note">${info.note}</p><div class="grille"></div>`;
+      sec.querySelector('.grille').append(...lst.filter(p => p.famille === f).map(p => carteImage(p, zmax, mat)));
       zone.append(sec);
     });
   });
 }
-function afficherExternes() { afficherImages('externes', CAT.externes, CAT.sources_externes || {}, document.getElementById('src').value); }
-function afficherNos() { afficherImages('nos', CAT.nos_sprites, CAT.sources_nos_sprites || {}, ''); }
+let FAMILLE = '';
+function afficherExternes() {
+  const src = document.getElementById('src').value, genre = document.getElementById('genre').value, cherche = document.getElementById('mot').value.trim();
+  const liste = (CAT.externes || []).filter(p => (!src || p.source === src) && (!genre || (genre === 'planche') === !!p.type) && correspond(p));
+  const compte = {}; liste.forEach(p => compte[p.famille] = (compte[p.famille] || 0) + 1);
+  if (!compte[FAMILLE]) FAMILLE = '';
+  const puces = document.getElementById('puces'); puces.innerHTML = '';
+  Object.keys(compte).sort((a, b) => a.localeCompare(b, 'fr')).forEach(f => {
+    const b = document.createElement('button'); b.textContent = `${f.replace(/_/g, ' ')} (${compte[f]})`; if (f === FAMILLE) b.className = 'actif';
+    b.onclick = () => { FAMILLE = f === FAMILLE ? '' : f; afficherExternes(); }; puces.append(b);
+  });
+  if (!liste.length) puces.textContent = 'Aucune pièce externe ne correspond.';
+  afficherImages('externes', FAMILLE || cherche ? liste.filter(p => !FAMILLE || p.famille === FAMILLE) : [], CAT.sources_externes || {});
+}
+function afficherNos() { afficherImages('nos', (CAT.nos_sprites || []).filter(correspond), CAT.sources_nos_sprites || {}); }
 fetch('catalogue.json').then(r => r.json()).then(c => {
   CAT = c;
   const sel = document.getElementById('mat');
@@ -154,6 +198,9 @@ function tout() { afficher(); afficherNos(); afficherExternes(); }
 document.getElementById('zoom').onchange = tout;
 document.getElementById('mat').onchange = tout;
 document.getElementById('src').onchange = afficherExternes;
+document.getElementById('genre').onchange = afficherExternes;
+let ATTENTE = 0;
+document.getElementById('mot').oninput = () => { clearTimeout(ATTENTE); ATTENTE = setTimeout(tout, 250); };
 document.getElementById('flip').onclick = () => { FLIP = !FLIP; tout(); };
 </script>
 </body>
