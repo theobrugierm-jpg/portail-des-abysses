@@ -1,7 +1,7 @@
-"""Animation d'attaque de Samson : l'estoc (Théo, 22/12). 12 images 184x96, même sprite que variantes.retenu.
+"""Animation d'attaque de Samson : l'estoc (Théo, 22/12). 16 images 184x96, même sprite que variantes.retenu.
 Samson arrache l'épée du sol, l'arme contre sa hanche, se fend et transperce, puis revient planter l'épée.
 Le torse, la tête et les bottes sont les pixels du sprite validé ; jambes, bras et cape sont articulés et redessinés à chaque image.
-Usage : python3 outils/samson/estoc.py [dossier]  -> samson-estoc.png (12 images côte à côte) ; durées dans DUREES (ms)."""
+Usage : python3 outils/samson/estoc.py [dossier]  -> samson-estoc.png (16 images côte à côte) ; durées dans DUREES (ms)."""
 import math, os, sys
 from PIL import Image
 import samson as S, variantes as V
@@ -30,13 +30,18 @@ def points(im, x, y, l):
 
 
 def jambe(im, hanche, pied, m):
-    g = pli(hanche, (pied[0], pied[1] - 4), 13, 14, -1)
-    V.membre(im, [(*hanche, 3.4), (*g, 3)], m); V.membre(im, [(*g, 3), (pied[0], pied[1] - 3, 2.5)], m)
-    for (i, j), c in BOTTE.items(): im.putpixel((round(pied[0]) + i, round(pied[1]) + j), c if m is V.PLATES else m[1 if sum(c[:3]) < 150 else 2 if sum(c[:3]) < 260 else 3])
+    """pied = (x, y, angle) : à plat à 0 ; angle > 0, talon levé en appui sur la pointe ; angle < 0, pointe levée."""
+    x, y, ang = pied; a = math.radians(ang); ca, sa = math.cos(a), math.sin(a); px, py = (x + 6, y) if ang > 0 else (x - 2, y)
+    tourne = lambda u, v: (px + (u - px) * ca - (v - py) * sa, py + (u - px) * sa + (v - py) * ca)
+    chev = tourne(x, y - 4); g = pli(hanche, chev, 13, 14, -1)
+    V.membre(im, [(*hanche, 3.4), (*g, 3)], m); V.membre(im, [(*g, 3), (*chev, 2.5)], m)
+    for u in range(int(px) - 14, int(px) + 15):                                    # botte du sprite, tournée autour de son appui
+        for v in range(int(py) - 14, int(py) + 15):
+            du, dv = u - px, v - py; c = BOTTE.get((round(px + du * ca + dv * sa - x), round(py - du * sa + dv * ca - y)))
+            if c and 0 <= u < L and v < H: im.putpixel((u, v), c if m is V.PLATES else m[1 if sum(c[:3]) < 150 else 2 if sum(c[:3]) < 260 else 3])
     points(im, round(g[0]), round(g[1]), [(i, 0, OR[k]) for i, k in zip(range(-2, 3), (1, 2, 3, 2, 1))] + [(i, 1, OR[k]) for i, k in zip(range(-1, 2), (1, 2, 1))])
-    u = .22; points(im, round(pied[0] + u * (g[0] - pied[0])), round(pied[1] - 3 + u * (g[1] - pied[1])), [(i, 0, OR[k]) for i, k in zip(range(-2, 3), (1, 2, 3, 2, 1))])
-    mx, my = (g[0] + pied[0]) / 2, (g[1] + pied[1] - 4) / 2
-    if m is V.PLATES: points(im, round(mx), round(my), [(0, -1, S.RU[1]), (1, 0, S.RU[2]), (0, 1, S.RU[1])])
+    u = .2; points(im, round(chev[0] + u * (g[0] - chev[0])), round(chev[1] + u * (g[1] - chev[1])), [(i, 0, OR[k]) for i, k in zip(range(-2, 3), (1, 2, 3, 2, 1))])
+    if m is V.PLATES: points(im, round((g[0] + chev[0]) / 2), round((g[1] + chev[1]) / 2), [(0, -1, S.RU[1]), (1, 0, S.RU[2]), (0, 1, S.RU[1])])
 
 
 def bras(im, epaule, main, m, sens=1):
@@ -132,32 +137,50 @@ def gravats(im, x, k):
         points(im, x + dx * (1 + k // 2), 77 - dy * k, [(0, 0, V.NUIT[2 + i % 3])])
 
 
+def poussiere(im, x, k, sens=1):
+    """Bouffée au ras du sol quand un pied se pose ou glisse."""
+    for i, (dx, dy) in enumerate(((2, 0), (4, 1), (5, 0), (7, 2), (9, 0), (10, 1), (12, 0))):
+        if i >= k: points(im, round(x + sens * (dx + 3 * k)), 74 - dy - k * (i % 2), [(0, 0, CAPE[3 if (i + k) % 3 else 2])] + [(sens, 0, CAPE[2])] * (k < 2))
+
+
 SOL = 73
+# Une ligne par image : durée (ms), bassin, inclinaison du buste, pied avant et pied arrière (x, hauteur, angle),
+# main droite et main gauche, épée (x, y, sens), cape (angle, longueur, phase, ondulation), lame en feu. Mains et épée : repère du corps.
+POSES = [
+    (80, (0, 2), 1, (44, 0, 0), (29, 0, 0), (44, 38), (38, 36), (48, 42, 'garde'), (112, 34, .5, 2), 0),            # 1 il se ramasse
+    (65, (-1, 1), 1, (45, 0, 0), (25, 4, 28), (44, 37), (38, 36), (48, 40, 'garde'), (120, 34, 1.2, 2.5), 0),       # 2 le pied arrière recule
+    (70, (-4, 4), 0, (46, 0, 0), (20, 0, 0), (41, 37), (35, 38), (48, 37, 'droite'), (114, 34, 1.9, 2.5), 0),       # 3 il se pose
+    (80, (-8, 6), -2, (46, 0, 18), (19, 0, 0), (38, 35), (32, 36), (47, 35, 'droite'), (106, 34, 2.6, 2), 0),       # 4 le poids passe derrière
+    (140, (-9, 8), -3, (45, 0, 32), (19, 0, 0), (38, 34), (32, 35), (47, 34, 'droite'), (102, 34, 3.2, 1.5), 1),    # 5 armé, tenu
+    (55, (-4, 4), 0, (50, 8, -8), (19, 0, 10), (42, 35), (36, 36), (50, 35, 'droite'), (126, 35, 3.7, 2.5), 1),     # 6 genou levé
+    (45, (7, 3), 3, (66, 6, -24), (20, 0, 28), (54, 35), (20, 40), (59, 35, 'droite'), (158, 36, 4.2, 3), 1),       # 7 il se jette en avant
+    (60, (16, 8), 5, (75, 0, 0), (22, 0, 42), (67, 31), (22, 39), (72, 31, 'droite'), (174, 38, 5, 3), 1),          # 8 impact, le pied claque
+    (120, (18, 11), 5, (75, 0, 0), (24, 0, 50), (66, 28), (20, 37), (71, 28, 'droite'), (170, 38, 5.8, 3), 1),      # 9 la fente s'enfonce
+    (100, (17, 9), 5, (75, 0, 0), (28, 0, 40), (65, 30), (21, 39), (70, 30, 'droite'), (166, 38, 6.6, 3), 1),       # 10 le pied arrière glisse
+    (70, (10, 5), 2, (71, 0, -24), (30, 0, 8), (55, 35), (24, 40), (60, 35, 'droite'), (146, 36, 7.3, 3), 0),       # 11 il repousse le sol
+    (70, (4, 2), 0, (57, 6, 16), (30, 0, 0), (48, 37), (38, 38), (54, 38, 'droite'), (128, 35, 7.9, 3), 0),         # 12 le pied avant revient
+    (70, (2, 4), 0, (48, 0, 0), (28, 0, 14), (45, 38), (39, 36), (49, 41, 'garde'), (116, 34, 8.5, 2.5), 0),        # 13 il se pose
+    (70, (1, 2), 0, (45, 0, 0), (30, 4, 24), (45, 38), (39, 36), (48, 42, 'garde'), (108, 34, 9.1, 2), 0),          # 14 le pied arrière rejoint
+]
+DUREES = [420] + [q[0] for q in POSES] + [90]
+
+
 def images():
-    f = []; a = lambda x, y: (X0 + x, y)
-    f.append(repos())
-    # 1 : il se ramasse, l'épée quitte le sol
-    f.append(pose((0, 2), 1, (0, 1, 0), (a(44, SOL), a(29, SOL)), (a(44, 40), a(38, 38)), (X0 + 48, 44, 30, 'garde'), (112, 34, .5, 2))[0]); gravats(f[-1], X0 + 37, 2)
-    # 2-3 : armé, épée ramenée à la hanche, poids sur la jambe arrière
-    f.append(pose((-3, 3), -1, (0, 0, 0), (a(46, SOL), a(26, SOL)), (a(40, 41), a(33, 42)), (X0 + 45, 41, 33, 'droite'), (118, 34, 1.6, 2.5))[0])
-    f.append(pose((-6, 5), -3, (0, 0, 0), (a(47, SOL), a(22, SOL)), (a(33, 41), a(27, 42)), (X0 + 41, 41, 33, 'droite'), (108, 34, 2.6, 2))[0])
-    im, l = pose((-7, 6), -3, (0, 0, 0), (a(47, SOL), a(21, SOL)), (a(31, 41), a(25, 42)), (X0 + 39, 41, 33, 'droite'), (104, 34, 3.2, 1.5), True, 0)
-    eclat(im, X0 + 72, 41, 4, 0); f.append(im)
-    # 5 : départ
-    im, l = pose((6, 5), 3, (0, 0, 0), (a(62, SOL - 4), a(24, SOL)), (a(58, 39), a(26, 45)), (X0 + 63, 39, 33, 'droite'), (158, 36, 4.2, 3), True, 1)
-    trainee(im, X0 + 62, X0 + 97, 39, 4, 1); f.append(im)
-    # 6-8 : fente complète, impact tenu
-    for k, (w, r, trou) in enumerate(((7, 9, 0), (5, 13, 4), (3, 14, 9))):
-        im, l = pose((16, 8), 5, (0, 0, 0), (a(74, SOL), a(31, SOL)), (a(83 - (k == 2), 39), a(38, 47)), (X0 + 88 - (k == 2), 39, 33, 'droite'), (174 - 4 * k, 38, 5 + .8 * k, 3), True, 2 + k)
-        trainee(im, X0 + 85 + 6 * k, X0 + 121, 39, w, 2 + k); braises(im, X0 + 121, 39, k); eclat(im, X0 + 121, 39, r, k, trou); f.append(im)
-    # 9-11 : retour
-    f.append(pose((9, 5), 1, (0, 0, 0), (a(64, SOL), a(30, SOL)), (a(60, 41), a(34, 45)), (X0 + 65, 41, 33, 'droite'), (140, 36, 7.4, 3))[0])
-    f.append(pose((3, 3), 0, (0, 0, 0), (a(50, SOL), a(29, SOL)), (a(47, 40), a(40, 38)), (X0 + 51, 44, 30, 'garde'), (112, 34, 8.4, 2.5))[0])
+    f = [repos()]
+    for n, (_, b, penche, av, ar, md, mg, ep, vent, feu) in enumerate(POSES, 1):
+        pied = lambda q: (X0 + q[0], SOL - q[1], q[2]); m = lambda q: (X0 + q[0] + b[0], q[1] + b[1]); ex, ey = m(ep)
+        im, _ = pose(b, penche, (0, 1 if n in (1, 9) else 0, 0), (pied(av), pied(ar)), (m(md), m(mg)), (ex, ey, 30 if ep[2] == 'garde' else 33, ep[2]), vent, bool(feu), n)
+        if n == 1: gravats(im, X0 + 37, 2)
+        if n in (3, 4): poussiere(im, X0 + 18, n - 3, -1)
+        if n == 5: eclat(im, ex + 33, ey, 4, 0)
+        if n == 7: trainee(im, ex - 2, ex + 34, ey, 4, 1); poussiere(im, X0 + 24, 0, -1)
+        if 8 <= n <= 10:
+            k = n - 8; trainee(im, ex - 3 + 6 * k, ex + 33, ey, (7, 5, 3)[k], 2 + k); braises(im, ex + 33, ey, k)
+            eclat(im, ex + 33, ey, (9, 13, 14)[k], k, (0, 4, 9)[k]); poussiere(im, X0 + 82, k); poussiere(im, X0 + 24, k, -1)
+        if n == 13: poussiere(im, X0 + 55, 1)
+        f.append(im)
     f.append(repos(1)); gravats(f[-1], X0 + 37, 1)
     return [im.crop((0, 0, L, H)) for im in f]
-
-
-DUREES = [420, 90, 90, 90, 190, 45, 60, 130, 110, 90, 90, 90]
 
 
 if __name__ == '__main__':
