@@ -31,7 +31,7 @@ def jambe(im, hanche, pied, m):
 
 def bras(im, epaule, main, sens, fond=False):
     c = E.pli(epaule, main, 7.5, 8, sens)
-    n = math.hypot(main[0] - c[0], main[1] - c[1]) or 1; d = ((main[0] - c[0]) / n, (main[1] - c[1]) / n); p = (main[0] - 3 * d[0], main[1] - 3 * d[1])      # d : axe de l'avant-bras ; p : poignet
+    n = math.hypot(main[0] - c[0], main[1] - c[1]) or 1; d = ((main[0] - c[0]) / n, (main[1] - c[1]) / n); p = (main[0] - 2.3 * d[0], main[1] - 2.3 * d[1])      # d : axe de l'avant-bras ; p : poignet
     V.membre(im, [(*epaule, 2.4), (*c, 2.1)], CUIR if fond else PEAU); V.membre(im, [(*c, 2.2), (*p, 1.9)], ACIER)
     for v in (-2, -1, 0, 1, 2): E.points(im, p[0] - v * d[1], p[1] + v * d[0], [(0, 0, hx('34333a' if abs(v) < 2 else '1e0e0c'))])                      # bord sombre du gantelet
     V.membre(im, [(epaule[0] - 1, epaule[1] - .5, 3), (epaule[0] + 1, epaule[1] + .5, 3)], ACIER)
@@ -45,6 +45,7 @@ FORMES = {                                                      # paume, puis do
     'appui': ((-1.2, -.6, 1, .1, 1.6), (.8, .5, 4.6, .9, .85), (0, .8, 1.6, 1.4, .8)),
     'poing': ((-1, 0, 1, 0, 2.1),),
 }
+TAILLE = .74                                                    # échelle des mains : à 1, Théo les trouvait trop grandes pour le corps
 MAIN_BORD, MAIN = hx('4a1c16'), [hx(c) for c in ('c0694c', 'e39a76', 'f8d2ae')]
 MAINS = {}                                                      # pixels des mains de la dernière pose (pour les gros plans)
 def main(im, x, y, d, genre):
@@ -52,10 +53,10 @@ def main(im, x, y, d, genre):
     ux, uy = d; vx, vy = (-uy, ux) if ux >= 0 else (uy, -ux); p = {}                     # v regarde toujours vers le sol
     for i in range(-8, 9):
         for j in range(-8, 9):
-            px, py = round(x) + i - x, round(y) + j - y; u, v = px * ux + py * uy, px * vx + py * vy
+            px, py = round(x) + i - x, round(y) + j - y; u, v = (px * ux + py * uy) / TAILLE, (px * vx + py * vy) / TAILLE
             for k, (u0, v0, u1, v1, w) in enumerate(FORMES[genre]):
                 l = (u1 - u0) ** 2 + (v1 - v0) ** 2; t = max(0, min(1, ((u - u0) * (u1 - u0) + (v - v0) * (v1 - v0)) / l)); e = math.hypot(u - u0 - t * (u1 - u0), v - v0 - t * (v1 - v0))
-                if e <= w: p[round(x) + i, round(y) + j] = 0 if genre == 'poing' and round(u) in (-1, 1) and v > -.6 else 2 if j < 1 and k < 2 else 1       # sur un poing, deux traits séparent les doigts
+                if e <= max(w, .62 / TAILLE): p[round(x) + i, round(y) + j] = 0 if genre == 'poing' and abs(u) < .7 and v > -.4 else 2 if j < 1 and k < 2 else 1       # sur un poing, un trait sépare les doigts
     q = im.load()
     for (i, j) in list(p):
         for o in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
