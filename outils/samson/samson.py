@@ -2,11 +2,12 @@
 (outils/sprites-ia/samson-corps-tobie.png = Tobie F4 sans aura, sans carnet ni épée). Même dessin, mêmes proportions fines ;
 corps agrandi et étoffé, tête retouchée, armure bleu nuit à filets d'or et runes, cape ourlée, lame fendue en main.
 Usage : python3 outils/samson/samson.py [dossier de sortie]  -> outils/sprites-ia/samson-f1.png"""
-import os, sys
+import os, sys, math
 from PIL import Image
 N = 96
 ICI = os.path.dirname(os.path.abspath(__file__)); SPR = os.path.join(ICI, '..', 'sprites-ia')
 hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+DX = 24                                                      # avancée de la tête (Théo, 22/12)
 OX, OY = 4, 11                                                # place du corps de Tobie sur la toile de Samson
 COLS, LIGNES = (24, 30, 37), (26, 42, 48, 53)                 # colonnes et lignes doublées : carrure et taille
 # métal gris de Tobie -> bleu nuit, assorti à la lame
@@ -85,7 +86,66 @@ def etirer(src):
 OR = [hx(c) for c in ('7a4408', 'b87414', 'e0a028', 'fcd45c', 'fff2b8')]
 RU = [hx(c) for c in ('8a3410', 'd8641c', 'ff9a34')]            # runes endormies : braise qui couve
 
-def epee(p, x0, y0, n):
+FEU = [hx(c) for c in ('6a1010', 'b02408', 'e8500c', 'ff8c18', 'ffc83c', 'fff0a0', 'fffce8')]
+NI = 8                                                        # images de l'animation éveillée
+
+def langues(ancres, t):
+    """Langues de feu (x, y, hauteur, demi-largeur), peintes par couches en une seule nappe. Rend {pixel: couleur}."""
+    niv = {}
+    for i, (x0, y0, h, w) in enumerate(ancres):
+        ph = 2 * math.pi * (t / NI + i * .37); h += h * .22 * math.sin(ph)
+        for y in range(int(y0 - h) - 1, int(y0) + 1):
+            u = max(0, (y0 - y) / h)
+            if u > 1: continue
+            cx = x0 - h * .22 * u ** 1.4 + 1.2 * math.sin(ph + 4.5 * u) * u; ww = w * (1 - u) ** .8
+            for x in range(int(cx - w) - 1, int(cx + w) + 2):
+                e = 1 - abs(x - cx) / max(ww, .3)
+                if e < 0 and abs(x - cx) > .5: continue
+                niv[x, y] = max(niv.get((x, y), 0), max(0, e) * .5 + (1 - u) * .58)
+    return {q: FEU[5 if v > .88 else 4 if v > .68 else 3 if v > .5 else 2 if v > .3 else 1] for q, v in niv.items() if 0 <= q[0] < N and 0 <= q[1] < N}
+
+def eveil(im, lame, t):
+    """Armure et épée en flammes : runes incandescentes, acier qui rougit autour, cape qui brûle par l'ourlet, feu et aura derrière."""
+    p = im.load(); RUNES = set(RU); ACIER = {hx(c): i for i, c in enumerate(('181926', '1f2233', '272b3e', '363c54', '49526e', '6f7d9c', '8f9dbb', 'ccd8e6'))}
+    corps = {(x, y) for x in range(N) for y in range(N) if p[x, y][3]} - set(lame)
+    runes = {q for q in corps if p[q] in RUNES | {hx('e5620b'), hx('f06818')} and q[1] > 26}
+    neuf = {}
+    for x, y in corps:
+        c = p[x, y]; d = min((abs(x - a) + abs(y - b) for a, b in runes), default=9)
+        if (x, y) in runes: neuf[x, y] = FEU[6 if (y - 2 * t) % 16 < 4 else 5]          # l'éclat remonte le long de l'armure
+        elif c in ACIER and d <= 2:
+            k = ACIER[c]; a = FEU[min(4, 1 + k // 2)] if d == 1 else FEU[min(3, k // 2)]; w = .62 if d == 1 else .32
+            neuf[x, y] = tuple(int(u + (v - u) * w) for u, v in zip(c[:3], a[:3])) + (255,)
+        elif c in ACIER and ACIER[c] >= 6: neuf[x, y] = FEU[4] if ACIER[c] == 6 else FEU[5]                # reflets couleur de feu
+        elif c in OR: neuf[x, y] = FEU[min(6, OR.index(c) + 2)]
+    ROUGE = [hx(c) for c in ('7a1420', 'a81c2a', 'd03238')]
+    for x, y in corps:                                          # la cape s'embrase par le bas
+        if p[x, y] in ROUGE and y > 44:
+            bas = next((k for k in range(1, 12) if (x, y + k) not in corps or p[x, y + k] in OR), 12)
+            v = bas + 1.6 * math.sin(x * 1.3 + 2 * math.pi * t / NI)
+            if v < 8: neuf[x, y] = FEU[4 if v < 1.6 else 3 if v < 3.4 else 2 if v < 5.6 else 1]
+    for q, c in neuf.items(): p[q] = c
+    # feu derrière le corps : épaules, brassard, bord de la cape ; feu de la lame
+    dos = langues([(25, 30, 8, 2.6), (29, 28, 11, 3), (33, 27, 7, 2.4), (44, 28, 7, 2.2), (47, 30, 10, 2.6), (49, 34, 6, 2), (23, 42, 8, 2.4),
+                   (25, 54, 7, 2.6), (22, 60, 9, 2.8), (20, 66, 8, 2.6), (19, 71, 6, 2), (51, 59, 8, 2.2), (52, 66, 7, 2), (36, 70, 5, 2.2), (41, 70, 6, 2.2)], t)
+    tranchant = sorted({min((q for q in lame if q[0] == x), key=lambda q: q[1]) for x in {q[0] for q in lame} if x >= 63})
+    dos.update(langues([(x, y + 1, (5, 9, 6, 11, 7)[i % 5] * (.6 + .4 * min(1, i / 5)), 2.3) for i, (x, y) in enumerate(tranchant[::3])], t))
+    # aura de Tobie forme 4 (même recette), puis flammes, puis corps
+    pris = {(x, y) for x in range(N) for y in range(N) if p[x, y][3]}; fond = Image.new('RGBA', (N, N)); f = fond.load()
+    tout = pris | set(dos)
+    for x in range(N):
+        for y in range(N):
+            if (x, y) in tout: continue
+            d = min((abs(a) + abs(b) for a in range(-3, 4) for b in range(-3, 4) if (x + a, y + b) in tout and abs(a) + abs(b) <= 3), default=9)
+            if d == 1: f[x, y] = (255, 120, 40, 110)
+            elif d <= 3 and (x + y) % 2 == 0: f[x, y] = (255, 160, 60, 45)
+    for q, c in dos.items(): f[q] = c
+    for k in range(12):                                         # étincelles
+        a = (t + k * 3.3) % NI / NI; x = int(22 + k * 5.4 + 2 * math.sin(k * 9 + a * 6)); y = int((30, 46, 24, 60)[k % 4] - 16 * a)
+        if (x, y) not in tout and 0 <= y < N: f[x, y] = FEU[5 if a < .4 else 4 if a < .75 else 2]
+    fond.alpha_composite(im); return fond
+
+def epee(p, x0, y0, n, vif=False, t=0):
     """Lame fendue réduite (gros plan : epee_samson_fine.py), poing en (x0, y0), pointe en haut à droite, n = longueur de lame."""
     f = {}; A = [hx(c) for c in ('15131f', '2c3450', '49557a', '8494b4', 'dce6f0')]
     for i in range(5, 2 * n):
@@ -96,6 +156,12 @@ def epee(p, x0, y0, n):
             c = (OR[3] if d < 0 else OR[2]) if fente and abs(d) == 1 else (RU[0] if i % 14 else OR[4]) if fente and d == 0 else \
                 RU[2] if d == 0 and r > 12 and i % 8 < 3 else A[4] if d == -w else A[3] if d < 0 else A[2] if d < w else A[2]
             f[x0 + (i + d) // 2, y0 - (i - d) // 2] = c
+    if vif:
+        for (x, y), c in f.items():
+            u = (x - x0) / n; k = sum(c[:3]) / 765
+            if c in RU or c == OR[4]: f[x, y] = FEU[6 if (x - 3 * t) % 12 < 6 else 5]
+            elif c in OR: f[x, y] = FEU[4]
+            else: a = FEU[5 if k > .8 else 4 if k > .5 else 2]; w = min(1, .25 + u); f[x, y] = tuple(int(b + (v - b) * w) for b, v in zip(c[:3], a[:3])) + (255,)
     for x, y in list(f):                                       # dos de la lame souligné, tranchant laissé net
         for q in ((x, y + 1), (x + 1, y)):
             if q not in f and q[0] < N: f[q] = A[0]
@@ -105,7 +171,8 @@ def epee(p, x0, y0, n):
     gx, gy = x0 + 2, y0 - 2                                    # garde : deux ailes d'or balayées vers la pointe
     for k, (i, j) in enumerate(((-1, -1), (-1, -2), (0, -3))):
         p[gx + i, gy + j] = OR[4 if k == 2 else 3]; p[gx - j, gy - i] = OR[2 if k > 1 else 1]
-    p[gx, gy] = hx('ec5040')
+    p[gx, gy] = hx('ec5040') if not vif else FEU[6]
+    return list(f)
 
 def elargir(im, cols, y0):
     """Double les colonnes `cols` sous la ligne y0 : bras et épaules plus forts."""
@@ -116,7 +183,7 @@ def elargir(im, cols, y0):
             for _ in range(2 if x in cols else 1): q[x2, y] = p[x, y]; x2 += 1
     return out
 
-def samson(tete='A'):
+def samson(tete='A', vif=False, t=0):
     im = etirer(Image.open(os.path.join(SPR, 'samson-corps-tobie.png')).convert('RGBA')); p = im.load()
     def pts(l, c):
         for q in l: p[q] = c
@@ -146,17 +213,21 @@ def samson(tete='A'):
     im = elargir(im, (26, 47), OY + 15); p = im.load()
     for j, l in enumerate(TETES[tete].split('\n')[1:]):
         for i, ch in enumerate(l):
-            if ch != '.': p[OX + 21 + i, OY + j] = hx({**CHEVEUX, **PEAU}[ch])
+            if ch != '.': p[OX + DX + i, OY + j] = hx({**CHEVEUX, **PEAU}[ch])
     # cape ourlée d'or
     ROUGE = {hx(c) for c in ('7a1420', 'a81c2a', 'd03238')}
     vide = lambda x, y: not p[x, y][3]
     for x, y in [(x, y) for y in range(56, 74) for x in range(1, N - 1) if p[x, y] in ROUGE and vide(x, y + 1)]: p[x, y] = OR[3 if x < 34 else 2]
     # épée, puis poing refermé dessus
-    epee(p, 57, 48, 32)
+    lame = epee(p, 57, 48, 32, vif, t)
     for x, y, c in ((55, 47, '363c54'), (56, 47, '49526e'), (57, 47, '6f7d9c'), (55, 48, '49526e'), (56, 48, '6f7d9c'), (57, 48, '49526e'), (58, 48, '272b3e'),
                     (55, 49, '272b3e'), (56, 49, '49526e'), (57, 49, '363c54'), (58, 49, '1f2233'), (56, 50, '1f2233'), (57, 50, '1f2233')): p[x, y] = hx(c)
-    return im
+    return eveil(im, lame, t) if vif else im
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else SPR
-    os.makedirs(out, exist_ok=True); [samson(t).save(os.path.join(out, f'samson-tete-{t}.png')) for t in TETES]
+    os.makedirs(out, exist_ok=True); samson().save(os.path.join(out, 'samson-f1.png'))
+    ims = [samson(vif=True, t=t) for t in range(NI)]; ims[0].save(os.path.join(out, 'samson-f2.png'))
+    pl = Image.new('RGBA', (N * NI, N))                         # planche d'animation : 8 images côte à côte
+    for t, im in enumerate(ims): pl.paste(im, (t * N, 0))
+    pl.save(os.path.join(out, 'samson-f2-anim.png'))
