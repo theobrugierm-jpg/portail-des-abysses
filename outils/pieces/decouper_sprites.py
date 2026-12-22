@@ -517,7 +517,7 @@ def definitions():
     ajoute('samson', 'lame_fendue_lame', 'armes', 'Lame d\'Aubefendue seule', 'pièce', c, q - garde)
     ajoute('samson', 'lame_fendue_garde_poignee', 'armes', 'Garde, poignée et pommeau d\'Aubefendue', 'pièce', c, garde)
     # ---------------- L'étranger (X), validé le 22/12/2026 (dessin : outils/etranger/etranger.py) ----------------
-    for pose, txt in (('geste', 'main gantée levée, sprite de base'), ('clos', 'manteau refermé, mains cachées'), ('depart', 'il s\'en va, manteau au vent')):
+    for pose, txt in (('geste', 'main gantée levée'), ('clos', 'manteau refermé, mains cachées'), ('depart', 'il s\'en va, manteau au vent, pose de base')):
         for fin, tete in (('', 'capuche mise'), ('-sans-capuche', 'tête nue')):
             c = ouvre('etranger-' + pose + fin)
             ajoute('etranger', 'etranger_%s%s_complet' % (pose, fin.replace('-', '_')), 'personnages', 'L\'étranger, %s, %s (sprite entier)' % (txt, tete), pose, c, tout(c, c.load()))
@@ -576,7 +576,7 @@ def main():
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
                    'note': 'Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables.'},
         'etranger': {'nom': 'L\'étranger (X) : trois poses, avec et sans capuche',
-                     'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base validé par Théo le 22/12 : main gantée levée, capuche mise.'},
+                     'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s\'en va, manteau au vent, capuche mise.'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',
