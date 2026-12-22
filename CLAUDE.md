@@ -12,16 +12,17 @@
 | `plateforme/style.css` | Tout le style (carte, fiches, lieux, livre) |
 | `plateforme/donnees/atlas.js` | Généré par `outils/plateforme/generer_atlas.py` : royaumes, régions, lieux, zones cliquables. Ne pas modifier à la main |
 | `plateforme/sources/` | `atlas-varennes.md` (texte de l'atlas validé) et `lieux-v5.json` (positions) : sources de `atlas.js` |
-| `plateforme/donnees/lieux.js` | À la main : intro du continent, couleurs, portraits (`PERSOS`), lieux avec image et bâtiments cliquables (`SCENES`) |
+| `plateforme/donnees/lieux.js` | À la main : intro du continent, couleurs, portraits (`PERSOS`), lieux avec image et bâtiments cliquables (`SCENES`), intérieurs (`INTERIEURS`) |
 | `plateforme/textes/*.js` | Un fichier par scène : `LIVRE({id, titre, lieux: ['lieu' ou 'lieu/bâtiment'], corps})`. Images : `[[image: chemin \| légende \| objet]]` |
 | `plateforme/js/carte.js` | Zoom animé, zones surlignées, icônes des lieux |
-| `plateforme/js/lieu.js` | Vue d'un lieu avec image (Champirault, Combe-aux-Hêtres) |
+| `plateforme/js/lieu.js` | Vue d'une image à visiter : village (Champirault, Combe-aux-Hêtres) ou intérieur (maison d'Elodie) |
 | `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
 | `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |
 
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
 - Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`.
+- Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
 - Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
 

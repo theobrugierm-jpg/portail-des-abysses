@@ -78,16 +78,27 @@ const App = (() => {
     return `<div class="sur-titre">${echapper(Carte.TYPES[l.type] || 'Lieu')} · ${echapper(rg.nom)}</div><h1>${echapper(l.nom)}</h1>` +
       `<div class="sous">${echapper(sc.ambiance)}</div><p>${enLigne(l.texte)}</p>` + persos(l.persos) +
       livres(livresDuLieu(l), base) +
-      '<h3>Les lieux du village</h3>' + sc.batiments.map(b => {
-        const n = livresDe(l.id + '/' + b.id).length;
-        return bouton(b.vers || base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : '&nbsp;'}</small></span>`);
-      }).join('') + '<p class="astuce">Clique sur un bâtiment de l’image.</p>';
+      '<h3>Les lieux du village</h3>' + listeZones(sc, l.id, base) + '<p class="astuce">Clique sur un bâtiment de l’image.</p>';
   }
-  function pBatiment(R, rg, l, b) {
-    const base = `${R.id}/${rg.id}/${l.id}`;
-    return `<div class="sur-titre">${echapper(l.nom)}</div><h1>${echapper(b.nom)}</h1><p>${enLigne(b.texte)}</p>` +
-      persos(b.persos) + livres(livresDe(l.id + '/' + b.id), base + '/' + b.id) +
-      bouton(base, `← Tout ${echapper(l.nom)}`, 'en-ligne');
+  function listeZones(sc, cle, base) {
+    const parent = base.split('/').slice(0, -1).join('/');
+    return sc.batiments.map(b => {
+      const n = livresSous(cle + '/' + b.id).length;
+      const note = n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : b.interieur && !cle.includes('/') ? '🚪 entrer' : '&nbsp;';
+      return bouton(b.remonte ? parent : b.vers || base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${note}</small></span>`);
+    }).join('');
+  }
+  // Intérieur d'un bâtiment (ou pièce) : p = la vue courante, avant = la vue d'où l'on vient
+  function pInterieur(p, avant) {
+    return `<div class="sur-titre">Intérieur · ${echapper(avant.nom)}</div><h1>${echapper(p.nom)}</h1>` +
+      `<div class="sous">${echapper(p.sc.ambiance)}</div><p>${enLigne(p.sc.texte)}</p>` + persos(p.sc.persos) +
+      livres(livresSous(p.cle), p.base) + '<h3>À regarder</h3>' + listeZones(p.sc, p.cle, p.base) +
+      '<p class="astuce">Passe la souris sur l’image et clique sur ce qui t’intéresse.</p>';
+  }
+  function pBatiment(p, b) {
+    return `<div class="sur-titre">${echapper(p.nom)}</div><h1>${echapper(b.nom)}</h1><p>${enLigne(b.texte)}</p>` +
+      persos(b.persos) + livres(livresDe(p.cle + '/' + b.id), p.base + '/' + b.id) +
+      bouton(p.base, `← Tout voir : ${echapper(p.nom)}`, 'en-ligne');
   }
 
   function filAriane(items) {
@@ -103,20 +114,30 @@ const App = (() => {
     const rg = R && R.regions.find(r => r.id === parts[1]) || null;
     const l = rg && rg.lieux.find(x => x.id === parts[2]) || null;
     const sc = l && SCENES[l.id];
-    const b = sc && sc.batiments.find(x => x.id === parts[3]) || null;
-    chemin = [R && R.id, rg && rg.id, l && l.id, b && b.id].filter(Boolean).join('/');
+    // images emboîtées : le village, puis l'intérieur d'un bâtiment, puis une pièce… b = la zone choisie dans la dernière
+    const vues = sc ? [{ sc, nom: l.nom, cle: l.id, base: `${R.id}/${rg.id}/${l.id}` }] : [];
+    let b = null;
+    for (const id of sc ? parts.slice(3) : []) {
+      const v = vues[vues.length - 1], z = v.sc.batiments.find(x => x.id === id && !x.vers && !x.remonte);
+      if (!z) break;
+      if (!z.interieur) { b = z; break; }
+      vues.push({ sc: INTERIEURS[z.interieur], nom: INTERIEURS[z.interieur].nom, cle: v.cle + '/' + id, base: v.base + '/' + id });
+    }
+    const vue = vues[vues.length - 1];
+    chemin = vue ? vue.base + (b ? '/' + b.id : '') : [R && R.id, rg && rg.id, l && l.id].filter(Boolean).join('/');
 
     const items = [['Varennes', '']];
     if (R) items.push([titreRoyaume(R), R.id]);
     if (rg) items.push([rg.nom, R.id + '/' + rg.id]);
     if (l) items.push([l.nom, `${R.id}/${rg.id}/${l.id}`]);
+    vues.slice(1).forEach(v => items.push([v.nom, v.base]));
     if (b) items.push([b.nom, chemin]);
     filAriane(items);
 
     if (sc) {                                     // lieu avec image : on entre dedans
       atlas.hidden = true;
-      Lieu.montrer(l, `${R.id}/${rg.id}/${l.id}`, b && b.id);
-      scenePanneau.innerHTML = b ? pBatiment(R, rg, l, b) : pScene(R, rg, l);
+      Lieu.montrer(vue.sc, vue.nom, vue.cle, vue.base, b && b.id);
+      scenePanneau.innerHTML = b ? pBatiment(vue, b) : vues.length > 1 ? pInterieur(vue, vues[vues.length - 2]) : pScene(R, rg, l);
       scenePanneau.scrollTop = 0;
     } else {
       const etaitCache = atlas.hidden;

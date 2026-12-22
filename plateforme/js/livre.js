@@ -75,9 +75,10 @@ document.getElementById('livre').addEventListener('click', e => { if (e.target.i
 window.addEventListener('resize', () => { if (Livre.ouvert()) Livre.mesurer(); });
 
 // Tous les livres d'un lieu, y compris ceux de ses bâtiments
-function livresDuLieu(l) {
-  return Object.values(LIVRES).filter(b => b.lieux.some(k => k === l.id || k.startsWith(l.id + '/')));
+function livresSous(cle) {
+  return Object.values(LIVRES).filter(b => b.lieux.some(k => k === cle || k.startsWith(cle + '/')));
 }
+function livresDuLieu(l) { return livresSous(l.id); }
 
 // glisser du doigt pour tourner les pages (téléphone)
 (() => {

@@ -153,6 +153,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nom-en-haut .bat-nom { top: auto; bottom: 100%; transform: translate(-50%, -4px); }
 .bat:hover .bat-nom, .bat.choisi .bat-nom { background: var(--or-clair); opacity: 1; }
 
+/* intérieurs : les noms n'apparaissent qu'au survol, un point doré signale ce qui se clique */
+.interieur .bat-nom { opacity: 0; transition: opacity .12s; z-index: 2; }
+.interieur .bat:hover, .interieur .bat.choisi { z-index: 2; }
+.interieur .bat:hover .bat-nom, .interieur .bat:focus-visible .bat-nom, .interieur .bat.choisi .bat-nom, .interieur .bat.passage .bat-nom { opacity: 1; }
+.interieur .bat:not(.passage)::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%;
+  background: var(--or-clair); border: 2px solid #3a2418; opacity: .85; animation: pulse 2s ease-in-out infinite;
+}
+.interieur .bat:hover::after, .interieur .bat.choisi::after { opacity: 0; }
+
 /* ---------- livre ---------- */
 .livre-fond {
   position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;

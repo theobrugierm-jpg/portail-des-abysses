@@ -32,7 +32,8 @@ const PERSOS = {
 
 // Lieux qui ont leur propre image : on y entre en cliquant sur leur icône.
 // zone = [gauche, haut, largeur, hauteur] en % de l'image.
-// Facultatif : nomEnHaut (étiquette au-dessus du bâtiment), vers (adresse d'un autre lieu de la carte à ouvrir au clic).
+// Facultatif : nomEnHaut (étiquette au-dessus du bâtiment), vers (adresse d'un autre lieu de la carte à ouvrir au clic),
+// interieur (clé de INTERIEURS : on entre dans le bâtiment), remonte (true : on ressort vers l'image d'avant).
 const SCENES = {
   champirault: {
     image: 'plateforme/img/lieux/champirault.png', largeur: 1056, hauteur: 1344,
@@ -60,7 +61,7 @@ const SCENES = {
     image: 'plateforme/img/lieux/combe-aux-hetres.png', largeur: 1920, hauteur: 1080,
     ambiance: 'Un matin de printemps, à la lisière de Vervaille',
     batiments: [
-      { id: 'maison-elodie', nom: 'La maison d’Elodie', zone: [79.8, 16.5, 11, 17.2], nomEnHaut: true,
+      { id: 'maison-elodie', nom: 'La maison d’Elodie', zone: [79.8, 16.5, 11, 17.2], nomEnHaut: true, interieur: 'maison-elodie',
         texte: 'Un peu à l’écart, contre la forêt. Elodie y vit avec ses parents, entre le potager, le tas de bois et la hache plantée dans sa souche.', persos: ['Elodie', 'ses parents'] },
       { id: 'place', nom: 'La place du Grand Hêtre', zone: [39.2, 47, 23.4, 19.6],
         texte: 'Un hêtre géant, un banc tout autour, des étals et des fanions : c’est ici que le village se retrouve.' },
@@ -80,6 +81,50 @@ const SCENES = {
         texte: 'La réserve de foin du village, juste à côté du pré aux moutons.' },
       { id: 'chemin-ranch', nom: 'Vers le Ranch →', zone: [89.2, 33, 8.4, 7], vers: 'erigne/erigne-foret-de-vervaille/ranch',
         texte: 'Le chemin qui mène au ranch de la mère d’Elodie.' }
+    ]
+  }
+};
+
+// Intérieurs : même principe que SCENES, ouverts depuis un bâtiment (ou une pièce) qui porte « interieur: 'clé' ».
+// Images dessinées par outils/village/interieur_elodie.py, qui écrit aussi les zones en % (zones-interieur.json).
+const INTERIEURS = {
+  'maison-elodie': {
+    nom: 'La maison d’Elodie', image: 'plateforme/img/interieurs/maison-elodie-rdc.png', largeur: 1920, hauteur: 1080,
+    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'ses parents'],
+    texte: 'Une grande salle autour du feu, l’atelier où Elodie range ses haches, et la chambre de ses parents.',
+    batiments: [
+      { id: 'table', nom: 'La grande table', zone: [50, 42.8, 18.1, 24.4],
+        texte: 'Le repas du matin est servi : pain, pommes et fleurs du jardin.' },
+      { id: 'cheminee', nom: 'La cheminée', zone: [55.9, 5, 12.8, 21.1],
+        texte: 'Le feu ne s’éteint presque jamais. La marmite y mijote, le chien y dort.' },
+      { id: 'fauteuil', nom: 'Le fauteuil du père', zone: [49.7, 21.7, 6.6, 12.8], persos: ['le père d’Elodie'],
+        texte: 'Tout près du feu, sa canne posée contre l’accoudoir.' },
+      { id: 'convalescent', nom: 'Le petit convalescent', zone: [66.9, 24.4, 5.6, 8.3], persos: ['la mère d’Elodie'],
+        texte: 'Un levraut pansé, installé au chaud. La mère d’Elodie recueille au ranch les bêtes blessées ; les plus fragiles passent d’abord par la maison.' },
+      { id: 'cuisine', nom: 'La cuisine', zone: [74.4, 5, 12, 44.4],
+        texte: 'Un vaisselier, un bassin de pierre et des herbes qui sèchent près de la fenêtre.' },
+      { id: 'atelier', nom: 'L’atelier', zone: [14.1, 46.1, 20.9, 42.2], persos: ['Elodie'],
+        texte: 'Haches, scie, établi et meule : c’est d’ici qu’Elodie part couper le bois du village. Les paniers sont pleins de sa dernière cueillette.' },
+      { id: 'chambre-parents', nom: 'La chambre des parents', zone: [14.1, 5.6, 20.9, 37.8],
+        texte: 'Au rez-de-chaussée, pour éviter l’escalier au père d’Elodie.' },
+      { id: 'etage', nom: 'Monter chez Elodie ↑', zone: [37.2, 3.9, 10.9, 21.1], interieur: 'chambre-elodie' },
+      { id: 'sortir', nom: 'Sortir ↓', zone: [67.5, 76.1, 6.2, 8.9], remonte: true }
+    ]
+  },
+  'chambre-elodie': {
+    nom: 'La chambre d’Elodie', image: 'plateforme/img/interieurs/maison-elodie-etage.png', largeur: 1920, hauteur: 1080,
+    ambiance: 'À l’étage, sous le toit de chaume', persos: ['Elodie'],
+    texte: 'Une petite chambre sous les combles, avec son balcon fleuri au-dessus de la porte.',
+    batiments: [
+      { id: 'lit', nom: 'Le lit d’Elodie', zone: [33.8, 22.2, 7.5, 27.2],
+        texte: 'Une courtepointe verte cousue de petites feuilles. Le chat a déjà choisi sa place.' },
+      { id: 'ecritoire', nom: 'La table d’écriture', zone: [54.7, 17.2, 10.6, 23.3],
+        texte: 'Un cahier ouvert, une plume, une feuille séchée entre deux pages.' },
+      { id: 'souvenirs', nom: 'Le petit cadre', zone: [40.3, 17.8, 3.9, 5.3], persos: ['Elodie', 'Lisa'],
+        texte: 'Elodie et Lisa, amies depuis l’enfance.' },
+      { id: 'balcon', nom: 'Le balcon fleuri', zone: [40, 77.8, 20, 14.4],
+        texte: 'Il donne sur le potager et le chemin du village.' },
+      { id: 'descendre', nom: 'Descendre ↓', zone: [60.3, 56.7, 6.6, 14.4], nomEnHaut: true, remonte: true }
     ]
   }
 };
