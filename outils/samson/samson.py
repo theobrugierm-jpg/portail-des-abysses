@@ -209,9 +209,13 @@ def langues(ancres, t):
                 niv[x, y] = max(niv.get((x, y), 0), max(0, e) * .5 + (1 - u) * .58)
     return {q: FEU[5 if v > .88 else 4 if v > .68 else 3 if v > .5 else 2 if v > .3 else 1] for q, v in niv.items() if 0 <= q[0] < N and 0 <= q[1] < N}
 
-def eveil(im, lame, t):
+def eveil(im, lame, t, plates=False):
     """Armure et épée en flammes : runes incandescentes, acier qui rougit autour, cape qui brûle par l'ourlet, feu et aura derrière."""
     p = im.load(); RUNES = set(RU); ACIER = {hx(c): i for i, c in enumerate(('181926', '1f2233', '272b3e', '363c54', '49526e', '6f7d9c', '8f9dbb', 'ccd8e6'))}
+    ROUGE = [hx(c) for c in ('7a1420', 'a81c2a', 'd03238')]
+    if plates:                                                # variante à plates rouges, cape sombre, épée plantée (variantes.py)
+        ACIER.update({hx(c): i for i, c in enumerate(('220a10', '42101a', '5e1620', '86202a', 'ac2c32', 'd04c44', 'ee8468', 'ffc8a4'))})
+        ACIER.update({hx(c): i for i, c in enumerate(('220a10', '42101a', '74202a', 'a82c32', 'd04c44'))}); ROUGE = [hx(c) for c in ('2a2740', '423d5c', '625c82')]
     corps = {(x, y) for x in range(N) for y in range(N) if p[x, y][3]} - set(lame)
     runes = {q for q in corps if p[q] in RUNES | {hx('e5620b'), hx('f06818')} and q[1] > 26}
     neuf = {}
@@ -223,7 +227,6 @@ def eveil(im, lame, t):
             neuf[x, y] = tuple(int(u + (v - u) * w) for u, v in zip(c[:3], a[:3])) + (255,)
         elif c in ACIER and ACIER[c] >= 6: neuf[x, y] = FEU[4] if ACIER[c] == 6 else FEU[5]                # reflets couleur de feu
         elif c in OR: neuf[x, y] = FEU[min(6, OR.index(c) + 2)]
-    ROUGE = [hx(c) for c in ('7a1420', 'a81c2a', 'd03238')]
     for x, y in corps:                                          # la cape s'embrase par le bas
         if p[x, y] in ROUGE and y > 44:
             bas = next((k for k in range(1, 12) if (x, y + k) not in corps or p[x, y + k] in OR), 12)
@@ -235,6 +238,11 @@ def eveil(im, lame, t):
                    (25, 54, 7, 2.6), (22, 60, 9, 2.8), (20, 66, 8, 2.6), (19, 71, 6, 2), (51, 59, 8, 2.2), (52, 66, 7, 2), (36, 70, 5, 2.2), (41, 70, 6, 2.2)], t)
     tranchant = sorted({min((q for q in lame if q[0] == x), key=lambda q: q[1]) for x in {q[0] for q in lame} if x >= 63})
     dos.update(langues([(x, y + 1, (5, 9, 6, 11, 7)[i % 5] * (.6 + .4 * min(1, i / 5)), 2.3) for i, (x, y) in enumerate(tranchant[::3])], t))
+    if plates:                                                # feu qui lèche les deux tranchants, devant les jambes, et brasier à la pointe
+        L = set(lame); bord = [(x, y) for y in range(52, 76, 5) for x in (min(q[0] for q in L if q[1] == y) - 1, max(q[0] for q in L if q[1] == y) + 1)]
+        devant = langues([(x, y + 2, (6, 4, 7, 5, 5)[i % 5], 1.5) for i, (x, y) in enumerate(bord)] + [(33, 78, 7, 1.8), (41, 78, 8, 1.8), (37, 79, 4, 3)], t)
+        for q, c in devant.items():
+            if q not in L: p[q] = c
     # aura de Tobie forme 4 (même recette), puis flammes, puis corps
     pris = {(x, y) for x in range(N) for y in range(N) if p[x, y][3]}; fond = Image.new('RGBA', (N, N)); f = fond.load()
     tout = pris | set(dos)

@@ -81,7 +81,7 @@ def grille(im, x0, y0, g, cles):
             elif ch != '.': p[x0 + i, y0 + j] = cles[ch] if isinstance(cles[ch], tuple) else hx(cles[ch])
 
 
-def epee(im, x0, y0, n, axe):
+def epee(im, x0, y0, n, axe, vif=False, t=0):
     """La lame fendue dans une autre direction. (x0, y0) = milieu de la garde ; axe : 'bas' (plantée), 'droite' (pointée), 'garde' (45° vers le bas).
     Même dessin que samson.epee : tranchant clair, fente bordée d'or sur la moitié basse, runes ensuite, garde en ailes, fusée de cuir."""
     p = im.load(); A = [hx(c) for c in ('15131f', '2c3450', '49557a', '8494b4', 'dce6f0')]; f = {}
@@ -112,8 +112,16 @@ def epee(im, x0, y0, n, axe):
     if axe == 'garde':
         for (a, b), k in {(0, 0): 'c', (1, -1): 3, (2, -2): 3, (3, -2): 4, (4, -2): 4, (-1, 1): 2, (-2, 2): 2, (-2, 3): 1, (-2, 4): 1, (1, 0): 3, (0, 1): 2}.items():
             f[x0 + a, y0 + b] = hx('ec5040') if k == 'c' else OR[k]
-    for (x, y), c in f.items():
-        if 0 <= x < N and 0 <= y < N: p[x, y] = c
+    if vif:                                                   # mêmes braises que samson.epee : la lame rougit puis blanchit vers la pointe
+        for (x, y), c in f.items():
+            u = max(abs(x - x0), abs(y - y0)) / n; k = sum(c[:3]) / 765
+            if axe == 'bas' and y < y0: continue              # la fusée reste sombre sous les mains
+            if c in RU or c == OR[4]: f[x, y] = S.FEU[6 if (y - 3 * t) % 12 < 6 else 5]
+            elif c in OR: f[x, y] = S.FEU[4]
+            else: a = S.FEU[5 if k > .8 else 4 if k > .5 else 2]; w = min(1, .25 + u); f[x, y] = tuple(int(b + (v - b) * w) for b, v in zip(c[:3], a[:3])) + (255,)
+    f = {q: c for q, c in f.items() if 0 <= q[0] < N and 0 <= q[1] < N}
+    for q, c in f.items(): p[q] = c
+    return list(f)
 
 
 T3 = {'272a35': '272b3e', '676b71': '49526e', '4a4c51': '363c54', '3a3e46': '2c3450', '868686': '8494b4', 'd0b9b0': 'b4c0d4', 'f3ddca': 'dfe8f2',
@@ -234,8 +242,11 @@ abcddcdkddcdddckdcdcba
     return im
 
 
-def garde_basse():
-    """3. La garde basse : plates laquées de rouge, cape noire ; épée à deux mains, pointe vers le sol, prêt à frapper."""
+PLATES = Matiere('220a10', '42101a', '74202a', 'a82c32', 'd04c44', 'ee8468', 'ffc8a4')
+
+
+def plates_rouges():
+    """Corps sans avant-bras : plates laquées de rouge, foulard et cape sombres (armure retenue par Théo)."""
     im = S.samson(arme=False); sans_bras_droit(im); p = im.load()
     for x in range(22, 32):
         for y in range(36, 51):
@@ -244,13 +255,18 @@ def garde_basse():
     echange(im, dict(zip(ROUGES, ('2a2740', '423d5c', '625c82'))))
     echange(im, {'5a0e1a': '14121c', '1e0e0c': '14121c'}, lambda x, y: y > 26)
     echange(im, dict(zip(ACIERS, ('220a10', '42101a', '5e1620', '86202a', 'ac2c32', 'd04c44', 'ee8468', 'ffc8a4'))), lambda x, y: x < 34 or x > 38 or y < 46)
-    P = Matiere('220a10', '42101a', '74202a', 'a82c32', 'd04c44', 'ee8468', 'ffc8a4')
     for q in ((36, 26), (37, 26), (38, 26), (39, 26), (38, 27), (39, 27)): p[q] = hx('423d5c')
     for y in range(36, 40):
         for x in range(43, 49):
             if p[x, y][3]: p[x, y] = hx('86202a' if x < 46 else '5e1620')
     for y in range(52, 57):
         for x in (44, 45): p[x, y] = hx('86202a' if x < 45 else '5e1620')
+    return im
+
+
+def garde_basse():
+    """3. La garde basse : épée à deux mains, pointe vers le sol, prêt à frapper."""
+    im = plates_rouges(); p = im.load(); P = PLATES
     membre(im, [(46, 32, 2.4), (50, 38, 2.1)], P); membre(im, [(50, 39, 2.1), (53, 45, 1.7)], NUIT)
     epee(im, 57, 49, 32, 'garde')
     membre(im, [(28, 34, 2.4), (30, 40, 2.2)], P); membre(im, [(31, 41, 2.2), (47, 43, 1.7)], NUIT)
@@ -276,7 +292,48 @@ Oo3432
     return im
 
 
+def retenu(vif=False, t=0):
+    """Version retenue (Théo, 22/12) : plates rouges et cape sombre, épée plantée, deux mains sur la fusée."""
+    im = plates_rouges(); p = im.load()
+    membre(im, [(28, 33, 2.4), (26, 38, 2.2)], PLATES); membre(im, [(46, 32, 2.4), (48, 37, 2.1)], PLATES)
+    for x0, m in ((25, '12321'), (45, '12321')):              # épaulières : liseré d'or, puis lame articulée en dessous
+        for k, c in enumerate(m):
+            p[x0 + k, 32] = OR[int(c)]; p[x0 + k, 35] = PLATES[0]
+    p[27, 30] = p[47, 30] = RU[2]; p[26, 29] = p[28, 29] = p[46, 29] = RU[1]
+    lame = epee(im, 37, 47, 30, 'bas', vif, t)
+    membre(im, [(26, 40, 2.1), (27, 43, 2.2), (33, 42, 1.8)], NUIT)
+    membre(im, [(48, 39, 1.9), (47, 42, 2.1), (41, 40, 1.8)], NUIT)
+    grille(im, 23, 37, """
+.oOYO.
+oOYOo.""", POING); grille(im, 45, 36, """
+.oOYO.
+oOYO0.""", POING)                                             # cubitières d'or
+    p[49, 37] = p[50, 37] = (0, 0, 0, 0)
+    grille(im, 30, 34, """
+......0Yo0....
+......0Oo0....
+.....0455400..
+.....45554YO..
+.....34443Oo30
+.....02330o220
+...oO000000...
+...YO455540...
+..3Oo5555430..
+..2oo3444320..
+..0.0023320...
+......0000....""", POING)
+    for q, k in {(26, 43): 1, (28, 42): 2, (29, 43): 1, (46, 42): 1, (47, 41): 2, (45, 40): 1}.items(): p[q] = RU[k]
+    grille(im, 32, 76, """
+.3.2o..1.2
+1.31..2.1.""", POING)
+    return S.eveil(im, [q for q in lame if q[1] >= 46], t, plates=True) if vif else im
+
+
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(out, exist_ok=True)
     for i, f in enumerate((serment, charge, garde_basse), 1): f().save(os.path.join(out, 'samson-variante-%d.png' % i))
+    retenu().save(os.path.join(out, 'samson-serment-f1.png')); ims = [retenu(True, t) for t in range(S.NI)]; ims[0].save(os.path.join(out, 'samson-serment-f2.png'))
+    pl = Image.new('RGBA', (N * S.NI, N))                       # planche d'animation : 8 images côte à côte
+    for t, im in enumerate(ims): pl.paste(im, (t * N, 0))
+    pl.save(os.path.join(out, 'samson-serment-f2-anim.png'))
