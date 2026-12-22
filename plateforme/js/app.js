@@ -1,4 +1,4 @@
-// Navigation de la plateforme : l'adresse (#/royaume/région/lieu/bâtiment?livre=…) décide de ce qui s'affiche,
+// Navigation de la plateforme : l'adresse (#/royaume/région/lieu/bâtiment?livre=… ou ?film=…) décide de ce qui s'affiche,
 // ce qui fait marcher le bouton « précédent » du navigateur et permet de partager un lien.
 const App = (() => {
   const panneau = document.getElementById('panneau'), scenePanneau = document.getElementById('scenePanneau');
@@ -9,7 +9,8 @@ const App = (() => {
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     const [p, q] = h.split('?');
     const livre = (q || '').match(/livre=([\w-]+)/);
-    return { parts: p.split('/').filter(Boolean), livre: livre ? livre[1] : null };
+    const film = (q || '').match(/film=([\w-]+)/);
+    return { parts: p.split('/').filter(Boolean), livre: livre ? livre[1] : null, film: film ? film[1] : null };
   }
   function aller(p, livre) {
     location.hash = '#/' + p + (livre ? '?livre=' + livre : '');
@@ -29,6 +30,12 @@ const App = (() => {
     return '<h3>Histoires</h3><div class="livres">' + liste.map(l =>
       `<button class="carte-livre" data-livre="${l.id}" data-base="${echapper(base)}"><span class="ico-livre">📖</span>` +
       `<span><b>${echapper(l.titre)}</b><small>${echapper(l.statut || '')}${l.auteur ? ' · ' + echapper(l.auteur) : ''}</small></span></button>`).join('') + '</div>';
+  }
+  function films(cle, base) {
+    const liste = filmsDe(cle); if (!liste.length) return '';
+    return '<h3>Scène animée</h3><div class="livres">' + liste.map(([id, f]) =>
+      `<button class="carte-livre carte-film" data-film="${id}" data-base="${echapper(base)}"><img src="${echapper(f.affiche)}" alt="">` +
+      `<span><b>▶ ${echapper(f.titre)}</b><small>${echapper(f.sousTitre)}</small></span></button>`).join('') + '</div>';
   }
   const bouton = (cible, contenu, cls = '') => `<button class="lien-liste ${cls}" data-aller="${echapper(cible)}">${contenu}</button>`;
 
@@ -85,19 +92,20 @@ const App = (() => {
     return sc.batiments.map(b => {
       const n = livresSous(cle + '/' + b.id).length;
       const note = n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : b.interieur && !cle.includes('/') ? (INTERIEURS[b.interieur].dehors ? '🔍 voir de plus près' : '🚪 entrer') : '&nbsp;';
-      return bouton(b.remonte ? parent : b.vers || base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${note}</small></span>`);
+      const film = filmsDe(cle + '/' + b.id).length ? ' · 🎬 scène animée' : '';
+      return bouton(b.remonte ? parent : b.vers || base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${note}${film}</small></span>`);
     }).join('');
   }
   // Intérieur d'un bâtiment (ou pièce) : p = la vue courante, avant = la vue d'où l'on vient
   function pInterieur(p, avant) {
     return `<div class="sur-titre">${p.sc.dehors ? 'De plus près' : 'Intérieur'} · ${echapper(avant.nom)}</div><h1>${echapper(p.nom)}</h1>` +
       `<div class="sous">${echapper(p.sc.ambiance)}</div><p>${enLigne(p.sc.texte)}</p>` + persos(p.sc.persos) +
-      livres(livresSous(p.cle), p.base) + '<h3>À regarder</h3>' + listeZones(p.sc, p.cle, p.base) +
+      films(p.cle, p.base) + livres(livresSous(p.cle), p.base) + '<h3>À regarder</h3>' + listeZones(p.sc, p.cle, p.base) +
       '<p class="astuce">Passe la souris sur l’image et clique sur ce qui t’intéresse.</p>';
   }
   function pBatiment(p, b) {
     return `<div class="sur-titre">${echapper(p.nom)}</div><h1>${echapper(b.nom)}</h1><p>${enLigne(b.texte)}</p>` +
-      persos(b.persos) + livres(livresDe(p.cle + '/' + b.id), p.base + '/' + b.id) +
+      persos(b.persos) + films(p.cle + '/' + b.id, p.base + '/' + b.id) + livres(livresDe(p.cle + '/' + b.id), p.base + '/' + b.id) +
       bouton(p.base, `← Tout voir : ${echapper(p.nom)}`, 'en-ligne');
   }
 
@@ -109,7 +117,7 @@ const App = (() => {
 
   // ---------- affichage ----------
   function afficher() {
-    const { parts, livre } = lire();
+    const { parts, livre, film } = lire();
     const R = ATLAS.royaumes.find(r => r.id === parts[0]) || null;
     const rg = R && R.regions.find(r => r.id === parts[1]) || null;
     const l = rg && rg.lieux.find(x => x.id === parts[2]) || null;
@@ -152,6 +160,7 @@ const App = (() => {
     document.title = (b ? b.nom + ' · ' : '') + (items.length > 1 ? items[items.length - 1 - (b ? 1 : 0)][0] + ' · ' : '') + 'Varennes';
 
     if (livre && LIVRES[livre]) Livre.ouvrir(livre); else Livre.fermer();
+    if (film && Object.hasOwn(FILMS, film)) Film.ouvrir(film); else Film.fermer();
   }
 
   function remonter() {
@@ -166,11 +175,18 @@ const App = (() => {
   document.addEventListener('click', e => {
     const lv = e.target.closest('[data-livre]');
     if (lv) { aller(lv.dataset.base, lv.dataset.livre); return; }
+    const fi = e.target.closest('[data-film]');
+    if (fi) { location.hash = '#/' + fi.dataset.base + '?film=' + fi.dataset.film; return; }
     const a = e.target.closest('.panneau [data-aller]');
     if (a) aller(a.dataset.aller);
   });
   retour.addEventListener('click', () => remonter());
   document.addEventListener('keydown', e => {
+    if (Film.ouvert()) {
+      if (e.key === 'Escape') App.fermerLivre();
+      else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); Film.basculer(); }
+      return;
+    }
     if (Livre.ouvert()) {
       if (e.key === 'Escape') App.fermerLivre();
       else if (e.key === 'ArrowRight') Livre.aller(Livre.page + 1);

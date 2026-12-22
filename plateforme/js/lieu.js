@@ -13,7 +13,7 @@ const Lieu = (() => {
       sc.batiments.map(b => {
         const [x, y, w, h] = b.zone, n = livresSous(cle + '/' + b.id).length;
         return `<button class="bat${b.nomEnHaut ? ' nom-en-haut' : ''}${b.interieur || b.remonte ? ' passage' : ''}" data-aller="${echapper(b.remonte ? parent : b.vers || base + '/' + b.id)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">` +
-          `<span class="bat-nom">${echapper(b.nom)}${b.interieur && !cle.includes('/') ? (INTERIEURS[b.interieur].dehors ? ' 🔍' : ' 🚪') : ''}${n ? ' 📖' : ''}</span></button>`;
+          `<span class="bat-nom">${echapper(b.nom)}${b.interieur && !cle.includes('/') ? (INTERIEURS[b.interieur].dehors ? ' 🔍' : ' 🚪') : ''}${n ? ' 📖' : ''}${filmsDe(cle + '/' + b.id).length ? ' 🎬' : ''}</span></button>`;
       }).join('');
     courant = base;
   }

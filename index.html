@@ -49,6 +49,19 @@
   </div>
 </div>
 
+<div class="livre-fond" id="film" hidden>
+  <div class="film" role="dialog" aria-modal="true" aria-labelledby="filmTitre">
+    <button class="livre-fermer" id="filmFermer" aria-label="Fermer la scène">✕</button>
+    <h2 id="filmTitre"></h2>
+    <div class="film-ecran"><canvas id="filmToile" role="img"></canvas><p id="filmEtat" role="status"></p></div>
+    <div class="film-pied">
+      <button id="filmJouer">Lire</button>
+      <input type="range" id="filmBarre" min="0" value="0" aria-label="Avancement de la scène">
+      <button id="filmRalenti" aria-pressed="false">Ralenti</button>
+    </div>
+  </div>
+</div>
+
 <!-- données -->
 <script src="plateforme/donnees/atlas.js"></script>
 <script src="plateforme/donnees/lieux.js"></script>
@@ -58,6 +71,7 @@
 <script src="plateforme/textes/tobie-et-x.js"></script>
 <!-- interface -->
 <script src="plateforme/js/carte.js"></script>
+<script src="plateforme/js/film.js"></script>
 <script src="plateforme/js/lieu.js"></script>
 <script src="plateforme/js/app.js"></script>
 </body>
