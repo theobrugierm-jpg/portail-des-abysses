@@ -17,8 +17,9 @@ _PE, _PT = {}, {}
 def elodie(nom, vif=0, yeux=0):
     if (nom, vif, yeux) not in _PE: im, r = M.pose(**M.POSES[nom], vif=vif, yeux=yeux); _PE[nom, vif, yeux] = D.au_couchant(np.array(im), 1), r
     return _PE[nom, vif, yeux]
+FACE = {'pivot', 'fige1', 'fige2', 'fige3'}                       # à la fin, tout son corps se tourne vers la voix, à droite
 def tobie(nom):
-    if nom not in _PT: _PT[nom] = D.au_couchant(np.array(T.gauche(T.pose(**T.POSES[nom]))), -1)
+    if nom not in _PT: im = T.pose(**T.POSES[nom]); _PT[nom] = D.au_couchant(np.roll(np.array(im), AT - T.CENTRE, 1) if nom in FACE else np.array(T.gauche(im)), -1)
     return _PT[nom]
 
 
@@ -28,7 +29,7 @@ def fer(nom, ou=.55):
 def lame(nom, k):
     q = T.POSES[nom]; b, g, a = q.get('bassin', (0, 0)), q['garde'], math.radians(q['angle']); return T.OX + b[0] + g[0] + k * math.cos(a) - T.CENTRE, T.SOL - (T.OY + b[1] + g[1] + k * math.sin(a))
 def main_t(nom, k='garde'):
-    q = T.POSES[nom]; b = q.get('bassin', (0, 0)); return T.CENTRE - (T.OX + b[0] + q[k][0]), T.SOL - (T.OY + b[1] + q[k][1])      # décalage (x monde, hauteur)
+    q = T.POSES[nom]; b = q.get('bassin', (0, 0)); return (-1 if nom in FACE else 1) * (T.CENTRE - (T.OX + b[0] + q[k][0])), T.SOL - (T.OY + b[1] + q[k][1])      # décalage (x monde, hauteur)
 COUPS = {1: ('para_haut', 'taille', 11), 2: ('mi_frappe', 'pare2', 6), 3: ('bas_pare', 'frappe_bas', 15), 4: ('croise', 'croise', 13), 5: ('frappe5', 'pare5', 8)}
 XE = {1: 178, 2: 184, 3: 178, 4: 182, 5: 214}
 CONTACT, XT = {}, {}
@@ -58,7 +59,7 @@ R = [*[(190, f'combat{k // 2 % 2}', DE, f'garde{k % 4}', DT, ('Face à face', 'U
      *[(d, f'toise{k // 2 % 2}', XE[5] - 2, p, x, ('Se relever', 'Un coude, un genou, puis les jambes. Rien n’est facile.') if k == 0 else None) for k, (d, p, x) in enumerate(((360, 'assis0', FINT + 4), (260, 'assis1', FINT + 3), (170, 'assis0', FINT + 4), (260, 'assis1', FINT + 3), (330, 'genou0', FINT + 2), (260, 'genou1', FINT + 2), (260, 'pousse0', FINT + 1), (230, 'pousse1', FINT), (170, 'pousse0', FINT), (300, 'pousse1', FINT), (330, 'voute0', FINT), (330, 'voute1', FINT)))],
      *[(120, f'toise{k // 4 % 2}' if k < 6 else 'combat1' if k < 9 else f'mage{k % 3}', XE[5] - 2 if k < 6 else XE[5] - 6 if k < 9 else XE[5] - 9, 'mage0' if k < 4 else f'mage{1 + k % 3}', FINT, ('La boule de feu', 'Une flamme dans la main. Elle grossit, et l’aura de Tobie avec elle.') if k == 0 else ('Elodie sur ses gardes', 'Autour d’elle, la terre se met à briller.') if k == 9 else None) for k in range(27)],
      *[(110, f'mage{k % 3}', XE[5] - 9, f'lance{min(k, 1 + k % 2) if k else 0}' if k < 2 else 'lance1', FINT + 1, ('Prêt à lancer', 'Tout le feu est dans son bras.') if k == 0 else None) for k in range(5)],
-     (420, 'mage1', XE[5] - 9, 'lance1', FINT + 1, ('« Arrêtez ça ! »', 'Une voix, hors champ. Le duel s’arrête net.')), (420, 'mage0', XE[5] - 9, 'fige0', FINT, None), *[(300, f'combat{k % 2}', XE[5] - 9, f'fige{1 + k % 2}', FINT, None) for k in range(6)]]
+     (420, 'mage1', XE[5] - 9, 'lance1', FINT + 1, ('« Arrêtez ça ! »', 'Une voix, hors champ. Le duel s’arrête net.')), (240, 'mage0', XE[5] - 9, 'fige0', FINT, None), (130, 'mage0', XE[5] - 9, 'pivot', FINT, None), (350, 'combat0', XE[5] - 9, 'fige1', FINT, None), *[(300, f'combat{1 - k % 2}', XE[5] - 9, f'fige{2 + k % 2}', FINT, None) for k in range(5)]]
 E_, T_ = C.Piste(*[(r[0], r[1], r[2]) for r in R]), C.Piste(*[(r[0], r[3], r[4]) for r in R]); FIN = E_.fin
 PHASES, INST = [], []; _t = 0
 for r in R:
@@ -302,7 +303,7 @@ def image(n):
     if terre: lueur(a, xe, SOL + 2, 88, (44, 128, 52), .75 * terre * (.9 + .1 * math.sin(r / 160)), herbe)
     # Où se trouve la boule : dans la paume, puis derrière la tête, bras armé.
     k = lisse((r - RLAN) / 130) if r < RCRI + 420 else 1; (ax, ah), (bx, bh) = main_t('mage1'), main_t('lance1'); R_ = 1.2 + 12.5 * monte ** 1.35 + .7 * math.sin(r / 45); R_ *= 1 - lisse((r - RCRI - 330) / 420)
-    if nt.startswith('fige'): bx, bh = main_t(nt)
+    if nt in FACE or nt == 'fige0': bx, bh = main_t(nt)
     px, py = xt + ax * (1 - k) + bx * k, SOL - (ah * (1 - k) + bh * k) - (R_ + 2) * (1 - .35 * k); px += (R_ * .95) * k - 2 * (1 - k); py -= 1; actif = r > RFEU + 60 and R_ > .8 and r < RCRI + 760
     if actif:
         s = .35 + .65 * monte; lueur(a, xt, SOL + 2, 70 + 90 * monte, (150, 62, 18), .8 * s * (.92 + .08 * math.sin(r / 37)), herbe); C.lumiere(a, px, py, 34 + 40 * monte, (110, 40, 10), .6 * s, 4, ~herbe)

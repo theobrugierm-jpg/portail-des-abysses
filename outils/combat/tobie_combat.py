@@ -214,8 +214,10 @@ POSES = {
     'lance0': dict(bassin=(-3, 6), penche=-4, pieds=((46, 0, -10), (16, 0, 0)), garde=(15, 10), arme=False, libre=(46, 24), vent=(120, 27, 1, 3.5), pan=1, mains=(('paume', -150), 'ouverte')),
     'lance1': dict(bassin=(-4, 7), penche=-6, pieds=((47, 3, -20), (16, 0, 0)), garde=(13, 9), arme=False, libre=(46, 22), vent=(112, 27, 2.5, 3.5), pan=2, mains=(('paume', -150), 'ouverte')),
     'fige0': dict(bassin=(-3, 6), penche=-3, pieds=((46, 0, 0), (16, 0, 0)), garde=(15, 12), arme=False, libre=(44, 27), vent=(104, 26, 3, 2), derriere=True, mains=(('ouverte', -120), 'ouverte')),
-    'fige1': dict(bassin=(-1, 4), penche=-1, pieds=((45, 0, 0), (18, 0, 0)), garde=(18, 28), arme=False, libre=(40, 36), vent=(100, 26, 4, 1.5), derriere=True),
-    'fige2': dict(bassin=(-1, 5), penche=-1, pieds=((45, 0, 0), (18, 0, 0)), garde=(18, 29), arme=False, libre=(40, 37), vent=(101, 26, 5, 1.5), derriere=True),
+    'pivot': dict(bassin=(0, 5), penche=-2, tete=(0, 0), pieds=((42, 0, 0), (21, 0, 20)), garde=(47, 17), arme=False, libre=(20, 34), vent=(62, 25, 3, 3), pan=3, mains=(('ouverte', -50), 'ouverte')),      # il se tourne vers la voix : ces poses se dessinent sans retournement
+    'fige1': dict(bassin=(0, 0), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(45, 28), arme=False, libre=(23, 36), vent=(88, 26, 4, 2), pan=1, mains=(('ouverte', 15), ('ouverte', 95))),
+    'fige2': dict(bassin=(0, -2), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(40, 35), arme=False, libre=(24, 36), vent=(97, 26, 5, 1.5), mains=(('ouverte', 70), ('ouverte', 95))),
+    'fige3': dict(bassin=(0, -1), penche=0, pieds=((38, 0, 0), (24, 0, 0)), garde=(40, 35), arme=False, libre=(24, 36), vent=(100, 26, 6.2, 1.5), mains=(('ouverte', 70), ('ouverte', 95))),
 }
 
 if __name__ == '__main__':
