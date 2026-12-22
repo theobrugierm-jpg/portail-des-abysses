@@ -63,7 +63,7 @@ const App = (() => {
         const n = livresDuLieu(l).length;
         return bouton(`${R.id}/${rg.id}/${l.id}`, `<span><b>${echapper(l.nom)}${SCENES[l.id] ? ' <em class="badge">à visiter</em>' : ''}</b>` +
           `<small>${echapper(Carte.TYPES[l.type] || '')}${l.dans ? ' · ' + echapper(rg.lieux.find(p => p.id === l.dans).nom) : ''}` +
-          `${n ? ' · 📖 ' + n : ''}</small></span>`, l.type === 'dans-ville' ? 'retrait' : '');
+          `${n ? ' · 📖 ' + n : ''}${filmsDe(l.id).length ? ' · 🎬 scène animée' : ''}</small></span>`, l.type === 'dans-ville' ? 'retrait' : '');
       }).join('');
   }
   function pLieu(R, rg, l) {
@@ -76,8 +76,8 @@ const App = (() => {
     if (SCENES[l.id]) h += bouton(base + '/' + l.id, `<span><b>Entrer dans ${echapper(l.nom)}</b><small>${echapper(SCENES[l.id].ambiance)}</small></span>`, 'entrer');
     h += persos(l.persos);
     if (enfants.length) h += '<h3>Dans la ville</h3>' + enfants.map(p => bouton(base + '/' + p.id, `<span><b>${echapper(p.nom)}</b><small>${livresDe(p.id).length ? '📖 ' + livresDe(p.id).length : ''}</small></span>`)).join('');
-    h += livres(livresDe(l.id), `${base}/${l.id}`);
-    if (!SCENES[l.id] && !livresDe(l.id).length && !enfants.length) h += '<p class="astuce">Aucune histoire ici pour l’instant.</p>';
+    h += films(l.id, `${base}/${l.id}`) + livres(livresDe(l.id), `${base}/${l.id}`);
+    if (!SCENES[l.id] && !livresDe(l.id).length && !filmsDe(l.id).length && !enfants.length) h += '<p class="astuce">Aucune histoire ici pour l’instant.</p>';
     return h;
   }
   function pScene(R, rg, l) {

@@ -60,7 +60,7 @@ const Carte = (() => {
     col: 'Col', lac: 'Lac', pont: 'Pont', remarquable: 'Lieu remarquable', 'dans-ville': 'Dans la ville', ranch: 'Refuge',
     faille: 'Faille', arbre: 'Arbre sacré', memorial: 'Mémorial', fort: 'Fort', atelier: 'Atelier', salines: 'Marais salants',
     menhirs: 'Menhirs', phare: 'Phare', zone: 'Contrée', repaire: 'Repaire', academie: 'Académie', volcan: 'Volcan',
-    tour: 'Tour', portail: 'Portail', inconnu: 'Inconnu', camp: 'Camp'
+    tour: 'Tour', portail: 'Portail', inconnu: 'Inconnu', camp: 'Camp', clairiere: 'Clairière'
   };
   function etiquettes() {
     let h = '';
@@ -79,7 +79,7 @@ const Carte = (() => {
         const nbLivres = livresDuLieu(l).length;
         h += `<button class="etq etq-lieu${scene}${choisi}" data-aller="${etat.R.id}/${etat.rg.id}/${l.id}" ${pos(l.x, l.y)}` +
           ` title="${echapper(TYPES[l.type] || '')}"><i class="pastille"></i><span>${echapper(l.etiquette)}` +
-          (SCENES[l.id] ? ' <em>Entrer</em>' : '') + (nbLivres ? ' <small>📖</small>' : '') + '</span></button>';
+          (SCENES[l.id] ? ' <em>Entrer</em>' : '') + (nbLivres ? ' <small>📖</small>' : '') + (filmsDe(l.id).length ? ' <small>🎬</small>' : '') + '</span></button>';
       });
     }
     etq.innerHTML = h;

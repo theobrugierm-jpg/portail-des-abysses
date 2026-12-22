@@ -83,7 +83,14 @@ def queue(im, x, y, angle, courbe, phase):
     u, v = pts[7]; E.points(im, u, v, [(-1, 0, hx('ffc818')), (0, 0, hx('fff4b4')), (1, 0, hx('ffc818')), (0, 1, hx('8c4a00')), (-1, 1, hx('8c4a00')), (0, -1, hx('ffc818'))])
 
 
-def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((41, 0, 0), (29, 0, 0)), bout=(47, 40), angle=-60, glisse=8, libre=None, cheveux=(120, 20, 0), jupe=0, vif=0, yeux=0, devant=True):
+# Expressions : quelques pixels posés sur les yeux (le plus proche, puis l'autre). plisse : effort ; ferme : crispé au moment d'un choc ; grand : surprise ; clos : paupières baissées.
+IRIS, _n, _p, _b = hx('8a5426'), hx('140909'), hx('fde4cc'), hx('fff6e8')
+_yeux = lambda t, loin: {**{(35 + i, 20 + j): {'n': _n, 'p': _p, 'b': _b, 'i': IRIS}[c] for j, l in enumerate(t.split()) for i, c in enumerate(l) if c != '.'}, **loin}
+YEUX = {'plisse': _yeux('nnnn nnnn pnii', {(41, 22): _n, (42, 22): _n}), 'ferme': _yeux('nppp nnpp ppnp nnpp', {(41, 21): _n, (41, 22): _p, (40, 22): _n, (40, 23): _p, (41, 23): _n}),
+        'grand': _yeux('nnnn bnbp bnip pppp', {(41, 21): _n, (41, 22): hx('263c12')}), 'clos': _yeux('nppp pppp nnnn', {(41, 22): _p, (42, 22): _n, (40, 23): _n, (41, 23): _n})}
+
+
+def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((41, 0, 0), (29, 0, 0)), bout=(47, 40), angle=-60, glisse=8, libre=None, cheveux=(120, 20, 0), jupe=0, vif=0, yeux=0, devant=True, expr=None):
     """bassin : décalage depuis le repos ; penche : avancée des épaules ; pieds avant et arrière (x, hauteur, angle) ;
     bout : main arrière, au bout du manche ; glisse : distance de la main avant sur le manche ; libre : la main avant lâche et va là.
     cheveux = (angle, courbure, phase) ; devant=False : la hache passe derrière la tête."""
@@ -108,7 +115,8 @@ def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((41, 0, 0), (29, 0, 0)), b
     haut = m1[1] < b(33, 31)[1] - 4
     e = b(34, 32)
     for (x, y), k in TETE.items(): im.putpixel((x + tx, y + ty), k)
-    if yeux:                                                    # regard qui s'allume ; 2 : version du gros plan, frange fermée, sans taches de rousseur
+    for (x, y), k in YEUX[expr].items() if expr and yeux < 2 else (): im.putpixel((x + tx, y + ty), ENERGIE[4] if yeux and k == IRIS else k)
+    if yeux and (yeux == 2 or not expr):                                                    # regard qui s'allume ; 2 : version du gros plan, frange fermée, sans taches de rousseur
         for x in (36, 37, 38): im.putpixel((x + tx, 22 + ty), ENERGIE[4 if yeux == 1 else 3])
         for q in ((34, 20), (35, 20), (36, 20), (37, 20), (34, 21)) if yeux == 2 else (): im.putpixel((q[0] + tx, q[1] + ty), hx('2a2634'))
         for q, k in {(35, 23): 'fde4cc', (37, 23): 'fde4cc', (36, 24): 'fde4cc', (36, 21): 'e6ffb8', (37, 21): 'e6ffb8', (36, 22): '0a2a18', (37, 22): '0a2a18', (38, 22): '0a2a18'}.items() if yeux == 2 else (): im.putpixel((q[0] + tx, q[1] + ty), hx(k))
@@ -152,10 +160,32 @@ POSES = {
     'releve': dict(bassin=(2, 3), penche=3, tete=(0, 1), pieds=((47, 0, 0), (26, 0, 10)), bout=(44, 39), angle=-25, glisse=9, cheveux=(110, 20, 5.5)),
     'epaule0': dict(bassin=(1, 0), penche=-1, bout=(45, 36), angle=-150, glisse=6, libre=(40, 43), cheveux=(122, 25, 0), devant=False),
     'epaule1': dict(bassin=(1, 1), penche=-1, bout=(45, 36), angle=-150, glisse=6, libre=(40, 43), cheveux=(119, 25, .6), devant=False),
+    # Duel au crépuscule : garde, parades, frappes, garde magique.
+    'combat0': dict(bassin=(0, 2), pieds=((46, 0, 0), (26, 0, 0)), bout=(41, 41), angle=-48, glisse=10, cheveux=(125, 25, 0)),
+    'combat1': dict(bassin=(0, 3), pieds=((46, 0, 0), (26, 0, 0)), bout=(41, 41), angle=-46, glisse=10, cheveux=(121, 25, .7)),
+    'para_arme': dict(bassin=(-2, 5), penche=2, pieds=((46, 0, 0), (25, 0, 0)), bout=(37, 40), angle=-20, glisse=11, cheveux=(105, 25, 1)),
+    'para_haut': dict(bassin=(0, 2), penche=-3, tete=(-1, 0), pieds=((46, 0, 0), (24, 0, 12)), bout=(43, 27), angle=-52, glisse=10, cheveux=(85, 30, 2), jupe=1),
+    'para_tient': dict(bassin=(-1, 4), penche=-4, tete=(-1, 1), pieds=((46, 0, 0), (23, 0, 0)), bout=(42, 27), angle=-54, glisse=10, cheveux=(75, 30, 2.6), jupe=2),
+    'mi_arme': dict(bassin=(-3, 3), penche=-4, pieds=((45, 0, -10), (25, 0, 0)), bout=(29, 25), angle=-172, glisse=8, cheveux=(80, 30, 1), jupe=1, devant=False),
+    'mi_frappe': dict(bassin=(4, 4), penche=6, tete=(0, 1), pieds=((48, 0, 0), (25, 0, 30)), bout=(48, 28), angle=-12, glisse=5, cheveux=(200, -45, 2), jupe=-3),
+    'bas_arme': dict(bassin=(-1, 3), pieds=((46, 0, 0), (25, 0, 0)), bout=(41, 27), angle=-95, glisse=9, cheveux=(120, 25, 1)),
+    'bas_pare': dict(bassin=(1, 6), penche=5, tete=(0, 1), pieds=((47, 0, 0), (24, 0, 15)), bout=(46, 31), angle=16, glisse=8, cheveux=(180, -40, 2), jupe=-2),
+    'croise': dict(bassin=(5, 4), penche=6, pieds=((50, 0, 0), (25, 0, 35)), bout=(46, 28), angle=-32, glisse=8, cheveux=(200, -40, 2), jupe=-3),
+    'croise2': dict(bassin=(6, 6), penche=8, tete=(0, 1), pieds=((50, 0, 0), (23, 0, 40)), bout=(44, 29), angle=-36, glisse=8, cheveux=(130, 10, 3), jupe=-1),
+    'recul': dict(bassin=(-3, 6), penche=2, tete=(0, 1), pieds=((47, 2, -20), (21, 0, 10)), bout=(41, 38), angle=-40, glisse=9, cheveux=(50, 35, 3), jupe=3),
+    'bond': dict(bassin=(1, -8), penche=0, pieds=((47, 14, 20), (28, 12, 60)), bout=(33, 13), angle=-140, glisse=6, cheveux=(185, -20, 2), jupe=-2, devant=False),
+    'frappe5': dict(bassin=(5, 4), penche=9, tete=(0, 1), pieds=((52, 0, 0), (24, 0, 45)), bout=(48, 29), angle=-10, glisse=5, cheveux=(205, -30, 2), jupe=-4),
+    'tient5': dict(bassin=(6, 6), penche=10, tete=(0, 2), pieds=((52, 0, 0), (23, 0, 50)), bout=(48, 36), angle=8, glisse=5, cheveux=(230, -80, 3), jupe=-5),
+    'suit5': dict(bassin=(4, 5), penche=6, tete=(0, 1), pieds=((51, 0, 0), (25, 0, 30)), bout=(46, 38), angle=20, glisse=6, cheveux=(130, 0, 4), jupe=-1),
+    'toise0': dict(bassin=(0, 0), penche=-2, tete=(-1, 0), pieds=((43, 0, 0), (29, 0, 0)), bout=(45, 37), angle=38, glisse=8, libre=(38, 41), cheveux=(118, 22, 0)),
+    'toise1': dict(bassin=(0, 1), penche=-2, tete=(-1, 0), pieds=((43, 0, 0), (29, 0, 0)), bout=(45, 36), angle=38, glisse=8, libre=(38, 41), cheveux=(114, 22, .7)),
+    'mage0': dict(bassin=(-1, 5), penche=3, pieds=((49, 0, 0), (23, 0, 0)), bout=(38, 40), angle=-30, glisse=11, cheveux=(140, 10, 0)),
+    'mage1': dict(bassin=(-1, 5), penche=3, pieds=((49, 0, 0), (23, 0, 0)), bout=(38, 40), angle=-29, glisse=11, cheveux=(165, -20, 1.2), jupe=-1),
+    'mage2': dict(bassin=(-1, 6), penche=3, pieds=((49, 0, 0), (23, 0, 0)), bout=(38, 40), angle=-29, glisse=11, cheveux=(175, -30, 2.4), jupe=-2),
 }
 
 if __name__ == '__main__':
-    n = 6; c = Image.new('RGB', (110 * n, 105 * math.ceil(len(POSES) / n)), (92, 120, 130))
+    n = 8; c = Image.new('RGB', (110 * n, 105 * math.ceil(len(POSES) / n)), (92, 120, 130))
     for k, (nom, q) in enumerate(POSES.items()):
         im = pose(**q)[0].crop((38, 0, 148, 105)); c.paste(im, (k % n * 110, k // n * 105), im)
     c.resize((c.width * 3, c.height * 3), 0).save(sys.argv[1])

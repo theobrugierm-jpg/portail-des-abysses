@@ -129,6 +129,22 @@ Pour **le** coup d'une scène : 1 image de contact sombre (arc + éclat), puis 5
 Deux filets verts s'enroulent autour du trajet épaule, coude, main, manche, fer (`energie`). L'herbe se couche vers le personnage pendant la charge,
 puis l'onde la couche dans l'autre sens. Sur un décor vert, il faut assombrir le fond (`nuit`), sinon la lumière verte ne se voit pas.
 
+### Magie de Feu, auras et boule (`duel_crepuscule.py`) [M]
+
+- **Aura de feu** (`flammes`) : chaque pixel mesure à quelle hauteur il se trouve au-dessus du corps, un bruit qui défile vers le haut découpe les langues. Elle part de 5 px et finit près de 50 : c'est la hauteur qui dit la montée en puissance, pas la clarté.
+- **Aura de terre** (`aura_terre`, `pierres`) : l'inverse du feu. Contour régulier, rais lents, pierres suspendues : elle tient, elle ne danse pas.
+- **Boule** (`boule`) : dans la paume devant lui tant qu'elle grossit, derrière la tête quand il arme. Le visage reste toujours dégagé.
+- Un trait sombre de 1 px entre le corps et les flammes : sans lui, le personnage fond dans la lumière.
+- **Lumière au sol** (`lueur`) : ovale couché, bord grignoté brin par brin. Un disque net se voit tout de suite.
+
+### Regards (`regards.py`) [M]
+
+Deux bandes inclinées glissent en sens inverse, 1,5 s, avant le premier geste. C'est un dessin à part (yeux, sourcils, mèches), jamais un sprite agrandi.
+
+### Voix hors champ [M]
+
+Bulle déchirée qui sort du bord de l'écran, du côté où se trouve celui qui parle. Tout se fige 60 ms, puis chacun regarde de ce côté et la magie retombe.
+
 ## 5. Faire vivre la scène
 
 - **Trois plans** au moins : ciel et lointain, lieu, sol. Les lointains bougent moins que la caméra. [S24]
@@ -159,6 +175,7 @@ puis l'onde la couche dans l'autre sens. Sur un décor vert, il faut assombrir l
 
 1. Écrire la partition (partie 1).
 2. Prendre les personnages articulés : `tobie_combat.py` (Tobie forme 2), `../samson/estoc.py` (Samson), `elodie_combat.py` (Elodie forme 2, hache à deux mains).
+   Pour une chute ou un corps au sol : `roule` dans `tobie_combat.pose` bascule le corps entier.
    Pour un nouveau : tête et buste = pixels du sprite validé ; jambes, bras, cape et arme redessinés à chaque pose.
    **Poings + arme = une seule pièce qui tourne**, les bras viennent la rejoindre.
 3. Dessiner la planche des poses et la regarder **avant** toute animation : `python3 outils/combat/tobie_combat.py planche.png`.
@@ -167,10 +184,12 @@ puis l'onde la couche dans l'autre sens. Sur un décor vert, il faut assombrir l
    les effets et le décor suivent le temps réel.
 6. Rendre **sans effets**, corriger poses et durées, puis ajouter les effets un par un.
 7. Regarder les images autour de chaque coup : `python3 outils/combat/essai_duel.py DOSSIER 3200 3233 3266`.
-8. Produire : `python3 outils/combat/essai_duel.py DOSSIER` (environ 16 s pour 220 images). `cour.py` montre comment faire un décor à plusieurs plans ; `clairiere.py` est un décor de forêt de jour, avec herbe et feuillages au vent.
+8. Produire : `python3 outils/combat/essai_duel.py DOSSIER` (environ 16 s pour 220 images). `cour.py` montre comment faire un décor à plusieurs plans ; `clairiere.py` est un décor de forêt de jour, avec herbe et feuillages au vent ; `crepuscule.py`, une clairière à contre-jour (`au_couchant` accorde les personnages à la lumière).
 
 Format : 320×180 agrandi ×2, 30 images/s pour les effets et la caméra, poses tenues plus longtemps, WebP sans perte.
-L'essai pèse 0,8 Mo pour 7 secondes.
+L'essai pèse 0,8 Mo pour 7 secondes. Pour une scène longue, passer toutes les images par une palette commune de 256 couleurs (`palette`) : 2,4 Mo au lieu de 13,7 pour 20 secondes.
+
+Contact entre deux armes : `duel_crepuscule.py` calcule la place du second personnage à partir du point de contact (`COUPS`), au lieu de l'ajuster à l'œil.
 
 ## 9. Erreurs déjà faites
 
@@ -186,6 +205,14 @@ L'essai pèse 0,8 Mo pour 7 secondes.
 | Animation trop lente (retour de Théo) | préférer la version rapide |
 | Moitiés de bûche aux bords déchiquetés, lues comme des débris | une coupe nette se dessine droite, avec un bois clair bien visible |
 | Morceau projeté qui passait devant le visage d'Elodie | choisir la trajectoire pour garder le visage dégagé |
+| Éclat blanc posé sur les armes dans le gros plan : on ne voyait plus ni hache ni épée | éclat derrière, armes cernées de sombre devant |
+| Étincelles pâles devant un soleil couchant | assombrir la scène 0,4 s à chaque choc, traits plus longs (`gerbe`) |
+| Bras de Tobie qui finissaient en bout de métal, sans mains (retour de Théo) | mains nues au bout du gantelet, comme sur le sprite : poing sur l'épée, main ouverte, paume, appui (`FORMES`, paramètre `mains` de `tobie_combat.pose`). Premier essai trop grand pour le corps : `TAILLE` = 0,74 |
+| L'épée est tenue « trop raide » (Théo) | Mains trop loin du corps : bras tendus au maximum (15,5 px), lame droite et immobile. Poignée devant la hanche avant ou près de l'épaule, 10 à 14 px de l'épaule, coudes pliés, lame inclinée à 60-65° en parade ; elle bouge de quelques degrés en garde, traîne derrière à la course, cède vers le corps après un choc. Bras presque tendus seulement à l'éjection. Baisser le bassin plutôt que la main pour garder le contact |
+| Demi-tour impossible : la tête passe d'un profil à l'autre alors que le corps ne bouge pas (Théo, deux fois) | ne jamais retourner la tête seule. Passer par la face, un quart de tour à la fois : tête de face (`regard=TETE_FACE`), buste de face (`de_face=True`), tête de profil, puis buste de profil, 0,1 à 0,2 s par étape (`fige0`, `tour1`, `tour2`, `fige1`). Il finit redressé, jambes presque droites, bras relâchés |
+| Corps « tordu » au repos : plastron tourné à gauche, tête à droite, jambes en S (Théo) | debout, prendre `buste=BUSTE_34` (plastron au milieu du torse, ni vers le dos ni collé au bras avant), pieds sous les hanches (26 et 35), jambes droites, bras le long du corps. `BUSTE`, celui du sprite, est réservé aux poses de combat |
+| Visages figés pendant le combat (Théo) | quatre expressions des yeux dans `YEUX` (`tobie_combat.py`, `elodie_combat.py`) : `plisse` pendant l'effort, `ferme` (> <) au choc, `grand` pour la surprise, `clos` pour un clignement ou un évanoui. Calage dans `regards_de` : l'attaquant crispé 0,13 s, celui qui reçoit 0,23 s ; clignement de 0,1 s dans les moments calmes. Le regard change toujours avec un événement, jamais au hasard |
+| La magie ne laisse aucune marque sur le décor (Théo) | un grand pouvoir marque le sol et la marque reste jusqu'à la fin : `crepuscule.roussir` et `touffes` (herbe paille puis brune, brins raccourcis et recroquevillés, braises là où le feu avance), réglés par `brule` dans `duel_crepuscule.py`. Tache ovale au bord irrégulier, pixel par pixel ; trace légère : un tiers du vert reste visible, quelques brins survivent |
 | Personnage dessiné de zéro (retour de Théo) | partir d'un sprite validé |
 
 ## 10. Contrôle avant de montrer à Théo
