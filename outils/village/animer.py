@@ -1,5 +1,5 @@
 # Version animée d'une scène d'Ardance : relance son script pour chacune des 16 images de la boucle, puis les assemble en WebP sans perte.
-# Usage : python3 animer.py SCENE DOSSIER_SORTIE   (SCENE = fondebraise, marche_fondebraise ou rue_des_forges)
+# Usage : python3 animer.py SCENE DOSSIER_SORTIE   (SCENE = fondebraise, marche_fondebraise, rue_des_forges ou grande_place)
 # Produit : DOSSIER_SORTIE/<scene>-animee.webp (960 x 540, agrandi par le site) et <scene>-fixe.png (première image, x2)
 import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor

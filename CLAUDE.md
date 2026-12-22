@@ -15,7 +15,7 @@
 | `plateforme/donnees/lieux.js` | À la main : intro du continent, couleurs, portraits (`PERSOS`), lieux avec image et bâtiments cliquables (`SCENES`), intérieurs (`INTERIEURS`) |
 | `plateforme/textes/*.js` | Un fichier par scène : `LIVRE({id, titre, lieux: ['lieu' ou 'lieu/bâtiment'], corps})`. Images : `[[image: chemin \| légende \| objet]]` |
 | `plateforme/js/carte.js` | Zoom animé, zones surlignées, icônes des lieux |
-| `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise) ou intérieur (maison d'Elodie, marché et Rue des Forges de Fondebraise) |
+| `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise) ou intérieur (maison d'Elodie, marché, Rue des Forges et Grande Place de Fondebraise) |
 | `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
 | `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
 | `plateforme/js/film.js` | Lecteur des scènes animées (pause, ralenti, relecture), ouvert par `?film=id` |
@@ -24,7 +24,7 @@
 
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
 - Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemple : Fondebraise).
-- Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur. Gros plan en plein air (exemples : le marché et la Rue des Forges de Fondebraise) : même principe, image dans `plateforme/img/lieux/` et `dehors: true`.
+- Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur. Gros plan en plein air (exemples : le marché, la Rue des Forges et la Grande Place de Fondebraise) : même principe, image dans `plateforme/img/lieux/` et `dehors: true`. `vers: 'adresse'` relie deux quartiers entre eux.
 - Ajouter une scène animée : déposer la planche et l'affiche dans `plateforme/films/`, la décrire dans `FILMS` (`donnees/lieux.js`) avec le lieu ou le bâtiment dans `lieu`. Exemples : « Elodie fend la bûche », sur sa maison ; « Le duel au crépuscule », sur la fiche de la Clairière du Couchant.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
 - Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.

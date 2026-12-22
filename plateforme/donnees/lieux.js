@@ -91,8 +91,7 @@ const SCENES = {
     batiments: [
       { id: 'reliquaire', nom: 'Le Reliquaire des Cinq', zone: [44.1, 13.7, 18.5, 36.6], nomEnHaut: true,
         texte: 'L’ancienne forge du maître, devenue musée. Au sommet de la grande cheminée, le feu brûle encore. On vient de tout l’Empire y voir Cendrelame, endormie sous verre.', persos: ['Tobie', 'l’étranger'] },
-      { id: 'place', nom: 'La Grande Place', zone: [42.5, 51, 21.7, 13],
-        texte: 'Cinq rayons de cuivre partent du Reliquaire et traversent les pavés, autour de la statue du maître.' },
+      { id: 'place', nom: 'La Grande Place', zone: [42.5, 51, 21.7, 13], interieur: 'grande-place' },
       { id: 'forges', nom: 'La Rue des Forges', zone: [65.6, 14.1, 19.2, 36.3], nomEnHaut: true, interieur: 'rue-des-forges' },
       { id: 'marche', nom: 'Le marché', zone: [59.6, 62.6, 15.2, 17.4], interieur: 'marche-fondebraise' },
       { id: 'auberge', nom: 'L’auberge des pèlerins', zone: [33.3, 52, 11.8, 14.6],
@@ -111,14 +110,56 @@ const SCENES = {
 
 // Intérieurs : même principe que SCENES, ouverts depuis un bâtiment (ou une pièce) qui porte « interieur: 'clé' ».
 // dehors: true = gros plan sur un endroit en plein air (marché, place…) plutôt qu'une pièce.
-// Images et zones en % : outils/village/interieur_elodie.py (zones-interieur.json) marche_fondebraise.py (zones-marche.json) et rue_des_forges.py (zones-rue-des-forges.json).
+// Images et zones en % : outils/village/interieur_elodie.py (zones-interieur.json), marche_fondebraise.py (zones-marche.json), rue_des_forges.py et grande_place.py (zones-<nom>.json).
 const INTERIEURS = {
+  'grande-place': {
+    nom: 'La Grande Place', dehors: true, image: 'plateforme/img/lieux/grande-place.png', animee: 'plateforme/img/lieux/grande-place-animee.webp', largeur: 1920, hauteur: 1080,
+    ambiance: 'Une fin d’après-midi d’été, devant le Reliquaire',
+    texte: 'Le cœur de Fondebraise. Autour de la statue du maître se croisent les pèlerins, les marchands et les curieux, sous la flamme qui ne s’éteint jamais.',
+    batiments: [
+      { id: 'forges', nom: 'Vers la Rue des Forges →', zone: [75.1, 18, 9.9, 30.7], vers: 'ardance/ardance-monts-solaires/fondebraise/forges' },
+      { id: 'marche', nom: 'Vers le marché →', zone: [84.7, 72.2, 15.3, 24.3], nomEnHaut: true, vers: 'ardance/ardance-monts-solaires/fondebraise/marche' },
+      { id: 'ville', nom: '↓ Vers le reste de la ville', zone: [42, 90.4, 14, 9.6], nomEnHaut: true, remonte: true },
+      { id: 'reliquaire', nom: 'Le Reliquaire des Cinq', zone: [24.1, 0, 50.6, 48.5],
+        texte: 'L’ancienne forge du maître, devenue musée. Le feu brûle toujours au sommet de la cheminée. Par la porte ouverte, on devine une vitrine sur son socle de basalte, tout au fond de la grande salle.', persos: ['Tobie', 'l’étranger'] },
+      { id: 'statue', nom: 'La statue du maître', zone: [45.4, 45.5, 8.8, 32],
+        texte: 'Le maître à l’enclume, le marteau levé. Le cuivre brille là où les visiteurs posent la main. Chaque soir, on trouve de nouvelles fleurs et des bougies à ses pieds.' },
+      { id: 'rayons', nom: 'Les cinq rayons', zone: [44.8, 78, 10, 11.5],
+        texte: 'Cinq rayons de cuivre partent du Reliquaire et traversent les pavés. En fin de journée, le soleil semble courir dessus.' },
+      { id: 'tobie', nom: 'Le cadet au carnet', zone: [39.4, 50.3, 5, 10.8],
+        texte: 'Tobie profite d’une permission. Il a déjà fait trois fois le tour de la place, et il note encore quelque chose.', persos: ['Tobie'] },
+      { id: 'etranger', nom: 'L’homme encapuchonné', zone: [55.8, 49.3, 5.2, 10.8],
+        texte: 'Couvert de la tête aux pieds, en plein été. Il traverse la place sans regarder personne, et presque personne ne le regarde.', persos: ['l’étranger'] },
+      { id: 'gardes', nom: 'Les gardes du Reliquaire', zone: [37, 40.3, 4.8, 12.6],
+        texte: 'Deux gardes de l’Empire, casque doré et lance au pied. Ils saluent les habitués et observent longtemps les autres.' },
+      { id: 'auberge', nom: 'L’auberge des pèlerins', zone: [0, 1, 19.6, 47],
+        texte: 'Elle loge les visiteurs venus voir les œuvres du maître. Les meilleures tables sont celles de la terrasse, avec vue sur le Reliquaire. Depuis la guerre, les voyageurs étrangers s’y font rares.' },
+      { id: 'thermes', nom: 'Les thermes', zone: [19.8, 14.3, 6, 22.2],
+        texte: 'Au bout de la ruelle, la coupole turquoise des thermes. On vient s’y laver de la suie et de la poussière.' },
+      { id: 'fontaines', nom: 'La fontaine de l’ouest', zone: [17.5, 63.1, 11.2, 16.7],
+        texte: 'L’eau descend des Monts Solaires et arrive ici encore fraîche. On y remplit les jarres avant les grosses chaleurs.' },
+      { id: 'fontaine-est', nom: 'La fontaine de l’est', zone: [71.2, 63.1, 11.2, 16.7],
+        texte: 'Tout le monde jure que son eau est meilleure que celle d’en face. C’est pourtant la même.' },
+      { id: 'annonces', nom: 'Le panneau des annonces', zone: [87, 50.4, 6.6, 14.5],
+        texte: 'Avis de l’Empire, objets perdus, offres d’apprentissage. On vient surtout y lire les nouvelles, et les commenter à voix haute.' },
+      { id: 'pelerins', nom: 'Le guide et ses pèlerins', zone: [35.2, 74.1, 9.4, 15.6],
+        texte: 'Il raconte la vie du maître dix fois par jour. L’histoire s’allonge un peu à chaque visite.' },
+      { id: 'peintre', nom: 'Le peintre', zone: [59.5, 78.3, 6.8, 10],
+        texte: 'Il peint le Reliquaire chaque été, toujours à la même heure. Il n’est jamais content de la flamme.' },
+      { id: 'musiciens', nom: 'Les musiciens', zone: [53.6, 89.2, 7.8, 9.8], nomEnHaut: true,
+        texte: 'Un violon, un tambour et une écuelle. Ils jouent plus vite quand les enfants se mettent à danser.' },
+      { id: 'pigeons', nom: 'Le banc aux pigeons', zone: [68.2, 85.6, 11.2, 12.8], nomEnHaut: true,
+        texte: 'Un sac de graines, deux habitués et tous les pigeons du quartier. Chacun a déjà son nom.' },
+      { id: 'chariot', nom: 'Le chariot des pèlerins', zone: [0.7, 80.6, 23.4, 16.9], nomEnHaut: true,
+        texte: 'Trois jours de route depuis la plaine. On descend, on s’étire, et on lève tout de suite la tête vers la grande cheminée.' }
+    ]
+  },
   'rue-des-forges': {
     nom: 'La Rue des Forges', dehors: true, image: 'plateforme/img/lieux/rue-des-forges.png', animee: 'plateforme/img/lieux/rue-des-forges-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Une fin d’après-midi d’été, à l’ombre de la falaise',
     texte: 'Trois forges ouvertes sur la rue, un canal qui fait tourner les machines, et le bruit des marteaux qui ne s’arrête qu’à la nuit.',
     batiments: [
-      { id: 'grande-place', nom: '← Vers la Grande Place', zone: [0, 43.5, 15.4, 12.5], remonte: true },
+      { id: 'grande-place', nom: '← Vers la Grande Place', zone: [0, 43.5, 15.4, 12.5], vers: 'ardance/ardance-monts-solaires/fondebraise/place' },
       { id: 'grande-forge', nom: 'La grande forge', zone: [0.3, 7.4, 24.8, 34.4],
         texte: 'Le foyer y ronfle du matin au soir. L’été, il fait si chaud que les forgerons travaillent torse nu. L’apprenti au soufflet, lui, n’a pas le droit de ralentir.' },
       { id: 'lames', nom: 'Les forgeurs de lames', zone: [25.2, 7, 24.2, 34.4],
@@ -156,7 +197,7 @@ const INTERIEURS = {
     ambiance: 'Une fin d’après-midi d’été, derrière la Grande Place',
     texte: 'Des étals serrés sous leurs toiles rayées, l’odeur du pain, des épices et de la braise. Par l’arche, on aperçoit la statue du maître.',
     batiments: [
-      { id: 'grande-place', nom: 'Vers la Grande Place ↑', zone: [45.4, 0, 12.9, 24.8], remonte: true },
+      { id: 'grande-place', nom: 'Vers la Grande Place ↑', zone: [45.4, 0, 12.9, 24.8], vers: 'ardance/ardance-monts-solaires/fondebraise/place' },
       { id: 'boulanger', nom: 'Le boulanger', zone: [0.1, 16.3, 13.5, 24.3],
         texte: 'Miches rondes, pains fendus et baguettes encore tièdes. En fin d’après-midi, il ne reste que les plus belles.' },
       { id: 'epices', nom: 'Les épices', zone: [14.4, 17, 14.6, 24.3],
