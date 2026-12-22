@@ -161,6 +161,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%;
   background: var(--or-clair); border: 2px solid #3a2418; opacity: .85; animation: pulse 2s ease-in-out infinite;
 }
+.dehors .bat:not(.passage)::after { top: 13%; }   /* sur la toile de l'étal, pour ne pas cacher le marchand */
 .interieur .bat:hover::after, .interieur .bat.choisi::after { opacity: 0; }
 
 /* ---------- livre ---------- */

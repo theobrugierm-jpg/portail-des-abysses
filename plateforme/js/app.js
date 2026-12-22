@@ -84,13 +84,13 @@ const App = (() => {
     const parent = base.split('/').slice(0, -1).join('/');
     return sc.batiments.map(b => {
       const n = livresSous(cle + '/' + b.id).length;
-      const note = n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : b.interieur && !cle.includes('/') ? '🚪 entrer' : '&nbsp;';
+      const note = n ? '📖 ' + n + ' histoire' + (n > 1 ? 's' : '') : b.interieur && !cle.includes('/') ? (INTERIEURS[b.interieur].dehors ? '🔍 voir de plus près' : '🚪 entrer') : '&nbsp;';
       return bouton(b.remonte ? parent : b.vers || base + '/' + b.id, `<span><b>${echapper(b.nom)}</b><small>${note}</small></span>`);
     }).join('');
   }
   // Intérieur d'un bâtiment (ou pièce) : p = la vue courante, avant = la vue d'où l'on vient
   function pInterieur(p, avant) {
-    return `<div class="sur-titre">Intérieur · ${echapper(avant.nom)}</div><h1>${echapper(p.nom)}</h1>` +
+    return `<div class="sur-titre">${p.sc.dehors ? 'De plus près' : 'Intérieur'} · ${echapper(avant.nom)}</div><h1>${echapper(p.nom)}</h1>` +
       `<div class="sous">${echapper(p.sc.ambiance)}</div><p>${enLigne(p.sc.texte)}</p>` + persos(p.sc.persos) +
       livres(livresSous(p.cle), p.base) + '<h3>À regarder</h3>' + listeZones(p.sc, p.cle, p.base) +
       '<p class="astuce">Passe la souris sur l’image et clique sur ce qui t’intéresse.</p>';

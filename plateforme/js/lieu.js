@@ -6,14 +6,14 @@ const Lieu = (() => {
   // cle = clé des livres (ex. combe/maison-elodie), base = adresse complète, parent = adresse où l'on ressort
   function construire(sc, nom, cle, base) {
     const parent = base.split('/').slice(0, -1).join('/');
-    image.classList.toggle('interieur', cle.includes('/'));
+    image.classList.toggle('interieur', cle.includes('/')); image.classList.toggle('dehors', !!sc.dehors);
     image.style.setProperty('--ratio', sc.largeur / sc.hauteur);
     image.innerHTML = '<picture>' + (sc.animee ? `<source srcset="${echapper(sc.animee)}" type="image/webp" media="(prefers-reduced-motion: no-preference)">` : '') +
       `<img src="${echapper(sc.image)}" alt="${echapper(nom)} vu de dessus" draggable="false"></picture>` +
       sc.batiments.map(b => {
         const [x, y, w, h] = b.zone, n = livresSous(cle + '/' + b.id).length;
         return `<button class="bat${b.nomEnHaut ? ' nom-en-haut' : ''}${b.interieur || b.remonte ? ' passage' : ''}" data-aller="${echapper(b.remonte ? parent : b.vers || base + '/' + b.id)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">` +
-          `<span class="bat-nom">${echapper(b.nom)}${b.interieur && !cle.includes('/') ? ' 🚪' : ''}${n ? ' 📖' : ''}</span></button>`;
+          `<span class="bat-nom">${echapper(b.nom)}${b.interieur && !cle.includes('/') ? (INTERIEURS[b.interieur].dehors ? ' 🔍' : ' 🚪') : ''}${n ? ' 📖' : ''}</span></button>`;
       }).join('');
     courant = base;
   }
