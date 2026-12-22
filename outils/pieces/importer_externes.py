@@ -17,11 +17,9 @@ Ce que fait le script :
   - Écrit pieces/externes/<source>/<famille>/<nom>.png, la liste « externes » de pieces/catalogue.json
     et pieces/CREDITS.md (auteurs et licences, obligatoires pour OGA-BY et CC-BY).
 """
-import csv, io, json, os, re, subprocess, sys
+import csv, io, os, re, subprocess, sys
 from PIL import Image
-
-RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SORTIE = os.path.join(RACINE, 'pieces', 'externes')
+from catalogue_externes import enregistrer
 
 # --- LPC : quelles pièces garder -------------------------------------------------
 LPC_PREFIXES = ['hair/', 'beards/', 'hat/accessory/', 'hat/helmet/', 'hat/magic/', 'hat/pirate/cavalier',
@@ -117,45 +115,6 @@ SOURCES = {
 }
 
 
-def ecrire(pieces):
-    cat_path = os.path.join(RACINE, 'pieces', 'catalogue.json')
-    cat = json.load(open(cat_path, encoding='utf-8'))
-    liste = []
-    for p in pieces:
-        dos = os.path.join(SORTIE, p['source'], p['famille']); os.makedirs(dos, exist_ok=True)
-        p['image'].save(os.path.join(dos, p['nom'] + '.png'))
-        liste.append({'nom': p['nom'], 'famille': p['famille'], 'source': p['source'],
-                      'fichier': f"externes/{p['source']}/{p['famille']}/{p['nom']}.png",
-                      'largeur': p['image'].width, 'hauteur': p['image'].height,
-                      'licence': p['licence'], 'auteurs': p['auteurs'], 'liens': p['liens']})
-    cat['sources_externes'] = SOURCES
-    cat['externes'] = liste
-    with open(cat_path, 'w', encoding='utf-8') as f:
-        json.dump(cat, f, ensure_ascii=False, indent=1); f.write('\n')
-    # Crédits
-    lignes = ['# Crédits des pièces externes', '',
-              'Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`.',
-              'Seules des licences qui autorisent la redistribution et la modification sont acceptées :',
-              'CC0 (aucune obligation), CC-BY et OGA-BY (citer les auteurs). Rien en CC-BY-SA ni GPL.',
-              '', '**Si une de ces pièces sert dans un sprite du jeu, ses auteurs doivent apparaître dans un écran',
-              '« Crédits » du jeu (obligation des licences CC-BY et OGA-BY).**', '']
-    for s, info in SOURCES.items():
-        lp = [p for p in liste if p['source'] == s]
-        lignes += [f"## {info['nom']}", '', f"Source : {info['url']} (version {info.get('version', '?')})", '']
-        if s == 'dcss':
-            lignes += [f'{len(lp)} pièces, toutes en **CC0** (domaine public). Artistes : '
-                       'https://github.com/crawl/tiles/blob/master/ARTISTS.md', '']
-            continue
-        lignes += ['| Pièce | Licence | Auteurs | Lien |', '|---|---|---|---|']
-        for p in lp:
-            lignes.append(f"| {p['nom']} | {p['licence']} | {p['auteurs']} | {p['liens'][0] if p['liens'] else ''} |")
-        lignes.append('')
-    lignes += ['Licences : CC0 https://creativecommons.org/publicdomain/zero/1.0/ · '
-               'CC-BY https://creativecommons.org/licenses/by/4.0/ · OGA-BY https://static.opengameart.org/OGA-BY-3.0.txt', '']
-    open(os.path.join(RACINE, 'pieces', 'CREDITS.md'), 'w', encoding='utf-8').write('\n'.join(lignes))
-    return liste
-
-
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         sys.exit(__doc__)
@@ -163,6 +122,6 @@ if __name__ == '__main__':
         SOURCES[cle]['version'] = subprocess.run(['git', '-C', dos, 'rev-parse', '--short', 'HEAD'],
                                                  capture_output=True, text=True).stdout.strip()
     tout = lpc(sys.argv[1]) + dcss(sys.argv[2])
-    liste = ecrire(tout)
+    liste = enregistrer(tout, SOURCES)
     from collections import Counter
     print(len(liste), 'pièces externes :', dict(Counter((p['source'], p['famille']) for p in liste)))

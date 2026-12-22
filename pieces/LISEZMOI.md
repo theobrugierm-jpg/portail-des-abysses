@@ -48,15 +48,26 @@ Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/expor
 
 ## Pièces externes (`externes/`)
 
-269 pièces sous licence libre, rangées par source puis par famille (cheveux, barbes, coiffes, boucliers, armes…) :
-- `externes/lpc/` : Liberated Pixel Cup, vue de profil tournée vers la droite, à la même échelle que nos sprites
-  (tête ≈ 18-20 px). Licences CC0, CC-BY ou OGA-BY (rien en CC-BY-SA ni GPL).
-- `externes/dcss/` : armes et boucliers de Dungeon Crawl Stone Soup, en CC0, plus petits (poupée 32×32 de face).
+2 705 pièces sous licence libre, rangées par source puis par famille :
+- `externes/lpc/` (78) : Liberated Pixel Cup, personnages vus de profil vers la droite, à la même échelle que nos sprites
+  (tête ≈ 18-20 px) : cheveux, barbes, coiffes, armes. Licences CC0, CC-BY ou OGA-BY.
+- `externes/dcss/` (191) : armes et boucliers de Dungeon Crawl Stone Soup, en CC0, plus petits (poupée 32×32 de face).
+- `externes/lpc_decors/` (1 337) : LPC Revised, vue de dessus 3/4, grille de 32 px, OGA-BY : meubles, cuisine, forge et métiers,
+  nourriture, minerais, arbres et terrains aux 4 saisons, murs, toits, ponts, portes. **La source la plus proche de nos villages et intérieurs.**
+- `externes/icones/` (624) : objets d'inventaire en CC0 (32 et 64 px), 9 animaux animés, statues et fontaines.
+- `externes/pixelboy/` (201) : fonds de paysages et de combat (jour et nuit), objets, blasons, symboles d'éléments, effets, en CC0.
+- `externes/dcss_monde/` (178) : créatures, bêtes corrompues, autels, portails, sols et murs de donjon, en CC0.
+- `externes/effets/` (52) : sorts, flammes, explosions et potions animés, en CC0.
+- `externes/cadres/` (44) : cadres et filets d'interface à recolorer, en CC0.
 
-Elles sont listées dans `catalogue.json` (clé `externes`, avec licence et auteurs) et regroupées dans `CREDITS.md`.
+Une « planche » est l'image d'origine avec toutes ses couleurs ; les objets numérotés (`decor_tonneaux_01`…) en sont découpés.
+Tout est listé dans `catalogue.json` (clé `externes`, avec licence et auteurs) et dans `CREDITS.md`.
+Sur la page, choisir une famille ou chercher un mot (« tonneau », « dragon »).
 Elles ne sont pas encore à notre style : contour noir et lumière du haut. Pour s'en servir, les recolorer avec nos
 rampes (la page le montre en choisissant une matière) puis passer `style64.py appliquer` pour le contour sélectif.
-**Toute pièce CC-BY ou OGA-BY utilisée dans le jeu oblige à citer ses auteurs dans un écran « Crédits ».**
+**Toute pièce CC-BY ou OGA-BY utilisée sur la plateforme ou dans le jeu oblige à citer ses auteurs dans un écran « Crédits ».**
 
-Réimporter ou modifier la sélection : `python3 outils/pieces/importer_externes.py <clone LPC> <clone crawl/tiles>`.
+Réimporter ou modifier la sélection (chaque script ne touche qu'à ses propres sources) :
+- personnages et armes : `python3 outils/pieces/importer_externes.py <clone LPC> <clone crawl/tiles>` ;
+- décors, objets, créatures, effets : `python3 outils/pieces/importer_decors.py` (les 4 dépôts à cloner sont en tête du script).
 Refusé : tout pack qui interdit la redistribution (la plupart des packs itch.io « gratuits »), tout ce qui vient d'un jeu commercial.
