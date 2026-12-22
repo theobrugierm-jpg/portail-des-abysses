@@ -17,8 +17,8 @@ E = C.Piste((320, 'repos0', X), (320, 'repos1', X), (320, 'repos0', X), (160, 'l
     (150, 'monte', X), (230, 'arme3', X), (480, 'arme3b', X), (34, 'passe', X), (34, 'frappe3', X), (420, 'tient3', X), *[(480, f'apres{k % 2}', X) for k in range(3)], (260, 'releve', X), *[(420, f'epaule{k % 2}', X) for k in range(6)])
 debut = lambda nom, n=0: [t for t, d, p, x in E.cles if p == nom][n]
 T1, T2, T3, LIBRE, CHARGE, SILENCE = debut('frappe1'), debut('frappe2'), debut('frappe3'), debut('libere'), debut('ancre0'), debut('arme3b'); FIN = E.fin
-GROS = 7                                                       # nombre d'images du gros plan d'impact
-TEMPS = C.Temps([(T1, 70), (T2, 110), (T3, (GROS + 6) * C.IMAGE)], [(T3 + .005, T3 + 330, .42)]); TABLE = TEMPS.table(FIN)
+GROS = 5                                                       # nombre d'images du gros plan d'impact
+TEMPS = C.Temps([(T1, 70), (T2, 110), (T3, (GROS + 5) * C.IMAGE)], [(T3 + .005, T3 + 330, .42)]); TABLE = TEMPS.table(FIN)
 reel = lambda t: next(i for i, q in enumerate(TABLE) if q[0] >= t) * C.IMAGE
 R1, R2, R3, RC, RS = (reel(t) for t in (T1, T2, T3, CHARGE, SILENCE)); RW = R3 + (GROS + 1) * C.IMAGE    # RW : retour au plan large
 PHASES = [(0, 'Installer', 'Une clairière, un tas de bois déjà fendu, et la dernière bûche.'), (debut('leve'), 'Premier coup', 'Un coup d’essai. La hache rebondit, la bûche est à peine marquée.'),
@@ -93,7 +93,7 @@ TONS = np.array([(5, 24, 20), (12, 66, 44), (62, 176, 88), (232, 255, 196)], np.
 _G = {}
 def gros_plan(k):
     """k : 0 à GROS - 1. Le dessin change trois fois ; l'ensemble tremble."""
-    e = (0, 0, 1, 1, 2, 2, 2)[k]; L, H, Z = 96, 54, 3; x0, y0 = XB - 61, SOL - 45; cx, cy = (XB + 1 - x0) * Z, (SOL - 9 - y0) * Z
+    e = (0, 1, 1, 2, 2)[k]; L, H, Z = 96, 54, 3; x0, y0 = XB - 61, SOL - 45; cx, cy = (XB + 1 - x0) * Z, (SOL - 9 - y0) * Z
     if e not in _G:
         s = np.zeros((H, L, 3)); vu = np.zeros((H, L), bool); q = lambda im, x, y: vu.__ior__(C.poser(s, im, x - x0, y - y0))
         q(SOUCHE_F.a, XB - 22, SOL - 18)
@@ -141,7 +141,7 @@ def gros_plan(k):
                     if math.cos(p / 8 + ph + 2 * e) > -.35: f[max(0, int(py) - 1):int(py) + 2, max(0, int(px) - 1):int(px) + 1] = 3
             long_ += n
         _G[e] = TONS[f]
-    dx, dy = ((0, 0), (4, -3), (-4, 3), (3, 2), (-3, -2), (2, -1), (-1, 1))[k]; i = np.clip(np.arange(HV) - dy, 0, HV - 1); j = np.clip(np.arange(LV) - dx, 0, LV - 1); return _G[e][i][:, j]
+    dx, dy = ((0, 0), (4, -3), (-4, 3), (3, 2), (-2, -1))[k]; i = np.clip(np.arange(HV) - dy, 0, HV - 1); j = np.clip(np.arange(LV) - dx, 0, LV - 1); return _G[e][i][:, j]
 
 
 # --- Effets propres à la scène.

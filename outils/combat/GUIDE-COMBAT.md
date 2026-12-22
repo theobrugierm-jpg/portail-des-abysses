@@ -117,7 +117,7 @@ Ordre exact, image par image à 30 images/s : contact et éclat, 1 ou 2 images c
 
 ### Le gros plan d'impact (`elodie_bois.py`, `gros_plan`) [M]
 
-Pour **le** coup d'une scène : 1 image de contact sombre (arc + éclat), puis 7 images de gros plan (0,23 s), puis retour au plan large, encore figé 5 images.
+Pour **le** coup d'une scène : 1 image de contact sombre (arc + éclat), puis 5 images de gros plan (0,17 s), puis retour au plan large, encore figé 4 images. Premier essai à 7 images (0,23 s) : Théo l'a voulu légèrement plus rapide.
 
 - C'est un nouveau dessin : la pose est agrandie ×3 en lissant les bords, puis tout est réduit à **quatre tons** d'une seule teinte (l'élément du personnage).
 - Fond clair, coins d'ombre qui pointent vers le contact, sol soulevé, éclats en losange. Le dessin change 3 fois et l'ensemble tremble de 4 px.
