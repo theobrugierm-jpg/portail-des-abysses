@@ -15,7 +15,7 @@
 | `plateforme/donnees/lieux.js` | À la main : intro du continent, couleurs, portraits (`PERSOS`), lieux avec image et bâtiments cliquables (`SCENES`), intérieurs (`INTERIEURS`) |
 | `plateforme/textes/*.js` | Un fichier par scène : `LIVRE({id, titre, lieux: ['lieu' ou 'lieu/bâtiment'], corps})`. Images : `[[image: chemin \| légende \| objet]]` |
 | `plateforme/js/carte.js` | Zoom animé, zones surlignées, icônes des lieux |
-| `plateforme/js/lieu.js` | Vue d'une image à visiter : village (Champirault, Combe-aux-Hêtres) ou intérieur (maison d'Elodie) |
+| `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise) ou intérieur (maison d'Elodie) |
 | `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
 | `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |

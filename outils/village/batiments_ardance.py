@@ -167,7 +167,7 @@ def banniere(t, x, y, h=20, w=8):
 
 # ---------------- le Reliquaire des Cinq ----------------
 def arme(t, x, y, i):
-    """Les cinq armes du maître, sculptées et dorées : épée, lance, hache, marteau, arc (les quatre dernières restent libres)."""
+    """Petite arme dorée accrochée au mur d'une forge : épée, lance, hache, marteau ou arc."""
     O = R['or']
     if i == 0: t.rect(x, y - 11, x, y - 1, O[5]); t.rect(x - 2, y - 3, x + 2, y - 3, O[4]); t.rect(x, y - 2, x, y, O[3])
     elif i == 1: t.rect(x, y - 10, x, y, O[3]); t.rect(x - 1, y - 11, x + 1, y - 9, O[5]); t.pt(x, y - 12, O[5])
@@ -179,7 +179,7 @@ def arme(t, x, y, i):
 
 
 def reliquaire():
-    """L'ancienne forge du maître devenue musée : nef à fronton, deux ailes à niches, grande cheminée où brûle encore une braise."""
+    """L'ancienne forge du maître devenue musée : nef à fronton, deux ailes à vitraux et bannières, grande cheminée où brûle encore une braise."""
     t = Toile(210, 230, None, 200); B0 = R['basalte']
     # terrasse et marches
     t.peindre(t.boite(-88, -24, 88, 6), tons('dalle', .74 + ((t.X // 7 + t.Y // 4) % 2) * .08)); mur_ardance(t, t.boite(-88, 0, 88, 9), 'basalte', 3); t.rect(-88, -1, 88, 0, R['dalle'][5])
@@ -199,10 +199,11 @@ def reliquaire():
     for s in (-1, 1):
         a, b = (-80, -28) if s < 0 else (28, 80)
         facade(t, a, b, -32, -8, 'sable', 5 + s, 5)
-        for j, x in enumerate((a + 12, a + 38) if s < 0 else (b - 38, b - 12)):
-            n = t.boite(x - 6, -29, x + 5, -13) & (t.Y >= -29 + ((t.X - x + .5) / 6) ** 2 * 4 - .5); t.peindre(n, B0[1]); t.peindre(n & (t.X < x - 3), B0[0]); arme(t, x, -15, 1 + j + (0 if s < 0 else 2))
-            t.rect(x - 7, -13, x + 6, -12, R['or'][3])
-        for x in (a + 1, (a + b) // 2 - 1, b - 4): t.rect(x, -31, x + 3, -13, R['sable'][5]); t.rect(x + 3, -31, x + 3, -13, R['sable'][2]); t.rect(x - 1, -32, x + 4, -31, R['or'][4])
+        for x in (a + 8, b - 17):                         # hauts vitraux couleur de braise
+            q = t.boite(x, -29, x + 8, -14) & (t.Y >= -29 + ((t.X - x - 4) / 4.5) ** 2 * 3.5 - .5); c = t.boite(x - 1, -30, x + 9, -14) & (t.Y >= -30 + ((t.X - x - 4) / 5.5) ** 2 * 3.5 - .5)
+            t.peindre(c, R['or'][3]); t.peindre(q, tons(BRAISE, np.clip(.86 - np.abs(t.X - x - 4) * .05 - (t.Y + 14) * -.022 + (alea(t.X // 2, t.Y // 3, 6) - .5) * .28, .3, .9)))
+            t.peindre(q & ((t.X == x + 4) | (np.mod(t.Y, 5) == 0)), B0[1]); t.rect(x - 2, -13, x + 10, -12, R['or'][4]); t.lueurs.append((x + 4, -20, .7))
+        for x in (a + 1, b - 4): t.rect(x, -31, x + 3, -13, R['sable'][5]); t.rect(x + 3, -31, x + 3, -13, R['sable'][2]); t.rect(x - 1, -32, x + 4, -31, R['or'][4])
         toit_long(t, a, b, -32, 23, 'sombre', 11, None, .4, 4, 0, 4); t.rect(a + 8, -56, b - 8, -56, R['or'][4]); t.rect(a - 4, -32, b + 4, -32, R['or'][3])
         t.rect(a + 8, -61, a + 8, -57, R['or'][4]); t.rect(b - 8, -61, b - 8, -57, R['or'][4])
     # nef
@@ -212,9 +213,10 @@ def reliquaire():
     n.rect(-31, -53, 31, -51, R['or'][3]); n.rect(-31, -53, 31, -53, R['or'][5])
     d = np.hypot(n.X, n.Y + 60); n.peindre(d < 6.5, R['or'][3]); n.peindre(d < 5, tons(BRAISE, np.clip(1 - d / 7, .3, .99))); n.lueurs.append((0, -60, 1.6))
     for x in (-27, -17, 13, 23): n.rect(x, -49, x + 4, -7, R['sable'][5]); n.rect(x + 3, -49, x + 4, -7, R['sable'][2]); n.rect(x + 1, -49, x + 1, -7, R['sable'][4]); n.rect(x - 1, -50, x + 5, -48, R['or'][4]); n.rect(x - 1, -8, x + 5, -6, R['basalte'][3])
-    portail(n, -9, 19, 30, 'bois', 0, True); arme(n, 0, -34, 0); n.rect(-4, -33, 4, -32, R['or'][3])
+    portail(n, -9, 19, 30, 'bois', 0, True); [n.rect(-l, -44 + i, l, -44 + i, R['or'][4 if i < 5 else 5]) for i, l in enumerate((0, 0, 1, 1, 2, 3, 3, 2))]; n.rect(-5, -35, 5, -34, R['or'][3])      # flamme d'or au-dessus de la porte
     n.contour(); t.coller(n, 0, -4)
     for x in (-24, 17): banniere(t, x, -46, 24, 8)
+    for x in (-58, 51): banniere(t, x, -30, 18, 8)
     for x in (-32, 32):                                   # vasques de feu
         t.rect(x - 3, -4, x + 3, 0, B0[3]); t.rect(x - 1, -10, x + 1, -4, B0[2]); t.rect(x - 5, -13, x + 5, -10, R['or'][3]); t.rect(x - 5, -13, x + 5, -13, R['or'][5])
         v = (np.abs(t.X - x) + (-13 - t.Y) * .5 < 4.6) & (t.Y < -13); t.peindre(v, tons(BRAISE, np.clip(.95 - np.abs(t.X - x) / 7 + (t.Y + 13) / 22, .3, .99))); t.lueurs.append((x, -16, 1.8))

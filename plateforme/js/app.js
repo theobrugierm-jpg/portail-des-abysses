@@ -78,7 +78,7 @@ const App = (() => {
     return `<div class="sur-titre">${echapper(Carte.TYPES[l.type] || 'Lieu')} · ${echapper(rg.nom)}</div><h1>${echapper(l.nom)}</h1>` +
       `<div class="sous">${echapper(sc.ambiance)}</div><p>${enLigne(l.texte)}</p>` + persos(l.persos) +
       livres(livresDuLieu(l), base) +
-      '<h3>Les lieux du village</h3>' + listeZones(sc, l.id, base) + '<p class="astuce">Clique sur un bâtiment de l’image.</p>';
+      `<h3>Les lieux ${l.type === 'ville' ? 'de la ville' : 'du village'}</h3>` + listeZones(sc, l.id, base) + '<p class="astuce">Clique sur un bâtiment de l’image.</p>';
   }
   function listeZones(sc, cle, base) {
     const parent = base.split('/').slice(0, -1).join('/');

@@ -82,6 +82,30 @@ const SCENES = {
       { id: 'chemin-ranch', nom: 'Vers le Ranch →', zone: [89.2, 33, 8.4, 7], vers: 'erigne/erigne-foret-de-vervaille/ranch',
         texte: 'Le chemin qui mène au ranch de la mère d’Elodie.' }
     ]
+  },
+  fondebraise: {
+    image: 'plateforme/img/lieux/fondebraise.png', largeur: 1920, hauteur: 1080,
+    ambiance: 'Une fin d’après-midi d’été, au pied des Monts Solaires',
+    batiments: [
+      { id: 'reliquaire', nom: 'Le Reliquaire des Cinq', zone: [44.1, 13.7, 18.5, 36.6], nomEnHaut: true,
+        texte: 'L’ancienne forge du maître, devenue musée. Au sommet de la grande cheminée, le feu brûle encore. On vient de tout l’Empire y voir Cendrelame, endormie sous verre.', persos: ['Tobie', 'l’étranger'] },
+      { id: 'place', nom: 'La Grande Place', zone: [42.5, 51, 21.7, 13],
+        texte: 'Cinq rayons de cuivre partent du Reliquaire et traversent les pavés, autour de la statue du maître.' },
+      { id: 'forges', nom: 'La Rue des Forges', zone: [65.6, 14.1, 19.2, 36.3], nomEnHaut: true,
+        texte: 'Les foyers y rougeoient du matin au soir. L’été, il fait si chaud que les forgerons travaillent torse nu.' },
+      { id: 'marche', nom: 'Le marché', zone: [59.6, 62.6, 15.2, 17.4],
+        texte: 'Des étals serrés sous leurs toiles rayées, entre la Grande Place et le rempart.' },
+      { id: 'auberge', nom: 'L’auberge des pèlerins', zone: [33.3, 52, 11.8, 14.6],
+        texte: 'Elle loge les visiteurs venus voir les œuvres du maître. Depuis la guerre, les voyageurs étrangers s’y font rares.' },
+      { id: 'thermes', nom: 'Les thermes', zone: [22.9, 20.6, 10, 18.1],
+        texte: 'Un grand bassin et trois coupoles turquoise, où l’on vient se laver de la suie et de la poussière.' },
+      { id: 'carriere', nom: 'La carrière', zone: [85.8, 15.5, 4, 12.5],
+        texte: 'Une galerie creusée dans la falaise. Les wagonnets descendent droit vers la Rue des Forges.' },
+      { id: 'porte', nom: 'La porte de la ville', zone: [48, 75.6, 10.6, 18.3],
+        texte: 'Deux tours aux couleurs de l’Empire. Depuis la guerre, les gardes regardent de près tous ceux qui viennent d’ailleurs.' },
+      { id: 'charbonniers', nom: 'Les charbonniers', zone: [0.8, 42, 14.8, 41.3],
+        texte: 'Avant la ville, il n’y avait ici qu’un hameau de charbonniers. Leurs meules fument toujours, hors des murs.' }
+    ]
   }
 };
 

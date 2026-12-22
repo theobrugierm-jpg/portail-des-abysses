@@ -6,7 +6,7 @@ LIVRE({
   sousTitre: 'Fondebraise, quelques semaines avant le début de l’histoire',
   auteur: 'Théo',
   statut: 'Scène de référence',
-  lieux: ['reliquaire', 'fondebraise'],
+  lieux: ['reliquaire', 'fondebraise', 'fondebraise/reliquaire'],
   corps: `
 Le Reliquaire des Cinq occupait l'ancienne forge de Fondebraise. Le village n'était qu'un hameau de charbonniers à l'époque où maître Ignar Fondebraise y battait le fer ; il était devenu une ville entière, bâtie autour de son atelier comme une braise autour de son cœur. On y venait de tout l'Empire pour voir ses œuvres, et surtout la pièce maîtresse, posée seule sur un socle de basalte au fond de la grande salle : Cendrelame.
 
