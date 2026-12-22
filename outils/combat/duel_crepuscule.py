@@ -29,7 +29,7 @@ def lame(nom, k):
     q = T.POSES[nom]; b, g, a = q.get('bassin', (0, 0)), q['garde'], math.radians(q['angle']); return T.OX + b[0] + g[0] + k * math.cos(a) - T.CENTRE, T.SOL - (T.OY + b[1] + g[1] + k * math.sin(a))
 def main_t(nom, k='garde'):
     q = T.POSES[nom]; b = q.get('bassin', (0, 0)); return T.CENTRE - (T.OX + b[0] + q[k][0]), T.SOL - (T.OY + b[1] + q[k][1])      # décalage (x monde, hauteur)
-COUPS = {1: ('para_haut', 'frappe', 13), 2: ('mi_frappe', 'bloque', 8), 3: ('bas_pare', 'frappe_bas', 14), 4: ('croise', 'croise', 13), 5: ('frappe5', 'pare5', 9)}
+COUPS = {1: ('para_haut', 'taille', 11), 2: ('mi_frappe', 'pare2', 6), 3: ('bas_pare', 'frappe_bas', 15), 4: ('croise', 'croise', 13), 5: ('frappe5', 'pare5', 8)}
 XE = {1: 178, 2: 184, 3: 178, 4: 182, 5: 214}
 CONTACT, XT = {}, {}
 for n, (e, t, k) in COUPS.items():
@@ -40,16 +40,16 @@ X1, X2, X3, X4, X5 = (XT[k] for k in range(1, 6)); DE, DT = 172, 326; FINT = 352
 R = [*[(190, f'combat{k // 2 % 2}', DE, f'garde{k % 4}', DT, ('Face à face', 'Une clairière, au crépuscule. Personne ne parle.') if k == 0 else ('Les regards', 'Aucun des deux ne compte céder.') if k == 7 else None) for k in range(16)],
      (260, 'combat1', DE, 'elan', DT + 2, ('Il s’élance', 'Tobie se ramasse, puis traverse la clairière.')),
      (60, 'combat1', DE, 'course1', (DT, 306), None), (60, 'para_arme', DE + 1, 'course2', (306, 288), None), (60, 'para_arme', DE + 2, 'course3', (288, 272), None), (60, 'para_arme', DE + 2, 'course1', (272, 256), None), (60, 'para_arme', DE + 3, 'course2', (256, 244), None),
-     (120, 'para_arme', DE + 4, 'haut2', (244, X1 + 4), None),
-     (34, 'para_haut', XE[1], 'frappe', X1, ('Premier coup', 'Il frappe de haut, elle remonte la hache. L’acier crache des étincelles.')), (130, 'para_tient', (XE[1], XE[1] - 1), 'presse', (X1, X1 - 1), None),
-     (110, 'mi_arme', (XE[1], XE[1] + 2), 'recule', (X1 + 2, X2 + 2), None), (140, 'mi_arme', XE[1] + 2, 'bloque', X2 + 1, None),
-     (34, 'mi_frappe', XE[2], 'bloque', X2, ('Deuxième coup', 'Elle répond de côté. Il encaisse, lame droite.')), (110, 'mi_frappe', XE[2], 'recule', (X2 + 1, X2 + 7), None),
-     (90, 'recul', (XE[2], XE[3]), 'arme_bas', (X2 + 7, X3 + 5), None), (120, 'bas_arme', XE[3], 'arme_bas', X3 + 5, None),
+     (50, 'para_arme', DE + 4, 'haut1', (244, X1 + 14), None), (70, 'para_arme', DE + 4, 'haut2', (X1 + 14, X1 + 4), None),
+     (34, 'para_haut', XE[1], 'taille', X1, ('Premier coup', 'Il frappe de haut, elle remonte la hache. L’acier crache des étincelles.')), (130, 'para_tient', (XE[1], XE[1] - 1), 'taille2', (X1, X1 - 1), None),
+     (110, 'mi_arme', (XE[1], XE[1] + 2), 'recule', (X1 + 2, X2 + 2), None), (140, 'mi_arme', XE[1] + 2, 'pare2', X2 + 1, None),
+     (34, 'mi_frappe', XE[2], 'pare2', X2, ('Deuxième coup', 'Elle répond de côté. Il encaisse, lame droite.')), (50, 'mi_frappe', XE[2], 'cede2', (X2 + 1, X2 + 4), None), (60, 'mi_frappe', XE[2], 'recule', (X2 + 4, X2 + 7), None),
+     (90, 'recul', (XE[2], XE[3]), 'arme_bas', (X2 + 7, X3 + 5), None), (120, 'bas_arme', XE[3], 'arme_bas2', X3 + 5, None),
      (34, 'bas_pare', XE[3], 'frappe_bas', X3, ('Troisième coup', 'Il cherche les jambes. La hache tombe juste à temps.')), (120, 'bas_pare', XE[3], 'frappe_bas', X3, None),
      (90, 'recul', (XE[3], XE[4] - 4), 'recule', (X3, X4 + 6), None), (170, 'mi_arme', XE[4] - 4, 'arme_cote', X4 + 6, None),
      (34, 'croise', XE[4], 'croise', X4, ('Quatrième coup', 'Tous les deux à la fois. Les armes restent croisées, aucun ne recule.')), (240, 'croise2', (XE[4], XE[4] + 3), 'croise2', (X4, X4 + 3), None), (240, 'croise2', (XE[4] + 3, XE[4] - 1), 'croise2', (X4 + 3, X4 - 1), None), (180, 'croise2', (XE[4] - 1, XE[4] + 1), 'croise2', (X4 - 1, X4 + 1), None),
      (260, 'recul', (XE[4], 158), 'recule', (X4, 292), ('Rompre', 'Ils se repoussent. Un souffle, pas plus.')), (220, 'combat1', 158, 'reception', (292, 296), None), (220, 'combat0', 158, 'garde1', 296, None),
-     *[(150, f'ancre{k % 3}', 158, 'garde2' if k < 3 else 'pare5', 296, ('L’énergie de la terre', 'Le vert descend de l’épaule et gagne le fer. Tobie comprend et se campe.') if k == 0 else None) for k in range(7)],
+     *[(150, f'ancre{k % 3}', 158, 'garde2' if k < 3 else ('pare5', 'pare5b')[k % 2], 296, ('L’énergie de la terre', 'Le vert descend de l’épaule et gagne le fer. Tobie comprend et se campe.') if k == 0 else None) for k in range(7)],
      (110, 'monte', 159, 'pare5', 296, None), (400, 'arme3b', 158, 'pare5', 296, ('Le silence', 'La hache est levée. Même l’herbe se tait.')),
      (110, 'bond', (162, 202), 'pare5', X5, None), (34, 'frappe5', XE[5], 'pare5', X5, ('Cinquième coup', 'Il bloque. La force passe quand même.')),
      (70, 'frappe5', XE[5], 'plie5', X5 + 1, ('Au tapis', 'L’épée s’envole, Tobie aussi.')), (130, 'tient5', (XE[5], XE[5] + 2), 'ejecte1', (X5 + 6, X5 + 46), None), (210, 'tient5', XE[5] + 2, 'ejecte2', (X5 + 46, FINT - 14), None), (130, 'tient5', XE[5] + 2, 'couche0', (FINT - 14, FINT - 2), None),

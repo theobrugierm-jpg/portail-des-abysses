@@ -208,6 +208,7 @@ Contact entre deux armes : `duel_crepuscule.py` calcule la place du second perso
 | Éclat blanc posé sur les armes dans le gros plan : on ne voyait plus ni hache ni épée | éclat derrière, armes cernées de sombre devant |
 | Étincelles pâles devant un soleil couchant | assombrir la scène 0,4 s à chaque choc, traits plus longs (`gerbe`) |
 | Bras de Tobie qui finissaient en bout de métal, sans mains (retour de Théo) | mains nues au bout du gantelet, comme sur le sprite : poing sur l'épée, main ouverte, paume, appui (`FORMES`, paramètre `mains` de `tobie_combat.pose`). Premier essai trop grand pour le corps : `TAILLE` = 0,74 |
+| L'épée est tenue « trop raide » (Théo) | Mains trop loin du corps : bras tendus au maximum (15,5 px), lame droite et immobile. Poignée devant la hanche avant ou près de l'épaule, 10 à 14 px de l'épaule, coudes pliés, lame inclinée à 60-65° en parade ; elle bouge de quelques degrés en garde, traîne derrière à la course, cède vers le corps après un choc. Bras presque tendus seulement à l'éjection. Baisser le bassin plutôt que la main pour garder le contact |
 | Personnage dessiné de zéro (retour de Théo) | partir d'un sprite validé |
 
 ## 10. Contrôle avant de montrer à Théo
