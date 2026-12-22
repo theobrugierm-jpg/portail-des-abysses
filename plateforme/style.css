@@ -133,10 +133,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .carte-livre b { font-family: var(--titre); font-size: 17px; color: var(--or-clair); }
 .carte-livre small { font-size: 14px; color: var(--parchemin2); }
 
-/* ---------- lieu avec image (Champirault…) ---------- */
+/* ---------- lieu avec image (Champirault, Combe-aux-Hêtres…) ---------- */
 .scene { display: flex; height: calc(100dvh - var(--barre)); }
 .scene-vue { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 12px; background: #1b1d33; }
-.scene-image { position: relative; height: calc(100dvh - var(--barre) - 24px); max-width: 100%; flex: none; }
+/* toute la hauteur pour un portrait, toute la largeur pour un paysage, sans déformer (--ratio posé par lieu.js) */
+.scene-image { position: relative; width: min(100%, calc((100dvh - var(--barre) - 24px) * var(--ratio))); aspect-ratio: var(--ratio); margin: auto; flex: none; }
 .scene-image img { display: block; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; }
 .bat {
   position: absolute; background: transparent; border: 2px dashed rgba(255, 233, 168, 0); padding: 0;
@@ -149,6 +150,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--titre); font-size: 13px; background: var(--parchemin); border: 2px solid #3a2418; padding: 0 6px;
   opacity: .9; pointer-events: none;
 }
+.nom-en-haut .bat-nom { top: auto; bottom: 100%; transform: translate(-50%, -4px); }
 .bat:hover .bat-nom, .bat.choisi .bat-nom { background: var(--or-clair); opacity: 1; }
 
 /* ---------- livre ---------- */
