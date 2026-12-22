@@ -1,10 +1,10 @@
-"""Samson, frère de Tobie, commandant d'Ardance : sprite de combat 88x88, tiré du corps de la dernière forme de Tobie
+"""Samson, frère de Tobie, commandant d'Ardance : sprite de combat 96x96, tiré du corps de la dernière forme de Tobie
 (outils/sprites-ia/samson-corps-tobie.png = Tobie F4 sans aura, sans carnet ni épée). Même dessin, mêmes proportions fines ;
 corps agrandi et étoffé, tête retouchée, armure bleu nuit à filets d'or et runes, cape ourlée, lame fendue en main.
 Usage : python3 outils/samson/samson.py [dossier de sortie]  -> outils/sprites-ia/samson-f1.png"""
 import os, sys
 from PIL import Image
-N = 88
+N = 96
 ICI = os.path.dirname(os.path.abspath(__file__)); SPR = os.path.join(ICI, '..', 'sprites-ia')
 hx = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 OX, OY = 4, 11                                                # place du corps de Tobie sur la toile de Samson
@@ -13,24 +13,59 @@ COLS, LIGNES = (24, 30, 37), (26, 42, 48, 53)                 # colonnes et lign
 METAL = {'504f59': '49526e', '2e292e': '272b3e', '26232a': '1f2233', '1c1a1d': '181926', '483b39': '363c54', '6a696f': '6f7d9c',
          'b78b78': '8f9dbb', 'e2c0b7': 'ccd8e6', '3a2e2e': '2c3046', '1e1616': '171826'}
 CHEVEUX = {'z': 'f08a3c', 'j': 'c8501c', 'm': '9c3814', 'l': '6a2010', 'p': '38160e', 'D': 'd8661e'}
-PEAU = {'i': 'f8d2ae', 'w': 'c86a52', 'c': '1e0e0c', 'F': 'fff6e8', 'G': 'e88a10', 'S': 'b8704e', 'T': 'e0a47e'}
-# mèches de Tobie en plus foncé, nuque plus longue, barbe naissante
-TETE = """
-
-........m.zl..l..
-......zpjpjllzl..
-.....ljjjmjlDjjzl
-....mljjjmjDjmlll
-..mlmjjjjjlmmpp..
-.mjjjjjjjlccmmmp.
-..jljjjlliijcmm..
-.mjjjjllciiiiipll
-..jjlllpiccciwc.l
-.mjclwipiicFiw...
-..jlcwipiicGiw...
-..mlcTwiiiiiii...
-...lpSSwiiiiT....
-.....pSTSSTSS....""".split('\n')[1:]
+PEAU = {'i': 'f8d2ae', 'w': 'c86a52', 'c': '1e0e0c', 'F': 'fff6e8', 'G': 'e88a10', 'S': 'b8704e', 'T': 'e0a47e', 'B': '7e3218', 'b': 'a8542c', 'o': 'fcd45c'}
+# trois têtes au choix : A coupe courte et barbe, B cheveux tirés en catogan, C crinière en arrière et barbe
+TETES = {'A': """
+.................
+.......jjzj......
+.....jjzjjzzjj...
+....jjzjjjjjjzj..
+...mjjjjmjjmjjj..
+...mjjmjjmjjmjm..
+...lmjmmjmmmiil..
+...llmmmlliiiii..
+...pllllciiiiiw..
+...plliliccciw...
+...plwiiiicFiw...
+....lwTiiicGiw...
+....BBTiiiiiiw...
+....BBBbiiibB....
+.....BBBbbbB.....""", 'B': """
+.................
+......jjjjj......
+....jjzzjjzzj....
+...jjzjjjjjjzj...
+..mjjjjmmjjjjm...
+..mjjmmjjmmjjm...
+..lmmjjmmliiiml..
+..lmjmmlliiiiii..
+..llmmllciiiiiw..
+.ollmliliccciw...
+mlo.liwiiicFiw...
+jml..wTiiicGiw...
+jjm..wTiiiiiii...
+mjl...STiiiiS....
+ljm....SSTTSS....
+.mj..............
+.lm..............
+..l..............""", 'C': """
+......jj.zj......
+....jjjzjjjzjj...
+...jjzzjjzjjjzj..
+..jjjjjjjjmjjjj..
+.mjjjmjjjmjjmjm..
+.mjjmjjjmjjmmlm..
+.jjjmjjmmlliiil..
+mjjmjjmllliiiii..
+mjjmjmllciiiiiw..
+mjmjmlliiccciw...
+.jmjlwiiiicFiw...
+.jjmlwTiiicGiw...
+mjmlBBTiiiiiiw...
+.jmlBBBbiiibB....
+.mjjlBBBbbbB.....
+..mjl............
+...m............."""}
 
 def etirer(src):
     """Double quelques colonnes et lignes du corps (pas la tête) : plus large d'épaules, plus haut, sans changer le dessin."""
@@ -53,11 +88,11 @@ RU = [hx(c) for c in ('8a3410', 'd8641c', 'ff9a34')]            # runes endormie
 def epee(p, x0, y0, n):
     """Lame fendue réduite (gros plan : epee_samson_fine.py), poing en (x0, y0), pointe en haut à droite, n = longueur de lame."""
     f = {}; A = [hx(c) for c in ('15131f', '2c3450', '49557a', '8494b4', 'dce6f0')]
-    for i in range(6, 2 * n):
+    for i in range(5, 2 * n):
         r = 2 * n - i; w = 2 if r > 16 else 1 if r > 3 else 0
         for d in range(-w, w + 1):
             if (i + d) % 2: continue
-            fente = 12 <= i <= n + 2
+            fente = 10 <= i <= n
             c = (OR[3] if d < 0 else OR[2]) if fente and abs(d) == 1 else (RU[0] if i % 14 else OR[4]) if fente and d == 0 else \
                 RU[2] if d == 0 and r > 12 and i % 8 < 3 else A[4] if d == -w else A[3] if d < 0 else A[2] if d < w else A[2]
             f[x0 + (i + d) // 2, y0 - (i - d) // 2] = c
@@ -67,9 +102,9 @@ def epee(p, x0, y0, n):
     for q, c in f.items(): p[q] = c
     for i, c in enumerate(('8a4a30', '5a2822', '8a4a30', '5a2822', '8a4a30', '5a2822')): p[x0 - 3 + i, y0 + 3 - i] = hx(c)
     p[x0 - 4, y0 + 4] = OR[3]; p[x0 - 5, y0 + 5] = OR[2]; p[x0 - 4, y0 + 5] = OR[1]
-    gx, gy = x0 + 3, y0 - 3                                    # garde : deux ailes d'or balayées vers la pointe
-    for k, (i, j) in enumerate(((-1, -1), (-2, -2), (-2, -3), (-1, -4), (0, -5))):
-        p[gx + i, gy + j] = OR[4 if k == 3 else 3]; p[gx - j, gy - i] = OR[2 if k > 1 else 1]
+    gx, gy = x0 + 2, y0 - 2                                    # garde : deux ailes d'or balayées vers la pointe
+    for k, (i, j) in enumerate(((-1, -1), (-1, -2), (0, -3))):
+        p[gx + i, gy + j] = OR[4 if k == 2 else 3]; p[gx - j, gy - i] = OR[2 if k > 1 else 1]
     p[gx, gy] = hx('ec5040')
 
 def elargir(im, cols, y0):
@@ -81,7 +116,7 @@ def elargir(im, cols, y0):
             for _ in range(2 if x in cols else 1): q[x2, y] = p[x, y]; x2 += 1
     return out
 
-def samson():
+def samson(tete='A'):
     im = etirer(Image.open(os.path.join(SPR, 'samson-corps-tobie.png')).convert('RGBA')); p = im.load()
     def pts(l, c):
         for q in l: p[q] = c
@@ -109,7 +144,7 @@ def samson():
     pts([(29, 62), (30, 63), (29, 64)], RU[0])
     pts([(28, 30)], RU[1])
     im = elargir(im, (26, 47), OY + 15); p = im.load()
-    for j, l in enumerate(TETE):
+    for j, l in enumerate(TETES[tete].split('\n')[1:]):
         for i, ch in enumerate(l):
             if ch != '.': p[OX + 21 + i, OY + j] = hx({**CHEVEUX, **PEAU}[ch])
     # cape ourlée d'or
@@ -117,11 +152,11 @@ def samson():
     vide = lambda x, y: not p[x, y][3]
     for x, y in [(x, y) for y in range(56, 74) for x in range(1, N - 1) if p[x, y] in ROUGE and vide(x, y + 1)]: p[x, y] = OR[3 if x < 34 else 2]
     # épée, puis poing refermé dessus
-    epee(p, 57, 48, 26)
+    epee(p, 57, 48, 32)
     for x, y, c in ((55, 47, '363c54'), (56, 47, '49526e'), (57, 47, '6f7d9c'), (55, 48, '49526e'), (56, 48, '6f7d9c'), (57, 48, '49526e'), (58, 48, '272b3e'),
                     (55, 49, '272b3e'), (56, 49, '49526e'), (57, 49, '363c54'), (58, 49, '1f2233'), (56, 50, '1f2233'), (57, 50, '1f2233')): p[x, y] = hx(c)
     return im
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else SPR
-    os.makedirs(out, exist_ok=True); samson().save(os.path.join(out, 'samson-f1.png'))
+    os.makedirs(out, exist_ok=True); [samson(t).save(os.path.join(out, f'samson-tete-{t}.png')) for t in TETES]

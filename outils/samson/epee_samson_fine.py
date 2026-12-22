@@ -89,10 +89,10 @@ def B(vif, t):
 
 # ---------------------------------------------------------------- C : lame fendue
 def C(vif, t):
-    E = Epee(); F0, F1 = -44, 30
+    E = Epee(); L0 = -68; F0, F1 = -54, 28                     # garde réduite, lame rallongée (Théo, 22/12)
     def demi(s): r = L1 - s; return min(7.2 + 1.2 * math.sin(math.pi * max(0, min(1, (s - F0) / (F1 - F0)))), .15 * r + .3)
     def fente(s): return -1 if not F0 <= s <= F1 else min(2, (s - F0) // 3, (F1 - s) // 6)
-    ponts = (-22, 4)
+    ponts = (-30, -2)
     def teinte(s, d):
         w = demi(s); f = fente(s); h = .9 * max(0, (s - 10) / 106)
         if f >= 0 and abs(d) <= f: return (F[6 if abs(d) < 1 or (s - 5 * t) % 40 < 18 and abs(d) < 2 else 5 if abs(d) < 2 else 4], 'rubis')
@@ -107,12 +107,12 @@ def C(vif, t):
             E.pose({XY(s + k, d): (R['or_'][4 if k < 2 else 2], 'or_') for d in range(-4, 5) for k in range(4) if (s + k + d) % 2 == 0}, False)
     for i, s in enumerate(range(40, 84, 15)):                  # runes sur l'axe, au-dessus de la fente
         rune(E, i + 2, s, 0, 2, F[6] if vif and (t - i) % NI < 2 else F[5] if vif else F[3])
-    # garde : ailes fines, une plume d'or et une plume de fer
-    E.trait([(-60, 5, 1.5), (-52, 11, 1.4), (-42, 15, 1), (-32, 16, .4)], 'nuit', miroir=True)
-    E.trait([(-63, 0, 2.2), (-64, 9, 1.8), (-60, 18, 1.5), (-51, 25, 1.1), (-39, 29, .4)], 'or_', miroir=True)
-    fusee(E, -102, -70, 3, 'cuir'); bague(E, -69, 5, 1); bague(E, -102, 4, 1)
-    E.trait([(-105, 0, 2.4), (-109, 0, 2.6), (-113, 0, 1.6), (-119, 0, .4)], 'or_')
-    E.gemme(-108, 0, 0, vif, serti=False); E.gemme(-62, 0, 2, vif)
+    # garde : ailes fines et courtes, une plume d'or et une plume de fer
+    E.trait([(-70, 4, 1.3), (-65, 8, 1.1), (-58, 10, .4)], 'nuit', miroir=True)
+    E.trait([(-72, 0, 2), (-73, 6, 1.6), (-70, 12, 1.3), (-64, 16, 1), (-56, 18, .4)], 'or_', miroir=True)
+    fusee(E, -103, -78, 3, 'cuir'); bague(E, -78, 4, 1); bague(E, -103, 4, 1)
+    E.trait([(-106, 0, 2.4), (-109, 0, 2.5), (-113, 0, 1.6), (-119, 0, .4)], 'or_')
+    E.gemme(-108, 0, 0, vif, serti=False); E.gemme(-72, 0, 1, vif)
     return E, demi, lambda s: 0
 
 def flammes(demi, ax, t, g):
