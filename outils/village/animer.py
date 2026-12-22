@@ -1,6 +1,6 @@
 # Version animée d'une scène d'Ardance : relance son script pour chacune des 16 images de la boucle, puis les assemble en WebP sans perte.
-# Usage : python3 animer.py SCENE DOSSIER_SORTIE   (SCENE = fondebraise, marche_fondebraise ou rue_des_forges)
-# Produit : DOSSIER_SORTIE/<scene>-animee.webp (960 x 540, agrandi par le site) et <scene>-fixe.png (première image, x2)
+# Usage : python3 animer.py SCENE DOSSIER_SORTIE   (SCENE = fondebraise, marche_fondebraise, rue_des_forges ou grande_place)
+# Produit : DOSSIER_SORTIE/<scene>-animee.webp (taille d'origine, agrandi par le site) et <scene>-fixe.png (première image, x2)
 import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
@@ -19,5 +19,5 @@ def dessiner(i, dossier):
 os.makedirs(SORTIE, exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(os.cpu_count()) as ex:
     images = list(ex.map(lambda i: dessiner(i, tmp), range(NB_IMAGES)))
-    images[0].resize((1920, 1080), Image.NEAREST).save(os.path.join(SORTIE, NOM + '-fixe.png'))
+    images[0].resize((images[0].width * 2, images[0].height * 2), Image.NEAREST).save(os.path.join(SORTIE, NOM + '-fixe.png'))
     images[0].save(os.path.join(SORTIE, NOM + '-animee.webp'), save_all=True, append_images=images[1:], duration=DUREE, loop=0, lossless=True, quality=80, method=4)

@@ -105,7 +105,11 @@ gens(92, 240, '7a3a4a', '5a392e', 0, 'q', True, objet='pain', chale='e8c070'); g
 gens(676, 414, '4a7a80', 'b5502a', 4, 'd', enfant=True); gens(724, 420, 'd86a50', '5a392e', 0, 'f', enfant=True, objet='epee', bras='leve'); gens(748, 422, '5a7a4a', '2e1c26', 1, 'q', enfant=True, objet='epee', bras='avant')
 gens(834, 412, '9c3430', '7a4a34', 1, 'd'); gens(852, 416, 'd8a050', '432a26', 0, 'p', objet=None); gens(918, 414, '5a4a6a', '2e1c26', 2, 'q', True, coiffe='foulard', tissu='d8a050')
 gens(70, 416, 'e8d0a0', '432a26', 1, 'd', True, coiffe='paille', tissu='2f7f88'); gens(118, 418, 'a83a34', 'a09590', 0, 'q', objet='panier', barbe=True); gens(244, 418, '6a7a4a', 'b5502a', 0, 'd', True, nattes=True)
-gens(470, 176, '9c3430', '2e1c26', 1, 'f', coiffe='casque', objet='lance'); gens(530, 176, '9c3430', '5a392e', 0, 'f', coiffe='casque', objet='lance')
+# la garnison : l'arche gardée, une ronde entre les étals, des soldats en course
+def soldat(x, y, *a, nom=None, **k): poser(soldat_a(*a, dec=float(alea(x, y, 2)), **k), x, y, nom, (3, 28)); PRIS.append((x, y))
+soldat(462, 178, 'f', cheveux='2e1c26'); soldat(538, 178, 'f', cheveux='5a392e', peau=0); soldat(432, 214, 'p', 'officier', cheveux='a09590', peau=0, bras='avant', objet='livre')
+for i in range(4): soldat(588 + i * 27, 262, 'q', 'enseigne' if i == 0 else 'lance', cheveux=('5a392e', '2e1c26', 'b5502a', '432a26')[i], peau=i, pas=2 + i % 2, femme=i == 2, nom='ronde')
+soldat(812, 416, 'd', 'repos', cheveux='7a4a34'); soldat(890, 418, 'q', 'repos', femme=True, bras='avant'); soldat(276, 424, 'p', 'repos', objet='panier', peau=2); soldat(20, 438, 'p', peau=1)
 gens(568, 402, 'e8d0a0', '2e1c26', 3, 'q', True, objet='jarre'); gens(394, 408, '4a7a80', '5a392e', 2, 'p', enfant=True, bras='leve', objet=None)
 gens(500, 462, 'd8a050', '7a4a34', 0, 'q', True, coiffe='foulard', tissu='7a3a5a'); gens(516, 466, '7a3a4a', '432a26', 1, 'q', barbe=True); gens(374, 484, '5a4a6a', 'a09590', 0, 'p', True, chale='c87a2c')
 gens(720, 506, '6a4a3a', '2e1c26', 2, 'f', coiffe='paille', tissu='3a7a3a', bras='leve', tablier='d8c8a8'); gens(842, 500, '4a3a38', '2e1c26', 1, 'f', coiffe='calot', tissu='8a7a80', bras='hanche', tablier='8a6a5a'); gens(158, 498, '4a7a80', 'd8d0c8', 1, 'q', True, tablier='c8906a', coiffe='foulard', tissu='c8502c')

@@ -98,7 +98,7 @@ class Toile:
         """Colle une autre toile, son origine placée en (dx, dy)."""
         x, y = s.ox + dx - t.ox, s.oy + dy - t.oy
         im = Image.fromarray(s.a); im.paste(Image.fromarray(t.a), (x, y), Image.fromarray(t.a[..., 3])); s.a = np.array(im)
-        s.fumees += [(a + dx, b + dy) for a, b in t.fumees]; s.lueurs += [(a + dx, b + dy, f) for a, b, f in t.lueurs]
+        s.fumees += [(a + dx, b + dy, *r) for a, b, *r in t.fumees]; s.lueurs += [(a + dx, b + dy, f) for a, b, f in t.lueurs]
 
     def img(s): return Image.fromarray(s.a)
 

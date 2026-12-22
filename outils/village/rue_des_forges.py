@@ -59,8 +59,11 @@ petit(lambda t: (t.rect(-1, -40, 1, 0, R['bois'][3]), t.rect(-18, -40, 12, -31, 
 S.zones['grande-place'] = (0, 236, 66, 326)
 
 # ---------------- la rue vit ----------------
+def soldat(x, y, *a, nom=None, **k): poser(soldat_a(*a, dec=float(alea(x, y, 2)), **k), x, y, nom, (3, 28)); S.pris.append((x, y))
+for i in range(5): soldat(480 + i * 27, 312, 'p', 'enseigne' if i == 4 else 'lance', cheveux=('5a392e', '2e1c26', 'b5502a', '432a26', '7a4a34')[i], peau=i, pas=2 + i % 2, femme=i == 1, nom='soldats')      # la troupe vient chercher ses armes
+soldat(735, 236, 'f', cheveux='2e1c26', peau=2); soldat(862, 240, 'f', cheveux='7a4a34', peau=0); soldat(676, 244, 'p', 'officier', cheveux='a09590', peau=0, bras='avant', objet='livre'); soldat(152, 250, 'd', 'repos', peau=3)
 gens(84, 248, '9c3430', 'c8501e', 0, 'd'); gens(62, 246, 'd8a050', '432a26', 1, 'd', enfant=True); gens(330, 246, '4a7a80', '2e1c26', 2, 'd', True, nattes=True); gens(352, 249, 'e8d0a0', '5a392e', 0, 'd'); gens(562, 247, '5a4a6a', 'a09590', 0, 'd', coiffe='paille', tissu='a8442c')
-gens(560, 447, '9c3430', '2e1c26', 1, 'd', coiffe='casque', objet=None); gens(666, 447, '4a7a80', 'b5502a', 0, 'q', bras='avant'); gens(476, 450, PEAUX[1], '432a26', 1, 'p', tablier='543330', objet='sac', pas=3); gens(504, 474, 'a8442c', '7a4a34', 0, 'q', True, objet='panier')
+soldat(560, 447, 'd', 'repos'); soldat(586, 449, 'd', 'repos', cheveux='b5502a', peau=0, femme=True); gens(666, 447, '4a7a80', 'b5502a', 0, 'q', bras='avant'); gens(476, 450, PEAUX[1], '432a26', 1, 'p', tablier='543330', objet='sac', pas=3); gens(504, 474, 'a8442c', '7a4a34', 0, 'q', True, objet='panier')
 gens(428, 316, PEAUX[3], '2e1c26', 3, 'q', tablier='543330', objet='sac', pas=3); gens(274, 306, 'c8a060', '7a4a34', 0, 'p', enfant=True, tablier='543330', objet='jarre'); gens(442, 520, 'f0e0c0', '5a392e', 1, 'q', enfant=True, objet='epee', bras='leve')
 S.foule(20, [(80, 730, 296, 326), (740, 940, 280, 350), (470, 540, 340, 440), (420, 560, 494, 530)], 7, lambda x, y: not (x > 745 and y > 335), 26)
 poser(grand_chien('5a4a48'), 330, 336, ombre=(3, 14)); [poser(pigeon(i, 1 if i % 2 else -1), x, y) for i, (x, y) in enumerate(((706, 372), (722, 378), (900, 330), (884, 336)))]
