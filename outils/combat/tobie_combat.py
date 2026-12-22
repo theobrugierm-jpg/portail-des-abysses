@@ -30,7 +30,7 @@ TETE_FACE = _grille("""
 ...bdcclddllccdb....
 ...bglaalllaalgb....
 ....glamlllamlg.....
-....glafllllaflg....
+....glaflllaflg.....
 .....lllllklll......
 .....glllllllg......
 ......bglllgb.......
@@ -56,6 +56,12 @@ BUSTE_FACE = _grille("""
 .aaaaallaaaa.
 .accccccccca.
 .accccccccca.""", 24, 17, _B)
+# Expressions : quelques pixels posés sur l'œil. plisse : effort, sourcil bas ; ferme : crispé au moment d'un choc ; grand : surprise ; clos : paupière baissée.
+_n, _p, _o, _f = _T['a'], _T['l'], _T['m'], _T['f']
+YEUX = {'plisse': _grille("ppp nnn pno", 29, 10, {'n': _n, 'p': _p, 'o': _f}), 'ferme': _grille("nnp ppn nnp", 29, 10, {'n': _n, 'p': _p}),
+        'grand': _grille("nnn pno pno pnf", 29, 9, {'n': _n, 'p': _p, 'o': _o, 'f': _f}), 'clos': _grille("nnn ppp nnn", 29, 10, {'n': _n, 'p': _p})}
+YEUX_FACE = {'plisse': _grille("ppppppp nnpppnn nfpppnf", 27, 10, {'n': _n, 'p': _p, 'f': _f}), 'ferme': _grille("npppppn pnpppnp npppppn", 27, 10, {'n': _n, 'p': _p}),
+             'grand': _grille("nopppno", 27, 10, {'n': _n, 'p': _p, 'o': _o}), 'clos': _grille("ppppppp ppppppp nnpppnn", 27, 10, {'n': _n, 'p': _p})}
 # Buste de trois quarts, tourné comme la tête : le plastron reste au milieu du torse visible (Théo), l'ombre du côté du dos. Pour les poses debout, au repos.
 BUSTE_34 = _grille("""
 ...aacccaa...
@@ -63,9 +69,9 @@ BUSTE_34 = _grille("""
 .aaccggggcaa.
 .accaaaaaaca.
 .acaalllaaca.
-.acalloolfaa.
-.acalooolfaa.
-.acallollfaa.
+.acaloollfaa.
+.acalolllfaa.
+.acalllllfaa.
 .acalllllfaa.
 .acafllllfaa.
 .accafllfaca.
@@ -174,10 +180,10 @@ def cape(im, x, y, angle, lon, phase, amp):
             pl = math.sin(4 * t + 1.6 * u + .5 * phase); p[px, py] = hx('1e0a0e') if abs(t) > .86 else CAPE[3 if pl > .6 else 2 if pl > -.1 else 1 if pl > -.8 else 0]
 
 
-def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), garde=(47, 36), angle=-35, libre=None, vent=(100, 26, 0, 1.5), arme=True, pan=0, regard=TETE, buste=BUSTE, de_face=False, roule=0, mains=None, coudes=(None, 1)):
+def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), garde=(47, 36), angle=-35, libre=None, vent=(100, 26, 0, 1.5), arme=True, pan=0, regard=TETE, buste=BUSTE, de_face=False, yeux=None, roule=0, mains=None, coudes=(None, 1)):
     """Une pose, dans le repère du sprite 64x64. bassin : décalage depuis le repos ; penche : avancée des épaules ; pieds avant et arrière (x, hauteur, angle) ;
     garde et libre (main arrière, None = deux mains sur l'épée) suivent le bassin ; vent = cape (angle, longueur, phase, ondulation).
-    regard : TETE (profil) ou TETE_FACE ; buste : BUSTE (combat) ou BUSTE_34 (debout) ; de_face : buste et jambes de face ; mains : forme de la main avant et de la main arrière (FORMES), avec leur direction en degrés si elle ne suit pas l'avant-bras ;
+    regard : TETE (profil) ou TETE_FACE ; buste : BUSTE (combat) ou BUSTE_34 (debout) ; de_face : buste et jambes de face ; yeux : expression (YEUX) ; mains : forme de la main avant et de la main arrière (FORMES), avec leur direction en degrés si elle ne suit pas l'avant-bras ;
     coudes : côté où plient le coude avant et le coude arrière (1 = vers l'arrière quand la main est basse, -1 = l'inverse) ;
     roule : le corps entier bascule (degrés, négatif = sur le dos), puis on le repose au sol."""
     im = Image.new('RGBA', (L, L)); bx, by = OX + bassin[0], OY + bassin[1]
@@ -201,6 +207,7 @@ def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((38, 0, 0), (24, 0, 0)), g
     if arme: poser(im, *map(round, g), lame(angle))                 # l'épée passe devant l'avant-bras, les mains devant l'épée
     hx0, hy0 = b(0, 17)
     for (x, y), c in regard.items(): im.putpixel((x + hx0 + tete[0], y + by + tete[1]), c)
+    for (x, y), c in (YEUX_FACE if regard is TETE_FACE else YEUX)[yeux].items() if yeux else (): im.putpixel((x + hx0 + tete[0], y + by + tete[1]), c)
     if arme and libre is None: main(im, *mg, (math.cos(a), math.sin(a)), 'poing')
     f, d = lire(fa, (math.cos(a), math.sin(a)) if arme else da); main(im, *md, d, f)
     return rouler(im, roule) if roule else im.crop((0, 0, L, H))

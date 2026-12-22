@@ -83,7 +83,14 @@ def queue(im, x, y, angle, courbe, phase):
     u, v = pts[7]; E.points(im, u, v, [(-1, 0, hx('ffc818')), (0, 0, hx('fff4b4')), (1, 0, hx('ffc818')), (0, 1, hx('8c4a00')), (-1, 1, hx('8c4a00')), (0, -1, hx('ffc818'))])
 
 
-def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((41, 0, 0), (29, 0, 0)), bout=(47, 40), angle=-60, glisse=8, libre=None, cheveux=(120, 20, 0), jupe=0, vif=0, yeux=0, devant=True):
+# Expressions : quelques pixels posés sur les yeux (le plus proche, puis l'autre). plisse : effort ; ferme : crispé au moment d'un choc ; grand : surprise ; clos : paupières baissées.
+IRIS, _n, _p, _b = hx('8a5426'), hx('140909'), hx('fde4cc'), hx('fff6e8')
+_yeux = lambda t, loin: {**{(35 + i, 20 + j): {'n': _n, 'p': _p, 'b': _b, 'i': IRIS}[c] for j, l in enumerate(t.split()) for i, c in enumerate(l) if c != '.'}, **loin}
+YEUX = {'plisse': _yeux('nnnn nnnn pnii', {(41, 22): _n, (42, 22): _n}), 'ferme': _yeux('nppp nnpp ppnp nnpp', {(41, 21): _n, (41, 22): _p, (40, 22): _n, (40, 23): _p, (41, 23): _n}),
+        'grand': _yeux('nnnn bnbp bnip pppp', {(41, 21): _n, (41, 22): hx('263c12')}), 'clos': _yeux('nppp pppp nnnn', {(41, 22): _p, (42, 22): _n, (40, 23): _n, (41, 23): _n})}
+
+
+def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((41, 0, 0), (29, 0, 0)), bout=(47, 40), angle=-60, glisse=8, libre=None, cheveux=(120, 20, 0), jupe=0, vif=0, yeux=0, devant=True, expr=None):
     """bassin : décalage depuis le repos ; penche : avancée des épaules ; pieds avant et arrière (x, hauteur, angle) ;
     bout : main arrière, au bout du manche ; glisse : distance de la main avant sur le manche ; libre : la main avant lâche et va là.
     cheveux = (angle, courbure, phase) ; devant=False : la hache passe derrière la tête."""
@@ -108,7 +115,8 @@ def pose(bassin=(0, 0), penche=0, tete=(0, 0), pieds=((41, 0, 0), (29, 0, 0)), b
     haut = m1[1] < b(33, 31)[1] - 4
     e = b(34, 32)
     for (x, y), k in TETE.items(): im.putpixel((x + tx, y + ty), k)
-    if yeux:                                                    # regard qui s'allume ; 2 : version du gros plan, frange fermée, sans taches de rousseur
+    for (x, y), k in YEUX[expr].items() if expr and yeux < 2 else (): im.putpixel((x + tx, y + ty), ENERGIE[4] if yeux and k == IRIS else k)
+    if yeux and (yeux == 2 or not expr):                                                    # regard qui s'allume ; 2 : version du gros plan, frange fermée, sans taches de rousseur
         for x in (36, 37, 38): im.putpixel((x + tx, 22 + ty), ENERGIE[4 if yeux == 1 else 3])
         for q in ((34, 20), (35, 20), (36, 20), (37, 20), (34, 21)) if yeux == 2 else (): im.putpixel((q[0] + tx, q[1] + ty), hx('2a2634'))
         for q, k in {(35, 23): 'fde4cc', (37, 23): 'fde4cc', (36, 24): 'fde4cc', (36, 21): 'e6ffb8', (37, 21): 'e6ffb8', (36, 22): '0a2a18', (37, 22): '0a2a18', (38, 22): '0a2a18'}.items() if yeux == 2 else (): im.putpixel((q[0] + tx, q[1] + ty), hx(k))

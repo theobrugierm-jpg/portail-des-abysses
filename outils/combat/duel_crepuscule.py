@@ -14,13 +14,15 @@ lisse = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1, max(0, u)))
 # --- Personnages accordés à la lumière du soir. Elodie regarde à droite, Tobie à gauche ; le soleil est derrière, entre les deux.
 AE, AT = M.CENTRE, T.E.L - 1 - T.CENTRE
 _PE, _PT = {}, {}
-def elodie(nom, vif=0, yeux=0):
-    if (nom, vif, yeux) not in _PE: im, r = M.pose(**M.POSES[nom], vif=vif, yeux=yeux); _PE[nom, vif, yeux] = D.au_couchant(np.array(im), 1), r
-    return _PE[nom, vif, yeux]
+def elodie(nom, vif=0, yeux=0, expr=None):
+    k = nom, vif, yeux, expr
+    if k not in _PE: im, r = M.pose(**M.POSES[nom], vif=vif, yeux=yeux, expr=expr); _PE[k] = D.au_couchant(np.array(im), 1), r
+    return _PE[k]
 FACE = {'tour1', 'tour2', 'fige1', 'fige2', 'fige3'}                       # à la fin, tout son corps se tourne vers la voix, à droite
-def tobie(nom):
-    if nom not in _PT: im = T.pose(**T.POSES[nom]); _PT[nom] = D.au_couchant(np.roll(np.array(im), AT - T.CENTRE, 1) if nom in FACE else np.array(T.gauche(im)), -1)
-    return _PT[nom]
+def tobie(nom, expr=None):
+    k = nom, expr
+    if k not in _PT: im = T.pose(**T.POSES[nom], yeux=expr); _PT[k] = D.au_couchant(np.roll(np.array(im), AT - T.CENTRE, 1) if nom in FACE else np.array(T.gauche(im)), -1)
+    return _PT[k]
 
 
 # --- Contacts : le milieu du fer de la hache et un point de la lame (à k px de la garde) sont au même endroit. On en déduit la place de Tobie.
@@ -71,9 +73,40 @@ GROS = 5; TEMPS = C.Temps([(TC[1], 80), (TC[2], 70), (TC[3], 70), (TC[4], 100), 
 reel = lambda t: next(i for i, q in enumerate(TABLE) if q[0] >= t) * C.IMAGE
 RC = {k: reel(t) for k, t in TC.items()}; R5 = RC[5]; RW = R5 + (GROS + 1) * C.IMAGE
 RREG, RCH, RSIL, RROMPT, RFEU, RTER, RLAN, RCRI = (reel(quand(m)) for m in ('Les regards', 'L’énergie de la terre', 'Le silence', 'Rompre', 'La boule de feu', 'Elodie sur ses gardes', 'Prêt à lancer', '« Arrêtez ça ! »'))
-DREG = 1500; RSOL = reel(TC[5] + 34 + 70 + 130 + 210)          # durée des regards ; instant où Tobie touche le sol
+RELAN, RTOISE, RLEVE = (reel(quand(m)) for m in ('Il s’élance', 'Elle le toise', 'Se relever')); DREG = 1500; RSOL = reel(TC[5] + 34 + 70 + 130 + 210)          # durée des regards ; instant où Tobie touche le sol
 EPEE = (TC[5] + 104, 880, 418)                                  # l'épée arrachée : départ, durée du vol, endroit où elle se plante
 SECOUSSES = [(RC[1], .5, (-1, .4)), (RC[2], .45, (1, .1)), (RC[3], .45, (-1, .5)), (RC[4], .6, (0, .6)), (RW, 1.05, (1, .3)), (RSOL, .6, (.3, 1)), (RCRI, .5, (-1, .1))]
+
+
+def regards_de(r, ne, nt):
+    """Expression des yeux de chacun (Elodie, Tobie) à l'instant réel r. La dernière règle qui s'applique l'emporte. Un regard change toujours avec un événement."""
+    e = t = None; dans = lambda a, d: a <= r < a + d
+    if RELAN <= r < RROMPT + 260: t = 'plisse'                                             # l'élan, puis les quatre échanges : l'effort
+    if RC[1] - 220 <= r < RROMPT + 260: e = 'plisse'
+    for k, (de, dt) in {1: (230, 130), 2: (130, 230), 3: (230, 130), 4: (230, 230)}.items():      # le choc : celui qui reçoit reste crispé plus longtemps
+        if dans(RC[k], de): e = 'ferme'
+        if dans(RC[k], dt): t = 'ferme'
+    if dans(RC[4] + 520, 170): t = 'ferme'                                                  # armes croisées : chacun pousse à son tour
+    if dans(RC[4] + 720, 130): e = 'ferme'
+    if dans(RCH - 60, 480): e = 'clos'                                                     # elle se concentre ; ses yeux se rouvrent verts
+    if dans(RCH + 380, 420): t = 'grand'                                                   # il comprend, puis se prépare
+    if RCH + 800 <= r < R5: t = 'plisse'
+    if RSIL <= r < R5: e = 'plisse'
+    if R5 <= r < RW + 420: e = 'plisse'
+    if R5 <= r < RSOL + 420: t = 'ferme'
+    if RSOL + 420 <= r < RLEVE - 180: t = 'clos'                                            # sonné
+    if RLEVE - 180 <= r < RFEU + 420: t = 'plisse'
+    if nt in ('assis1', 'pousse1'): t = 'ferme'                                            # chaque effort pour se relever
+    if dans(RFEU + 260, 620): e = 'grand'                                                  # elle voit la flamme
+    if RTER <= r < RCRI + 70: e = 'plisse'
+    if RFEU + 1300 <= r < RCRI + 70: t = 'plisse'
+    if dans(RCRI + 70, 830): e = 'grand'
+    if dans(RCRI + 70, 720): t = 'grand'
+    for a in (640, RTOISE + 500, RCRI + 1900):                                             # clignements
+        if dans(a, 100): e = 'clos'
+    for a in (1010, RROMPT + 480, RCRI + 1450):
+        if dans(a, 100): t = 'clos'
+    return e, t
 
 
 def souffle(r):
@@ -201,7 +234,7 @@ def gros_plan(k):
             s = np.zeros((h, l, 3)); v = C.poser(s, im, x - x0, y - y0); g = Image.fromarray(np.dstack([s, v * 255]).astype(np.uint8), 'RGBA')
             for _ in range(3): g = T.E.double(g)
             i, j = ((np.arange(LV) + .5) * 8 / Z).astype(int), ((np.arange(HV) + .5) * 8 / Z).astype(int); g = np.array(g)[j][:, i]; return g[..., 3] > 0, g[..., :3] @ np.array((.3, .59, .11)) / 255
-        im, rep = M.pose(**M.POSES['frappe5'], vif=3, yeux=2); me, le = grand(np.array(im), XE[5] - AE, SOL - M.SOL); mt, lt = grand(np.array(T.gauche(T.pose(**T.POSES['pare5' if e == 0 else 'plie5']))), X5 + e - AT, SOL - T.SOL)
+        im, rep = M.pose(**M.POSES['frappe5'], vif=3, yeux=2); me, le = grand(np.array(im), XE[5] - AE, SOL - M.SOL); mt, lt = grand(np.array(T.gauche(T.pose(**T.POSES['pare5' if e == 0 else 'plie5'], yeux='ferme'))), X5 + e - AT, SOL - T.SOL)
         arme = np.zeros((M.H, M.L, 4), np.uint8)
         for i, j, c in M.hache(M.POSES['frappe5']['angle'], 3):
             u, v = round(rep['main'][0]) + i, round(rep['main'][1]) + j
@@ -293,7 +326,7 @@ def image(n):
     vib = lambda f: round(f * (1 - arret) * (1 if n % 2 else -1)) if arret is not None else 0
     lutte = round(math.sin(r / 19)) if ne == 'croise2' else 0; peine = round(.8 * math.sin(r / 31)) if nt in ('pousse0', 'pousse1', 'assis1') else 0
     vif = 3 if R5 - 520 < r <= R5 or apres and q < 500 else 2 if apres and q < 800 else 1 + int(r / 90) % 2 if charge > .7 and not apres else 1 + (terre > .75) if terre > .4 else 0
-    ime, rep = elodie(ne, vif, int(charge > .6 and not apres or terre > .5)); imt = tobie(nt); ox, oy = xe - AE + lutte, SOL - M.SOL; tx, ty = xt - AT + vib(3 if t in (TC[2], TC[5]) else 1) + lutte + peine, SOL - T.SOL
+    re_, rt = regards_de(r, ne, nt); ime, rep = elodie(ne, vif, int(charge > .6 and not apres or terre > .5), re_); imt = tobie(nt, rt); ox, oy = xe - AE + lutte, SOL - M.SOL; tx, ty = xt - AT + vib(3 if t in (TC[2], TC[5]) else 1) + lutte + peine, SOL - T.SOL
     vol = {'bond': 9, 'ejecte1': 15, 'ejecte2': 12}.get(nt, 0); ty -= vol; oy -= {'bond': 6}.get(ne, 0)
     vide = np.zeros((D.HAUT, D.LARGE, 3)); me, mt = C.poser(vide, ime, ox - vib(1), oy), C.poser(vide, imt, tx, ty)
     ombre_portee(a, me | mt); C.ombre(a, xe, SOL, 15); C.ombre(a, xt, SOL, 24 if 'couche' in nt else 17)
