@@ -68,6 +68,38 @@ mjmlBBTiiiiiiw...
 ..mjl............
 ...m............."""}
 
+# têtes d'après l'exemple de Théo (22/12) : crinière rouge sombre en pointes, contour noir franc, regard dur
+CRIN = {'k': '14060a', '1': '4c0d16', '2': '78181c', '3': 'a3261e', '4': 'cb3e28', '5': 'e57450', 'd': '15131f', 'D': '49526e'}
+FACE = """
+........k.............
+.......k2k...kk.......
+...k...k32kkk32k..k...
+...k2kkk333233332k2k..
+....k233334443233332k.
+..kk.k33445433234433k.
+.k2223334543323443322k
+..k12333443321234331k.
+...k2233433211T133k2k.
+..k223332k21TiiiT1kk..
+.kk1k2321k1Tiiiiiik...
+....k12k11ciiiiiiwk...
+.....k1k1wiiicccick...
+......kk1wiiiicFiwk...
+.......k1kTiiicGiwk...
+........kSTiiiiiiTk...
+........kkSTiiiiTk....
+.........kkSSTTSk....."""
+_l = [list(l.ljust(24, '.')) for l in FACE.split('\n')[1:]]
+def _avec(pts, plus=()):
+    l = [r[:] for r in _l]
+    for y, x, t in pts:
+        for j, ch in enumerate(t):
+            if ch != ' ': l[y][x + j] = ch
+    return [''.join(r) for r in l] + list(plus)
+BANDEAU = [(8, 17, 'd'), (9, 16, 'd'), (10, 15, 'd'), (11, 14, 'd'), (12, 11, 'dddd'), (13, 11, 'dDDd'), (14, 12, 'dd'), (12, 15, 'icc'), (13, 15, 'icF'), (14, 14, 'iiiG')]
+NUQUE = [(11, 2, 'k2'), (12, 3, 'k22k'), (13, 3, 'k322k'), (14, 2, 'k2331k'), (15, 3, 'k232kk'), (16, 3, 'k1321k'), (17, 4, 'k232k')]
+TETES2 = {'D': _avec([]), 'E': _avec(BANDEAU), 'F': _avec(NUQUE, ['....k121k', '.....k2k', '......k'])}
+
 def etirer(src):
     """Double quelques colonnes et lignes du corps (pas la tête) : plus large d'épaules, plus haut, sans changer le dessin."""
     p = src.load(); out = Image.new('RGBA', (N, N)); q = out.load(); y2 = 0
@@ -211,9 +243,10 @@ def samson(tete='A', vif=False, t=0):
     pts([(29, 62), (30, 63), (29, 64)], RU[0])
     pts([(28, 30)], RU[1])
     im = elargir(im, (26, 47), OY + 15); p = im.load()
-    for j, l in enumerate(TETES[tete].split('\n')[1:]):
+    neuve = tete in TETES2
+    for j, l in enumerate(TETES2[tete] if neuve else TETES[tete].split('\n')[1:]):
         for i, ch in enumerate(l):
-            if ch != '.': p[OX + DX + i, OY + j] = hx({**CHEVEUX, **PEAU}[ch])
+            if ch != '.': p[OX + DX + i - 4 * neuve, OY + j - 3 * neuve] = hx({**CHEVEUX, **PEAU, **CRIN}[ch])
     # cape ourlée d'or
     ROUGE = {hx(c) for c in ('7a1420', 'a81c2a', 'd03238')}
     vide = lambda x, y: not p[x, y][3]
