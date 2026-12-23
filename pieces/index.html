@@ -141,15 +141,17 @@ function carteImage(p, zmax, mat) {
   const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom.replace(/^(lpc|dcss)_/, ''); small.className = 'reel'; t.append(small); c.append(t);
   const bas = p.licence ? `<div class="lic">${p.licence} · ${p.auteurs}</div>` : `<div class="info">${p.forme} · ${p.usage}</div>`;
   c.insertAdjacentHTML('beforeend', `<div class="info">${p.largeur} × ${p.hauteur} px${p.type ? ' · ' + p.type : ''}</div>${bas}`);
-  const grande = Math.max(p.largeur, p.hauteur) > 168;   // carte entière : taille réelle, réduite à la largeur de la case
-  const zoom = grande ? 1 : Math.max(1, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
+  const personnage = !p.licence && p.largeur <= 120 && p.hauteur > 168 && p.hauteur <= 200;   // personnage en grand format : ×2
+  const grande = !personnage && Math.max(p.largeur, p.hauteur) > 168;   // carte entière : taille réelle, réduite à la largeur de la case
+  const zoom = grande ? 1 : personnage ? 2 : Math.max(1, Math.min(zmax, Math.floor(168 / Math.max(p.largeur, p.hauteur))));
   big.width = p.largeur * zoom; big.height = p.hauteur * zoom;   // place réservée avant le chargement
   if (grande) {
     if (p.largeur > 700 || !p.licence) c.style.gridColumn = '1 / -1'; else c.style.gridColumn = 'span 2';
     big.style.maxWidth = '100%'; big.style.height = 'auto'; if (!p.licence) big.style.width = '100%';
     c.style.minWidth = '0'; big.style.cursor = 'zoom-in'; big.title = 'Ouvrir en grand'; big.onclick = () => window.open(p.fichier);
   }
-  if (zoom === 1) small.style.display = 'none';
+  if (personnage) c.style.gridColumn = 'span 2';
+  if (zoom === 1 || personnage) small.style.display = 'none';
   const go = () => { dessinerImage(big, p, zoom, mat); dessinerImage(small, p, 1, mat); };
   c.dessiner = () => { if (IMGS[p.nom]) go(); else { const im = new Image(); im.onload = () => { IMGS[p.nom] = im; go(); }; im.src = p.fichier; } };
   VEILLE.observe(c);

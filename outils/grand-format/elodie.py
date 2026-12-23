@@ -1,5 +1,6 @@
 """Elodie en grand format : debout, détendue, la main posée sur sa hache ; un peu de vent dans les cheveux et la jupe.
-Usage : python3 elodie.py sortie.png"""
+Usage : python3 elodie.py sortie.png
+Essai du 23/12/2026, non poursuivi (décision de Théo) : gardé comme source d'inspiration."""
 import sys
 from moteur import Sprite
 
@@ -18,8 +19,8 @@ RAMPES = dict(
 CIL = {'K': ('oeil', 0), 'D': ('oeil', 1), 'I': ('oeil', 2), 'i': ('oeil', 3), 'W': ('oeil', 4), 's': ('peau', 2), 'b': ('rose', 3), 'm': ('rose', 1), 'n': ('rose', 2), 'p': ('peau', 4), 'c': ('cheveux', 1)}
 
 
-def elodie():
-    s = Sprite(136, 196, RAMPES); F, B, P, T = s.forme, s.ruban, s.piece, s.tache
+def elodie(garde=None):
+    s = Sprite(136, 196, RAMPES, garde); F, B, P, T = s.forme, s.ruban, s.piece, s.tache
 
     # aplomb : tête, buste et bassin sur la même verticale, à peine de déhanchement
     def entre(H, y):
@@ -164,7 +165,8 @@ def elodie():
 
     s.haut = haut; s.flux = flux
 
-    # --- traits, au pixel ---
+    # --- traits, au pixel (ils vont avec la pièce « visage ») ---
+    s.muet = s.garde is not None and 'visage' not in s.garde
     s.tampon(60, 33, ['..KKK.', '.KKKKK', 'KKDDKs', 'KWDDW.', '.WIiW.', '..ss..'], CIL)
     s.tampon(72, 33, ['.KKK.', 'KKKKK', 'KDDKK', 'WDDW.', 'WIiW.', '.ss..'], CIL)
     s.points('cheveux', 1, (60, 30), (61, 30), (59, 31)); s.points('cheveux', 2, (62, 29), (63, 29), (60, 31), (61, 31), (61, 29), (62, 30), (59, 32), (60, 32), (59, 33), (60, 33), (58, 33), (58, 32))

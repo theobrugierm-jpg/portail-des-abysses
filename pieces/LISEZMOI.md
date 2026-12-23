@@ -85,3 +85,8 @@ Les sprites que Théo apprécie mais dont l'auteur ou la licence sont inconnus n
 Ils sont gardés, entiers et découpés en pièces, dans les fichiers du projet (`jeu-gacha/pieces-externes/references-theo/`).
 Ils servent à étudier, pas à copier : aucun de leurs pixels ne va dans un sprite publié. Leurs leçons sont dans
 `outils/sprites-ia/GUIDE-STYLE.md`, section 11. Pour en ajouter un : `python3 outils/pieces/capture_vers_sprite.py capture.png sprite.png`.
+
+## Elodie en grand format (essai)
+
+`nos-sprites/elodie_grand/` : essai du 23/12/2026, non poursuivi, gardé comme source d'inspiration (ce n'est pas l'apparence officielle d'Elodie).
+Les pièces sont dessinées seules, sans parties cachées manquantes. Pour les refaire : `python3 outils/grand-format/exporter_bibliotheque.py`.

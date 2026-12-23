@@ -136,7 +136,10 @@ elle ne se retrouve pas entièrement en 64 px. Les règles 1 à 10 restent valab
 Silhouette en noir reconnaissable ? Une zone calme et une zone riche ? Au moins 15 % de gris ou de blancs cassés ?
 Ombres décalées en teinte ? Col ou écharpe sous le visage ? Un bras occupé ? Puis `verif_style.py`.
 
-### Grand format (fiches et scènes) : retours de Théo du 23/12/2026
+### Grand format : essai du 23/12/2026, non poursuivi
+**Théo a arrêté cet essai : ne pas passer les personnages en grand format sans qu'il le demande.** Elodie est gardée comme
+source d'inspiration dans la bibliothèque (`pieces/nos-sprites/elodie_grand/`, 3 sprites entiers et 14 pièces). Ses retours restent utiles :
+
 Premier essai d'Elodie (107 px) refusé : « brut et grossier », il manquait de finesse et de style. Outils : `../grand-format/`.
 - **Environ 175 px de haut, 5 à 5,5 têtes.** En dessous, mains, visage et plis deviennent des blocs.
 - **Membres fins, articulations marquées** : cou 7 px, taille 19 px, avant-bras 6 à 7 px, cheville 7 px. Épaules tombantes, pas carrées.

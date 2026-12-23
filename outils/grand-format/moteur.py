@@ -1,4 +1,4 @@
-"""Moteur des sprites « grand format » (environ 170 px de haut, 5 têtes) pour les fiches et les scènes.
+"""Moteur des sprites « grand format » (environ 175 px de haut, 5 têtes) pour les fiches et les scènes.
 
 Un personnage = une liste de pièces, de l'arrière vers l'avant. Chaque pièce a une matière (rampe de tons, du plus
 sombre au plus clair) et une forme lisse ; on pose dessus des taches d'ombre et de lumière, toujours à l'intérieur.
@@ -31,7 +31,8 @@ def lisse(pts, ferme=True, n=8):
 
 
 class Sprite:
-    def __init__(self, l, h, rampes):
+    def __init__(self, l, h, rampes, garde=None):
+        self.garde, self.muet = garde, False  # garde : noms des pièces à dessiner seules (None = toutes)
         self.l, self.h = l, h
         self.R = {k: [hexa(c) for c in v.split()] for k, v in rampes.items()}
         self.ton = np.full((h, l), -1); self.mat = np.full((h, l), '', object); self.no = np.zeros((h, l), int)
@@ -60,6 +61,8 @@ class Sprite:
 
     def piece(self, nom, mat, m, ton=2):
         self.pieces.append((nom, mat)); n = len(self.pieces)
+        self.muet = self.garde is not None and nom not in self.garde
+        if self.muet: return n
         self.ton[m] = ton; self.mat[m] = mat; self.no[m] = n; self.fixe[m] = False
         return n
 
@@ -68,6 +71,7 @@ class Sprite:
         self.ton[m & (self.no == (n or len(self.pieces)))] = ton
 
     def points(self, mat, ton, *xy):
+        if self.muet: return
         for x, y in [(round(x + self.flux(0, xy[0][1])), y + round(self.haut(xy[0][1]) - xy[0][1])) for x, y in xy]: self.ton[y, x], self.mat[y, x], self.fixe[y, x] = ton, mat, True; self.no[y, x] = self.no[y, x] or 1
 
     def tampon(self, x0, y0, grille, code):
@@ -105,6 +109,7 @@ class Sprite:
             for i, c in enumerate(ligne):
                 if c != '.': m[y0 + j, x0 + i] = True; t.append((y0 + j, x0 + i, int(c)))
         self.piece(nom, mat, m)
+        if self.muet: return
         for y, x, c in t: self.ton[y, x] = c
 
     def rendu(self, sans_ligne=()):

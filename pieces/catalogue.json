@@ -49158,6 +49158,176 @@
    "largeur": 26,
    "hauteur": 28,
    "usage": "Étal de marché, sous la neige"
+  },
+  {
+   "nom": "elodie_grand_complet",
+   "famille": "personnages",
+   "source": "elodie_grand",
+   "forme": "essai",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_complet.png",
+   "largeur": 110,
+   "hauteur": 181,
+   "usage": "Elodie en grand format, dernière version : dos droit, cheveux noirs aux épaules, main posée sur la hache"
+  },
+  {
+   "nom": "elodie_grand_cheveux_longs_complet",
+   "famille": "personnages",
+   "source": "elodie_grand",
+   "forme": "essai",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_cheveux_longs_complet.png",
+   "largeur": 111,
+   "hauteur": 176,
+   "usage": "Variante aux longues couettes ondulées, bras plus écartés"
+  },
+  {
+   "nom": "elodie_grand_hache_epaule_complet",
+   "famille": "personnages",
+   "source": "elodie_grand",
+   "forme": "essai",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_hache_epaule_complet.png",
+   "largeur": 89,
+   "hauteur": 113,
+   "usage": "Premier essai trapu (107 px) : hache sur l'épaule, main sur la hanche"
+  },
+  {
+   "nom": "elodie_grand_chevelure",
+   "famille": "cheveux",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_chevelure.png",
+   "largeur": 43,
+   "hauteur": 48,
+   "usage": "Cheveux noirs à raie de côté, frange balayée, deux couettes courtes"
+  },
+  {
+   "nom": "elodie_grand_visage",
+   "famille": "visage",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_visage.png",
+   "largeur": 30,
+   "hauteur": 35,
+   "usage": "Visage neutre de trois quarts, grands yeux bruns, cou"
+  },
+  {
+   "nom": "elodie_grand_chale",
+   "famille": "tissus",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_chale.png",
+   "largeur": 41,
+   "hauteur": 27,
+   "usage": "Châle court noué, broche d'or"
+  },
+  {
+   "nom": "elodie_grand_pan_chale",
+   "famille": "tissus",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_pan_chale.png",
+   "largeur": 39,
+   "hauteur": 55,
+   "usage": "Pan de châle emporté par le vent"
+  },
+  {
+   "nom": "elodie_grand_corsage",
+   "famille": "tissus",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_corsage.png",
+   "largeur": 30,
+   "hauteur": 41,
+   "usage": "Corsage de cuir lacé sur chemise de lin"
+  },
+  {
+   "nom": "elodie_grand_ceinture",
+   "famille": "accessoires",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_ceinture.png",
+   "largeur": 30,
+   "hauteur": 23,
+   "usage": "Ceinture de cuir à boucle d'or, bourse"
+  },
+  {
+   "nom": "elodie_grand_jupe",
+   "famille": "tissus",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_jupe.png",
+   "largeur": 50,
+   "hauteur": 68,
+   "usage": "Longue jupe relevée d'un côté, galon d'or"
+  },
+  {
+   "nom": "elodie_grand_jupon",
+   "famille": "tissus",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_jupon.png",
+   "largeur": 52,
+   "hauteur": 56,
+   "usage": "Jupon de lin plissé"
+  },
+  {
+   "nom": "elodie_grand_bras_repos",
+   "famille": "mains",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_bras_repos.png",
+   "largeur": 17,
+   "hauteur": 59,
+   "usage": "Bras au repos : manche de lin, poignet de cuir, main aux doigts repliés"
+  },
+  {
+   "nom": "elodie_grand_bras_appui",
+   "famille": "mains",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_bras_appui.png",
+   "largeur": 23,
+   "hauteur": 56,
+   "usage": "Bras en appui, main posée sur un manche"
+  },
+  {
+   "nom": "elodie_grand_main_repos",
+   "famille": "mains",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_main_repos.png",
+   "largeur": 10,
+   "hauteur": 18,
+   "usage": "Main au repos, doigt par doigt"
+  },
+  {
+   "nom": "elodie_grand_main_appui",
+   "famille": "mains",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_main_appui.png",
+   "largeur": 13,
+   "hauteur": 17,
+   "usage": "Main posée, pouce détaché"
+  },
+  {
+   "nom": "elodie_grand_bottines",
+   "famille": "pieds",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_bottines.png",
+   "largeur": 42,
+   "hauteur": 37,
+   "usage": "Bottines hautes à lacets"
+  },
+  {
+   "nom": "elodie_grand_hache",
+   "famille": "armes",
+   "source": "elodie_grand",
+   "forme": "pièce",
+   "fichier": "nos-sprites/elodie_grand/elodie_grand_hache.png",
+   "largeur": 41,
+   "hauteur": 93,
+   "usage": "Grande hache de bûcheronne debout, bague d'or"
   }
  ],
  "sources_nos_sprites": {
@@ -49204,6 +49374,10 @@
   "village": {
    "nom": "Village de Champirault (4 styles)",
    "note": "Dessiné par script (outils/village/), inspiré des modèles de Théo sans en copier les images : hiver, RPG verdoyant, diorama, bourg serré. Scènes entières puis bâtiments et décors réutilisables. Plus la planche de bâtiments générée par Théo sur sprite-ai.art (compte gratuit : un usage commercial demanderait l'offre payante), découpée avec notre contour et une version enneigée."
+  },
+  "elodie_grand": {
+   "nom": "Elodie en grand format (essai du 23/12/2026)",
+   "note": "Dessiné par Claude (outils/grand-format/), 175 px de haut. Essai non poursuivi, gardé par Théo comme source d'inspiration : ce n'est pas l'apparence officielle d'Elodie."
   }
  }
 }
