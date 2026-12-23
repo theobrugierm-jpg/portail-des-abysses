@@ -390,20 +390,43 @@ def habitant(robe='85353a', cheveux='5a392e', peau='eec39a', jupe=False, tablier
     return t
 
 
-def poule(c='f4ece0'):
-    t = Toile(12, 10, 5, 8); t.rect(-3, -4, 1, -2, hexa(c)); t.rect(-4, -5, -3, -3, hexa(c)); t.rect(1, -6, 2, -3, hexa(c))
-    t.pt(2, -7, hexa('d8455a')); t.pt(3, -5, LUEUR[1]); t.pt(-1, -1, LUEUR[1]); return t.contour()
+def poule(c='f4ece0', picore=False):
+    t = Toile(12, 10, 5, 8); t.rect(-3, -4, 1, -2, hexa(c)); t.rect(-4, -5, -3, -3, hexa(c)); h = 3 if picore else 0; t.rect(1, -6 + h, 2, -3 + h // 2, hexa(c))
+    t.pt(2, -7 + h, hexa('d8455a')); t.pt(3, -5 + h, LUEUR[1]); t.pt(-1, -1, LUEUR[1]); return t.contour()
 
 
-def mouton():
+def mouton(broute=0):
+    """broute = de combien la tête descend vers l'herbe (0 à 4)."""
     t = Toile(20, 16, 9, 13)
     for x in (-5, -2, 2, 5): t.rect(x, -3, x, 0, ENCRE)
     m = ((t.X / 7.2) ** 2 + ((t.Y + 6) / 4.3) ** 2) < 1; t.peindre(m, tons(rampe('9a8a86 c4b6a6 e4d8c4 f7efde'), .62 - (t.Y + 6) * .09 + (alea(t.X // 2, t.Y // 2, 3) - .5) * .35))
-    t.rect(6, -9, 9, -5, R['bois'][1]); t.pt(8, -8, hexa('f4ece0')); return t.contour()
+    b = broute; t.rect(6, -9 + b, 9, -5 + b, R['bois'][1]); t.pt(8, -8 + b, hexa('f4ece0')); return t.contour()
 
 
-def chien(c='a87b54'):
+def chien(c='a87b54', queue=0):
     t = Toile(18, 14, 8, 11); k = hexa(c)
     for x in (-4, -3, 2, 3): t.rect(x, -2, x, 0, tuple(int(v * .7) for v in k))
-    t.rect(-5, -6, 3, -3, k); t.rect(3, -9, 6, -5, k); t.rect(3, -9, 3, -7, R['bois'][1]); t.pt(7, -6, ENCRE); t.pt(5, -8, ENCRE); t.rect(-6, -9, -6, -6, k)
+    t.rect(-5, -6, 3, -3, k); t.rect(3, -9, 6, -5, k); t.rect(3, -9, 3, -7, R['bois'][1]); t.pt(7, -6, ENCRE); t.pt(5, -8, ENCRE); t.rect(-6, -7, -6, -6, k); t.rect(-6 - queue, -9, -6 - queue, -8, k)
     return t.contour()
+
+
+# ---------------- mouvement (scènes animées) ----------------
+# P = phase de la boucle, de 0 à 1. Tout est périodique : la dernière image s'enchaîne avec la première.
+def copie(t, a):
+    n = Toile.__new__(Toile); n.__dict__.update(t.__dict__); n.a = a; return n
+
+
+def onde(P, k=1, dec=0.0): return math.sin(2 * math.pi * (k * P + dec))
+
+
+def pencher(t, force, bas=0):
+    """Vent dans un arbre : le pied reste fixe, la cime se décale de `force` pixels, ligne par ligne."""
+    y = np.arange(t.h) - t.oy; haut = max(1, -y[np.nonzero(t.a[..., 3].any(1))[0][0]] - bas)
+    dec = np.rint(force * np.clip((-y - bas) / haut, 0, 1) ** 1.3).astype(int)
+    x = np.arange(t.w)[None, :] - dec[:, None]; a = t.a[np.arange(t.h)[:, None], np.clip(x, 0, t.w - 1)]
+    a[(x < 0) | (x >= t.w)] = 0; return copie(t, a)
+
+
+def respirer(t, bas=-5):
+    """Un pixel de tassement au-dessus de la taille : un personnage qui respire ou qui travaille."""
+    a = t.a.copy(); k = t.oy + bas; a[1:k + 1] = t.a[:k]; a[0] = 0; return copie(t, a)

@@ -13,7 +13,7 @@ Règles de dessin et contrôle avant livraison : [GUIDE-LIEUX.md](GUIDE-LIEUX.md
 | `champirault_rpg.py` | Style RPG verdoyant |
 | `champirault_diorama.py` | Style diorama : un lieu par socle |
 | `batiments_bourg.py` / `champirault_bourg.py` | Style bourg serré : petites maisons vues de loin le long de rues courbes |
-| `combe_aux_hetres.py` | Combe-aux-Hêtres, matin de printemps, 1920 × 1080 : plan, sol, forêt, habitants, `zones.json` (lieux cliquables en %) |
+| `combe_aux_hetres.py` | Combe-aux-Hêtres, matin de printemps, 1920 × 1080 : plan, sol, forêt, habitants, `zones.json` (lieux cliquables en %). `ANIMEE=1` : ajoute la boucle animée (32 images, 30 s de calcul) |
 | `batiments_foret.py` / `pinceaux_foret.py` | Style forêt, plus fin : bâtiments à colombages, maison d'Elodie, arbres, habitants / palettes et textures |
 | `fondebraise.py` | Fondebraise (Ardance), fin d'après-midi d'été, 1920 × 1080 : plan, rempart, îlots remplis automatiquement, habitants, `zones.json` |
 | `marche_fondebraise.py` / `etals_ardance.py` | Le marché de Fondebraise en gros plan, 1920 × 1080, `zones-marche.json` / habitants de 42 px, étals garnis, fontaine, âne, tapis, soldats (`soldat_a`, `cavalier`), réutilisables pour d'autres marchés |

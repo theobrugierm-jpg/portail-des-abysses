@@ -61,7 +61,7 @@ const SCENES = {
     ]
   },
   combe: {
-    image: 'plateforme/img/lieux/combe-aux-hetres.png', largeur: 1920, hauteur: 1080,
+    image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Un matin de printemps, à la lisière de Vervaille',
     batiments: [
       { id: 'maison-elodie', nom: 'La maison d’Elodie', zone: [79.8, 16.5, 11, 17.2], nomEnHaut: true, interieur: 'maison-elodie',

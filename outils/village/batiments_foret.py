@@ -110,15 +110,15 @@ def halle():
     return t.contour()
 
 
-def scierie(phase=0):
-    """Scierie : atelier ouvert, grande roue à aubes à gauche, grumes et planches."""
+def scierie(phase=0, image=0):
+    """Scierie : atelier ouvert, grande roue à aubes à gauche, grumes et planches. phase = angle de la roue ; image change les éclaboussures."""
     w = 72; t = Toile(w + 90, 100, 84, 78); x0, x1 = -w // 2, w // 2
     cheminee(t, x1 - 16, -46, 9, 7, False)
     mur(t, x0, x1, -22, 0, 'planches', 3); soubassement(t, x0, x1, 4)
     m = t.boite(-8, -18, 24, 0); t.peindre(m, tons(rampe('2a1c22 3a2828 4c362e'), .2 + (t.Y + 18) / 20 * .7))
     t.rect(-10, -20, 26, -18, R['poutre'][3]); t.rect(-10, -20, -8, 0, R['poutre'][3]); t.rect(24, -20, 26, 0, R['poutre'][1])
     t.rect(-6, -6, 22, -4, R['neuf'][3]); t.rect(-6, -3, 22, -3, R['neuf'][1])          # tronc sur le banc de scie
-    k = (t.X - 8) ** 2 + (t.Y + 7) ** 2; t.peindre((k < 34) & (t.Y < -6), tons('ardoise', .85 - (alea(t.X, t.Y) > .7) * .2)); t.rect(8, -8, 8, -7, ENCRE)
+    k = (t.X - 8) ** 2 + (t.Y + 7) ** 2; t.peindre((k < 34) & (t.Y < -6), tons('ardoise', .85 - (alea(t.X, t.Y, image % 4) > .7) * .2)); t.rect(8, -8, 8, -7, ENCRE)
     fenetre(t, x0 + 9, -15, 7, 7, None, True)
     toit_long(t, x0, x1, -22, 28, 'chaume', 0, None, 3, 31, .2)
     # roue
@@ -127,7 +127,7 @@ def scierie(phase=0):
     t.rect(cx, cy - 1, x0, cy + 1, R['bois'][1])
     t.peindre(roue, tons('bois', .55 - (t.X - cx) / r * .25 + (alea(t.X, t.Y, 3) - .5) * .15))
     aub = (d >= r - 1) & (d < r + 4) & (np.mod(an, np.pi / 8) * d < 3); t.peindre(aub, R['bois'][4])
-    ea = (d < r + 4) & (t.Y > cy + r - 5) & (alea(t.X, t.Y, 8) > .35); t.peindre(ea, tons('eau', .7 + alea(t.X, t.Y, 9) * .3))
+    ea = (d < r + 4) & (t.Y > cy + r - 5) & (alea(t.X, t.Y, 8 + image // 2 * 10) > .35); t.peindre(ea, tons('eau', .7 + alea(t.X, t.Y, 9 + image // 2 * 10) * .3))
     return t.contour()
 
 
@@ -150,11 +150,11 @@ def planches():
     return t.contour()
 
 
-def four():
+def four(image=0):
     """Four à pain communal : dôme de pierre, bouche rouge, auvent."""
     t = Toile(64, 66, None, 52); cheminee(t, 5, -27, 12, 7)
     m = (((t.X) / 19) ** 2 + ((t.Y + 6) / 24) ** 2 < 1) & (t.Y <= 0); mur_pierre(t, m, 6, .06); t.ombrer(m & (t.X > 9), .25)
-    k = (((t.X) / 7.5) ** 2 + ((t.Y + 7) / 7.5) ** 2 < 1) & (t.Y <= -6); t.peindre(k, tons(np.array([hexa('3a1a1c'), *LUEUR], np.uint8), .1 + (t.Y + 15) / 9 * .85)); t.lueurs.append((0, -8, 1.2))
+    k = (((t.X) / 7.5) ** 2 + ((t.Y + 7) / 7.5) ** 2 < 1) & (t.Y <= -6); t.peindre(k, tons(np.array([hexa('3a1a1c'), *LUEUR], np.uint8), .1 + (t.Y + 15) / 9 * .85 + (0 if not image else (alea(t.X // 2, t.Y // 2, image // 2) - .5) * .3))); t.lueurs.append((0, -8, 1.2))
     t.rect(-10, -5, 10, -4, R['pierre'][5])
     for x in (-7, -1, 5): t.rect(x, -7, x + 3, -5, R['or'][2]); t.rect(x, -7, x + 2, -7, R['or'][4])
     toit_long(t, -18, 18, -18, 15, 'tuile', 0, None, 1, 3, .1, 4)
@@ -162,10 +162,10 @@ def four():
     buches(t, 14, 3, 3, 2); return t.contour()
 
 
-def lavoir():
+def lavoir(P=0.0):
     w = 58; t = Toile(w + 26, 72, None, 56); x0, x1 = -w // 2, w // 2
     t.peindre(t.boite(x0, -14, x1, 3), tons('pierre', .62 + (alea(t.X // 6, t.Y // 4, 2) - .5) * .3))
-    m = t.boite(x0 + 5, -10, x1 - 5, -1); t.peindre(m, tons('eau', .5 + np.sin(t.X / 3 + t.Y * 1.7) * .16 + (alea(t.X // 3, t.Y, 4) - .5) * .3)); t.ombrer(t.boite(x0 + 5, -10, x1 - 5, -7), .3)
+    m = t.boite(x0 + 5, -10, x1 - 5, -1); t.peindre(m, tons('eau', .5 + np.sin(t.X / 3 + t.Y * 1.7 - 2 * np.pi * P * 2) * .16 + (alea(t.X // 3, t.Y, 4) - .5) * .3)); t.ombrer(t.boite(x0 + 5, -10, x1 - 5, -7), .3)
     for i, x in enumerate((x0 + 8, x0 + 22, x1 - 17)): t.rect(x, -1, x + 8, 1, [hexa('fffaf4'), hexa('92b8dc'), hexa('f0b0b8')][i])
     for x in (x0, -2, x1 - 3): t.rect(x, -18, x + 2, 3, R['bois'][3]); t.rect(x + 2, -18, x + 2, 3, R['bois'][1])
     toit_long(t, x0, x1, -17, 22, 'tuile', 9, 16, 1, 14, .2); return t.contour()
@@ -194,6 +194,16 @@ def maison_elodie():
     for x in (9, 27): t.rect(x, -17, x + 1, -3, R['bois'][3])
     m = t.poly([(4, -17), (8, -24), (30, -24), (33, -17)]); couvrir(t, m, 'chaume', t.X + 90, t.Y + 30, .12, 3, .25); t.rect(4, -16, 33, -16, R['chaume'][0]); t.ombrer(t.boite(9, -15, 28, -12), .35)
     lierre(t, 24, -24, 33, -4, 3, .5, True)
+    return t.contour()
+
+
+def souche(buche=1):
+    """Billot nu : buche = 1 bûche debout, 2 fendue en deux, 0 rien."""
+    t = Toile(36, 30, None, 23); t.rect(-6, -6, 5, 0, R['bois'][2]); t.rect(-6, -6, -4, 0, R['bois'][3]); m = ((t.X + .5) / 6) ** 2 + ((t.Y + 7) / 2.6) ** 2 < 1
+    t.peindre(m, R['neuf'][4]); t.rect(-2, -7, 1, -7, R['neuf'][2])
+    if buche == 1: t.rect(-3, -13, 2, -7, R['bois'][3]); t.rect(-3, -13, -2, -7, R['bois'][4]); t.rect(-3, -14, 2, -13, R['neuf'][4])
+    if buche == 2:
+        for a, b in ((-11, -8), (7, 10)): t.rect(a, -5, b, 0, R['neuf'][3]); t.rect(a, -5, a, 0, R['bois'][2]); t.rect(a, -6, b, -6, R['neuf'][5])
     return t.contour()
 
 
@@ -245,10 +255,14 @@ def lanterne():
     t = Toile(16, 34, None, 28); t.rect(0, -20, 1, 0, R['poutre'][2]); t.rect(-1, -1, 2, 0, R['pierre'][2]); t.rect(-2, -25, 3, -20, R['poutre'][1]); t.rect(-1, -24, 2, -21, hexa('cfe6e0')); t.pt(0, -22, LUEUR[2]); t.rect(-1, -26, 2, -26, R['poutre'][2]); return t.contour()
 
 
-def linge():
+def linge(P=None, g=0.0):
+    """Corde à linge ; avec P, le bas des draps se soulève au vent."""
     t = Toile(56, 32, None, 25)
     for x in (-22, 21): t.rect(x, -18, x + 1, 0, R['bois'][3])
     for x in range(-20, 21): t.pt(x, -17 + round(2.5 * (1 - (x / 20) ** 2)), hexa('f4ece0'))
     for x, w, h, c in ((-17, 8, 10, 'fffaf4'), (-7, 5, 7, 'd98a92'), (0, 9, 9, '9cc0e0'), (11, 6, 8, 'f6e0a0')):
-        k = hexa(c); t.rect(x, -14, x + w - 1, -14 + h, k); t.rect(x + w - 2, -14, x + w - 1, -14 + h, tuple(int(v * .82) for v in k)); t.rect(x, -14 + h, x + w - 1, -14 + h, tuple(int(v * .82) for v in k))
+        k = hexa(c); f = tuple(int(v * .82) for v in k)
+        for r in range(h + 1):
+            d = 0 if P is None else round((1 + onde(P, 2, g - x / 60 - r / 40)) * r / h * 1.6)
+            t.rect(x + d, -14 + r, x + d + w - 1, -14 + r, f if r == h else k); t.rect(x + d + w - 2, -14 + r, x + d + w - 1, -14 + r, f)
     return t.contour()
