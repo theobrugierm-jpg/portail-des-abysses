@@ -584,6 +584,36 @@ def definitions():
             ('main-doigts', 'mains', 'Main nue vue côté doigts, enroulée sur un manche')):
         c = ouvre('mere-elodie-guerre-pieces/' + nom)
         ajoute('mere_elodie', 'mere_elodie_guerre_' + nom.replace('-', '_'), fam, usage, 'F2', c, tout(c, c.load()))
+    # ---------------- Eris, gardienne du Phare des Brumes, validée le 23/12/2026 (dessin : outils/eris/eris.py) ----------------
+    c = ouvre('eris')
+    ajoute('eris', 'eris_complet', 'personnages', 'Eris, gardienne du Phare des Brumes, ancre à deux mains : sprite entier', 'F1', c, tout(c, c.load()))
+    c = ouvre('eris-ancre')
+    ajoute('eris', 'eris_ancre', 'armes', 'Ancre de navire portée comme une arme, jas de bois lié à la corde', 'F1', c, tout(c, c.load()))
+    for nom, fam, usage in (
+            ('tete', 'visage', 'Tête cuivrée, yeux vert d\'eau, bonnet de laine qui suit l\'arrondi du crâne'),
+            ('meches', 'cheveux', 'Longues mèches cuivrées au vent'),
+            ('col', 'tissus', 'Gros col roulé de laine écrue'),
+            ('manteau', 'tissus', 'Long ciré bleu ouvert, pans au vent, sacoche de cuir'),
+            ('bras_pres', 'mains', 'Bras plié : épaulière de fer, manche de ciré, main fermée'),
+            ('mains', 'mains', 'Main du fond serrée sur une hampe, doigts enroulés'),
+            ('lanterne', 'accessoires', 'Lanterne de phare allumée, à porter dans le dos'),
+            ('jambes', 'pieds', 'Bottes de cuir hautes, jambes écartées')):
+        c = ouvre('eris-pieces/' + nom); ajoute('eris', 'eris_' + nom, fam, usage, 'F1', c, tout(c, c.load()))
+    # ---------------- Gérard, vieux marin du Phare des Brumes, validé le 23/12/2026 (dessin : outils/gerard/gerard.py) ----------------
+    c = ouvre('gerard')
+    ajoute('gerard', 'gerard_complet', 'personnages', 'Gérard, vieux marin et sonneur de brume : sprite entier', 'F1', c, tout(c, c.load()))
+    c = ouvre('gerard-maillet')
+    ajoute('gerard', 'gerard_maillet', 'armes', 'Maillet de sonneur, tête de bois cerclée de fer', 'F1', c, tout(c, c.load()))
+    c = ouvre('gerard-cloche')
+    ajoute('gerard', 'gerard_cloche', 'accessoires', 'Cloche de brume en bronze vert-de-gris, phare gravé', 'F1', c, tout(c, c.load()))
+    for nom, fam, usage in (
+            ('tete', 'visage', 'Tête de vieux marin : suroît, barbe blanche, pipe'),
+            ('mouette', 'creatures', 'Petite mouette posée, tournée vers la droite'),
+            ('manteau', 'tissus', 'Ciré ocre à ceinture de corde, pan au vent'),
+            ('bras_pres', 'mains', 'Bras plié, manche de ciré, poing fermé sur un manche'),
+            ('main_loin', 'mains', 'Main posée à plat, doigts vers le bas'),
+            ('jambes', 'pieds', 'Bottes de mer noires')):
+        c = ouvre('gerard-pieces/' + nom); ajoute('gerard', 'gerard_' + nom, fam, usage, 'F1', c, tout(c, c.load()))
     return P
 
 
@@ -627,6 +657,10 @@ def main():
                      'note': 'Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes ».'},
         'mere_elodie': {'nom': 'Christine, la mère d\'Elodie : fermière, et en tenue de guerre',
                         'note': 'Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d\'Elodie forme 1. Deux versions validées par Théo le 23/12.'},
+        'eris': {'nom': 'Eris, gardienne du Phare des Brumes',
+                 'note': 'Dessinée par Claude (outils/eris/), visage compris. Validée par Théo le 23/12.'},
+        'gerard': {'nom': 'Gérard, vieux marin et sonneur de brume',
+                   'note': 'Dessiné par Claude (outils/gerard/), visage compris. Validé par Théo le 23/12.'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',

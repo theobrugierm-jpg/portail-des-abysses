@@ -29,6 +29,8 @@ const PERSOS = {
   'Tobie':    { img: 'plateforme/img/persos/tobie.png' },
   'Robin':    { img: 'plateforme/img/persos/robin.png' },
   'Crouti':   { img: 'plateforme/img/persos/crouti.png' },
+  'Eris':     { img: 'plateforme/img/persos/eris.png' },
+  'Gérard':   { img: 'plateforme/img/persos/gerard.png' },
   'L’étranger': { img: 'plateforme/img/persos/etranger.png' }
 };
 

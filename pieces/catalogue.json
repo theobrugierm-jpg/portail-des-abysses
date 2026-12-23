@@ -47650,6 +47650,196 @@
    "usage": "Main nue vue côté doigts, enroulée sur un manche"
   },
   {
+   "nom": "eris_complet",
+   "famille": "personnages",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_complet.png",
+   "largeur": 51,
+   "hauteur": 53,
+   "usage": "Eris, gardienne du Phare des Brumes, ancre à deux mains : sprite entier"
+  },
+  {
+   "nom": "eris_ancre",
+   "famille": "armes",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_ancre.png",
+   "largeur": 25,
+   "hauteur": 47,
+   "usage": "Ancre de navire portée comme une arme, jas de bois lié à la corde"
+  },
+  {
+   "nom": "eris_tete",
+   "famille": "visage",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_tete.png",
+   "largeur": 17,
+   "hauteur": 19,
+   "usage": "Tête cuivrée, yeux vert d'eau, bonnet de laine qui suit l'arrondi du crâne"
+  },
+  {
+   "nom": "eris_meches",
+   "famille": "cheveux",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_meches.png",
+   "largeur": 18,
+   "hauteur": 13,
+   "usage": "Longues mèches cuivrées au vent"
+  },
+  {
+   "nom": "eris_col",
+   "famille": "tissus",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_col.png",
+   "largeur": 12,
+   "hauteur": 6,
+   "usage": "Gros col roulé de laine écrue"
+  },
+  {
+   "nom": "eris_manteau",
+   "famille": "tissus",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_manteau.png",
+   "largeur": 29,
+   "hauteur": 27,
+   "usage": "Long ciré bleu ouvert, pans au vent, sacoche de cuir"
+  },
+  {
+   "nom": "eris_bras_pres",
+   "famille": "mains",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_bras_pres.png",
+   "largeur": 20,
+   "hauteur": 16,
+   "usage": "Bras plié : épaulière de fer, manche de ciré, main fermée"
+  },
+  {
+   "nom": "eris_mains",
+   "famille": "mains",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_mains.png",
+   "largeur": 8,
+   "hauteur": 7,
+   "usage": "Main du fond serrée sur une hampe, doigts enroulés"
+  },
+  {
+   "nom": "eris_lanterne",
+   "famille": "accessoires",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_lanterne.png",
+   "largeur": 9,
+   "hauteur": 13,
+   "usage": "Lanterne de phare allumée, à porter dans le dos"
+  },
+  {
+   "nom": "eris_jambes",
+   "famille": "pieds",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_jambes.png",
+   "largeur": 20,
+   "hauteur": 22,
+   "usage": "Bottes de cuir hautes, jambes écartées"
+  },
+  {
+   "nom": "gerard_complet",
+   "famille": "personnages",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_complet.png",
+   "largeur": 60,
+   "hauteur": 58,
+   "usage": "Gérard, vieux marin et sonneur de brume : sprite entier"
+  },
+  {
+   "nom": "gerard_maillet",
+   "famille": "armes",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_maillet.png",
+   "largeur": 28,
+   "hauteur": 37,
+   "usage": "Maillet de sonneur, tête de bois cerclée de fer"
+  },
+  {
+   "nom": "gerard_cloche",
+   "famille": "accessoires",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_cloche.png",
+   "largeur": 27,
+   "hauteur": 22,
+   "usage": "Cloche de brume en bronze vert-de-gris, phare gravé"
+  },
+  {
+   "nom": "gerard_tete",
+   "famille": "visage",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_tete.png",
+   "largeur": 26,
+   "hauteur": 28,
+   "usage": "Tête de vieux marin : suroît, barbe blanche, pipe"
+  },
+  {
+   "nom": "gerard_mouette",
+   "famille": "creatures",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_mouette.png",
+   "largeur": 12,
+   "hauteur": 10,
+   "usage": "Petite mouette posée, tournée vers la droite"
+  },
+  {
+   "nom": "gerard_manteau",
+   "famille": "tissus",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_manteau.png",
+   "largeur": 28,
+   "hauteur": 25,
+   "usage": "Ciré ocre à ceinture de corde, pan au vent"
+  },
+  {
+   "nom": "gerard_bras_pres",
+   "famille": "mains",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_bras_pres.png",
+   "largeur": 19,
+   "hauteur": 12,
+   "usage": "Bras plié, manche de ciré, poing fermé sur un manche"
+  },
+  {
+   "nom": "gerard_main_loin",
+   "famille": "mains",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_main_loin.png",
+   "largeur": 9,
+   "hauteur": 6,
+   "usage": "Main posée à plat, doigts vers le bas"
+  },
+  {
+   "nom": "gerard_jambes",
+   "famille": "pieds",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_jambes.png",
+   "largeur": 21,
+   "hauteur": 10,
+   "usage": "Bottes de mer noires"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -49706,6 +49896,14 @@
   "mere_elodie": {
    "nom": "Christine, la mère d'Elodie : fermière, et en tenue de guerre",
    "note": "Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d'Elodie forme 1. Deux versions validées par Théo le 23/12."
+  },
+  "eris": {
+   "nom": "Eris, gardienne du Phare des Brumes",
+   "note": "Dessinée par Claude (outils/eris/), visage compris. Validée par Théo le 23/12."
+  },
+  "gerard": {
+   "nom": "Gérard, vieux marin et sonneur de brume",
+   "note": "Dessiné par Claude (outils/gerard/), visage compris. Validé par Théo le 23/12."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

@@ -339,6 +339,12 @@ Tracer les lignes de flux depuis l'**épi, à l'arrière du crâne**, avant de p
 
 Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
 
+**Eris, gardienne du Phare des Brumes (validée par Théo le 23/12/2026) : ses retours, valables pour tous.** Script : `../eris/eris.py`.
+- Des aplats trop larges paraissent « simplistes » : dessiner plis, mèches et doigts au pixel, viser des aplats d'environ 2,5 px de large en moyenne.
+- Une arme ne sépare jamais la main de son avant-bras : poignet et manchette restent visibles, dans l'axe du bras.
+- Bras courts : la main tient l'arme près du corps.
+- Un couvre-chef suit l'arrondi et l'inclinaison du crâne : bord en biais, haut sur le front et bas sur la nuque, mailles courbes, mèches qui en sortent.
+
 ### À vérifier en plus
 En gris, l'œil va-t-il au visage ? Cou dans l'ombre ? Coudes et poignets au bon niveau ? Un pied de face ? Une asymétrie ?
 

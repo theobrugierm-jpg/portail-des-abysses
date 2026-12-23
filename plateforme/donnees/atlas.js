@@ -492,8 +492,11 @@ const ATLAS = {
        "type": "phare",
        "x": 5.0,
        "y": 30.59,
-       "texte": "Îlots de granit battus par les vents ; le Phare des Brumes y veille, dernier repère avant le large.",
-       "persos": []
+       "texte": "Îlots de granit battus par les vents ; le Phare des Brumes y veille, dernier repère avant le large. Eris en est la gardienne ; Gérard y sonne la cloche les jours de brume.",
+       "persos": [
+        "Eris",
+        "Gérard"
+       ]
       },
       {
        "id": "iles-blanches",
