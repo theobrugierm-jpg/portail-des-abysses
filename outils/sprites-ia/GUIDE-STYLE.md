@@ -331,6 +331,12 @@ Tracer les lignes de flux depuis l'**épi, à l'arrière du crâne**, avant de p
 7. Commencer par une tache de couleur par partie du corps, sans contour ; une référence principale et plusieurs secondaires. [P10]
 8. Montrer les pattes et l'appui : c'est ce qui rend la bête crédible. [P9]
 
+**Premier essai de ces règles : Mâchefer, l'ours d'Ormond (validé par Théo le 23/12/2026).** Script réutilisable : `../machefer/`.
+- Corps en 5 ou 6 masses courbes posées du fond vers l'avant, ombre par paquets de poils ; tête, griffes et runes dessinées au pixel. [M]
+- Pattes un ton plus sombres que le buste, museau et collerette argentés : l'œil va à la tête. [M]
+- La même tête sert à plusieurs poses : on ne change que la gueule et les paupières, et l'ours reste reconnaissable. [M]
+- Une bête dressée ou à quatre pattes demande une toile 96×96, à la même échelle que le reste (sol à y = 94). [M]
+
 Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
 
 ### À vérifier en plus
