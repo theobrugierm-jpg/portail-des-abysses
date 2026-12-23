@@ -67,7 +67,7 @@ Cœur politique du royaume, le long de l’Orbe, entre la montagne et la forêt.
 Immense forêt de chênes, de hêtres et de châtaigniers, traversée par la Vervonne ; la première touchée par l’ombre.
 
 - **Combe-aux-Hêtres** : village de bûcherons et de fermiers en lisière, en partie détruit pendant la guerre. *Elodie, ses parents.*
-- **Le Ranch** : le refuge de la mère d’Elodie, où vivent les bêtes rescapées de la contamination.
+- **Le Ranch** : le refuge de Christine, la mère d’Elodie, où vivent les bêtes rescapées de la contamination. *Christine (la mère d’Elodie).*
 - **Le Bosquet** : coin de forêt autrefois paisible, aujourd’hui première faille ; on y rencontre Lisa. *Elodie, Lisa.*
 - **Le Chêne-Premier** : le plus vieux des Anciens Arbres, où la reine Aldegonde serait née ; lieu sacré.
 - **Clairière du Couchant** : trouée d’herbe au bord de la Vervonne, à quelques pas de la frontière d’Ardance. Le soir, le soleil se couche juste entre les arbres. *Tobie, Elodie.*

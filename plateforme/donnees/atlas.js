@@ -262,8 +262,10 @@ const ATLAS = {
        "type": "ranch",
        "x": 34.17,
        "y": 52.94,
-       "texte": "Le refuge de la mère d'Elodie, où vivent les bêtes rescapées de la contamination.",
-       "persos": []
+       "texte": "Le refuge de Christine, la mère d'Elodie, où vivent les bêtes rescapées de la contamination.",
+       "persos": [
+        "Christine (la mère d'Elodie)"
+       ]
       },
       {
        "id": "bosquet",
