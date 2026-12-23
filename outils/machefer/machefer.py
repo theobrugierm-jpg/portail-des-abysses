@@ -15,10 +15,13 @@ R = {
     'poil':   ['24100f', '431f1c', '673523', '8e5430', 'b57c46', 'd6a566'],
     'patte':  ['1c0d10', '301719', '4a2620', '69392a', '8a5236', 'a86f48'],   # membres : plus sombres que le buste
     'argent': ['2a2228', '4e484c', '7a7472', 'a6a098', 'd0cabc', 'f0eadc'],   # poil grisonnant
+    'pierre': ['24221f', '46433d', '6a665c', '918b7d', 'bab3a0', 'e2dcc8'],
+    'or':     ['5a3408', 'a8680e', 'e0a020', 'f8d050', 'fff4b4'],
     'ambre':  ['5a2408', 'a8500c', 'e8901c', 'ffc848', 'fff2b0'],
 }
 R = {k: [hx(c) for c in v] for k, v in R.items()}
 ORIGINE = [0, 0]                  # décalage appliqué à tout ce qu'on dessine (tête réutilisée d'une pose à l'autre)
+PIERRE = set(R['pierre'][1:])
 LUM = np.array([.34, -.72, .60])   # en haut, côté regard
 
 
@@ -93,7 +96,7 @@ class Ours:
         haut = vide(-1, 0) | vide(0, 1)
         gris = lambda c: max(c) - min(c) < 48 and max(c) > 90 or (s.gris_sombre and max(c) - min(c) < 8 and max(c) > 70)
         for y, x in zip(*np.nonzero(b)):
-            r = R['argent'] if gris(s.px[y, x]) else R['poil']
+            r = R['pierre'] if tuple(s.px[y, x]) in PIERRE else R['argent'] if gris(s.px[y, x]) else R['poil']
             s.px[y, x] = r[1] if haut[y, x] and not vide(1, 0)[y, x] else r[0]
 
     def dessin(s, x0, y0, lignes, cle):
@@ -117,8 +120,8 @@ class Ours:
         return Image.fromarray(np.dstack([s.px, s.op * 255]).astype(np.uint8), 'RGBA')
 
 
-def corps():
-    o = Ours()
+def corps(o=None):
+    o = o or Ours()
     # patte avant du fond, dans l'ombre
     o.piece(masque([(46, 32), (54, 33), (55, 44), (54, 54), (59, 57), (59, 60), (48, 60), (47, 46)]), 'patte', 6, 95, 4, .05, -.22)
     # dos, bosse d'épaule, ventre
@@ -203,7 +206,7 @@ RUNE = ('...x...', '..xwx..', '.ww.ww.', 'wv...vw', 'v..x..v', '..xyx..', '...x.
 RUNE_BRAISE = ('...w...', '..v.v..', '.v...v.', 'u..v..u', '..vwv..', '...v...')
 
 
-def traits(o):
+def traits(o, rune=True):
     d = lambda x, y, *l: o.dessin(x, y, l, CLE)
     visage(o)
     # dos argenté : la bosse d'épaule grisonne par mèches
@@ -212,7 +215,7 @@ def traits(o):
     d(36, 58, '....1...1...', '....0...0...', '...0...0...0', 'e..0e..0e..0', 'dd.0dd.0dd.0')
     d(24, 58, '..1...1...', '..0...0...', '.0...0...0', '.0e..0e..e', '.0dd.0dd.d')
     d(52, 58, '.0..0...', '0..0..e.', '0e.0e.dd')
-    d(37, 40, *RUNE)
+    if rune: d(37, 40, *RUNE)
 
 
 def assis():
