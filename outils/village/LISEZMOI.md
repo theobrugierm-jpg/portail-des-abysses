@@ -2,6 +2,8 @@
 
 Champirault (Erigne, Les Alpages, au pied de l'Échine) dessiné par script dans 4 styles, sans dépendance autre que Pillow et NumPy.
 
+Règles de dessin et contrôle avant livraison : [GUIDE-LIEUX.md](GUIDE-LIEUX.md).
+
 | Fichier | Rôle |
 |---|---|
 | `lib_village.py` | Outils communs : sprite RGBA (`Spr`), bruit, distance aux chemins, ombres portées, fumée, étiquettes |

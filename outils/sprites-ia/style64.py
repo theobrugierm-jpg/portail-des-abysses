@@ -23,18 +23,37 @@ def _decalage(teinte):
     if teinte < 230: return -14                     # cyans, bleus : vers le cyan
     return +14                                      # violets : vers le rose
 
+def _clarte(c):
+    """Clarté perçue (OKLab, 0 à 1) d'une couleur RVB entre 0 et 1."""
+    r, g, b = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c]
+    l = (.4122214708 * r + .5363325363 * g + .0514459929 * b) ** (1 / 3)
+    m = (.2119034982 * r + .6806995451 * g + .1073969566 * b) ** (1 / 3)
+    s = (.0883024619 * r + .2817188376 * g + .6299787005 * b) ** (1 / 3)
+    return .2104542553 * l + .793617785 * m - .0040720468 * s
+
+def _au_ton(h, s, clarte):
+    """Couleur de teinte h qui atteint la clarté voulue ; si elle est déjà au plus vif, on la désature."""
+    vif = _clarte(colorsys.hsv_to_rgb(h, s, 1)) >= clarte
+    a, b = 0., 1. if vif else s
+    for _ in range(24):
+        m = (a + b) / 2; c = _clarte(colorsys.hsv_to_rgb(h, s, m) if vif else colorsys.hsv_to_rgb(h, m, 1))
+        if (c < clarte) == vif: a = m
+        else: b = m
+    return colorsys.hsv_to_rgb(h, s, a) if vif else colorsys.hsv_to_rgb(h, a, 1)
+
 def rampe(base, n=5):
-    """Du plus sombre (contour) au reflet. La couleur donnée est le ton moyen."""
+    """n tons du plus sombre (contour) au reflet, à pas de clarté perçue égaux. La couleur donnée est près du milieu."""
     r, g, b = [v / 255 for v in _rgb(base)]
     h, s, v = colorsys.rgb_to_hsv(r, g, b)
     d = _decalage(h * 360) / 360
+    milieu = _clarte((r, g, b)); bas, haut = min(.34, max(.18, milieu - .28)), min(.95, milieu + .27)
+    if 10 <= h * 360 <= 35 and .15 < s < .55 and v > .6: haut = min(haut, .89)      # peau : le reflet reste rosé (GUIDE-STYLE.md, section 2)
     out = []
     for i in range(n):
         t = i / (n - 1)                  # 0 = ombre profonde, 1 = reflet
         hh = (h + d * (t - 0.5)) % 1
         ss = min(1, max(0, s + 0.25 * (0.5 - t)))    # ombres plus saturées, reflets moins (mesuré : -0,2)
-        vv = min(1, max(0.08, v * (0.32 + 1.05 * t) if t < 1 else min(1, v * 1.25 + 0.15)))
-        out.append(_hex([c * 255 for c in colorsys.hsv_to_rgb(hh, ss, vv)]))
+        out.append(_hex([c * 255 for c in _au_ton(hh, ss, bas + (haut - bas) * t)]))
     return out
 
 def _luma(c): return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]

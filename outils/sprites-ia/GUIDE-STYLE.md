@@ -280,3 +280,70 @@ Exporter en PNG, agrandi d'un **nombre entier** (×4, ×5…) au plus proche voi
 
 ### À vérifier en plus avant de montrer un personnage
 Diagonales régulières ? Aucune pièce ombrée tout autour ? Une seule matière qui brille vraiment ? Rien d'important perdu à taille réelle ?
+
+## 14. Compléments de la veille du 23/12/2026 : clarté, corps, visage, créatures
+Règles communes à tous nos dessins, décisions et limites de la veille : `../GUIDE-CREATION.md`. Armes : `../armes/GUIDE-ARMES.md`.
+Ici, seulement ce qui manquait aux sections 1 à 13.
+
+### Clarté : guider l'œil vers le visage
+- **Du clair en haut vers le sombre en bas.** Tête et buste portent le contraste et la couleur vive ; jambes et pieds s'effacent. [P1]
+- Mesure sur nos formes 1 (clarté moyenne du tiers haut, du milieu, du bas, de 0 à 1) :
+
+| | Haut | Milieu | Bas |
+|---|---|---|---|
+| Tobie | 0,55 | 0,45 | 0,32 |
+| Robin | 0,62 | 0,55 | 0,52 |
+| Ormond | 0,48 | 0,40 | 0,34 |
+| Lisa | 0,43 | 0,38 | 0,45 |
+| Elodie | 0,40 | 0,41 | 0,44 |
+
+  Tobie est le mieux guidé. Lisa et Elodie, aux cheveux sombres, ne le sont pas : elles sont validées, on n'y touche pas.
+  Pour un nouveau personnage aux cheveux sombres, compenser : visage très éclairé, col clair, bottes et bas foncés.
+- **Le menton fait de l'ombre sur le cou** : le visage ressort, et la tête ne paraît plus posée. Les reflets les plus clairs de la peau vont au visage. [P2]
+- Écart d'au moins 0,15 de clarté entre deux pièces qui se touchent (manche et gant, cheveux et cape). Sinon, changer l'une des deux plutôt qu'ajouter un trait.
+
+### Rampes
+`style64.py rampe` donne maintenant des pas **égaux pour l'œil**. Avant, les deux tons les plus clairs du jaune et de la peau se confondaient.
+Le ton du milieu n'est plus toujours exactement la couleur donnée. Les sprites déjà validés gardent leurs couleurs.
+
+### Corps et pose
+- Repères à vérifier sur le mannequin : **coude au niveau du nombril, poignet au niveau de l'aine**, cou large de la moitié aux deux tiers de la tête. [P3, P4]
+- Ordre : fil de fer (l'énergie de la pose), blocs de couleur par membre, forme finale. L'habit vient **après** la pose. [P3, P4]
+- **Personne ne se tient comme un poteau** : bassin incliné, une jambe porteuse. **Un pied de profil, l'autre tourné vers nous.** [P2]
+- Le bras libre dit qui est le personnage : main sur le pommeau, pouce dans la ceinture, livre serré. [P2]
+- Tissu : une zone claire et une zone sombre, deux ou trois plis partant d'un point de tension (épaule, ceinture, coude). [P2]
+- Corpulence : fin = vif, large = solide. Chercher **l'asymétrie** : une épaulière, une mèche, une sacoche. [P1, P5]
+
+### Contour entre deux pièces
+Prendre la couleur de la pièce **la plus proche de nous**. Dans une même matière, un ton plus foncé suffit, ou pas de trait du tout.
+Finir un trait intérieur en l'éclaircissant, ne pas l'arrêter net. [P6]
+
+### Cheveux
+Tracer les lignes de flux depuis l'**épi, à l'arrière du crâne**, avant de poser les masses (complète la section 12). [P7]
+
+### Créatures et bestiaire
+1. **Partir d'un vrai squelette** : l'animal réel de la section « Faune » de `CLAUDE.md`, puis agrandir, réduire ou ajouter **une** partie. [P8]
+2. **La fonction décide** : lourd = gros os et pattes en colonnes ; grimpeur = griffes ; nocturne = grands yeux. Où vit-il, que mange-t-il ? [P8]
+3. **Laisser la place de la chair** : une silhouette collée au squelette paraît raide. [P8]
+4. **Familier et étrange ensemble** : une bête reconnaissable avec un seul trait surprenant. [P9]
+5. **Rond = doux, pointu = dangereux.** La version corrompue garde la silhouette et y ajoute des pointes et une teinte froide.
+6. **Tête travaillée, dos calme.** La fourrure se montre au contour, au cou et à la queue, pas sur tout le corps.
+7. Commencer par une tache de couleur par partie du corps, sans contour ; une référence principale et plusieurs secondaires. [P10]
+8. Montrer les pattes et l'appui : c'est ce qui rend la bête crédible. [P9]
+
+Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
+
+### À vérifier en plus
+En gris, l'œil va-t-il au visage ? Cou dans l'ombre ? Coudes et poignets au bon niveau ? Un pied de face ? Une asymétrie ?
+
+### Sources
+- P1. https://medium.com/@xavierck/character-readability-in-team-fortress-2-and-overwatch-68c41d454465
+- P2. https://www.moddb.com/games/innkeep/tutorials/eight-ways-to-improve-your-pixel-art-characters
+- P3. Slynyrd 17, anatomie : https://www.slynyrd.com/blog/2019/5/21/pixelblog-17-human-anatomy
+- P4. Slynyrd 49, anatomie réaliste : https://www.slynyrd.com/blog/2024/3/25/pixelblog-49-realistic-human-anatomy
+- P5. Ikenfell : https://gamedeveloper.com/design/the-art-visual-language-of-ikenfell
+- P6. Contours, Lospec : https://lospec.com/articles/pixel-art-outlines-part-2-using-color
+- P7. Slynyrd 29, visages et cheveux : https://www.slynyrd.com/blog/2020/7/28/pixelblog-29-anime-faces-and-hair
+- P8. Créature crédible, Clip Studio : https://tips.clip-studio.com/en-us/articles/2081
+- P9. Dessiner de meilleures créatures : https://creativebloq.com/how-to/16-ways-to-draw-better-creatures
+- P10. Slynyrd 57 : https://www.slynyrd.com/blog/2025/7/28/pixelblog-57-knights-monsters-amp-castles

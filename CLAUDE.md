@@ -51,6 +51,7 @@
 
 | Dossier | Contenu |
 |---|---|
+| `outils/GUIDE-CREATION.md` | **Point d'entrée des guides** : quel guide lire selon ce qu'on crée, dix règles communes, conseils écartés. Armes : `outils/armes/GUIDE-ARMES.md` ; lieux : `outils/village/GUIDE-LIEUX.md`. Contrôle : `outils/controle_lisibilite.py` (arme sur trois décors, lieu en gris) |
 | `outils/plateforme/` | `generer_atlas.py` : atlas et zones de la carte → `plateforme/donnees/atlas.js` |
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py`, `planche_controle.py` (lisibilité et ressemblance entre personnages) |
@@ -92,7 +93,8 @@ Références validées : Lisa et Elodie (4 formes chacune), Ormond (base + évol
   Les unités de la nouvelle DA sont listées dans `HD` (donnees.js).
 - Scènes animées et combats : suivre `outils/combat/GUIDE-COMBAT.md` et y reporter les retours de Théo.
 - Ajouter un sprite validé : déposer le PNG dans `outils/sprites-ia/`, l'ajouter à `integrer_da.py`, relancer le script.
-- Nouveau personnage : lire d'abord `GUIDE-STYLE.md` sections 11 à 13 (sprites que Théo apprécie, coiffures, ordre de travail, traits et matières), puis comparer avec `planche_controle.py`.
+- Nouveau personnage : lire d'abord `GUIDE-STYLE.md` sections 11 à 14 (sprites que Théo apprécie, coiffures, ordre de travail, traits et matières, clarté et créatures), puis comparer avec `planche_controle.py`.
+- Nouvelle arme : lire `outils/armes/GUIDE-ARMES.md`. Nouveau lieu : lire `outils/village/GUIDE-LIEUX.md`. Y reporter les retours de Théo.
 - Ne jamais copier le visuel d'un jeu existant : s'inspirer du genre seulement.
 - Transition en cours : les bêtes et les 5 autres apprentis sont encore dans l'ancien style C (chibi 32×32).
 

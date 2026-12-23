@@ -230,6 +230,56 @@ Contact entre deux armes : `duel_crepuscule.py` calcule la place du second perso
 
 Après chaque scène, reporter ici le retour de Théo : une ligne dans la partie 9, ou une valeur corrigée.
 
+## 11. Mouvements hors combat (veille du 23/12/2026)
+
+Règles trouvées sur le web, **pas encore essayées chez nous**. À corriger après le premier essai.
+
+### Marche humaine, 8 images (6 possibles, 4 fait pauvre) [S28]
+
+| Image | Pose | Hauteur du corps |
+|---|---|---|
+| 1 | contact : talon avant posé, bras et jambes au plus écarté | **au plus bas** |
+| 2 | appui : pied à plat, l'autre se lève | remonte |
+| 3 | passage : jambes croisées sous le corps | **au plus haut** |
+| 4 | élan : jambe libre la plus avancée, encore en l'air | redescend |
+| 5 à 8 | les mêmes, côtés inversés | |
+
+- Bras opposés aux jambes. La tête suit une ligne en **dents de scie**, pas une courbe molle. [S28]
+- 100 à 150 ms par image pour une marche en 4 à 6 images, 80 à 100 ms pour une course. [S29]
+- **Le caractère est dans la marche** : bras serrés et raides pour un officier, gestes amples pour une personne détendue. [S28]
+- Ne pas retourner simplement l'image si la tenue est asymétrique (épée, sacoche, mèche). [S28]
+
+### Course, 6 ou 8 images
+- En 6 images : le corps descend de 1 px, encore 1 px, puis remonte de 2 px, pour chaque foulée. La montée est plus rapide que la descente. [S30]
+- Buste un peu penché ; le mouvement passe de la poitrine à l'épaule, au bras, à la main, puis à l'arme. [S31]
+
+### Bêtes à quatre pattes
+- **Ordre des appuis au pas** : arrière gauche, avant gauche, arrière droite, avant droite. Jamais les quatre pattes en l'air. [S32]
+- Penser à deux marcheurs l'un derrière l'autre, décalés. Animer une paire de pattes, puis l'autre, puis corps, tête et queue. [S32, S33]
+- **Épaules et bassin montent et descendent en sens opposé**, de la même hauteur. Même longueur de pas devant et derrière, sinon le corps fait l'accordéon. [S33]
+- Au galop, la vitesse se lit dans le dos : il se ramasse puis s'étire. Un félin plie beaucoup, un cheval peu, un ours entre les deux. [S32, M]
+- Queue et oreilles en dernier, en retard d'une image. [S32]
+
+### Oiseaux
+Ailes d'abord : positions extrêmes, puis intermédiaires, 8 images au plus. Marquer les articulations, sinon l'aile paraît en caoutchouc. Le corps monte quand l'aile descend. [S33, M]
+
+### Tir à l'arc
+- Prendre la flèche, bander (tenu, c'est la pose forte), lâcher en 1 image, corde qui vibre 2 images, bras arrière qui part vers l'arrière. [M]
+- Les deux bras s'écartent **ensemble** pendant qu'il bande ; l'arc bascule un peu. [S34]
+- La corde est retracée à chaque pose, d'une pointe de l'arc à la main puis à l'autre pointe. [M]
+
+### Feu, eau, vent en boucle
+- **Feu** : une texture de flammes qui monte de 1 ou 2 px par image derrière un masque fixe qui s'efface vers le haut. Retoucher ensuite les pointes, courbées et jamais droites. [S35, S36]
+- **Cascade** : bord brillant, bandes qui s'assombrissent en tombant, éclaboussure calée sur la même boucle. [S37]
+- **Trop vite, l'eau devient du bruit ; trop lentement, elle saccade.** Deux images bien rythmées peuvent suffire. [S38]
+- **Vent** : le sommet bouge plus que le pied, et chaque plante a son propre décalage. [S39]
+
+### Méthode
+- Finir l'image de base avant d'animer. Peu d'images d'abord ; en ajouter seulement si le mouvement saccade. [S29]
+- Régler **un défaut à la fois**, et tester à vitesse réelle après chaque image. [S29, S36]
+- Prévoir dès le dessin des détails qui se répètent facilement d'une image à l'autre. [S40]
+- Traînée d'arme : pleine, dans les deux tons les plus clairs de l'arme, puis un reste qui rétrécit à l'image suivante. [S41]
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés.
@@ -267,3 +317,17 @@ Après chaque scène, reporter ici le retour de Théo : une ligne dans la partie
 - S25. Animation plus fine que le pixel : https://someanimatorwannabe.substack.com/p/animator-techniques-sub-pixel-animation
 - S26. Lisibilité dans les jeux de combat : https://moldy-skull-games.itch.io/zeitgeist/devlog/577786/3-fighting-game-readability-and-you
 - S27. WCAG 2.3.1, trois éclairs : https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- S28. Slynyrd 50, marche : https://www.slynyrd.com/blog/2024/5/24/pixelblog-50-human-walk-cycle
+- S29. Durées par action, sprite-ai : https://www.sprite-ai.art/guides/how-to-animate-pixel-art
+- S30. Slynyrd 55 et 58, course : https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation
+- S31. Cycle de course (T. Palef) : https://medium.com/@thomaspalef/how-to-make-a-run-cycle-in-pixel-art-e72fb9c0b812
+- S32. Animer les quadrupèdes : https://gamedeveloper.com/art/animating-four-legged-beasts
+- S33. Slynyrd 25, chien et oiseau : https://www.slynyrd.com/blog/2020/1/23/pixelblog-25-motion-cycles
+- S34. Tir à l'arc, Wesnoth : https://wiki.wesnoth.org/Making_Bow_Animations
+- S35. Feu, Wesnoth : https://wiki.wesnoth.org/Fire_Animation
+- S36. Animer un personnage de flamme : https://jakefriend.itch.io/scrabdackle/devlog/181585/how-i-animate-characters-part-1
+- S37. Slynyrd 10, eau : https://www.slynyrd.com/blog/2018/10/12/pixelblog-10-water-in-motion
+- S38. Slynyrd 43, eau animée : https://slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2
+- S39. Graveyard Keeper, vent : https://www.gamedeveloper.com/programming/graveyard-keeper-how-the-graphics-effects-are-made
+- S40. A. Lindqvist : https://www.androidarts.com/pixtut/pixelart.htm
+- S41. Traînées d'armes, Wesnoth : https://wiki.wesnoth.org/How_to_create_motion_blurs
