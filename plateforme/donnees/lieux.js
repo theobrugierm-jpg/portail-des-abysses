@@ -22,7 +22,7 @@ const ROYAUME_PLUS = {
 // Portraits (dernières versions validées : formes 1, Ormond v5, Crouti = golem de fromage 32 px). Clé = nom tel qu'il apparaît dans l'atlas.
 const PERSOS = {
   'Elodie':   { img: 'plateforme/img/persos/elodie.png' },
-  'La mère d’Elodie': { img: 'plateforme/img/persos/mere-elodie.png' },
+  'Christine': { img: 'plateforme/img/persos/mere-elodie.png' },
   'Lisa':     { img: 'plateforme/img/persos/lisa.png' },
   'Ormond':   { img: 'plateforme/img/persos/ormond.png' },
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
@@ -83,7 +83,7 @@ const SCENES = {
       { id: 'grange', nom: 'La grange', zone: [3, 70.8, 8, 15.4],
         texte: 'La réserve de foin du village, juste à côté du pré aux moutons.' },
       { id: 'chemin-ranch', nom: 'Vers le Ranch →', zone: [89.2, 33, 8.4, 7], vers: 'erigne/erigne-foret-de-vervaille/ranch',
-        texte: 'Le chemin qui mène au ranch de la mère d’Elodie.' }
+        texte: 'Le chemin qui mène au ranch de Christine, la mère d’Elodie.' }
     ]
   },
   fondebraise: {
@@ -249,7 +249,7 @@ const INTERIEURS = {
   },
   'maison-elodie': {
     nom: 'La maison d’Elodie', image: 'plateforme/img/interieurs/maison-elodie-rdc.png', largeur: 1920, hauteur: 1080,
-    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'la mère d’Elodie', 'le père d’Elodie'],
+    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'Christine (la mère d’Elodie)', 'le père d’Elodie'],
     texte: 'Une grande salle autour du feu, l’atelier où Elodie range ses haches, et la chambre de ses parents.',
     batiments: [
       { id: 'table', nom: 'La grande table', zone: [50, 42.8, 18.1, 24.4],
@@ -258,8 +258,8 @@ const INTERIEURS = {
         texte: 'Le feu ne s’éteint presque jamais. La marmite y mijote, le chien y dort.' },
       { id: 'fauteuil', nom: 'Le fauteuil du père', zone: [49.7, 21.7, 6.6, 12.8], persos: ['le père d’Elodie'],
         texte: 'Tout près du feu, sa canne posée contre l’accoudoir.' },
-      { id: 'convalescent', nom: 'Le petit convalescent', zone: [66.9, 24.4, 5.6, 8.3], persos: ['la mère d’Elodie'],
-        texte: 'Un levraut pansé, installé au chaud. La mère d’Elodie recueille au ranch les bêtes blessées ; les plus fragiles passent d’abord par la maison.' },
+      { id: 'convalescent', nom: 'Le petit convalescent', zone: [66.9, 24.4, 5.6, 8.3], persos: ['Christine (la mère d’Elodie)'],
+        texte: 'Un levraut pansé, installé au chaud. Christine, la mère d’Elodie, recueille au ranch les bêtes blessées ; les plus fragiles passent d’abord par la maison.' },
       { id: 'cuisine', nom: 'La cuisine', zone: [74.4, 5, 12, 44.4],
         texte: 'Un vaisselier, un bassin de pierre et des herbes qui sèchent près de la fenêtre.' },
       { id: 'atelier', nom: 'L’atelier', zone: [14.1, 46.1, 20.9, 42.2], persos: ['Elodie'],

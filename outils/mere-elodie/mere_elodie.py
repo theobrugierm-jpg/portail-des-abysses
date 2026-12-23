@@ -1,4 +1,4 @@
-"""La mère d'Elodie, fermière et soigneuse de bêtes au Ranch : sprite de combat 64x64.
+"""Christine, la mère d'Elodie, fermière et soigneuse de bêtes au Ranch : sprite de combat 64x64.
 Visage et dessus des cheveux : pixels d'Elodie forme 1 (elodie-f1.png), retouchés à la main (traits marqués, mèches grises).
 Corps dessiné ici : plus grand et plus large qu'Elodie, manches de lin retroussées, tablier de cuir, levraut pansé et seau.
 Validé par Théo le 23/12/2026 (bras affiné et rapproché du buste à sa demande).

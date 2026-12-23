@@ -47497,7 +47497,7 @@
    "fichier": "nos-sprites/mere_elodie/mere_elodie_complet.png",
    "largeur": 35,
    "hauteur": 60,
-   "usage": "La mère d'Elodie, fermière et soigneuse de bêtes : sprite entier"
+   "usage": "Christine, la mère d'Elodie, fermière et soigneuse de bêtes : sprite entier"
   },
   {
    "nom": "mere_elodie_tete",
@@ -47568,6 +47568,86 @@
    "largeur": 24,
    "hauteur": 12,
    "usage": "Bottes de cuir hautes, pieds écartés"
+  },
+  {
+   "nom": "mere_elodie_guerre_complet",
+   "famille": "personnages",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_complet.png",
+   "largeur": 59,
+   "hauteur": 63,
+   "usage": "Christine en tenue de guerre, masse à deux mains : sprite entier"
+  },
+  {
+   "nom": "mere_elodie_masse",
+   "famille": "armes",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_masse.png",
+   "largeur": 58,
+   "hauteur": 58,
+   "usage": "Masse à deux mains, fer rouillé et bronze terni, pierre verte au centre"
+  },
+  {
+   "nom": "mere_elodie_guerre_plastron",
+   "famille": "armure",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_plastron.png",
+   "largeur": 17,
+   "hauteur": 31,
+   "usage": "Gambison matelassé et plastron de fer rouillé, pièce de toile recousue"
+  },
+  {
+   "nom": "mere_elodie_guerre_epauliere",
+   "famille": "armure",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_epauliere.png",
+   "largeur": 10,
+   "hauteur": 10,
+   "usage": "Épaulière de fer simple, rouillée"
+  },
+  {
+   "nom": "mere_elodie_guerre_jambiere",
+   "famille": "armure",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_jambiere.png",
+   "largeur": 7,
+   "hauteur": 10,
+   "usage": "Jambière de fer bouclée par deux sangles"
+  },
+  {
+   "nom": "mere_elodie_guerre_bras",
+   "famille": "mains",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_bras.png",
+   "largeur": 16,
+   "hauteur": 26,
+   "usage": "Bras baissé : manche matelassée, brassard de cuir, main nue"
+  },
+  {
+   "nom": "mere_elodie_guerre_main_dos",
+   "famille": "mains",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_main_dos.png",
+   "largeur": 7,
+   "hauteur": 7,
+   "usage": "Main nue vue de dos, doigts refermés sur un manche"
+  },
+  {
+   "nom": "mere_elodie_guerre_main_doigts",
+   "famille": "mains",
+   "source": "mere_elodie",
+   "forme": "F2",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_guerre_main_doigts.png",
+   "largeur": 7,
+   "hauteur": 8,
+   "usage": "Main nue vue côté doigts, enroulée sur un manche"
   },
   {
    "nom": "carte_varennes_v5",
@@ -49624,8 +49704,8 @@
    "note": "Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes »."
   },
   "mere_elodie": {
-   "nom": "La mère d'Elodie, fermière et soigneuse de bêtes",
-   "note": "Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d'Elodie forme 1. Version de base validée par Théo le 23/12."
+   "nom": "Christine, la mère d'Elodie : fermière, et en tenue de guerre",
+   "note": "Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d'Elodie forme 1. Deux versions validées par Théo le 23/12."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",
