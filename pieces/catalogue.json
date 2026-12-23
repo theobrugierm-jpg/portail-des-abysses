@@ -47350,6 +47350,16 @@
    "usage": "Mâchefer, l'ours d'Ormond, endormi, runes en veilleuse (96×96) : sprite entier"
   },
   {
+   "nom": "machefer_gardien_complet",
+   "famille": "personnages",
+   "source": "machefer",
+   "forme": "gardien",
+   "fichier": "nos-sprites/machefer/machefer_gardien_complet.png",
+   "largeur": 86,
+   "hauteur": 65,
+   "usage": "Mâchefer, l'ours d'Ormond, gardien des Cimes, forme évoluée : crête de roche, plaque de pierre, runes ardentes, aura (96×96) : sprite entier"
+  },
+  {
    "nom": "machefer_tete_calme",
    "famille": "visage",
    "source": "machefer",
@@ -47428,6 +47438,36 @@
    "largeur": 50,
    "hauteur": 10,
    "usage": "Pattes avant allongées au sol"
+  },
+  {
+   "nom": "machefer_gardien_crete",
+   "famille": "armure",
+   "source": "machefer",
+   "forme": "gardien",
+   "fichier": "nos-sprites/machefer/machefer_gardien_crete.png",
+   "largeur": 34,
+   "hauteur": 55,
+   "usage": "Crête de blocs de roche fissurés d'ambre"
+  },
+  {
+   "nom": "machefer_gardien_plaque",
+   "famille": "armure",
+   "source": "machefer",
+   "forme": "gardien",
+   "fichier": "nos-sprites/machefer/machefer_gardien_plaque.png",
+   "largeur": 24,
+   "hauteur": 19,
+   "usage": "Plaque de pierre bordée d'or, rune ardente"
+  },
+  {
+   "nom": "machefer_gardien_cailloux",
+   "famille": "effets",
+   "source": "machefer",
+   "forme": "gardien",
+   "fichier": "nos-sprites/machefer/machefer_gardien_cailloux.png",
+   "largeur": 86,
+   "hauteur": 48,
+   "usage": "Cailloux en lévitation, fissurés d'ambre"
   },
   {
    "nom": "machefer_rune_montagne",
@@ -49500,8 +49540,8 @@
    "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s'en va, manteau au vent, capuche mise."
   },
   "machefer": {
-   "nom": "Mâchefer, l'ours d'Ormond : quatre poses",
-   "note": "Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi."
+   "nom": "Mâchefer, l'ours d'Ormond : quatre poses et sa forme évoluée",
+   "note": "Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes »."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

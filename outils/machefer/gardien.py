@@ -1,5 +1,6 @@
 """Mâchefer, gardien des Cimes : la forme évoluée. Même pose et même tête que la forme de base (machefer.py) ;
 la roche, l'or et les runes ardentes s'ajoutent par-dessus. Toile 96x96, sol à y = 94.
+Validé par Théo le 23/12/2026. Ensuite : python3 outils/pieces/decouper_sprites.py
 Usage : python3 gardien.py [dossier_de_sortie]
 """
 import sys, os
@@ -84,6 +85,7 @@ def gardien():
     for x, y in [(-14, 24), (65, 30)]: d(x, y, '..ED.', '.EDCB', 'EDwCB', 'DCCvA', '.BBA.')
     d(-15, 48, '.ED..', 'EDCB.', 'DwCCB', '.BvA.')
     for x, y in [(-7, 4), (67, 10), (68, 48)]: d(x, y, '.EC', 'DwB', 'CBA')
+    gros, _ = M.nd.label(o.op, np.ones((3, 3))); o.qui[o.op & (gros != np.bincount(gros[o.op]).argmax())] = o.nom
     return o
 
 
@@ -100,3 +102,6 @@ def aura(im):
 if __name__ == '__main__':
     s = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia')
     os.makedirs(s, exist_ok=True); o = gardien(); aura(o.image()).save(f'{s}/machefer-gardien.png')
+    os.makedirs(f'{s}/machefer-pieces', exist_ok=True)
+    for partie, im in o.parties().items():
+        if partie in ('crete', 'plaque', 'cailloux'): im.save(f'{s}/machefer-pieces/gardien_{partie}.png')

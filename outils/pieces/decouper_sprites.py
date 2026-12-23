@@ -539,7 +539,8 @@ def definitions():
             ('bottes', 'pieds', 'Bottes de cuir noir', 'geste')):
         c = ouvre('etranger-pieces/' + nom); ajoute('etranger', 'etranger_' + nom, fam, usage, forme, c, tout(c, c.load()))
     # ---------------- Mâchefer, validé le 23/12/2026 (dessin : outils/machefer/) ----------------
-    for pose, txt in (('assis', 'assis, calme, pose de base (64×64)'), ('dresse', 'dressé, il rugit (96×96)'), ('marche', 'en marche (96×96)'), ('endormi', 'endormi, runes en veilleuse (96×96)')):
+    for pose, txt in (('assis', 'assis, calme, pose de base (64×64)'), ('dresse', 'dressé, il rugit (96×96)'), ('marche', 'en marche (96×96)'), ('endormi', 'endormi, runes en veilleuse (96×96)'),
+                      ('gardien', 'gardien des Cimes, forme évoluée : crête de roche, plaque de pierre, runes ardentes, aura (96×96)')):
         c = ouvre('machefer-' + pose)
         ajoute('machefer', 'machefer_%s_complet' % pose, 'personnages', 'Mâchefer, l\'ours d\'Ormond, %s : sprite entier' % txt, pose, c, tout(c, c.load()))
     for nom, fam, usage, forme in (
@@ -551,6 +552,9 @@ def definitions():
             ('patte_levee', 'mains', 'Patte avant levée, griffes sorties', 'dresse'),
             ('patte_tendue', 'mains', 'Patte avant tendue devant le torse, griffes sorties', 'dresse'),
             ('pattes_croisees', 'mains', 'Pattes avant allongées au sol', 'endormi'),
+            ('gardien_crete', 'armure', 'Crête de blocs de roche fissurés d\'ambre', 'gardien'),
+            ('gardien_plaque', 'armure', 'Plaque de pierre bordée d\'or, rune ardente', 'gardien'),
+            ('gardien_cailloux', 'effets', 'Cailloux en lévitation, fissurés d\'ambre', 'gardien'),
             ('rune_montagne', 'effets', 'Rune de la Montagne (un pic et un point), allumée', 'pièce'),
             ('rune_montagne_braise', 'effets', 'Rune de la Montagne en veilleuse', 'pièce')):
         c = ouvre('machefer-pieces/' + nom); ajoute('machefer', 'machefer_' + nom, fam, usage, forme, c, tout(c, c.load()))
@@ -593,8 +597,8 @@ def main():
                    'note': 'Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables.'},
         'etranger': {'nom': 'L\'étranger (X) : trois poses, avec et sans capuche',
                      'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s\'en va, manteau au vent, capuche mise.'},
-        'machefer': {'nom': 'Mâchefer, l\'ours d\'Ormond : quatre poses',
-                     'note': 'Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi.'},
+        'machefer': {'nom': 'Mâchefer, l\'ours d\'Ormond : quatre poses et sa forme évoluée',
+                     'note': 'Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes ».'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',

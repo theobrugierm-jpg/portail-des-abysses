@@ -26,7 +26,7 @@ Pièces découpées dans nos propres sprites, rangées par personnage (couleurs 
   (lignée du 21/12/2026, dessinée par `outils/lisa/`) et les 4 arcs « Branche vivante » en objet 64×64.
 - `nos-sprites/samson/` : Samson (deux formes entières 96×96, tête, armure, cape, feu ; `samson_acier_*` = première version bleu nuit), son épée Aubefendue (`lame_fendue_*`) en gros plan 128×128, et trois épées 64×64 dessinées pour Samson, frère de Tobie (entières, endormies et éveillées), et leurs pièces :
   lame, garde, poignée, flammes (dessin : `outils/samson/epee_samson.py`).
-- `nos-sprites/machefer/` : Mâchefer, l'ours d'Ormond (assis, dressé, en marche, endormi), ses têtes, ses pattes et la rune de la Montagne
+- `nos-sprites/machefer/` : Mâchefer, l'ours d'Ormond (assis, dressé, en marche, endormi, et gardien des Cimes, sa forme évoluée), ses têtes, ses pattes et la rune de la Montagne
   (dessin : `outils/machefer/`).
 
 Elles sont listées dans `catalogue.json` (clé `nos_sprites`) et visibles sur la page. Planche de contrôle : `nos-sprites/planche.png`.
