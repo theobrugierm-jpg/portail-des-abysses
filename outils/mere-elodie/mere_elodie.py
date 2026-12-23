@@ -223,8 +223,8 @@ def dessine(levraut=True, seau=True):
     # foulard vert
     forme(im, [(30, 18), (40, 18), (41, 21), (36, 24), (31, 22)], VERT, 2, [(3, (33, 20), (39, 20), (36, 22))])
     # bras de devant : le seau
-    if seau: grille(im, 14, 42, SEAU)
-    grille(im, 16, 19, BRAS)
+    if seau: grille(im, 15, 41, SEAU)
+    grille(im, 18, 18, BRAS)
     grille(im, 25, 2, TETE)
     grille(im, 26, 17, NATTE)
     return im
