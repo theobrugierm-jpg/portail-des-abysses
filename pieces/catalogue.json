@@ -47650,6 +47650,106 @@
    "usage": "Main nue vue côté doigts, enroulée sur un manche"
   },
   {
+   "nom": "eris_complet",
+   "famille": "personnages",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_complet.png",
+   "largeur": 51,
+   "hauteur": 53,
+   "usage": "Eris, gardienne du Phare des Brumes, ancre à deux mains : sprite entier"
+  },
+  {
+   "nom": "eris_ancre",
+   "famille": "armes",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_ancre.png",
+   "largeur": 25,
+   "hauteur": 47,
+   "usage": "Ancre de navire portée comme une arme, jas de bois lié à la corde"
+  },
+  {
+   "nom": "eris_tete",
+   "famille": "visage",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_tete.png",
+   "largeur": 17,
+   "hauteur": 19,
+   "usage": "Tête cuivrée, yeux vert d'eau, bonnet de laine qui suit l'arrondi du crâne"
+  },
+  {
+   "nom": "eris_meches",
+   "famille": "cheveux",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_meches.png",
+   "largeur": 18,
+   "hauteur": 13,
+   "usage": "Longues mèches cuivrées au vent"
+  },
+  {
+   "nom": "eris_col",
+   "famille": "tissus",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_col.png",
+   "largeur": 12,
+   "hauteur": 6,
+   "usage": "Gros col roulé de laine écrue"
+  },
+  {
+   "nom": "eris_manteau",
+   "famille": "tissus",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_manteau.png",
+   "largeur": 29,
+   "hauteur": 27,
+   "usage": "Long ciré bleu ouvert, pans au vent, sacoche de cuir"
+  },
+  {
+   "nom": "eris_bras_pres",
+   "famille": "mains",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_bras_pres.png",
+   "largeur": 20,
+   "hauteur": 16,
+   "usage": "Bras plié : épaulière de fer, manche de ciré, main fermée"
+  },
+  {
+   "nom": "eris_mains",
+   "famille": "mains",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_mains.png",
+   "largeur": 8,
+   "hauteur": 7,
+   "usage": "Main du fond serrée sur une hampe, doigts enroulés"
+  },
+  {
+   "nom": "eris_lanterne",
+   "famille": "accessoires",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_lanterne.png",
+   "largeur": 9,
+   "hauteur": 13,
+   "usage": "Lanterne de phare allumée, à porter dans le dos"
+  },
+  {
+   "nom": "eris_jambes",
+   "famille": "pieds",
+   "source": "eris",
+   "forme": "F1",
+   "fichier": "nos-sprites/eris/eris_jambes.png",
+   "largeur": 20,
+   "hauteur": 22,
+   "usage": "Bottes de cuir hautes, jambes écartées"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -49706,6 +49806,10 @@
   "mere_elodie": {
    "nom": "Christine, la mère d'Elodie : fermière, et en tenue de guerre",
    "note": "Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d'Elodie forme 1. Deux versions validées par Théo le 23/12."
+  },
+  "eris": {
+   "nom": "Eris, gardienne du Phare des Brumes",
+   "note": "Dessinée par Claude (outils/eris/), visage compris. Validée par Théo le 23/12."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

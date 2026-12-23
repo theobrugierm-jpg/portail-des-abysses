@@ -29,6 +29,7 @@ Pièces découpées dans nos propres sprites, rangées par personnage (couleurs 
 - `nos-sprites/machefer/` : Mâchefer, l'ours d'Ormond (assis, dressé, en marche, endormi, et gardien des Cimes, sa forme évoluée), ses têtes, ses pattes et la rune de la Montagne
   (dessin : `outils/machefer/`).
 - `nos-sprites/mere_elodie/` : Christine, la mère d'Elodie : sa natte, son bras, son seau, le levraut pansé, la poche de soin ; et sa tenue de guerre (plastron, épaulière, jambière, bras, mains) avec sa masse (dessin : `outils/mere-elodie/`).
+- `nos-sprites/eris/` : Eris, gardienne du Phare des Brumes : son ancre, sa lanterne, sa tête au bonnet, ses mèches, son ciré, ses mains (dessin : `outils/eris/`).
 
 Elles sont listées dans `catalogue.json` (clé `nos_sprites`) et visibles sur la page. Planche de contrôle : `nos-sprites/planche.png`.
 Refaire la découpe (ou ajouter un personnage) : modifier puis relancer `python3 outils/pieces/decouper_sprites.py`.
