@@ -144,3 +144,5 @@ Premier essai d'Elodie (107 px) refusé : « brut et grossier », il manquait de
 - **Lignes douces** : pas de trait noir dans la peau ni dans le lin ; plis d'un pixel continu, jamais en pointillé.
 - **Yeux de 6 px de large** : cils épais, iris à deux tons, blanc de chaque côté. Bouche de 3 à 4 px, joues rosées.
 - **Jupe en grands aplats** de 3 tons, 2 ou 3 plis qui partent de la taille, pas de rayures régulières.
+- **Mains dessinées au pixel, doigt par doigt** (`Sprite.dessin`) : 12 à 16 px de long, pouce détaché, doigts de 2 px et de longueurs différentes,
+  séparés par une ligne rosée qui s'éclaircit vers les jointures. Jamais une forme ronde avec deux traits.

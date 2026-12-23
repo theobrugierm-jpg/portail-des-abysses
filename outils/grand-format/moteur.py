@@ -97,6 +97,15 @@ class Sprite:
         """Mèche folle d'un pixel de large, sans contour."""
         self.fils.append((self.R[mat][ton], self.chemin(pts)))
 
+    def dessin(self, nom, mat, x0, y0, grille):
+        """Pièce dessinée au pixel (mains) : un chiffre = un ton de la matière, '.' = vide."""
+        m = np.zeros((self.h, self.l), bool); t = []; x0 = round(self.flux(x0, y0))
+        for j, ligne in enumerate(grille):
+            for i, c in enumerate(ligne):
+                if c != '.': m[y0 + j, x0 + i] = True; t.append((y0 + j, x0 + i, int(c)))
+        self.piece(nom, mat, m)
+        for y, x, c in t: self.ton[y, x] = c
+
     def rendu(self, sans_ligne=()):
         """Lignes entre pièces (posées sur la pièce de derrière) puis contour extérieur."""
         h, l = self.h, self.l; t = self.ton.copy(); plein = self.no > 0
