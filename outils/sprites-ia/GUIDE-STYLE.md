@@ -135,3 +135,12 @@ elle ne se retrouve pas entièrement en 64 px. Les règles 1 à 10 restent valab
 ### Contrôle avant de montrer un nouveau personnage
 Silhouette en noir reconnaissable ? Une zone calme et une zone riche ? Au moins 15 % de gris ou de blancs cassés ?
 Ombres décalées en teinte ? Col ou écharpe sous le visage ? Un bras occupé ? Puis `verif_style.py`.
+
+### Grand format (fiches et scènes) : retours de Théo du 23/12/2026
+Premier essai d'Elodie (107 px) refusé : « brut et grossier », il manquait de finesse et de style. Outils : `../grand-format/`.
+- **Environ 175 px de haut, 5 à 5,5 têtes.** En dessous, mains, visage et plis deviennent des blocs.
+- **Membres fins, articulations marquées** : cou 7 px, taille 19 px, avant-bras 6 à 7 px, cheville 7 px. Épaules tombantes, pas carrées.
+- **Une ligne de corps souple** : bassin décalé de 3 px, tissu et cheveux qui partent du même côté (le vent).
+- **Lignes douces** : pas de trait noir dans la peau ni dans le lin ; plis d'un pixel continu, jamais en pointillé.
+- **Yeux de 6 px de large** : cils épais, iris à deux tons, blanc de chaque côté. Bouche de 3 à 4 px, joues rosées.
+- **Jupe en grands aplats** de 3 tons, 2 ou 3 plis qui partent de la taille, pas de rayures régulières.
