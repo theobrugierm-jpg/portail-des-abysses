@@ -23,7 +23,7 @@
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |
 
 - Ajouter une scène : créer `plateforme/textes/<id>.js`, l'ajouter dans `index.html`. Le texte de Théo est recopié tel quel.
-- Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemple : Fondebraise).
+- Ajouter un lieu avec image : déposer l'image sans noms dans `plateforme/img/lieux/`, décrire ses bâtiments dans `SCENES`. Version animée facultative : WebP en boucle dans `animee` (exemples : Fondebraise, Combe-aux-Hêtres).
 - Ajouter un intérieur : image dans `plateforme/img/interieurs/`, zones dans `INTERIEURS`, puis `interieur: 'clé'` sur le bâtiment. Une pièce peut elle-même ouvrir un autre intérieur. Gros plan en plein air (exemples : le marché, la Rue des Forges et la Grande Place de Fondebraise) : même principe, image dans `plateforme/img/lieux/` et `dehors: true`. `vers: 'adresse'` relie deux quartiers entre eux.
 - Ajouter une scène animée : déposer la planche et l'affiche dans `plateforme/films/`, la décrire dans `FILMS` (`donnees/lieux.js`) avec le lieu ou le bâtiment dans `lieu`. Exemples : « Elodie fend la bûche », sur sa maison ; « Le duel au crépuscule », sur la fiche de la Clairière du Couchant.
 - Ardance est un État militaire (Théo, 22/12/2026) : toujours des soldats visibles dans ses villes. Au cœur d'une ville, pas de montagne en fond : des maisons tout autour.
