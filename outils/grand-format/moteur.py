@@ -37,6 +37,7 @@ class Sprite:
         self.ton = np.full((h, l), -1); self.mat = np.full((h, l), '', object); self.no = np.zeros((h, l), int)
         self.pieces, self.fixe = [], np.zeros((h, l), bool)
         self.flux = lambda x, y: x  # déhanchement : décale chaque point selon sa hauteur
+        self.haut = lambda y: y  # port du buste : remonte tête et épaules sans toucher au reste
         self.fils = []  # cheveux fous de 1 px, posés après le contour
 
     def _masque(self, dessin):
@@ -44,12 +45,12 @@ class Sprite:
         return np.asarray(im.resize((self.l, self.h), Image.BOX)) >= 127
 
     def forme(self, pts, vif=False):
-        p = [q[:2] for q in pts] if vif else lisse(pts); p = [(self.flux(x, y), y) for x, y in p]
+        p = [q[:2] for q in pts] if vif else lisse(pts); p = [(self.flux(x, y), self.haut(y)) for x, y in p]
         return self._masque(lambda d: d.polygon([(x * E, y * E) for x, y in p], fill=255))
 
     def ruban(self, pts, l0, l1=None):
         """Forme allongée : mèche, manche, lanière. Largeur l0 au départ, l1 à l'arrivée."""
-        l1 = l0 if l1 is None else l1; p = [(self.flux(x, y), y) for x, y in lisse(pts, False)]
+        l1 = l0 if l1 is None else l1; p = [(self.flux(x, y), self.haut(y)) for x, y in lisse(pts, False)]
         def f(d):
             for i in range(len(p) - 1):
                 for t in np.arange(0, 1.01, .5 if len(p) > 4 else .02):
@@ -67,7 +68,7 @@ class Sprite:
         self.ton[m & (self.no == (n or len(self.pieces)))] = ton
 
     def points(self, mat, ton, *xy):
-        for x, y in [(round(x + self.flux(0, xy[0][1])), y) for x, y in xy]: self.ton[y, x], self.mat[y, x], self.fixe[y, x] = ton, mat, True; self.no[y, x] = self.no[y, x] or 1
+        for x, y in [(round(x + self.flux(0, xy[0][1])), y + round(self.haut(xy[0][1]) - xy[0][1])) for x, y in xy]: self.ton[y, x], self.mat[y, x], self.fixe[y, x] = ton, mat, True; self.no[y, x] = self.no[y, x] or 1
 
     def tampon(self, x0, y0, grille, code):
         """Petit dessin au pixel (yeux, bouche). `code` : lettre -> (matière, ton) ; '.' = rien."""
@@ -79,7 +80,7 @@ class Sprite:
         """Ligne continue d'un pixel de large, sans escalier double."""
         c = []
         for x, y in lisse(pts, False, 24):
-            q = (round(self.flux(x, y)), round(y))
+            q = (round(self.flux(x, y)), round(self.haut(y)))
             if not c or q != c[-1]: c.append(q)
         i = 1
         while i < len(c) - 1:
@@ -99,7 +100,7 @@ class Sprite:
 
     def dessin(self, nom, mat, x0, y0, grille):
         """Pièce dessinée au pixel (mains) : un chiffre = un ton de la matière, '.' = vide."""
-        m = np.zeros((self.h, self.l), bool); t = []; x0 = round(self.flux(x0, y0))
+        m = np.zeros((self.h, self.l), bool); t = []; x0, y0 = round(self.flux(x0, y0)), round(self.haut(y0))
         for j, ligne in enumerate(grille):
             for i, c in enumerate(ligne):
                 if c != '.': m[y0 + j, x0 + i] = True; t.append((y0 + j, x0 + i, int(c)))
