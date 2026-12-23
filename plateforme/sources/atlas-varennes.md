@@ -12,7 +12,7 @@ Tout l’atlas est validé. Chaque ligne donne le résumé d’un lieu, tel que 
 | Royaume | Où | Élément | Caractère | Personnages |
 | --- | --- | --- | --- | --- |
 | **Erigne** | Centre | Terre, Foudre | Forêts et montagnes, coupé en deux par l’Échine, stable mais fissuré au sommet | Elodie, Lisa, Robin, Ormond, Mâchefer |
-| **Salvène** | Ouest, côte | Eau | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo |
+| **Salvène** | Ouest, côte | Eau | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Eris, Gérard |
 | **Empire d’Ardance** | Sud | Feu | Volcans, terres arides, académies, fermé depuis la guerre | Tobie, son frère |
 | **Lumen** | Est | Lumière | Cité-sanctuaire du savoir, Ordre des Invocateurs | Elise (Robin y a étudié) |
 | **Morne** | Nord | Ténèbres | Englouti par le Portail des Abysses, voilé | Léna, l’étranger « X » |
@@ -109,7 +109,7 @@ Criques turquoise, oliviers, vignes, cités blanches aux toits de tuiles.
 
 Des dizaines de petites îles semées le long de la côte, brumeuses au nord, ensoleillées au sud.
 
-- **L’Archipel des Brumes** (nord) : îlots de granit battus par les vents ; le **Phare des Brumes** y veille, dernier repère avant le large.
+- **L’Archipel des Brumes** (nord) : îlots de granit battus par les vents ; le **Phare des Brumes** y veille, dernier repère avant le large. Eris en est la gardienne ; Gérard y sonne la cloche les jours de brume. *Eris, Gérard.*
 - **Les Îles Blanches** (sud) : îles de calcaire aux villages de pêcheurs d’éponges et de corail.
 - **L’Île aux Contrebandiers** : îlot rocheux où l’on fait passer ce que le Conseil des Armateurs ne doit pas voir.
 

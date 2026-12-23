@@ -47750,6 +47750,96 @@
    "usage": "Bottes de cuir hautes, jambes écartées"
   },
   {
+   "nom": "gerard_complet",
+   "famille": "personnages",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_complet.png",
+   "largeur": 60,
+   "hauteur": 58,
+   "usage": "Gérard, vieux marin et sonneur de brume : sprite entier"
+  },
+  {
+   "nom": "gerard_maillet",
+   "famille": "armes",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_maillet.png",
+   "largeur": 28,
+   "hauteur": 37,
+   "usage": "Maillet de sonneur, tête de bois cerclée de fer"
+  },
+  {
+   "nom": "gerard_cloche",
+   "famille": "accessoires",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_cloche.png",
+   "largeur": 27,
+   "hauteur": 22,
+   "usage": "Cloche de brume en bronze vert-de-gris, phare gravé"
+  },
+  {
+   "nom": "gerard_tete",
+   "famille": "visage",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_tete.png",
+   "largeur": 26,
+   "hauteur": 28,
+   "usage": "Tête de vieux marin : suroît, barbe blanche, pipe"
+  },
+  {
+   "nom": "gerard_mouette",
+   "famille": "creatures",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_mouette.png",
+   "largeur": 12,
+   "hauteur": 10,
+   "usage": "Petite mouette posée, tournée vers la droite"
+  },
+  {
+   "nom": "gerard_manteau",
+   "famille": "tissus",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_manteau.png",
+   "largeur": 28,
+   "hauteur": 25,
+   "usage": "Ciré ocre à ceinture de corde, pan au vent"
+  },
+  {
+   "nom": "gerard_bras_pres",
+   "famille": "mains",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_bras_pres.png",
+   "largeur": 19,
+   "hauteur": 12,
+   "usage": "Bras plié, manche de ciré, poing fermé sur un manche"
+  },
+  {
+   "nom": "gerard_main_loin",
+   "famille": "mains",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_main_loin.png",
+   "largeur": 9,
+   "hauteur": 6,
+   "usage": "Main posée à plat, doigts vers le bas"
+  },
+  {
+   "nom": "gerard_jambes",
+   "famille": "pieds",
+   "source": "gerard",
+   "forme": "F1",
+   "fichier": "nos-sprites/gerard/gerard_jambes.png",
+   "largeur": 21,
+   "hauteur": 10,
+   "usage": "Bottes de mer noires"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -49810,6 +49900,10 @@
   "eris": {
    "nom": "Eris, gardienne du Phare des Brumes",
    "note": "Dessinée par Claude (outils/eris/), visage compris. Validée par Théo le 23/12."
+  },
+  "gerard": {
+   "nom": "Gérard, vieux marin et sonneur de brume",
+   "note": "Dessiné par Claude (outils/gerard/), visage compris. Validé par Théo le 23/12."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",
