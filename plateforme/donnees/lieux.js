@@ -82,6 +82,8 @@ const SCENES = {
         texte: 'Les arbres fruitiers sont en fleurs. À l’automne, leurs fruits rempliront les tonneaux de la cidrerie.' },
       { id: 'grange', nom: 'La grange', zone: [3, 70.8, 8, 15.4],
         texte: 'La réserve de foin du village, juste à côté du pré aux moutons.' },
+      { id: 'foret', nom: 'La forêt', zone: [55, 1, 24, 11.5],
+        texte: 'Les premiers hêtres de Vervaille commencent à deux pas de la maison d’Elodie.', persos: ['Elodie', 'Lisa'] },
       { id: 'chemin-ranch', nom: 'Vers le Ranch →', zone: [89.2, 33, 8.4, 7], vers: 'erigne/erigne-foret-de-vervaille/ranch',
         texte: 'Le chemin qui mène au ranch de Christine, la mère d’Elodie.' }
     ]
@@ -301,5 +303,11 @@ const FILMS = {
     planche: 'plateforme/films/duel-crepuscule.webp', affiche: 'plateforme/films/duel-crepuscule-affiche.png',
     largeur: 320, hauteur: 180, colonnes: 16, images: 612,
     description: 'Tobie et Elodie échangent quatre coups ; au cinquième, Elodie désarme Tobie et le projette au sol. Il se relève et prépare une boule de feu, quand une voix crie « Arrêtez ça ! ».'
+  },
+  'attaque-loup': {
+    titre: 'L’attaque du loup', sousTitre: 'Elodie, Lisa et un grand loup brun', lieu: 'combe/foret',
+    planche: 'plateforme/films/attaque-loup.webp', affiche: 'plateforme/films/attaque-loup-affiche.png',
+    largeur: 320, hauteur: 180, colonnes: 16, images: 429,
+    description: 'Un grand loup brun jaillit des buissons et frappe Elodie, qui bloque avec sa hache et vole en arrière. Trois flèches l’arrêtent ; Lisa accourt en criant « Elooo !!! ». Elodie répond « Je vais bien », se relève, et toutes deux font face au loup.'
   }
 };

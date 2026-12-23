@@ -1,4 +1,4 @@
-"""« L'attaque du loup » : le grand loup brun surprend Elodie seule sur le chemin, Lisa arrive à temps (demande de Théo, 23/12/2026, hors histoire).
+"""« L'attaque du loup » : le grand loup brun surprend Elodie seule sur le chemin, Lisa arrive à temps (demande de Théo, validée le 23/12/2026).
 Même clairière et même pose finale que scene_loup.py. Partition : temps de l'action en ms ; Temps() y ajoute les arrêts et le ralenti.
 Usage : python3 attaque_loup.py dossier [instants de l'action à contrôler...]"""
 import json, math, os, random, sys
