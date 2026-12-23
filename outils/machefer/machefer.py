@@ -1,6 +1,7 @@
-"""Mâchefer, l'ours d'Ormond, dans la direction artistique 64x64 (essai du 23/12/2026).
+"""Mâchefer, l'ours d'Ormond, dans la direction artistique 64x64 (validé par Théo le 23/12/2026).
 Méthode : GUIDE-STYLE.md sections 12 à 14 (squelette, masses, aplats, ombres par paquets, contour coloré, tête au pixel).
-Usage : python3 machefer.py dossier_de_sortie
+Pose assise ici, les trois autres et les pièces dans poses.py (qui écrit tout).
+Usage : python3 machefer.py dossier_de_sortie   (demande numpy, Pillow et scipy)
 """
 import sys, os
 import numpy as np
@@ -61,6 +62,7 @@ class Ours:
 
     def __init__(s):
         s.px = np.zeros((N, N, 3), int); s.op = np.zeros((N, N), bool)
+        s.nom, s.qui = 'corps', np.full((N, N), '', object)      # quelle partie du corps possède chaque pixel
 
     def piece(s, m, mat, rond=9, angle=100, graine=1, poil=.07, biais=0, trait=1, clair=None, force=None):
         """Pose une masse : ombre par paquets, puis un trait sombre là où elle passe devant une autre."""
@@ -81,7 +83,7 @@ class Ours:
         rampe = np.array(R[mat])
         s.px[m] = rampe[np.clip(T[m], 1, 5)]
         s.px[devant] = rampe[1 if trait == 1 else 0]
-        s.op |= m
+        s.op |= m; s.qui[m] = s.nom
         return T
 
     def contour(s):
@@ -101,6 +103,15 @@ class Ours:
                 if c in cle:
                     s.px[y0 + j, x0 + i] = cle[c]; s.op[y0 + j, x0 + i] = True
                 elif c == '_': s.op[y0 + j, x0 + i] = False
+
+    def parties(s):
+        """Découpe le sprite fini par partie du corps, pour la bibliothèque. Griffes et truffe suivent la partie la plus proche."""
+        vide = s.qui == ''
+        iy, ix = nd.distance_transform_edt(vide, return_distances=False, return_indices=True)
+        q = s.qui[iy, ix]; im = np.array(s.image()); out = {}
+        for n in sorted(set(q[s.op])):
+            p = im.copy(); p[~((q == n) & s.op)] = 0; out[n] = Image.fromarray(p, 'RGBA')
+        return out
 
     def image(s):
         return Image.fromarray(np.dstack([s.px, s.op * 255]).astype(np.uint8), 'RGBA')
@@ -122,6 +133,7 @@ def corps():
                    [[(29, 43), (32.5, 47), (29, 50)]]), 'poil', 11, 70, 15, .10, -.17)
     o.piece(masque([(13, 60), (17, 58.4), (23, 57), (29, 55), (34, 56.6), (35.4, 60), (34, 62.4), (22, 62.4), (14, 62.4)]), 'patte', 5, 170, 3, .04, .06)
     # patte avant, colonne d'appui
+    o.nom = 'patte_avant'
     o.piece(masque([(33, 33), (32, 44), (35, 54), (35, 61), (42, 62.4), (52, 62), (52, 58), (47, 54), (47, 44), (48, 34), (41, 29)],
                    [[(33, 44), (30, 49), (34, 50)]]), 'patte', 8, 95, 21, .06, .02)
     return o
@@ -136,6 +148,7 @@ def museau_ouvert(o):
 
 
 def tete(o, gueule='fermee', col=True):
+    o.nom = 'tete'
     # oreilles rondes, posées sur les côtés du crâne
     o.piece(masque([(27, 8), (26.6, 4.6), (29, 2.2), (32.4, 2.4), (34.4, 5), (34, 9), (30, 11)]), 'poil', 4, 90, 2, .03, -.06)
     o.piece(masque([(46.5, 5), (47.6, 2.6), (50, 2), (52.2, 3.6), (52.4, 6.6), (50, 9), (46, 8)]), 'poil', 4, 90, 2, .03, -.12)
@@ -202,13 +215,11 @@ def traits(o):
     d(37, 40, *RUNE)
 
 
-def final(o):
-    o.contour(); traits(o)
-    return o.image()
+def assis():
+    o = corps(); tete(o); o.contour(); traits(o)
+    return o
 
 
 if __name__ == '__main__':
     s = sys.argv[1]; os.makedirs(s, exist_ok=True)
-    o = corps(); tete(o); im = final(o); im.save(f'{s}/machefer.png')
-    b = Image.new('RGBA', (N, N), (92, 112, 104, 255)); b.alpha_composite(im)
-    b.resize((960, 960), 0).save(f'{s}/zoom.png')
+    assis().image().save(f'{s}/machefer-assis.png')

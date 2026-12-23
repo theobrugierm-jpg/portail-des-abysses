@@ -47310,6 +47310,146 @@
    "usage": "Bottes de cuir noir"
   },
   {
+   "nom": "machefer_assis_complet",
+   "famille": "personnages",
+   "source": "machefer",
+   "forme": "assis",
+   "fichier": "nos-sprites/machefer/machefer_assis_complet.png",
+   "largeur": 58,
+   "hauteur": 61,
+   "usage": "Mâchefer, l'ours d'Ormond, assis, calme, pose de base (64×64) : sprite entier"
+  },
+  {
+   "nom": "machefer_dresse_complet",
+   "famille": "personnages",
+   "source": "machefer",
+   "forme": "dresse",
+   "fichier": "nos-sprites/machefer/machefer_dresse_complet.png",
+   "largeur": 71,
+   "hauteur": 88,
+   "usage": "Mâchefer, l'ours d'Ormond, dressé, il rugit (96×96) : sprite entier"
+  },
+  {
+   "nom": "machefer_marche_complet",
+   "famille": "personnages",
+   "source": "machefer",
+   "forme": "marche",
+   "fichier": "nos-sprites/machefer/machefer_marche_complet.png",
+   "largeur": 85,
+   "hauteur": 52,
+   "usage": "Mâchefer, l'ours d'Ormond, en marche (96×96) : sprite entier"
+  },
+  {
+   "nom": "machefer_endormi_complet",
+   "famille": "personnages",
+   "source": "machefer",
+   "forme": "endormi",
+   "fichier": "nos-sprites/machefer/machefer_endormi_complet.png",
+   "largeur": 91,
+   "hauteur": 38,
+   "usage": "Mâchefer, l'ours d'Ormond, endormi, runes en veilleuse (96×96) : sprite entier"
+  },
+  {
+   "nom": "machefer_tete_calme",
+   "famille": "visage",
+   "source": "machefer",
+   "forme": "assis",
+   "fichier": "nos-sprites/machefer/machefer_tete_calme.png",
+   "largeur": 39,
+   "hauteur": 35,
+   "usage": "Tête d'ours de trois quarts, collerette argentée, yeux d'ambre"
+  },
+  {
+   "nom": "machefer_tete_rugissante",
+   "famille": "visage",
+   "source": "machefer",
+   "forme": "dresse",
+   "fichier": "nos-sprites/machefer/machefer_tete_rugissante.png",
+   "largeur": 39,
+   "hauteur": 35,
+   "usage": "Tête d'ours gueule ouverte, crocs"
+  },
+  {
+   "nom": "machefer_tete_endormie",
+   "famille": "visage",
+   "source": "machefer",
+   "forme": "endormi",
+   "fichier": "nos-sprites/machefer/machefer_tete_endormie.png",
+   "largeur": 38,
+   "hauteur": 24,
+   "usage": "Tête d'ours, yeux clos"
+  },
+  {
+   "nom": "machefer_patte_appui",
+   "famille": "mains",
+   "source": "machefer",
+   "forme": "assis",
+   "fichier": "nos-sprites/machefer/machefer_patte_appui.png",
+   "largeur": 23,
+   "hauteur": 31,
+   "usage": "Patte avant en colonne, griffes au sol"
+  },
+  {
+   "nom": "machefer_patte_au_pas",
+   "famille": "mains",
+   "source": "machefer",
+   "forme": "marche",
+   "fichier": "nos-sprites/machefer/machefer_patte_au_pas.png",
+   "largeur": 36,
+   "hauteur": 47,
+   "usage": "Épaule et patte avant posées loin devant"
+  },
+  {
+   "nom": "machefer_patte_levee",
+   "famille": "mains",
+   "source": "machefer",
+   "forme": "dresse",
+   "fichier": "nos-sprites/machefer/machefer_patte_levee.png",
+   "largeur": 25,
+   "hauteur": 37,
+   "usage": "Patte avant levée, griffes sorties"
+  },
+  {
+   "nom": "machefer_patte_tendue",
+   "famille": "mains",
+   "source": "machefer",
+   "forme": "dresse",
+   "fichier": "nos-sprites/machefer/machefer_patte_tendue.png",
+   "largeur": 50,
+   "hauteur": 30,
+   "usage": "Patte avant tendue devant le torse, griffes sorties"
+  },
+  {
+   "nom": "machefer_pattes_croisees",
+   "famille": "mains",
+   "source": "machefer",
+   "forme": "endormi",
+   "fichier": "nos-sprites/machefer/machefer_pattes_croisees.png",
+   "largeur": 50,
+   "hauteur": 10,
+   "usage": "Pattes avant allongées au sol"
+  },
+  {
+   "nom": "machefer_rune_montagne",
+   "famille": "effets",
+   "source": "machefer",
+   "forme": "pièce",
+   "fichier": "nos-sprites/machefer/machefer_rune_montagne.png",
+   "largeur": 7,
+   "hauteur": 7,
+   "usage": "Rune de la Montagne (un pic et un point), allumée"
+  },
+  {
+   "nom": "machefer_rune_montagne_braise",
+   "famille": "effets",
+   "source": "machefer",
+   "forme": "pièce",
+   "fichier": "nos-sprites/machefer/machefer_rune_montagne_braise.png",
+   "largeur": 7,
+   "hauteur": 6,
+   "usage": "Rune de la Montagne en veilleuse"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -49358,6 +49498,10 @@
   "etranger": {
    "nom": "L'étranger (X) : trois poses, avec et sans capuche",
    "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s'en va, manteau au vent, capuche mise."
+  },
+  "machefer": {
+   "nom": "Mâchefer, l'ours d'Ormond : quatre poses",
+   "note": "Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",
