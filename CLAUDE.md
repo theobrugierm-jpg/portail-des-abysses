@@ -92,7 +92,7 @@ Références validées : Lisa et Elodie (4 formes chacune), Ormond (base + évol
   Les unités de la nouvelle DA sont listées dans `HD` (donnees.js).
 - Scènes animées et combats : suivre `outils/combat/GUIDE-COMBAT.md` et y reporter les retours de Théo.
 - Ajouter un sprite validé : déposer le PNG dans `outils/sprites-ia/`, l'ajouter à `integrer_da.py`, relancer le script.
-- Nouveau personnage : lire d'abord `GUIDE-STYLE.md` sections 11 et 12 (sprites que Théo apprécie, coiffures, ordre de travail), puis comparer avec `planche_controle.py`.
+- Nouveau personnage : lire d'abord `GUIDE-STYLE.md` sections 11 à 13 (sprites que Théo apprécie, coiffures, ordre de travail, traits et matières), puis comparer avec `planche_controle.py`.
 - Ne jamais copier le visuel d'un jeu existant : s'inspirer du genre seulement.
 - Transition en cours : les bêtes et les 5 autres apprentis sont encore dans l'ancien style C (chibi 32×32).
 
