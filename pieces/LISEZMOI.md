@@ -78,3 +78,10 @@ Réimporter ou modifier la sélection (chaque script ne touche qu'à ses propres
 - décors, objets, créatures, effets : `python3 outils/pieces/importer_decors.py` (les 4 dépôts à cloner sont en tête du script) ;
 - bateaux, antique, désert, animaux : `python3 outils/pieces/importer_opengameart.py <dossier>` (télécharge lui-même depuis opengameart.org).
 Refusé : tout pack qui interdit la redistribution (la plupart des packs itch.io « gratuits »), tout ce qui vient d'un jeu commercial.
+
+## Références privées (hors du dépôt)
+
+Les sprites que Théo apprécie mais dont l'auteur ou la licence sont inconnus ne vont pas ici : ce dépôt est public.
+Ils sont gardés, entiers et découpés en pièces, dans les fichiers du projet (`jeu-gacha/pieces-externes/references-theo/`).
+Ils servent à étudier, pas à copier : aucun de leurs pixels ne va dans un sprite publié. Leurs leçons sont dans
+`outils/sprites-ia/GUIDE-STYLE.md`, section 11. Pour en ajouter un : `python3 outils/pieces/capture_vers_sprite.py capture.png sprite.png`.

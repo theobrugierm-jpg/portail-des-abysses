@@ -84,3 +84,54 @@ Les écarts ne sont pas des fautes : ils signalent ce qui s'éloigne du genre (e
 - `style64.py` : rampes, contour sélectif, attente, ombre, gabarit d'attaque, export GIF.
 - `verif_style.py` : contrôle chiffré d'un sprite.
 - `../sprites/integrer_da.py` : convertit les sprites validés en données de jeu (`jeu/js/sprites-da.js`).
+- `../pieces/capture_vers_sprite.py` : retrouve le vrai sprite (grille d'origine, fond enlevé) dans une capture d'écran agrandie.
+
+## 11. Leçons des sprites que Théo apprécie (23/12/2026)
+Quatre sprites choisis par Théo, étudiés un par un : une mage de feu au manteau rouge, un sabreur aux cheveux blancs,
+une elfe archère en blanc, un chevalier en armure verte. **On en reprend les principes, jamais les pixels, les palettes ni les tenues.**
+Auteurs inconnus : les sprites et leurs pièces ne sont pas dans ce dépôt.
+
+### Ce qu'ils ont de différent de nos sprites de combat
+| | Mage | Sabreur | Elfe | Chevalier | Nos formes 1 |
+|---|---|---|---|---|---|
+| Hauteur du corps (sans flamme, queue de cheval ni plumet) | 79 px | 88 px | 105 px | 165 px | 48 à 54 px |
+| Têtes de haut (compté à la main) | 4,7 | 5,2 | 5,7 | 5,1 | 2,8 à 3,9 |
+| Pixels sombres / très clairs | 43 % / 9 % | 35 % / 28 % | 37 % / 34 % | 31 % / 4 % | environ 50 % / 12 % |
+| Pixels peu saturés | 12 % | 54 % | 56 % | 60 % | 0 à 8 % |
+
+Ils sont plus grands et plus élancés que nos sprites 64×64. Leur finesse vient en partie de cette taille :
+elle ne se retrouve pas entièrement en 64 px. Les règles 1 à 10 restent valables pour les sprites de combat.
+
+### À reprendre à toutes les tailles
+1. **Une idée par personnage, lisible en silhouette noire** : manteau évasé et main levée ; queue de cheval et fourreau en diagonale ;
+   oreilles pointues et arc ; plumet et épaulières. Une seule grande forme qui dépasse, le reste du corps est compact.
+2. **Une grande zone calme à côté d'une zone riche.** Les détails se concentrent sur la tête, le col, la ceinture et les avant-bras.
+   Le bas du manteau, le pantalon ou les jambes restent en aplats de 3 à 5 tons. Ne pas détailler partout.
+3. **Des gris et des blancs cassés pour faire vivre la couleur.** Trois références sur quatre ont plus de la moitié de pixels peu saturés,
+   et une ou deux couleurs vives seulement. Nos sprites en ont presque zéro : viser au moins 15 à 25 % (acier, lin, fourrure, cuir passé).
+4. **Les ombres changent de teinte, elles ne font pas que foncer.** Rouge vif (6°) vers bordeaux (359°), puis prune (330°), puis bleu nuit (250°).
+   Blanc : lavande dans l'ombre moyenne (245°), prune dans l'ombre profonde. Or : jaune (43°), ocre (31°), brun rouge (357°).
+   Peau : pêche (25°), rose (10°), prune (335°).
+5. **Le clair contre le sombre au bon endroit** : doublure presque noire derrière une robe claire, pan blanc devant un pantalon noir,
+   col clair sous le visage. C'est ce contraste qui sépare les pièces, pas une ligne de contour de plus.
+6. **Un liseré clair sur les bords de plaque** (1 px beige ou or) suivi d'une ligne sombre : l'armure se lit pièce par pièce
+   sans ajouter de couleur. Un accent de couleur opposée (plastron et plumet roux sur armure verte) suffit à réveiller l'ensemble.
+7. **Un col** (fourrure, écharpe, cape roulée) entre la tête et le torse. Il encadre le visage et évite l'effet « tête posée ».
+8. **Cheveux en 2 ou 3 grosses masses**, une bande de reflet, puis quelques mèches de 1 px qui sortent du contour aux pointes.
+   Jamais de rayures régulières. Deux longues mèches fines devant les épaules donnent tout de suite de la finesse.
+9. **Visage très simple** : 7 à 9 px de large, œil de 2 px sombres et 1 px d'iris coloré, une ombre sous la frange.
+   Expression par la paupière et l'angle de la tête. Une bouche de 1 px rosé n'apparaît que sur les visages de plus de 100 px de haut.
+10. **Contour coloré, fermé, de 1 px** : prune pour le rouge, violet-gris pour le blanc, presque noir seulement pour l'armure et le cuir.
+11. **Pose calme mais asymétrique** : poids sur une jambe, un bras occupé (arme, sort, hanche), l'autre détendu, pieds décalés de 3 à 8 px
+    en hauteur. Les personnages gagnent du caractère sans pose de combat.
+12. **La lumière d'un sort touche le personnage** : cœur blanc, puis jaune, orange, rouge en éclats carrés détachés,
+    et quelques pixels jaunes sur l'épaule la plus proche.
+
+### Ce qu'on ne reprend pas
+- Les centaines de couleurs presque identiques de deux des quatre images (bruit d'image générée ou compressée) : garder nos 30 à 48 couleurs.
+- Le tramage et les pixels isolés dans les cheveux : du bruit une fois réduit à 64 px.
+- Les armes noires et fines de 1 px (l'arc de l'elfe) : elles disparaissent sur un décor sombre.
+
+### Contrôle avant de montrer un nouveau personnage
+Silhouette en noir reconnaissable ? Une zone calme et une zone riche ? Au moins 15 % de gris ou de blancs cassés ?
+Ombres décalées en teinte ? Col ou écharpe sous le visage ? Un bras occupé ? Puis `verif_style.py`.
