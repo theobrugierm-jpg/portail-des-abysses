@@ -80,7 +80,7 @@ def sol(t):
 
 
 def terre(t, p):
-    p = nd.binary_closing(nd.binary_opening(p, iterations=2), iterations=6); v = bruit(29, 9, 2.5); t.px[p] = TERRE[3]; t.px[p & (v > .75)] = TERRE[4]; t.px[p & (v < -.9)] = TERRE[2]
+    p = nd.binary_closing(nd.binary_opening(np.pad(p, 12, mode='edge'), iterations=2), iterations=6)[12:-12, 12:-12]; v = bruit(29, 9, 2.5); t.px[p] = TERRE[3]; t.px[p & (v > .75)] = TERRE[4]; t.px[p & (v < -.9)] = TERRE[2]
     haut = p & ~np.roll(p, 1, 0); t.px[haut] = TERRE[1]; t.px[p & np.roll(haut, 1, 0)] = TERRE[2]; e = nd.binary_dilation(p) & ~p; t.px[e] = HERBE[2]
     TERRES.append(p)
 
