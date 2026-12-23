@@ -146,3 +146,5 @@ Premier essai d'Elodie (107 px) refusé : « brut et grossier », il manquait de
 - **Jupe en grands aplats** de 3 tons, 2 ou 3 plis qui partent de la taille, pas de rayures régulières.
 - **Mains dessinées au pixel, doigt par doigt** (`Sprite.dessin`) : 12 à 16 px de long, pouce détaché, doigts de 2 px et de longueurs différentes,
   séparés par une ligne rosée qui s'éclaircit vers les jointures. Jamais une forme ronde avec deux traits.
+- **Bras au repos** : ils tombent près du corps, coude à peine plié, la main devant la cuisse. Des bras écartés des deux côtés donnent un air tendu.
+  L'objet tenu se rapproche du corps ; un peu de peau entre la manche et le poignet de cuir aide à lire l'avant-bras.
