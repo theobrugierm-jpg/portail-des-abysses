@@ -53,7 +53,7 @@
 |---|---|
 | `outils/plateforme/` | `generer_atlas.py` : atlas et zones de la carte → `plateforme/donnees/atlas.js` |
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
-| `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py` |
+| `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py`, `planche_controle.py` (lisibilité et ressemblance entre personnages) |
 | `outils/lisa/` | Lignée de Lisa validée le 21/12/2026 : `arc_lisa.py` (arc « Branche vivante », un par forme) et `lignee_lisa.py` (tenues des formes 2 à 4 posées sur la forme 1). Puis relancer `integrer_da.py` et `decouper_sprites.py` |
 | `outils/etranger/` | L'étranger (X) validé le 22/12/2026 : `etranger.py` (trois poses, avec et sans capuche). Puis relancer `decouper_sprites.py` |
 | `outils/combat/` | Scènes de combat animées : `GUIDE-COMBAT.md` (**à lire avant toute scène animée**), `scene.py` (moteur : poses tenues, arrêts, caméra, effets), `tobie_combat.py` (Tobie articulé), `cour.py` (décor), `essai_duel.py` (duel d'essai, hors histoire), `elodie_combat.py` (Elodie articulée), `clairiere.py` (décor de forêt), `elodie_bois.py` (Elodie fend la bûche), `crepuscule.py` (clairière au soleil couchant), `regards.py` (gros plan sur les yeux), `duel_crepuscule.py` (duel de Tobie et Elodie : auras, boule de feu, voix hors champ) |
@@ -92,7 +92,7 @@ Références validées : Lisa et Elodie (4 formes chacune), Ormond (base + évol
   Les unités de la nouvelle DA sont listées dans `HD` (donnees.js).
 - Scènes animées et combats : suivre `outils/combat/GUIDE-COMBAT.md` et y reporter les retours de Théo.
 - Ajouter un sprite validé : déposer le PNG dans `outils/sprites-ia/`, l'ajouter à `integrer_da.py`, relancer le script.
-- Nouveau personnage : lire d'abord `GUIDE-STYLE.md` section 11 (leçons des sprites que Théo apprécie).
+- Nouveau personnage : lire d'abord `GUIDE-STYLE.md` sections 11 et 12 (sprites que Théo apprécie, coiffures, ordre de travail), puis comparer avec `planche_controle.py`.
 - Ne jamais copier le visuel d'un jeu existant : s'inspirer du genre seulement.
 - Transition en cours : les bêtes et les 5 autres apprentis sont encore dans l'ancien style C (chibi 32×32).
 
