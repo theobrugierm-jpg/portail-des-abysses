@@ -228,3 +228,55 @@ montre chaque sprite à taille réelle, en gris et en silhouette, compte les pix
 - Repères du 23/12 : nos personnages vont de 0,48 à 0,70 de ressemblance. Le maximum est Lisa / Elodie, puis Ormond / Samson (0,67).
   **Un nouveau personnage doit viser moins de 0,60 avec chacun des autres.** C'est un signal, pas une note : la pose et l'arme comptent aussi.
 - Pixels isolés : 4 à 12 % chez nous, 3 à 7 % sur les quatre références de la section 11. Au-dessus de 8 %, regarder si ce sont des détails voulus ou du bruit.
+
+## 13. Du croquis au sprite : traits, ombres et matières (23/12/2026)
+Tiré de l'article de Livresquare partagé par Théo, « Créer de l'art de personnage pixel : du croquis au sprite »
+(https://tips.clip-studio.com/fr-fr/articles/11408). Il porte sur des sprites de 256 px de haut pour dialogues et romans visuels :
+on n'en garde que ce qui vaut aussi pour nos sprites de combat, et ce qui complète les sections 1 à 12.
+
+### Passer d'une idée à la petite taille
+- **Le sprite adapte le croquis, il ne le réduit pas.** Ce qui se perd parmi les petits détails est agrandi (bout de manche, main, boucle)
+  ou supprimé. Une expression trop fine est remplacée par une plus simple.
+- Réduire ou agrandir une image toujours **au plus proche voisin** (`Image.NEAREST`), jamais avec lissage.
+
+### Des lignes propres
+- **Une seule épaisseur de trait** dans tout le sprite : 1 px. Pas de coin doublé par accident.
+- **Des marches régulières** : une diagonale avance par paquets égaux (2, 2, 2), une courbe par paquets qui changent peu à peu (4, 3, 2, 1, 1, 2, 3, 4).
+  Un pixel seul au milieu d'une suite de 2 fait une bosse.
+- **Une cassure voulue est permise** là où elle décrit la forme : pointe de mèche, coude, coin d'armure. Partout ailleurs, la corriger.
+
+### Ombres
+- **Jamais d'ombre « en oreiller »** : assombrir tout le tour d'une pièce en gardant le centre clair l'aplatit.
+  L'ombre suit la lumière (en haut, côté regard) et le volume : chaque pièce a un côté clair et un côté sombre.
+- **1 à 3 tons d'ombre par matière.** Au-delà, l'ombre devient boueuse à cette taille.
+- **Liseré de passage** (facultatif) : 1 px d'une teinte plus vive entre la lumière et l'ombre, surtout sur la peau (rosé) et les tissus clairs.
+- **Une ombre n'est pas uniforme** : l'éclaircir légèrement à un endroit suffit à donner du détail sans ajouter d'objet.
+
+### La matière se lit au reflet
+| Matière | Reflet |
+|---|---|
+| Métal poli, or, gemme | petit, presque blanc, bord net, à côté d'une ombre profonde |
+| Cheveux, cuir ciré, soie | clair, en bande brisée |
+| Laine, lin, cuir passé | un seul ton au-dessus de la base, large, sans blanc |
+| Pierre, bois | presque pas de reflet, le relief vient des ombres |
+
+Dans un même personnage, la matière la plus brillante est celle qu'on veut faire remarquer. Si tout brille, rien ne ressort.
+
+### Lumière réfléchie
+- Le bord d'une ombre reçoit un peu de la couleur voisine : 1 px, plus clair que l'ombre, **toujours plus sombre que la zone éclairée**.
+- Sa couleur vient de ce qui éclaire (feu, magie, neige, coucher de soleil). La même touche sur plusieurs matières **lie la palette**.
+- Même réserve que le contre-jour de la section 12 : formes évoluées et scènes, pas les formes de base.
+
+### Montrer le résultat
+Exporter en PNG, agrandi d'un **nombre entier** (×4, ×5…) au plus proche voisin. Un petit sprite envoyé tel quel est étiré et flouté par les sites.
+
+### Ce qu'on ne reprend pas
+- **Tramage** (damiers, lignes) : écarté par les sections 3 et 11, il fait du bruit en 64 px.
+- **Dégradés, flou sur les joues, modes de fusion, postérisation** : ils multiplient les couleurs presque identiques, puis les réduisent au hasard.
+  Nos rampes de 3 à 5 tons donnent un résultat plus net.
+- **Adoucir le contour extérieur** par des tons intermédiaires : le sprite change de décor, un halo apparaîtrait. À l'intérieur, un ton intermédiaire
+  reste possible sur une courbe, au cas par cas.
+- La toile de 128×256 : le grand format est un essai arrêté (section 11).
+
+### À vérifier en plus avant de montrer un personnage
+Diagonales régulières ? Aucune pièce ombrée tout autour ? Une seule matière qui brille vraiment ? Rien d'important perdu à taille réelle ?
