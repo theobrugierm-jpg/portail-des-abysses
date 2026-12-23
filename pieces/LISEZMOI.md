@@ -84,7 +84,7 @@ Refusé : tout pack qui interdit la redistribution (la plupart des packs itch.io
 Les sprites que Théo apprécie mais dont l'auteur ou la licence sont inconnus ne vont pas ici : ce dépôt est public.
 Ils sont gardés, entiers et découpés en pièces, dans les fichiers du projet (`jeu-gacha/pieces-externes/references-theo/`).
 Ils servent à étudier, pas à copier : aucun de leurs pixels ne va dans un sprite publié. Leurs leçons sont dans
-`outils/sprites-ia/GUIDE-STYLE.md`, section 11. Pour en ajouter un : `python3 outils/pieces/capture_vers_sprite.py capture.png sprite.png`.
+`outils/sprites-ia/GUIDE-STYLE.md`, sections 11 et 12. Pour en ajouter un : `python3 outils/pieces/capture_vers_sprite.py capture.png sprite.png`.
 
 ## Elodie en grand format (essai)
 

@@ -83,6 +83,7 @@ Les écarts ne sont pas des fautes : ils signalent ce qui s'éloigne du genre (e
 ## 10. Outils
 - `style64.py` : rampes, contour sélectif, attente, ombre, gabarit d'attaque, export GIF.
 - `verif_style.py` : contrôle chiffré d'un sprite.
+- `planche_controle.py` : taille réelle, silhouette et ressemblance entre personnages (section 12).
 - `../sprites/integrer_da.py` : convertit les sprites validés en données de jeu (`jeu/js/sprites-da.js`).
 - `../pieces/capture_vers_sprite.py` : retrouve le vrai sprite (grille d'origine, fond enlevé) dans une capture d'écran agrandie.
 
@@ -153,3 +154,77 @@ Premier essai d'Elodie (107 px) refusé : « brut et grossier », il manquait de
   séparés par une ligne rosée qui s'éclaircit vers les jointures. Jamais une forme ronde avec deux traits.
 - **Bras au repos** : ils tombent près du corps, coude à peine plié, la main devant la cuisse. Des bras écartés des deux côtés donnent un air tendu.
   L'objet tenu se rapproche du corps ; un peu de peau entre la manche et le poignet de cuir aide à lire l'avant-bras.
+
+## 12. Coiffures et tutoriels partagés par Théo (23/12/2026)
+Une planche de 11 coiffures posées sur la même tête, un tutoriel de cristal (signé Rappenem), un guide des angles isométriques
+et un tutoriel « sprite 16 bits ». Mesures faites sur les images remises à leur vraie grille. Même règle qu'en section 11 :
+on reprend la méthode, jamais les pixels ni les palettes ; les images restent hors du dépôt.
+
+### Ordre de travail d'un nouveau personnage
+1. **Choisir ce qui le distingue** : corpulence, pose, coiffure, objet. Il ne doit pas repartir du même corps que le précédent.
+2. **Silhouette en un seul ton**, par blocs : tête, masse des cheveux, vêtement, jambes. Pas de détail tant qu'on ne reconnaît pas le personnage.
+3. **Aplats**, une matière à la fois, 3 à 5 tons par matière.
+4. **Ombres et lumières par paquets de pixels**, jamais en dégradé.
+5. **Contour coloré**, puis éclats et contre-jour en dernier.
+6. **Regarder à taille réelle** (`planche_controle.py`). Si le personnage devient une tache, refaire la silhouette, ne pas ajouter de détails.
+
+### Cheveux
+Sur une tête de 15 px, la même tête change complètement de caractère avec la seule coiffure. Pour diversifier, commencer par là.
+- **Partir du crâne** : tracer le cercle du crâne, puis poser les cheveux autour. Ils dépassent de 1 à 2 px au-dessus
+  et de 2 à 4 px devant ; à l'arrière, de 0 px (cheveux courts et plats) à 4 px (boucles). Des cheveux collés au crâne donnent un casque.
+- **4 tons suffisent**, dans ces proportions : ombre 36 à 56 %, base 28 à 38 %, clair 13 à 27 %, reflet 3 à 5 %. L'ombre sert de contour et de fond.
+  Nos cheveux actuels en comptent plus : 5 pour Tobie, 7 pour Robin, 11 pour Lisa, 16 pour Elodie. Viser 4 ou 5 pour les prochains.
+- **Écart franc entre les tons** : chaque ton est environ 1,5 fois plus lumineux que le précédent pour des cheveux foncés, un peu moins pour des blonds.
+- **La teinte tourne** : brun de 10° (ombre) à 26° (reflet), roux de 353° à 33°, violet de 253° à 281°.
+  Le contour des cheveux blonds est vieux rose (8°), pas brun ni noir.
+- **Le reflet est une bande brisée**, 5 à 6 px sous le sommet, coupée par les mèches. Pas un trait continu, pas de points éparpillés.
+- **Les pointes font le style** :
+
+| Effet voulu | Comment |
+|---|---|
+| Sage, net (carré à frange) | bas coupé droit, frange en ligne, mèches de 2 px séparées par des fentes d'ombre |
+| Vif, garçon manqué (court ébouriffé) | pointes de 1 à 2 px qui sortent à l'arrière, à des hauteurs différentes |
+| Doux (carré souple, ondulé) | bas qui rebique vers l'extérieur, contour en vagues |
+| Froid, élégant (long et raide) | deux longs pans verticaux, bas en escalier, presque tout en ombre |
+| Sauvage (long bouclé) | contour irrégulier des deux côtés, reflets aussi dans les longueurs |
+| Précieux (anglaises) | bandes obliques alternant clair et ombre, chaque boucle plus étroite que celle du dessus |
+
+- **La raie et la frange changent l'expression** : front dégagé en triangle = ouvert ; frange qui touche les cils = réservé ;
+  grande mèche devant un œil = secret. L'oreille visible (2 à 4 px) allège un côté.
+- Dessiner les cheveux **en pièce séparée du visage** : la même tête sert à essayer plusieurs coiffures.
+
+### Cristaux, gemmes, lames et métal poli
+Neuf étapes, utiles pour la magie, les pierres runées et les armes : croquis au trait ; contour propre et couleur unie ; **facettes** tracées ;
+ombre et lumière, **un ton par facette** selon la position de la lumière ; lumières et ombres secondaires en bandes obliques dans les facettes ;
+**éclats blancs** et contour coloré ; **contre-jour** d'une autre couleur du côté opposé à la lumière ; variation de teinte ; halo et finitions.
+- Les arêtes sont plus claires que les facettes : ce sont elles qui donnent le volume.
+- Le blanc pur est réservé à une ou deux facettes, en forme de facette et non en point.
+- Le contre-jour (violet ou bleu sur un cristal rouge) reste sur le bord opposé à la lumière. Sur un personnage : 1 px sur le bord arrière,
+  pour les formes évoluées ou une scène de magie seulement.
+- Le halo est une couche à part, comme nos effets (section 6).
+
+### Angle de vue
+Nos sprites de combat sont vus de côté : ceci ne sert que pour **un personnage posé dans un lieu vu de haut** (villages, places).
+
+| Hauteur de la caméra | Hauteur théorique du corps | Usage |
+|---|---|---|
+| 30° (sol en losange 2:1) | 87 % | visages et tenues lisibles : **à choisir par défaut** |
+| 35,3° (isométrique exact) | 82 % | intermédiaire |
+| 45° | 71 % | grille du sol très lisible, visage écrasé |
+
+- Le pourcentage est le cosinus de l'angle. Sur les mannequins du guide, l'écart dessiné est plus faible : 51, 50 et 47 px de face.
+- Plus la caméra monte, plus la tête prend de place et plus le torse et les jambes se tassent.
+- Garder un seul angle dans une même image, bâtiments compris. L'ombre se pose sur le sol, à plat.
+
+### Ce qu'on ne reprend pas
+Le tutoriel « 16 bits » a un texte en partie illisible et des chiffres incohérents. On n'en garde que ce qui recoupe nos mesures
+(silhouette d'abord, 3 à 5 tons par matière, ombres par paquets, contrôle à taille réelle). On écarte :
+- le **contour noir pur** : le nôtre garde la teinte de la matière (section 4) ;
+- la **bouche d'un pixel** en 64×64 : nos sprites de combat n'en ont pas (section 1).
+
+### Contrôle : `planche_controle.py`
+`python3 planche_controle.py planche.png nouveau.png lisa-f1.png elodie-f1.png tobie-f1.png robin-f1.png ormond-f1.png samson-f1.png`
+montre chaque sprite à taille réelle, en gris et en silhouette, compte les pixels isolés et compare les silhouettes deux à deux.
+- Repères du 23/12 : nos personnages vont de 0,48 à 0,70 de ressemblance. Le maximum est Lisa / Elodie, puis Ormond / Samson (0,67).
+  **Un nouveau personnage doit viser moins de 0,60 avec chacun des autres.** C'est un signal, pas une note : la pose et l'arme comptent aussi.
+- Pixels isolés : 4 à 12 % chez nous, 3 à 7 % sur les quatre références de la section 11. Au-dessus de 8 %, regarder si ce sont des détails voulus ou du bruit.
