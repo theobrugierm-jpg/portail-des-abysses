@@ -1,4 +1,4 @@
-"""Elodie et Lisa face au grand loup brun : clairière de hêtres, image fixe de 320x180, vue plongeante de trois quarts.
+"""Elodie et Lisa face au grand loup brun : clairière de hêtres, image fixe de 320x180, héroïnes à l'échelle de leurs sprites.
 Écrit la scène (x1 et x4) et les trois sprites détourés. Usage : python3 scene_loup.py dossier_de_sortie"""
 import math, os, random, sys
 import numpy as np
@@ -152,13 +152,13 @@ def scene(W, A, E):
     for i in range(12): buisson(t, i * 29 + 4, LISIERE + 1, 17, 13 + 5 * (i % 3 == 0) + 4 * (i in (0, 11)), 50 + i)
     k = sol(t)
     hetre(t, 26, 74, 19, 61); hetre(t, 303, 78, 22, 63)
-    for x, y, w, h, g in ((62, 77, 9, 8, 1), (74, 80, 5, 4, 2), (101, 71, 6, 5, 3)): ombre(t, (x + 3, y + 1, w + 3, 3)); rocher(t, x, y, w, h, g)
+    for x, y, w, h, g in ((90, 75, 9, 8, 1), (102, 78, 5, 4, 2), (120, 70, 5, 4, 3)): ombre(t, (x + 3, y + 1, w + 3, 3)); rocher(t, x, y, w, h, g)
     ombre(t, (292, 108, 36, 5)); souche(t, 274, 107)
-    fougere(t, 48, 82, 2); fougere(t, 8, 84, 3, 15); fougere(t, 276, 84, 4, 12); fougere(t, 314, 122, 5, 14)
-    herbes(t, k, ((62, 76, 22, 10), (292, 100, 44, 14), (213, 128, 70, 20), (52, 112, 40, 36), (100, 150, 36, 28), (26, 68, 30, 14), (303, 72, 32, 14)))
+    fougere(t, 50, 78, 2, 11); fougere(t, 8, 84, 3, 15); fougere(t, 276, 84, 4, 12); fougere(t, 314, 122, 5, 14)
+    herbes(t, k, ((100, 74, 28, 11), (292, 100, 44, 14), (213, 128, 70, 20), (52, 112, 40, 36), (100, 150, 36, 28), (26, 68, 30, 14), (303, 72, 32, 14)))
     ombre(t, (213, 124, 62, 11), (192, 138, 26, 6), (140, 122, 17, 5), (256, 130, 22, 6)); poser(t, W, 126, 24)
-    ombre(t, (46, 136, 20, 5)); poser(t, A, 16, 77)
-    ombre(t, (91, 172, 21, 5)); poser(t, E, 59, 112)
+    ombre(t, (45, 134, 20, 5)); poser(t, A, 10, 69)
+    ombre(t, (100, 171, 24, 5)); poser(t, E, 59, 106)
     # premier plan : rochers et fougères dans les coins
     ombre(t, (303, 174, 24, 5)); rocher(t, 304, 172, 14, 13, 8); rocher(t, 287, 175, 7, 6, 9, False); fougere(t, 318, 176, 6, 15); fougere(t, 4, 178, 7, 17); fougere(t, 26, 182, 8, 13)
     return t
