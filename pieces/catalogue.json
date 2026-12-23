@@ -47490,6 +47490,86 @@
    "usage": "Rune de la Montagne en veilleuse"
   },
   {
+   "nom": "mere_elodie_complet",
+   "famille": "personnages",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_complet.png",
+   "largeur": 35,
+   "hauteur": 60,
+   "usage": "La mère d'Elodie, fermière et soigneuse de bêtes : sprite entier"
+  },
+  {
+   "nom": "mere_elodie_tete",
+   "famille": "visage",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_tete.png",
+   "largeur": 18,
+   "hauteur": 16,
+   "usage": "Tête aux traits marqués, cheveux noirs tirés en arrière, mèche grise à la tempe"
+  },
+  {
+   "nom": "mere_elodie_natte",
+   "famille": "cheveux",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_natte.png",
+   "largeur": 6,
+   "hauteur": 15,
+   "usage": "Natte noire et grise, anneau d'or"
+  },
+  {
+   "nom": "mere_elodie_bras",
+   "famille": "mains",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_bras.png",
+   "largeur": 9,
+   "hauteur": 25,
+   "usage": "Bras baissé, manche de lin retroussée, poing fermé"
+  },
+  {
+   "nom": "mere_elodie_seau",
+   "famille": "accessoires",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_seau.png",
+   "largeur": 12,
+   "hauteur": 13,
+   "usage": "Seau de bois cerclé de fer, plein de lait"
+  },
+  {
+   "nom": "mere_elodie_levraut",
+   "famille": "accessoires",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_levraut.png",
+   "largeur": 12,
+   "hauteur": 14,
+   "usage": "Levraut pansé, à porter au creux du bras"
+  },
+  {
+   "nom": "mere_elodie_poche",
+   "famille": "accessoires",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_poche.png",
+   "largeur": 9,
+   "hauteur": 9,
+   "usage": "Poche de tablier : rouleau de bandage et herbes de soin"
+  },
+  {
+   "nom": "mere_elodie_bottes",
+   "famille": "pieds",
+   "source": "mere_elodie",
+   "forme": "F1",
+   "fichier": "nos-sprites/mere_elodie/mere_elodie_bottes.png",
+   "largeur": 24,
+   "hauteur": 12,
+   "usage": "Bottes de cuir hautes, pieds écartés"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
@@ -49542,6 +49622,10 @@
   "machefer": {
    "nom": "Mâchefer, l'ours d'Ormond : quatre poses et sa forme évoluée",
    "note": "Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes »."
+  },
+  "mere_elodie": {
+   "nom": "La mère d'Elodie, fermière et soigneuse de bêtes",
+   "note": "Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d'Elodie forme 1. Version de base validée par Théo le 23/12."
   },
   "ormond": {
    "nom": "Ormond de Haute-Roche v5 : base et évolué",

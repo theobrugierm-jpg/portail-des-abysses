@@ -558,6 +558,18 @@ def definitions():
             ('rune_montagne', 'effets', 'Rune de la Montagne (un pic et un point), allumée', 'pièce'),
             ('rune_montagne_braise', 'effets', 'Rune de la Montagne en veilleuse', 'pièce')):
         c = ouvre('machefer-pieces/' + nom); ajoute('machefer', 'machefer_' + nom, fam, usage, forme, c, tout(c, c.load()))
+    # ---------------- La mère d'Elodie, validée le 23/12/2026 (dessin : outils/mere-elodie/) ----------------
+    c = ouvre('mere-elodie')
+    ajoute('mere_elodie', 'mere_elodie_complet', 'personnages', 'La mère d\'Elodie, fermière et soigneuse de bêtes : sprite entier', 'F1', c, tout(c, c.load()))
+    for nom, fam, usage in (
+            ('tete', 'visage', 'Tête aux traits marqués, cheveux noirs tirés en arrière, mèche grise à la tempe'),
+            ('natte', 'cheveux', 'Natte noire et grise, anneau d\'or'),
+            ('bras', 'mains', 'Bras baissé, manche de lin retroussée, poing fermé'),
+            ('seau', 'accessoires', 'Seau de bois cerclé de fer, plein de lait'),
+            ('levraut', 'accessoires', 'Levraut pansé, à porter au creux du bras'),
+            ('poche', 'accessoires', 'Poche de tablier : rouleau de bandage et herbes de soin'),
+            ('bottes', 'pieds', 'Bottes de cuir hautes, pieds écartés')):
+        c = ouvre('mere-elodie-pieces/' + nom); ajoute('mere_elodie', 'mere_elodie_' + nom, fam, usage, 'F1', c, tout(c, c.load()))
     return P
 
 
@@ -599,6 +611,8 @@ def main():
                      'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s\'en va, manteau au vent, capuche mise.'},
         'machefer': {'nom': 'Mâchefer, l\'ours d\'Ormond : quatre poses et sa forme évoluée',
                      'note': 'Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes ».'},
+        'mere_elodie': {'nom': 'La mère d\'Elodie, fermière et soigneuse de bêtes',
+                        'note': 'Dessiné par Claude (outils/mere-elodie/), visage et bottes à partir d\'Elodie forme 1. Version de base validée par Théo le 23/12.'},
         'ormond': {'nom': 'Ormond de Haute-Roche v5 : base et évolué',
                    'note': 'Refait par Claude sur le corps de Tobie officier (même base que Robin), validé par Théo le 16/12.'},
         'elodie': {'nom': 'Elodie, formes 1 à 4 (sprites validés)',

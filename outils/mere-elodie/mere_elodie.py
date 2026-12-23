@@ -1,7 +1,9 @@
 """La mère d'Elodie, fermière et soigneuse de bêtes au Ranch : sprite de combat 64x64.
 Visage et dessus des cheveux : pixels d'Elodie forme 1 (elodie-f1.png), retouchés à la main (traits marqués, mèches grises).
 Corps dessiné ici : plus grand et plus large qu'Elodie, manches de lin retroussées, tablier de cuir, levraut pansé et seau.
-Usage : python3 outils/mere-elodie/mere_elodie.py [dossier]   (par défaut : outils/sprites-ia)"""
+Validé par Théo le 23/12/2026 (bras affiné et rapproché du buste à sa demande).
+Usage : python3 outils/mere-elodie/mere_elodie.py [dossier]   (par défaut : outils/sprites-ia)
+        -> mere-elodie.png et mere-elodie-pieces/*.png (pièces pour la bibliothèque)"""
 import math, os, sys
 from PIL import Image, ImageDraw
 ICI = os.path.dirname(os.path.abspath(__file__)); SPR = os.path.join(ICI, '..', 'sprites-ia')
@@ -230,6 +232,17 @@ def dessine(levraut=True, seau=True):
     return im
 
 
+def pieces():
+    """Chaque élément dessiné seul, donc entier même là où un autre le recouvre."""
+    out = {}
+    for nom, g in (('tete', TETE), ('natte', NATTE), ('bras', BRAS), ('seau', SEAU), ('levraut', LEVRAUT), ('poche', POCHE)):
+        out[nom] = Image.new('RGBA', (N, N)); grille(out[nom], 20, 20, g)
+    out['bottes'] = Image.new('RGBA', (N, N)); bottes(out['bottes'])
+    return out
+
+
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else SPR
     dessine().save(os.path.join(d, 'mere-elodie.png'))
+    os.makedirs(os.path.join(d, 'mere-elodie-pieces'), exist_ok=True)
+    for nom, im in pieces().items(): im.save(os.path.join(d, 'mere-elodie-pieces', nom + '.png'))

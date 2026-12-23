@@ -22,6 +22,7 @@ const ROYAUME_PLUS = {
 // Portraits (dernières versions validées : formes 1, Ormond v5, Crouti = golem de fromage 32 px). Clé = nom tel qu'il apparaît dans l'atlas.
 const PERSOS = {
   'Elodie':   { img: 'plateforme/img/persos/elodie.png' },
+  'La mère d’Elodie': { img: 'plateforme/img/persos/mere-elodie.png' },
   'Lisa':     { img: 'plateforme/img/persos/lisa.png' },
   'Ormond':   { img: 'plateforme/img/persos/ormond.png' },
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
@@ -248,7 +249,7 @@ const INTERIEURS = {
   },
   'maison-elodie': {
     nom: 'La maison d’Elodie', image: 'plateforme/img/interieurs/maison-elodie-rdc.png', largeur: 1920, hauteur: 1080,
-    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'ses parents'],
+    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'la mère d’Elodie', 'le père d’Elodie'],
     texte: 'Une grande salle autour du feu, l’atelier où Elodie range ses haches, et la chambre de ses parents.',
     batiments: [
       { id: 'table', nom: 'La grande table', zone: [50, 42.8, 18.1, 24.4],

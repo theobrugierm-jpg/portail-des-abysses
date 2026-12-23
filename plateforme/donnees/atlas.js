@@ -263,7 +263,9 @@ const ATLAS = {
        "x": 34.17,
        "y": 52.94,
        "texte": "Le refuge de la mère d'Elodie, où vivent les bêtes rescapées de la contamination.",
-       "persos": []
+       "persos": [
+        "La mère d'Elodie"
+       ]
       },
       {
        "id": "bosquet",
