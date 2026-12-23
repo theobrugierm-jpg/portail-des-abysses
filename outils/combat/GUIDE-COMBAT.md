@@ -280,6 +280,14 @@ Ailes d'abord : positions extrêmes, puis intermédiaires, 8 images au plus. Mar
 - Prévoir dès le dessin des détails qui se répètent facilement d'une image à l'autre. [S40]
 - Traînée d'arme : pleine, dans les deux tons les plus clairs de l'arme, puis un reste qui rétrécit à l'image suivante. [S41]
 
+### Essai du loup (« L'attaque du loup », 23/12/2026, en attente de l'avis de Théo)
+Constaté en montant `outils/loup/attaque_loup.py` :
+- Une grosse bête en squelette (épaule, bassin, quatre pattes, tête, queue) se dessine en une vingtaine de poses ; la cible d'une patte doit être à la portée du membre, sinon la patte se replie sous la gueule.
+- Pour un bond hors d'un buisson : garder un calque « devant » et dessiner la bête derrière pendant les premières images, avec un départ bas.
+- Une flèche brune disparaît sur un pelage brun : hampe claire et empennage vif.
+- Passer d'un profil à une vue de trois quarts : le faire pendant l'action d'un autre personnage (ici, Elodie qui se relève).
+- Une bulle ne couvre jamais un visage ni la gueule : la placer sur du sol vide.
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés.

@@ -19,7 +19,8 @@ def griffes(t, x, y, n=3, pas=5):
         t.aplat([(a, y), (a + 3, y), (a + 3, y + 2), (a, y + 4), (a - 1, y + 4)], OS[3]); t.pt(a, y + 1, OS[5]); t.pt(a, y + 2, OS[4])
 
 
-def loup():
+def loup(gueule=1., dy=0):
+    """gueule : 0 babines retroussées, 1 grande ouverte ; dy : la tête s'abaisse (souffle)."""
     t = Toile(176, 124); M = t.masque
     # queue touffue, relevée
     t.masse(M([(122, 50), (134, 46), (146, 36), (156, 24), (166, 18), (170, 26), (167, 38), (158, 50), (146, 60), (130, 64)],
@@ -48,7 +49,7 @@ def loup():
     t.masse(M([(20, 34), (30, 22), (46, 18), (60, 24), (68, 38), (68, 56), (60, 70), (46, 76), (28, 72), (18, 60), (14, 46)],
               [[(16, 40), (5, 44), (16, 52)], [(15, 50), (7, 60), (20, 60)], [(20, 60), (16, 74), (32, 70)], [(64, 32), (76, 36), (68, 46)], [(67, 46), (79, 54), (66, 60)], [(64, 58), (73, 72), (54, 72)], [(24, 28), (15, 27), (18, 40)]]),
             DOS, 10, 90, 17, .13, .10)
-    tete(t)
+    tete(t, 41, 50 + dy, gueule)
     # doigts et griffes
     for x, y in ((62, 107), (69, 107), (75, 106)): t.trait([(x, y), (x, y + 5)], PATTE[0])
     griffes(t, 57, 112, 4, 6)
@@ -59,7 +60,7 @@ def loup():
     return t.contour(NOIR)
 
 
-def tete(t, X=41, Y=50):
+def tete(t, X=41, Y=50, ouvre=1.):
     """Tête au trait : museau vers le bas à gauche. (X, Y) = racine du museau."""
     A = lambda pts, c, **k: t.aplat([(X + x, Y + y) for x, y in pts], c, **k)
     L = lambda pts, c: t.trait([(X + x, Y + y) for x, y in pts], c)
@@ -78,6 +79,8 @@ def tete(t, X=41, Y=50):
     A([(-17, -9), (-11, -18), (-5, -20), (-8, -11), (-14, -6)], p[4])
     A([(-5, -22), (3, -22), (3, -10), (0, -2), (-4, -10)], d[2]); A([(-3, -22), (1, -22), (0, -8)], d[1])
     # gueule ouverte
+    B, A0, L0 = -round(13 * (1 - ouvre)), A, L                # la mâchoire remonte quand la gueule se ferme
+    haut = lambda pts: [(x, max(min(y, 15), y + B) if y > 15 else y) for x, y in pts]; A = lambda pts, c, **k: A0(haut(pts), c, **k); L = lambda pts, c: L0(haut(pts), c)
     A([(-13, 13), (12, 12), (12, 24), (6, 35), (-3, 38), (-12, 33), (-15, 22)], NOIR)
     A([(-12, 14), (11, 13), (10, 24), (5, 32), (-3, 35), (-10, 30), (-13, 22)], g[1])
     A([(-9, 16), (8, 16), (6, 24), (-3, 26), (-9, 22)], g[0])
@@ -85,6 +88,7 @@ def tete(t, X=41, Y=50):
     # mâchoire du bas
     A([(-15, 22), (-12, 23), (-10, 31), (-3, 35), (4, 33), (10, 23), (12, 23), (7, 36), (-3, 40), (-12, 35)], NOIR)
     A([(-13, 26), (-9, 32), (-3, 35), (4, 34), (9, 27), (6, 35), (-3, 38), (-11, 34)], c[2]); L([(-11, 32), (-4, 36)], c[4])
+    A, L = A0, L0
     # museau
     m = A([(-9, -4), (7, -4), (11, 6), (14, 14), (8, 19), (-1, 17), (-10, 20), (-16, 15), (-13, 5)], NOIR)
     A([(-8, -4), (6, -4), (10, 6), (13, 13), (8, 18), (0, 16), (-3, 16), (-10, 19), (-15, 14), (-12, 5)], c[3])
@@ -98,9 +102,9 @@ def tete(t, X=41, Y=50):
     def croc(x, y, h, l=3):
         A([(x, y), (x + l, y), (x + l / 2, y + h)], NOIR) if False else None
         for k in range(h): w = max(1, round(l * (1 - k / h))); L([(x + (l - w) // 2, y + k), (x + (l - w) // 2 + w - 1, y + k)], DENT if k < h - 1 else DENT2)
-    croc(-11, 18, 8, 4); croc(6, 17, 8, 4)
+    croc(-11, 18, 8 if ouvre > .5 else 5, 4); croc(6, 17, 8 if ouvre > .5 else 5, 4)
     for x in (-6, -3, 0, 3): croc(x, 16, 3, 2)
-    for x, h in ((-9, 6), (5, 6)):
+    for x, h in ((-9, 6), (5, 6)) if ouvre > .5 else ():
         for k in range(h): w = max(1, round(3 * (k + 1) / h)); L([(x, 32 - h + k), (x + w - 1, 32 - h + k)], DENT)
     # arcades et yeux
     A([(-17, -10), (-7, -3), (-5, 1), (-9, 1), (-17, -5)], NOIR); A([(17, -11), (6, -3), (4, 1), (9, 1), (18, -5)], NOIR)
