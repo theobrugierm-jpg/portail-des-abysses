@@ -304,6 +304,9 @@ Constaté en montant `outils/sacrifice/` (76 s, puis 2 min 11 dans la version lo
 - **Épée à deux mains.** Si une main est à plus de 16 px de l'épaule, le bras paraît étiré : avancer l'épaule, puis ramener la garde (`tenue`). Garde à la hanche pour attendre, garde haute avant un grand coup.
 - **Une personnalité se lit dans les coups.** Samson, noble : il salue avant, attend qu'on se retourne, recule quand l'autre tombe. Pas de moulinet ni de geste moqueur.
 - **Long duel en trois temps.** Changer de distance à chaque temps (loin, au contact, dans les airs), et placer un souffle de 1 à 2 s entre deux salves. Un choc toutes les 200 à 300 ms, trois à six par salve, le dernier plus fort et tenu plus longtemps.
+- **Un peu de sang, à sa place** (demande de Théo, 26/12, qui a aimé la joue entaillée de Samson). Une entaille de 3 px, un filet au coin des lèvres, la pointe de la lame rougie par endroits, l'acier visible entre les taches ; trois teintes sombres, jamais de flaque.
+- **Émotion : un gros plan.** Une larme d'un pixel ne se voit pas. Couper sur la scène agrandie (`larme`), redessiner le visage à la taille de l'écran, laisser la larme perler, glisser et tomber, puis revenir au plan large avant le fondu.
+- **Ne pas casser l'élan** (Théo, 26/12 : pause de Lisa avant l'arc tranché retirée). Une seule marque de respect par temps du duel ; le dernier échange mène droit au coup décisif.
 - **Ne pas empiler les accessoires.** Une hache plantée juste sous les pieds brouille la pose : décaler l'action de 30 px.
 - **Scène longue.** Au-delà de 500 images, une planche WebP est trop grande (16 383 px par côté) : rendre un film MP4 agrandi ×4, sans flou.
 

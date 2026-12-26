@@ -162,9 +162,10 @@ _cS = {'n': '38160e', 'p': 'fbdcb4', 'w': 'f4e6d8', 'o': 'e08a20'}
 _yS = lambda g, d: [(13 + i, 14 + j, _cS[c]) for j, l in enumerate(g.split()) for i, c in enumerate(l) if c != '.'] + [(18 + i, 14 + j, _cS[c]) for j, l in enumerate(d.split()) for i, c in enumerate(l) if c != '.']
 YEUX_S = {'clos': _yS('.ppp .ppp .nnn .npp', '.pp .pp .nn .p.'), 'plisse': _yS('nnpp .nnn .pno .ppp', '.pn nnn .no .p.'), 'grand': _yS('nnnn .wnw .wnw .wow', '.nn .nw .nw .o.')}
 _S = {}
-def samson(nom, vif=0, yeux=None, blesse=False, feu=0):
-    """vif : la lame brûle. feu : forme éveillée (phase 1 à 8). yeux : 'clos' ou 'plisse'. blesse : la joue entaillée."""
-    k = nom, vif, yeux, blesse, feu
+SANG = ('6a1018', '94161e', 'b8222a')
+def samson(nom, vif=0, yeux=None, blesse=False, feu=0, sang=False):
+    """vif : la lame brûle. feu : forme éveillée (phase 1 à 8). yeux : 'clos' ou 'plisse'. blesse : la joue entaillée. sang : le bout de la lame rougi."""
+    k = nom, vif, yeux, blesse, feu, sang
     if k in _S: return _S[k]
     q = lire(POSES_S, nom, ('angle',)); b = q['bassin']; base = nom, vif
     if base not in _S:
@@ -175,6 +176,13 @@ def samson(nom, vif=0, yeux=None, blesse=False, feu=0):
     for x, y, c in YEUX_S.get(yeux, ()): a[ty + y, tx + x] = rgba(hx(c))
     if blesse:
         for x, y, c in ((13, 20, 'a01820'), (14, 19, 'd02a30'), (15, 18, 'd02a30')): a[ty + y, tx + x] = rgba(hx(c))
+    if sang:                                                                                # du bout vers la garde, en langues inégales, jamais sur le contour
+        ca, sa = math.cos(math.radians(q['angle'])), math.sin(math.radians(q['angle'])); im = a.copy()
+        for y in range(1, a.shape[0] - 1):
+            for x in range(1, a.shape[1] - 1):
+                u, v = (x - g[0]) * ca + (y - g[1]) * sa, -(x - g[0]) * sa + (y - g[1]) * ca
+                if 24 + 4 * math.sin(v * 2.1 + 1) < u < 36 and round(u * 1.3 - v) % 6 and abs(v) < 4 and a[y, x, 3] and a[y, x, :3].sum() > 260: im[y, x] = rgba(hx(SANG[2 if v < 0 else 1]))
+        a = im
     r = math.radians(q['angle']); rep = dict(garde=g, pointe=(g[0] + 33 * math.cos(r), g[1] + 33 * math.sin(r)), angle=q['angle'], tete=(tx + 9, ty + 9), torse=(E.X0 + 37 + b[0], 36 + b[1] + DY))
     _S[k] = a, rep; return _S[k]
 
@@ -318,9 +326,9 @@ YEUX_L = {None: _yL('pmmm nnnb pnhb pihp pppp', 'pm nn nh ih pp'), 'plisse': _yL
 
 
 _L = {}
-def lisa(nom, forme=3, expr=None, charge=0, lame=0, t=0):
-    """lame : longueur de la lame d'énergie (0 à 44)."""
-    k = nom, forme, expr, charge, lame, t
+def lisa(nom, forme=3, expr=None, charge=0, lame=0, t=0, blesse=0):
+    """lame : longueur de la lame d'énergie (0 à 44). blesse : 1, la joue et le coin des lèvres ; 2, la tunique aussi."""
+    k = nom, forme, expr, charge, lame, t, blesse
     if k in _L: return _L[k]
     T, B, J, C_, Q = MORCEAUX[forme]; q = lire(POSES_L, nom, ('incl', 'roule', 'lame')); im = Image.new('RGBA', (LL, LL)); p = im.load(); bx, by = OX + q['bassin'][0], OY + q['bassin'][1]; pen = q['penche']
     b = lambda x, y: (x + bx + round(pen * (43 - y) / 15), y + by + round(abs(pen) * max(0, 43 - y) / 60)); w, ph = q['vent'], q['phase']; tx, ty = b(0, 26)[0] + q['tete'][0], b(0, 26)[1] - 26 + q['tete'][1]
@@ -343,6 +351,8 @@ def lisa(nom, forme=3, expr=None, charge=0, lame=0, t=0):
     main(ma, PF)
     for (x, y), c in sorted(T.items()): met(plat(x, 29) + tx, y + ty + (flotte(x, 29) if x < 29 else 0), c)
     for x, y, c in YEUX_L[expr]: met(x + tx, y + ty, rgba(hx(c)))
+    for x, y, c in ((35, 23, 1), (36, 22, 2), (37, 22, 2), (40, 23, 2), (40, 24, 1)) if blesse else (): met(x + tx, y + ty, rgba(hx(SANG[c])))      # une entaille sur la joue, un filet au coin des lèvres
+    for x, y, c in ((37, 30, 1), (38, 30, 2), (39, 30, 1), (36, 31, 1), (37, 31, 2), (38, 31, 0), (39, 31, 2), (40, 31, 1), (37, 32, 1), (38, 32, 2), (39, 32, 1), (38, 33, 2), (39, 33, 1), (38, 34, 1), (38, 35, 1), (39, 35, 0), (38, 37, 0)) if blesse > 1 else (): met(*b(x, y), rgba(hx(SANG[c])))
     e = b(33, 31); c = E.pli(e, mt, 8, 8.6, 1); V.membre(im, [(*e, 2.4), (*c, 2.1)], PE); V.membre(im, [(*c, 2.3), (*mt, 1.7)], CU); main(mt, PE)
     for (x, y), c in Q.items(): met(*b(x, y), c)
     im = im.crop((0, 0, LL, HL)); a = np.array(im)

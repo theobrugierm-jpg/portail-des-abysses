@@ -126,9 +126,9 @@ def duel_corps():
     S(t + 11190, 'hori0', xs, m=True, **P_)(t + 11310, 'hori1', xs + 2, m=True, **P_)(t + 11440, 'hori2', xs + 2, m=True, **G_)(t + 11570, 'tour0', xs + 2, **G_); trait(t + 11310, 'S', 'hori1', True); g = xs - 62; A(t + 11200, 'plonge', X, X - 8, d=60, m=True, expr='plisse'); A(t + 11260, 'glisse', X - 8, g, d=290, m=True, lin=True, expr='plisse'); A(t + 11550, 'freine', g, g - 5, d=90)
     for i in range(5): POUSSIERE.append((t + 11270 + 55 * i, X - 10 - (X - g) * i / 5, 1, 1.))
     xs += 2; S(t + 11680, 'garde0', xs, **G_); xl = xs - 50; xb = choc(t + 11900, 'pare0', (10, -7), 'pare1', xl, f=1.1, stop=70, ts=False); A(t + 11720, 'fauche0', g - 5, xl - 4, d=170, expr='plisse'); A(t + 11900, 'pare0', xl, expr='plisse'); S(t + 11840, 'pare1', xs, xb, d=60, **G_)
-    A(t + 12050, 'pied0', xl, xb - 38, d=70, expr='plisse'); A(t + 12130, 'pied1', xb - 36, expr='plisse'); COUPS.append((t + 12130, xb - 7, SOL - 24, .9, -.5, 'B')); ARRETS.append((t + 12130, 120)); SECOUSSES.append((t + 12130, .5, (1, 0))); xf = xb + 40
-    S(t + 12130, 'recul', xb, xf - 6, d=260, **G_)(t + 12400, ['plat1', 'plat2'], xf - 6, xf, d=150, p=120, **G_)(t + 13180, 'incline', xf, yeux='clos')(t + 13560, GARDE_S, xf, x0, d=400, p=130, **P_)
-    A(t + 12290, 'vise0', xb - 36, xb - 32, d=100, expr='plisse'); A(t + 12400, 'bande', xb - 32, expr='plisse'); A(t + 12830, 'bande', xb - 32, expr='doux'); A(t + 13020, 'debout0', xb - 32, expr='doux'); A(t + 13500, 'hop0', xb - 32); V(L, t + 13580, t + 13860, xb - 32, XL3, 16, [(t + 13580, 'hop1')]); A(t + 13860, ['garde0', 'garde1'], XL3, p=150, expr='plisse')
+    A(t + 12050, 'pied0', xl, xb - 38, d=70, expr='plisse'); A(t + 12130, 'pied1', xb - 36, expr='plisse'); COUPS.append((t + 12130, xb - 7, SOL - 24, .9, -.5, 'B')); ARRETS.append((t + 12130, 120)); SECOUSSES.append((t + 12130, .5, (1, 0)))
+    # il encaisse, elle le presse déjà : l'arc sera tranché dans le même élan (H4)
+    S(t + 12130, 'recul', xb, x0, d=260, **G_)(t + 12420, GARDE_S, x0, p=130, **P_); A(t + 12290, 'garde0', xb - 36, XL3, d=100, expr='plisse')
     for d, c in ((t + 1110, 1), (t + 12140, 1), (t + 12240, 1)): POUSSIERE.append((d, s + 10 if d < t + 9000 else xb + 14, c, 1.3))
     POUSSIERE.extend([(t + 80, x0 + 14, 1, 1.), (t + 4010, xp, -1, .8), (t + 4860, xe + 5, 1, 1.2), (t + 4870, xe - 7, -1, 1.), (t + 9650, xt + 8, 1, 1.1), (t + 9800, xt - 14, 1, 1.)])
 
