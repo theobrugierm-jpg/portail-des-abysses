@@ -7,7 +7,7 @@ OMBRE = (44, 32, 78); AUTOMNE = dict(ambiance=(264, 246, 226), soleil=46, ombre=
 
 def lisa_p(vue='f', **k):
     """Lisa à l'échelle des habitants : longs cheveux châtains lâchés, mantelet vert, arc dans le dos."""
-    t = personne('41664c', '7a4a34', 4, vue, chale='2f5a3c', **k); C = deg('7a4a34'); d = -1 if vue == 'q' else 1
+    t = personne('41664c', '7a4a34', 4, vue, chale='2f5a3c', **{'dec': .37, **k}); C = deg('7a4a34'); d = -1 if vue == 'q' else 1
     if vue == 'd': t.peindre(t.boite(-6, -34, 6, -15) & (np.abs(t.X) < 6.5 - (t.Y + 34) * .08), tons(C, np.clip(.56 + np.sin(t.X * 1.2) * .16, 0, .99)))
     else: [t.rect(x, -29, x + 2, -16, C[3]) for x in ((-7, 5) if vue == 'f' else (-6 * d - 1,))]
     for y in range(-34, -5): x = round(9 * (1 - ((y + 20) / 15) ** 2) * .6) + 7; t.rect(-x * d, y, -x * d + 1, y, R['neuf'][4])
@@ -82,13 +82,13 @@ def patou():
     """Le grand chien blanc qui dort avec le troupeau."""
     t = Toile(70, 50, 32, 42); C = rampe('a08c84 c4b2a4 e2d4c2 f2e8d8 fffaf0')
     for x in (-15, -10, 8, 13): t.rect(x, -11, x + 4, 0, C[2 if x in (-10, 8) else 3])
-    t.peindre(ell(t, 0, -18, 19, 9), tons(C, np.clip(.72 - (t.Y + 18) * .04 + (alea(t.X // 2, t.Y // 3, 3) - .5) * .18, 0, .99))); t.peindre(ell(t, 18, -27, 8, 7), C[4]); t.peindre(ell(t, 25, -25, 5, 3.6), C[3]); t.rect(28, -27, 30, -25, ENCRE); t.rect(20, -29, 21, -28, ENCRE); t.peindre(ell(t, 13, -26, 3, 6), C[2]); t.ligne(-17, -21, -24, -30, C[3], 5); t.rect(11, -20, 18, -18, R['bois'][2]); t.rect(16, -18, 18, -15, R['laiton'][4]); return t.contour()
+    t.peindre(ell(t, 0, -18, 19, 9), tons(C, np.clip(.72 - (t.Y + 18) * .04 + (alea(t.X // 2, t.Y // 3, 3) - .5) * .18, 0, .99))); t.peindre(ell(t, 18, -27, 8, 7), C[4]); t.peindre(ell(t, 25, -25, 5, 3.6), C[3]); t.rect(28, -27, 30, -25, ENCRE); t.rect(20, -29, 21, -28, ENCRE); t.peindre(ell(t, 13, -26, 3, 6), C[2]); t.ligne(-17, -21, -24 + round(3 * vite(1)), -30 + round(abs(2 * vite(1))), C[3], 5); t.rect(11, -20, 18, -18, R['bois'][2]); t.rect(16, -18, 18, -15, R['laiton'][4]); return t.contour()
 
 
 def grand_bassin(w=130):
     """Le bachal : deux auges de granit, une fontaine de bois sculptée d'un cerf, l'eau de la cascade."""
     t = Toile(w + 40, 120, None, 98); a, b = -w // 2, w // 2
-    mur_pierre_int(t, t.boite(a, -20, b, 0), 6, .06); t.rect(a - 2, -36, b + 2, -20, R['granit'][4]); t.rect(a - 2, -36, b + 2, -35, R['granit'][5]); t.rect(a - 2, -20, b + 2, -19, R['granit'][1]); m = t.boite(a + 4, -33, b - 4, -23) & ~t.boite(-4, -33, 3, -23); v = alea((t.X + t.Y * 2) // 6, t.Y // 2, 3); t.peindre(m, tons('eau', np.clip(.42 + v * .4, 0, .99))); t.rect(a + 4, -33, b - 4, -32, R['eau'][0])
+    mur_pierre_int(t, t.boite(a, -20, b, 0), 6, .06); t.rect(a - 2, -36, b + 2, -20, R['granit'][4]); t.rect(a - 2, -36, b + 2, -35, R['granit'][5]); t.rect(a - 2, -20, b + 2, -19, R['granit'][1]); m = t.boite(a + 4, -33, b - 4, -23) & ~t.boite(-4, -33, 3, -23); v = alea(glisse(t.X + t.Y * 2, 6, 6), t.Y // 2, 3); t.peindre(m, tons('eau', np.clip(.42 + v * .4, 0, .99))); t.rect(a + 4, -33, b - 4, -32, R['eau'][0])
     bois_tex(t, t.boite(-8, -74, 7, -30), 'bois', 3, 5, True, .55); t.rect(-11, -78, 10, -73, R['bois'][4]); t.rect(-11, -78, 10, -78, R['bois'][5]); bois_cerf_mur(t, 0, -78, .85)
     for d in (-1, 1): t.rect(min(d * 8, d * 24), -56, max(d * 8, d * 24), -52, R['bois'][3]); t.rect(min(d * 8, d * 24), -56, max(d * 8, d * 24), -56, R['bois'][5]); q = t.boite(min(d * 23, d * 26), -53, max(d * 23, d * 26), -27); ecume(t, q, t.X, t.Y, 3, .6); t.peindre(ell(t, d * 25, -27, 8, 2.6), R['cascade'][5])
     return t.contour()
@@ -104,7 +104,7 @@ def panneau_m(l=0):
 def brasero_chataignes():
     t = Toile(60, 60, None, 48); [t.ligne(x, 0, x * .6, -16, R['fer'][3], 2) for x in (-14, 14)]; t.peindre((np.abs(t.X) <= 14 - (t.Y + 16) * .4) & (t.Y >= -24) & (t.Y <= -12), tons('fer', np.clip(.5 - t.X * .02, 0, .99))); t.peindre(ell(t, 0, -24, 15, 5), R['feu'][2]); t.peindre(ell(t, 0, -26, 14, 4.4), R['fer'][1])
     for i in range(16): x, y = -10 + (i * 7) % 21, -28 + (i * 3) % 5; t.peindre(ell(t, x, y, 2.2, 1.8), R['madrier'][3 + i % 2]); t.pt(x, y - 1, R['madrier'][5])
-    t.ligne(13, -26, 25, -31, R['fer'][4], 2); t.lueurs.append((0, -20, 1.8)); t.fumees.append((0, -32, 3)); return t.contour()
+    t.ligne(13, -26, 25, -31, R['fer'][4], 2); t.lueurs.append((0, -20, 1.8 + .12 * round(1.4 * vite(1)))); t.fumees.append((0, -32, 3)); [t.pt(-9 + i * 6, -24 + (i + IMAGE // 2) % 3, R['feu'][4 + (i + IMAGE // 3) % 2]) for i in range(4)]; return t.contour()
 
 
 def charrette_foin(w=84):
@@ -141,9 +141,10 @@ def ciel(S, haut, bas='86aac4', horizon='fbdcae', nuages=5):
         m &= PY < cy + 3; S.peindre(m, hexa('fff0d4')); S.peindre(m & (PY > cy - 1), hexa('ecc4a4'))
 
 
-def aigle():
-    t = Toile(60, 34, None, 20); C = R['madrier']
-    for d in (-1, 1): t.peindre(t.poly([(0, -2), (d * 11, -9), (d * 25, -7), (d * 21, -3), (d * 11, -1), (0, 4)]), C[3 if d < 0 else 2]); [t.ligne(d * (20 + i * 2), -5, d * (22 + i * 2), -1, C[1]) for i in range(3)]
+def aigle(dec=0.0):
+    """Il plane, et donne deux coups d'aile par boucle."""
+    t = Toile(60, 44, None, 26); C = R['madrier']; k = (L + dec) % 1; b = round(6 * math.sin(k * 25.13)) if k < .5 else 0
+    for d in (-1, 1): t.peindre(t.poly([(0, -2), (d * 11, -9 + b // 2), (d * 25, -7 + b), (d * 21, -3 + b), (d * 11, -1 + b // 2), (0, 4)]), C[3 if d < 0 else 2]); [t.ligne(d * (20 + i * 2), -5 + b, d * (22 + i * 2), -1 + b, C[1]) for i in range(3)]
     t.peindre(ell(t, 0, 0, 4, 6), C[3]); t.rect(-2, -7, 1, -4, R['lin'][5]); t.rect(-1, -9, 0, -8, R['laiton'][4]); t.rect(-3, 6, 2, 8, C[4]); return t.contour()
 
 
@@ -172,10 +173,10 @@ def grande_tour():
     t = Toile(150, 260, None, 236); mur_pierre_int(t, (t.Y <= 0) & (t.Y >= -128) & (np.abs(t.X) <= 40 - t.Y * -.05), 5); t.ombrer((t.a[..., 3] > 0) & (t.X > 16), .26, OMBRE); t.ombrer(t.boite(-36, -128, 36, -118), .4, OMBRE)
     t.rect(-17, -50, 16, 0, R['granit'][5]); bois_tex(t, t.boite(-13, -46, 12, 0), 'bois', 5, 6, True, .5); [t.rect(-13, y, 8, y + 1, R['fer'][2]) for y in (-38, -10)]; t.rect(7, -24, 9, -21, R['laiton'][4])
     for x, y in ((-24, -74), (20, -96)): t.rect(x - 3, y, x + 3, y + 20, R['granit'][5]); t.rect(x - 1, y + 2, x + 1, y + 18, ENCRE)
-    bois_tex(t, t.boite(-50, -176, 50, -128), 'madrier', 3, 7, False, .56); t.rect(-52, -130, 52, -126, R['bois'][4]); m = t.boite(-42, -170, 42, -152); t.peindre(m, tons(np.array(LUEUR, np.uint8), np.clip(.8 - np.hypot(t.X / 42, (t.Y + 158) / 16) * .7, 0, .99))); t.lueurs.append((0, -160, 1.8)); [t.rect(x, -171, x + 3, -130, R['madrier'][4]) for x in (-50, -22, 19, 47)]; t.rect(-44, -152, 44, -149, R['bois'][5])
+    bois_tex(t, t.boite(-50, -176, 50, -128), 'madrier', 3, 7, False, .56); t.rect(-52, -130, 52, -126, R['bois'][4]); m = t.boite(-42, -170, 42, -152); t.peindre(m, tons(np.array(LUEUR, np.uint8), np.clip(.8 - np.hypot(t.X / 42, (t.Y + 158) / 16) * .7, 0, .99))); t.lueurs.append((0, -160, 1.8 + .10 * round(1.4 * vite(1)))); [t.rect(x, -171, x + 3, -130, R['madrier'][4]) for x in (-50, -22, 19, 47)]; t.rect(-44, -152, 44, -149, R['bois'][5])
     for d in (-1, 1): t.ligne(d * 37, -106, d * 48, -128, R['madrier'][3], 5)
     for d, lu in ((-1, .16), (1, -.14)): couvrir(t, t.poly([(0, -226), (d * 62, -174), (0, -168)]), 'lauze', t.X * 1. + 80, t.Y + 240, lu, 3)
-    banniere_mur(t, -14, -118, 28, 56); return t.contour(hexa('241620'))
+    banniere_mur(t, -14, -118, 28, 56); return flotter(t.contour(hexa('241620')), -17, -115, 17, -58, 2.4)
 
 
 def presentoir_cloches():
@@ -188,3 +189,7 @@ def presentoir_cloches():
 
 def pierre_levee(h=16):
     t = Toile(14, h + 6, None, h + 2); m = (t.Y <= 0) & (t.Y >= -h) & (np.abs(t.X) <= 4 + t.Y * .1); t.peindre(m, tons('granit', np.clip(.6 - t.X * .09, 0, .99))); return t.contour()
+
+
+def voler(x, y, rx=16, ry=5, dec=0.0): return round(x + rx * math.cos(2 * math.pi * (L + dec))), round(y + ry * math.sin(2 * math.pi * (L + dec)))
+def bond(dec=0.0, h=4): return round(h * abs(vite(1, dec)))      # petits sauts des enfants qui jouent

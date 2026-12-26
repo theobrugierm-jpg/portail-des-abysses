@@ -77,7 +77,7 @@ class Scene:
             m &= BAYER[t.Y % 4, t.X % 4] / 16 < 1.25 - q * .75; c = t.a[m, :3].astype(int); t.a[m, :3] = c + (((np.array([255, 236, 170]) - c) * 74) >> 8)
         s.obj.sort(key=lambda o: o[0])
         for z, x, y, o in s.obj:                           # ombre de contact, décalée vers la droite
-            if z < 0: continue
+            if z < 0 or z >= 480: continue                 # 480 et plus : vapeur, poussière, sans ombre
             al = o.a[max(0, o.oy - 9):o.oy + 2, :, 3].any(0); xs = np.nonzero(al)[0]
             if len(xs): a, b = xs[0] - o.ox + x, xs[-1] - o.ox + x; m = (((t.X - (a + b) / 2 - 2) / ((b - a) / 2 + 4)) ** 4 + ((t.Y - y + 2) / 5.5) ** 2) < 1; t.ombrer(m, .30)
         for z, x, y, o in s.obj: t.coller(o, x, y)

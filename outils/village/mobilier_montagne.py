@@ -33,7 +33,12 @@ class Chalet(Scene):
     def mur_bas(s, x0, x1, y, h=15, g=0):
         t = s.t; s.coupe(x0, y, x1, y + 8); mur_pierre_int(t, t.boite(x0, y + 9, x1, y + 8 + h), g); t.rect(x0, y + 9 + h, x1, y + 9 + h, ENCRE); t.ombrer(t.boite(x0 + 3, y + 10 + h, x1 + 6, y + 15 + h), .34)
 
-    def finir(s, nom, dedans=None): Scene.finir(s, nom, dedans); return {k: [round(a / W * 100, 1), round(b / H * 100, 1), round((c - a) / W * 100, 1), round((d - b) / H * 100, 1)] for k, (a, b, c, d) in s.zones.items()}
+    def finir(s, nom, dedans=None):
+        for i, (x, y, w, h, dx) in enumerate(s.rais):      # poussière dorée dans les rayons de soleil
+            p = Toile(w + 60, h + 60, 30, h + 30)
+            for j in range(9): k = (L + float(alea(i, j, 3))) % 1; p.pt(round(float(alea(i, j, 4)) * w + dx * .5 + 3 * math.sin(6.2832 * k)), round(-h * (float(alea(i, j, 5)) * .6 + .5 * k)), hexa('ffe9b4')) if .1 < k < .9 else None
+            s.poser(p, x, y + h, -1); s.obj[-1] = (490, *s.obj[-1][1:])
+        Scene.finir(s, nom, dedans).save(f'{SORTIE}/{nom}-x1.png'); return {k: [round(a / W * 100, 1), round(b / H * 100, 1), round((c - a) / W * 100, 1), round((d - b) / H * 100, 1)] for k, (a, b, c, d) in s.zones.items()}
 
     def pose(s, t, x, y, nom=None, z=None):
         """poser() qui note aussi la zone cliquable."""
@@ -180,12 +185,13 @@ def cheminee_ouverte(w=88, h=66):
     m = t.boite(a + 4, -44, b - 4, -19); t.peindre(m, tons('suie', .3 + (alea(t.X // 5, t.Y // 4, 2) - .5) * .3)); d = np.hypot(t.X / 1.6, t.Y + 22); t.peindre(m & (d < 18 + alea(t.X, t.Y, 3) * 4), hexa('5c2a1e')); t.peindre(m & (d < 11 + alea(t.X, t.Y, 5) * 4), hexa('8f3f20'))
     for x0, y0, x1, y1 in ((-18, -20, 14, -23), (-14, -23, 18, -20)): t.ligne(x0, y0, x1, y1, R['bois'][2], 4); t.ligne(x0, y0 - 1, x1, y1 - 1, R['bois'][4])
     for x, hh, l in ((-13, 9, 4.4), (-6, 14, 5), (0, 17, 5.4), (6, 13, 5), (13, 10, 4.6)):
-        for c, q in ((1, 1.0), (2, .82), (3, .6), (4, .4), (5, .2)): k = (-22 - t.Y) / (hh * q); t.peindre(m & (k >= 0) & (k <= 1) & (np.abs(t.X - x - np.sin(k * 4 + x) * 1.4) < l * q * np.sqrt(np.clip(1 - k, 0, 1)) * 1.1), R['feu'][c])
+        hh += 2.6 * vite(2, x * .13) + 1.4 * vite(3, x * .31)
+        for c, q in ((1, 1.0), (2, .82), (3, .6), (4, .4), (5, .2)): k = (-22 - t.Y) / (hh * q); t.peindre(m & (k >= 0) & (k <= 1) & (np.abs(t.X - x - np.sin(k * 4 + x - 4 * np.pi * P) * 1.6) < l * q * np.sqrt(np.clip(1 - k, 0, 1)) * 1.1), R['feu'][c])
     q = ell(t, 0, -38, 12, 6) & (t.Y > -42); t.peindre(q, tons('cuivre', np.clip(.56 - t.X * .03, 0, .99))); t.rect(-12, -43, 12, -42, R['cuivre'][5]); t.peindre(ell(t, 0, -43, 10, 1.6), hexa('f8dc98')); t.ligne(-11, -43, 0, -50, R['fer'][3]); t.ligne(11, -43, 0, -50, R['fer'][3])
     for x in (a + 1, b - 5): bois_tex(t, t.boite(x, -46, x + 4, -19), 'bois', x + 80, 5, True, .5)
     q = t.poly([(a - 3, -44), (b + 3, -44), (b - 16, -h - 12), (a + 16, -h - 12)]); mur_planches(t, q, 3, 'madrier', False); t.rect(a - 4, -48, b + 4, -43, R['bois'][3]); t.rect(a - 4, -48, b + 4, -48, R['bois'][5]); t.rect(a - 4, -43, b + 4, -43, R['bois'][0]); 
     for i, x in enumerate(range(a + 12, b - 8, 14)): assiette(t, x, -53) if i % 2 else cruche(t, x, -49, ('drapbleu', 'cuivre', 'lin')[i // 2 % 3], 9)
-    t.lueurs.append((0, -24, 3.4)); t.fumees = []; return t.contour()
+    t.lueurs.append((0, -24, 3.4 + .10 * round(1.4 * vite(1)))); t.fumees = []; return t.contour()
 
 
 def comptoir(w=110, h=24):
@@ -202,7 +208,7 @@ def foudre(r=15):
 
 def assis_table(robe, cheveux, peau=0, vue='f', **k):
     """Client assis derrière une table : le buste seul."""
-    t = personne(robe, cheveux, peau, vue, **k); t.a[t.oy - 9:] = 0; return t.contour()
+    k.setdefault('dec', int(robe + cheveux, 16) % 97 / 97); t = personne(robe, cheveux, peau, vue, **k); t.a[t.oy - 9:] = 0; return t.contour()
 
 
 def ratelier(n=5, w=64, feuilles=False):
@@ -235,9 +241,10 @@ def grand_chaudron(r=26):
     """Chaudron de cuivre de la fruitière, sur son foyer de pierre."""
     t = toile(r * 2 + 40, r * 2 + 34); mur_pierre_int(t, t.boite(-r - 5, -16, r + 5, 0), 4); m = t.boite(-12, -12, 12, -1); t.peindre(m, R['suie'][1])
     for x, hh in ((-7, 8), (0, 11), (7, 8)):
+        hh += 1.8 * vite(2, x * .13)
         for c, q in ((2, 1.), (3, .7), (4, .4)): k = (-1 - t.Y) / (hh * q); t.peindre(m & (k >= 0) & (k <= 1) & (np.abs(t.X - x) < 4.4 * q * np.sqrt(np.clip(1 - k, 0, 1))), R['feu'][c])
-    q = (np.abs(t.X) <= r * np.sqrt(np.clip(1 - ((t.Y + 38) / 25.) ** 2, 0, 1)) + 0) & (t.Y >= -40) & (t.Y <= -15); t.peindre(q, tons('cuivre', np.clip(.55 - t.X / r * .30 + (np.abs(t.X + r * .5) < 2) * .2, 0, .99))); t.peindre(ell(t, 0, -40, r + 1, 8), R['cuivre'][5]); t.peindre(ell(t, 0, -40, r - 2, 6.4), tons('lin', np.clip(.82 + np.sin(np.hypot(t.X, (t.Y + 40) * 3) * .6) * .08, 0, .99)))
-    t.rect(r + 9, -84, r + 12, 0, R['bois'][3]); t.rect(r + 9, -84, r + 9, 0, R['bois'][5]); t.rect(-4, -84, r + 12, -81, R['bois'][4]); t.rect(-1, -81, 0, -58, R['fer'][3]); t.ligne(-r, -41, 0, -58, R['fer'][3]); t.ligne(r, -41, 0, -58, R['fer'][3]); t.lueurs.append((0, -6, 2.4)); return t.contour()
+    q = (np.abs(t.X) <= r * np.sqrt(np.clip(1 - ((t.Y + 38) / 25.) ** 2, 0, 1)) + 0) & (t.Y >= -40) & (t.Y <= -15); t.peindre(q, tons('cuivre', np.clip(.55 - t.X / r * .30 + (np.abs(t.X + r * .5) < 2) * .2, 0, .99))); t.peindre(ell(t, 0, -40, r + 1, 8), R['cuivre'][5]); t.peindre(ell(t, 0, -40, r - 2, 6.4), tons('lin', np.clip(.82 + np.sin(np.hypot(t.X, (t.Y + 40) * 3) * .6 - 2 * np.pi * P) * .08, 0, .99)))
+    t.rect(r + 9, -84, r + 12, 0, R['bois'][3]); t.rect(r + 9, -84, r + 9, 0, R['bois'][5]); t.rect(-4, -84, r + 12, -81, R['bois'][4]); t.rect(-1, -81, 0, -58, R['fer'][3]); t.ligne(-r, -41, 0, -58, R['fer'][3]); t.ligne(r, -41, 0, -58, R['fer'][3]); t.lueurs.append((0, -6, 2.4 + .10 * round(1.4 * vite(1)))); return t.contour()
 
 
 def rayon_fromages(w=84, n=4, g=0, pas=17):
@@ -259,3 +266,11 @@ def presse():
 
 def bidon(g=0):
     t = toile(18, 30); m = (t.Y <= 0) & (t.Y >= -17) & (np.abs(t.X) <= 6.4) | (t.Y < -16) & (t.Y >= -21) & (np.abs(t.X) <= 4); t.peindre(m, tons('fer', np.clip(.72 - t.X * .06, 0, .99))); t.rect(-5, -23, 5, -21, R['fer'][5]); t.rect(-6, -14, 6, -14, R['fer'][2]); t.rect(-6, -3, 6, -3, R['fer'][2]); return t.contour()
+
+
+# ---------------- petites vies (animation : vie.py) ----------------
+def vapeur(h=26, g=0, larg=5):
+    """Bouffées tramées au-dessus d'un plat chaud, à poser avec un grand z."""
+    t = Toile(larg * 2 + 30, h + 14, None, h + 8)
+    for i in range(4): k = (P + i / 4) % 1; r = 1.5 + larg * .6 * k; m = np.hypot(t.X - 2.4 * math.sin(k * 7 + g), (t.Y + h * k) * 1.2) < r; t.peindre(m & (BAYER[t.Y % 4, t.X % 4] / 16 < .62 * (1 - k)), hexa('fff4e2'))
+    return t

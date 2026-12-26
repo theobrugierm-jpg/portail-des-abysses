@@ -1,18 +1,19 @@
-# Version animée d'une scène d'Ardance : relance son script pour chacune des 16 images de la boucle, puis les assemble en WebP sans perte.
+# Version animée d'une scène : relance son script pour chacune des images de la boucle, puis les assemble en WebP sans perte.
 # Usage : python3 animer.py SCENE DOSSIER_SORTIE   (SCENE = fondebraise, marche_fondebraise, rue_des_forges ou grande_place)
+# Roc-aux-Cerfs, boucle de 32 images : roc_aux_cerfs, place_roc, bergerie_roc, belvedere_roc, ou une pièce : interieurs_roc:auberge-roc
 # Produit : DOSSIER_SORTIE/<scene>-animee.webp (taille d'origine, agrandi par le site) et <scene>-fixe.png (première image, x2)
 import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
-ICI = os.path.dirname(os.path.abspath(__file__)); SCENE = sys.argv[1]; SORTIE = sys.argv[2] if len(sys.argv) > 2 else '.'
-NB_IMAGES, DUREE = 16, 110                                 # NB_IMAGES : même valeur que dans batiments_ardance.py ; durée en ms
-NOM = SCENE.replace('_', '-')
+ICI = os.path.dirname(os.path.abspath(__file__)); SCENE, _, PIECE = sys.argv[1].partition(':'); SORTIE = sys.argv[2] if len(sys.argv) > 2 else '.'
+NB_IMAGES, DUREE = 32 if 'roc' in SCENE else 16, 110                                 # NB_IMAGES : 16 dans batiments_ardance.py, 32 dans vie.py ; durée en ms
+NOM = PIECE or SCENE.replace('_', '-')
 
 
 def dessiner(i, dossier):
     d = os.path.join(dossier, str(i))
-    subprocess.run([sys.executable, os.path.join(ICI, SCENE + '.py'), d], env={**os.environ, 'IMAGE': str(i)}, check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, os.path.join(ICI, SCENE + '.py'), d, *([PIECE] if PIECE else [])], env={**os.environ, 'IMAGE': str(i)}, check=True, stdout=subprocess.DEVNULL)
     return Image.open(os.path.join(d, NOM + '-x1.png')).convert('RGB')
 
 

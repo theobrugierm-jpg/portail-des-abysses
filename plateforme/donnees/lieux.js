@@ -114,7 +114,7 @@ const SCENES = {
     ]
   },
   'roc-aux-cerfs': {
-    image: 'plateforme/img/lieux/roc-aux-cerfs.png', largeur: 1920, hauteur: 1080,
+    image: 'plateforme/img/lieux/roc-aux-cerfs.png', animee: 'plateforme/img/lieux/roc-aux-cerfs-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Une fin d’après-midi d’automne, dans les Monts du Levant',
     batiments: [
       { id: 'lisa', nom: 'La maison de Lisa', zone: [64.9, 28, 9.6, 14.8], nomEnHaut: true, interieur: 'maison-lisa', persos: ['Lisa', 'Clem'],
@@ -315,7 +315,7 @@ const INTERIEURS = {
     ]
   },
   'place-roc': {
-    nom: 'La place de Roc-aux-Cerfs', dehors: true, image: 'plateforme/img/lieux/place-roc.png', largeur: 1920, hauteur: 1080,
+    nom: 'La place de Roc-aux-Cerfs', dehors: true, image: 'plateforme/img/lieux/place-roc.png', animee: 'plateforme/img/lieux/place-roc-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Fin d’après-midi, jour de marché',
     texte: 'Tout le village passe par ici : pour l’eau, pour le fromage, ou juste pour les nouvelles.',
     batiments: [
@@ -355,7 +355,7 @@ const INTERIEURS = {
     ]
   },
   'bergerie-roc': {
-    nom: 'La bergerie', dehors: true, image: 'plateforme/img/lieux/bergerie-roc.png', largeur: 1920, hauteur: 1080,
+    nom: 'La bergerie', dehors: true, image: 'plateforme/img/lieux/bergerie-roc.png', animee: 'plateforme/img/lieux/bergerie-roc-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Aux dernières maisons, face aux sommets',
     texte: 'Une grange basse, un grand enclos et des cloches dans tous les sens.',
     batiments: [
@@ -387,7 +387,7 @@ const INTERIEURS = {
     ]
   },
   'belvedere-roc': {
-    nom: 'Le belvédère', dehors: true, image: 'plateforme/img/lieux/belvedere-roc.png', largeur: 1920, hauteur: 1080,
+    nom: 'Le belvédère', dehors: true, image: 'plateforme/img/lieux/belvedere-roc.png', animee: 'plateforme/img/lieux/belvedere-roc-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Au soleil couchant, face au sud',
     texte: 'D’ici, on voit les cols, la forêt et l’Empire. C’est la plus belle vue du village, et la mieux gardée.',
     batiments: [
@@ -423,7 +423,7 @@ const INTERIEURS = {
     ]
   },
   'maison-lisa': {
-    nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png', largeur: 1920, hauteur: 1080,
+    nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png', animee: 'plateforme/img/interieurs/maison-lisa-rdc-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Le rez-de-chaussée, à la tombée du jour', persos: ['Lisa', 'Clem'],
     texte: 'Une grande pièce de bois et de pierre, où tout est prêt pour repartir en montagne.',
     batiments: [
@@ -450,7 +450,7 @@ const INTERIEURS = {
     ]
   },
   'chambre-lisa': {
-    nom: 'La chambre de Lisa', image: 'plateforme/img/interieurs/maison-lisa-etage.png', largeur: 1920, hauteur: 1080,
+    nom: 'La chambre de Lisa', image: 'plateforme/img/interieurs/maison-lisa-etage.png', animee: 'plateforme/img/interieurs/maison-lisa-etage-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'À l’étage, sous les lauzes', persos: ['Lisa'],
     texte: 'Une chambre sous le toit, avec la cascade pour voisine.',
     batiments: [
@@ -472,7 +472,7 @@ const INTERIEURS = {
     ]
   },
   'auberge-roc': {
-    nom: 'L’auberge de Roc-aux-Cerfs', image: 'plateforme/img/interieurs/auberge-roc.png', largeur: 1920, hauteur: 1080,
+    nom: 'L’auberge de Roc-aux-Cerfs', image: 'plateforme/img/interieurs/auberge-roc.png', animee: 'plateforme/img/interieurs/auberge-roc-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Le soir, quand les chasseurs rentrent',
     texte: 'Un grand feu, de longues tables et une odeur de fromage fondu jusque dans la rue.',
     batiments: [
@@ -500,7 +500,7 @@ const INTERIEURS = {
     ]
   },
   'maison-chasseurs': {
-    nom: 'La maison des chasseurs', image: 'plateforme/img/interieurs/maison-chasseurs.png', largeur: 1920, hauteur: 1080,
+    nom: 'La maison des chasseurs', image: 'plateforme/img/interieurs/maison-chasseurs.png', animee: 'plateforme/img/interieurs/maison-chasseurs-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Avant la battue',
     texte: 'C’est ici que l’on décide où l’on chasse, et surtout où l’on ne chasse pas.',
     batiments: [
@@ -528,7 +528,7 @@ const INTERIEURS = {
     ]
   },
   'facteur-arcs': {
-    nom: 'L’atelier du facteur d’arcs', image: 'plateforme/img/interieurs/facteur-arcs.png', largeur: 1920, hauteur: 1080,
+    nom: 'L’atelier du facteur d’arcs', image: 'plateforme/img/interieurs/facteur-arcs.png', animee: 'plateforme/img/interieurs/facteur-arcs-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Des copeaux partout, et l’odeur du bois frais',
     texte: 'Un bon arc prend des mois. Le facteur d’arcs n’aime pas qu’on lui demande quand ce sera prêt.',
     batiments: [
@@ -556,7 +556,7 @@ const INTERIEURS = {
     ]
   },
   'cave-fromages': {
-    nom: 'La cave à fromages', image: 'plateforme/img/interieurs/cave-fromages.png', largeur: 1920, hauteur: 1080,
+    nom: 'La cave à fromages', image: 'plateforme/img/interieurs/cave-fromages.png', animee: 'plateforme/img/interieurs/cave-fromages-animee.webp', largeur: 1920, hauteur: 1080,
     ambiance: 'Dans la roche, toujours fraîche',
     texte: 'Le lait de la bergerie entre par la porte. Il en ressort des mois plus tard, en meules.',
     batiments: [

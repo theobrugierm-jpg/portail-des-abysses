@@ -5,7 +5,7 @@ from batiments_foret import *
 
 # Animation : IMAGE va de 0 à NB_IMAGES - 1, P est la phase (0 à 1). Tout ce qui bouge est périodique, donc la boucle n'a pas de coupure.
 NB_IMAGES = 16
-IMAGE = int(os.environ.get('IMAGE', 0)); P = IMAGE / NB_IMAGES
+IMAGE = int(os.environ.get('IMAGE', 0)); P = IMAGE % NB_IMAGES / NB_IMAGES      # une boucle de 32 images (vie.py) fait deux tours
 def onde(k=1, dec=0.0): return np.sin(2 * np.pi * (k * P + dec))
 def graine(g, n=8): return g + 100 * (IMAGE * n // NB_IMAGES)      # hasard qui change n fois par boucle (flammes)
 

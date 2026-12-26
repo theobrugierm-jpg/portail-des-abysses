@@ -2,6 +2,7 @@
 # toits de lauzes, balcons chargés de bûches, mazots, falaise, cascade, sommets enneigés. Saison : automne, fin d'après-midi.
 # Même principe que batiments_foret.py : chaque fonction renvoie une Toile dont l'origine est le pied de la façade.
 from batiments_foret import *
+from vie import *
 
 R.update({
     'lauze':    rampe('34333f 4b4c59 676873 85858c a5a2a1 c9c2b7'),
@@ -67,8 +68,8 @@ def sommets(w, h, pics, g=0, brume=0.0, ciel=(236, 206, 190), neige=.45, roc='gr
 
 
 def ecume(t, m, X, Y, g=0, force=.5):
-    """Eau qui tombe : filets verticaux clairs et sombres."""
-    f = alea(X, np.floor_divide(Y + (alea(X, 1, g) * 40).astype(int), 13), g) * .55 + alea(X // 3, np.floor_divide(Y + (alea(X // 3, 2, g) * 60).astype(int), 26), g + 1) * .45
+    """Eau qui tombe : filets verticaux clairs et sombres, qui descendent d'une image à l'autre."""
+    f = alea(X, glisse(Y, 13, 14, alea(X, 1, g) * 3), g) * .55 + alea(X // 3, glisse(Y, 26, 6, alea(X // 3, 2, g) * 2), g + 1) * .45
     t.peindre(m, tons('cascade', np.clip(.38 + force * f * 1.15, 0, .99)))
 
 
@@ -249,12 +250,12 @@ def tour_guet():
     for x in (-12, -5, 4, 11): t.rect(x, -69, x + 1, -53, R['madrier'][4])
     for d in (-1, 1): t.ligne(d * 10, -45, d * 14, -53, R['madrier'][3], 2)
     for d, lu in ((-1, .16), (1, -.14)): m = t.poly([(0, -90), (d * 19, -69), (0, -67)]); couvrir(t, m, 'lauze', t.X + 60, t.Y + 90, lu, 3)
-    t.rect(-19, -69, 19, -68, R['lauze'][0]); t.rect(0, -101, 0, -90, R['madrier'][3]); m = t.boite(1, -101, 12, -95) & (t.X < 12 - (alea(t.Y, 2, 4) * 5).astype(int)); t.peindre(m, tons(rampe('2a3450 3c4a6c 56678a 7888a4'), .7 - np.mod(t.X, 5) * .1)); banniere_v(t, -3, -50, 16, 7); return t.contour(hexa('241620'))
+    t.rect(-19, -69, 19, -68, R['lauze'][0]); t.rect(0, -101, 0, -90, R['madrier'][3]); o = np.round(np.sin(t.X * .55 - 2 * np.pi * P) * np.clip(t.X / 9, 0, 1)); m = (t.X >= 1) & (t.X <= 12) & (t.Y >= -101 + o) & (t.Y <= -95 + o) & (t.X < 12 - (alea(t.Y, 2, 4) * 5).astype(int)); t.peindre(m, tons(rampe('2a3450 3c4a6c 56678a 7888a4'), .7 - np.mod(t.X, 5) * .1)); banniere_v(t, -3, -50, 16, 7); return t.contour(hexa('241620'))
 
 
 def bassin(w=34):
     """Bachal : auge taillée dans un tronc, l'eau arrive par une gouttière de bois."""
-    t = Toile(w + 30, 48, None, 38); a, b = -w // 2, w // 2; t.rect(a, -8, b, 0, R['granit'][3]); m = t.boite(a, -8, b, 0); mur_pierre(t, m, 7, .08); t.rect(a, -12, b, -9, R['granit'][5]); t.rect(a + 2, -12, b - 2, -9, R['eau'][3]); t.peindre(t.boite(a + 2, -12, b - 2, -9) & (alea(t.X // 3, t.Y, 2) > .55), R['cascade'][4])
+    t = Toile(w + 30, 48, None, 38); a, b = -w // 2, w // 2; t.rect(a, -8, b, 0, R['granit'][3]); m = t.boite(a, -8, b, 0); mur_pierre(t, m, 7, .08); t.rect(a, -12, b, -9, R['granit'][5]); t.rect(a + 2, -12, b - 2, -9, R['eau'][3]); t.peindre(t.boite(a + 2, -12, b - 2, -9) & (alea(glisse(t.X, 3, 8, t.Y * .4), t.Y, 2) > .55), R['cascade'][4])
     t.rect(-2, -26, 2, -12, R['madrier'][3]); t.rect(-2, -26, -2, -12, R['madrier'][5]); t.rect(-3, -28, 3, -27, R['madrier'][4]); t.rect(3, -21, 8, -20, R['madrier'][4]); t.rect(8, -19, 9, -10, R['cascade'][5]); t.rect(-9, -21, -3, -20, R['madrier'][4]); t.rect(-10, -19, -9, -10, R['cascade'][5]); return t.contour(hexa('241620'))
 
 

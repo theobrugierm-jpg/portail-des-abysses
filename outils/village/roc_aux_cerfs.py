@@ -58,7 +58,7 @@ for x, w, T, h in ((381, 9, T1, H1), (402, 11, T2, H2)):                        
 
 # ---------------- la cascade et le ruisseau ----------------
 peindre(sol & (d_eau < 15) & (PY > 170) & ~eau & ~MURS, tons('alpage', .10 + grain2 * .22)); gal = sol & (((np.abs(d_eau - 11) < 3) & (PY > 180)) | (np.abs(bassin_ - 1.08) < .12)) & ~MURS & (alea(PX // 4, PY // 3, 14) > .45); peindre(gal, tons('granit', .82 - np.mod(PY, 3) * .16 + (grain - .5) * .1))
-d_, fil = distance(RUISSEAU); v = (alea(np.floor((fil + n3 * 9) / 7), np.floor((d_eau + 20) / 2.2), 5) - .5); peindre(eau, tons('eau', np.clip(.50 + v * .42 - (10 - np.clip(d_eau, 0, 10)) * .015 + (n3 - .5) * .2, 0, .99))); peindre(eau & (v > .40), hexa('eefaf4'))
+d_, fil = distance(RUISSEAU); rg = np.floor((d_eau + 20) / 2.2); v = (alea(glisse(fil + n3 * 9, 7, 9, alea(rg, 2, 6) * 4), rg, 5) - .5); peindre(eau, tons('eau', np.clip(.50 + v * .42 - (10 - np.clip(d_eau, 0, 10)) * .015 + (n3 - .5) * .2, 0, .99))); peindre(eau & (v > .40), hexa('eefaf4'))
 cote = np.zeros((H, W), bool); cote[:, 1:] |= eau[:, 1:] & ~eau[:, :-1]; cote[:, :-1] |= eau[:, :-1] & ~eau[:, 1:]; peindre(cote & ~MURS, R['cascade'][3])
 class Plan:                                                                                 # petite façade pour peindre l'eau qui tombe directement sur le sol de la scène
     peindre = staticmethod(peindre)
@@ -124,7 +124,7 @@ def murette(pts):
 murette([(700, 516), (700, 536)]); murette([(700, 516), (738, 512)]); murette([(808, 512), (900, 512), (900, 548)])
 for x, y, a, c, g in ((352, 366, 'b03f2c', 'fffaf4', 1), (440, 364, '3c4a6c', 'fffaf4', 2)): poser(BF.etal(a, c, g), x, y, 6, 14)
 for x, y in ((222, 370), (300, 372)): poser(BF.table(), x, y, 2, 5)
-poser(cible(), 720, 252); poser(cible(), 706, 382); poser(BF.panneau(), 436, 520); poser(BF.panneau(), 800, 246); poser(BF.charrette(), 160, 500); poser(BF.linge(), 92, 258 - 6); poser(BF.linge(), 780, 392); poser(BF.lavoir(), 604, 536) if False else None
+poser(cible(), 720, 252); poser(cible(), 706, 382); poser(BF.panneau(), 436, 520); poser(BF.panneau(), 800, 246); poser(BF.charrette(), 160, 500); poser(BF.linge(P, .1), 92, 252); poser(BF.linge(P, .6), 780, 392)
 for x, y in ((372, 240), (468, 246), (460, 372), (334, 340), (610, 380), (392, 452), (430, 452), (700, 250), (300, 256), (150, 378), (640, 506)): poser(BF.lanterne(), x, y)
 for i, (x, y) in enumerate(((612, 232), (396, 226), (170, 362), (704, 360), (366, 470), (56, 486), (700, 488), (300, 238), (884, 366))): petit(lambda t: buches(t, -12, 0, 5, 3), x, y)
 for i, (x, y, r) in enumerate(((560, 196, 18), (462, 188, 14), (548, 262, 12), (476, 258, 14), (586, 420, 18), (512, 436, 15), (566, 460, 11), (770, 190, 16), (642, 438, 14), (300, 434, 13), (900, 422, 20), (34, 420, 18), (946, 244, 16), (930, 256, 10), (618, 520, 12), (560, 536, 14))): poser(rocher_m(r, i), x, y)
@@ -138,6 +138,7 @@ def arbre_m(x, y, k=None):
     elif k < .84: t = conifere(rng.randint(36, 54), A, 'epicea')
     elif k < .93: t = arbre(rng.randint(11, 15), 'sorbier', A, 9)
     else: t = arbre(rng.randint(11, 15), 'meleze', A, 9)
+    if A % 3 == 0: vent(t, 1.3, A * .11)
     planter(t, x, y)
 for x in range(4, 760, 11):                                                               # crête de la falaise
     if abs(x - 506) > 24 and rng.random() < .86: y = int(crete[0, x]) + rng.randint(-1, 9); t = conifere(rng.randint(22, 38), x, 'meleze' if rng.random() < .55 else 'epicea'); S.poser(t, x, y, base=y - 200)
@@ -156,21 +157,21 @@ def lisa():
 G = [(lisa(), 676, 242), (habitant('b03f2c', chapeau='5a392e'), 380, 362), (habitant('d9a84a', '7a4a34', jupe=True, tablier='fffaf4'), 412, 366), (habitant('3c4a6c', '2e1c26'), 424, 340), (habitant('85353a', 'c58227', jupe=True), 366, 352), (habitant('6e4734', 'a09590'), 402, 322 + 10),
      (habitant('5a8560', '5a392e', jupe=True, tablier='f4ece0'), 344, 376), (habitant('8b5f42', chapeau='41664c'), 236, 246), (habitant('41664c', '2e1c26'), 274, 248), (habitant('6e4734', chapeau='5a392e'), 296, 250), (habitant('a94f48', '432a26', jupe=True), 470, 240), (habitant('8b5f42', chapeau='d3ab61'), 680, 372),
      (habitant('44648a', 'c58227'), 560, 358), (habitant('d9a84a', '2e1c26'), 224, 372), (habitant('85353a', '7a4a34'), 296, 376), (habitant('f4ece0', '5a392e', chapeau='f4ece0'), 200, 470), (habitant('6488ac', '7a4a34', jupe=True, tablier='fffaf4'), 236, 472), (habitant('9a6f3c', 'a09590', chapeau='5a392e'), 726, 506), (habitant('5a8560', 'b58446'), 414, 508), (habitant('a94f48', '2e1c26', jupe=True), 398, 486), (habitant('4c566e', '432a26', dos=True), 880, 192), (habitant('8b5f42', '5a392e', jupe=True), 922, 194), (habitant('e8743a', '5a392e'), 432, 382), (habitant('6db4c4', 'c58227'), 446, 378)]
-for t, x, y in G: poser(t, x, y); S.assombrir(np.hypot((PX - x - 2) / 6, (PY - y) / 2) < 1, .3, OMBRE)
-for i, (x, y) in enumerate(((740, 522), (760, 530), (784, 524), (816, 522), (836, 532), (858, 524), (880, 534), (722, 532), (800, 536))): poser(mouton(i % 4) if i % 3 else chevre(broute=i % 2 * 4), x, y)
-for i, (x, y) in enumerate(((140, 262 - 12), (560, 300), (612, 306), (300, 402), (830, 404), (640, 262))): poser(chevre(('f0e6d4', 'a87b54', '5a4a46')[i % 3], i % 2 * 4), x, y)
+for i, (t, x, y) in enumerate(G): poser(respirer(t, i * .17, .7), x, y); S.assombrir(np.hypot((PX - x - 2) / 6, (PY - y) / 2) < 1, .3, OMBRE)
+for i, (x, y) in enumerate(((740, 522), (760, 530), (784, 524), (816, 522), (836, 532), (858, 524), (880, 534), (722, 532), (800, 536))): poser(mouton(tete(i, 0, 4)) if i % 3 else chevre(broute=tete(i, 0, 4)), x, y)
+for i, (x, y) in enumerate(((140, 262 - 12), (560, 300), (612, 306), (300, 402), (830, 404), (640, 262))): poser(chevre(('f0e6d4', 'a87b54', '5a4a46')[i % 3], tete(i, 0, 4)), x, y)
 for x, y, c in ((712, 508, 'f4ece0'), (284, 252, 'a87b54'), (300, 256, '5a4a46'), (420, 380, 'a87b54')): poser(chien(c), x, y)
 for x, y, c in ((350, 482, 'f4ece0'), (358, 486, 'c67a4a'), (96, 496, 'f4ece0'), (76, 380, 'c67a4a')): poser(poule(c), x, y)
 
 S.zones['cascade'] = (478, 54, 536, 192); S.zones['place'] = (322, 316, 474, 386)
 def dessus(d):
     r = random.Random(3)
-    for _ in range(170): x, y, c = r.randrange(W), r.randrange(60, H), R['meleze'][r.choice((3, 4, 5))]; d.point((x, y), tuple(int(v) for v in c)); r.random() > .5 and d.point((x + 1, y), tuple(int(v) for v in c))      # aiguilles de mélèze au vent
-    for j in range(26): x, y, q = 507 + r.uniform(-30, 30), 172 - r.uniform(0, 26), r.uniform(3, 7); d.ellipse([x - q, y - q * .6, x + q, y + q * .6], fill=(240, 250, 250, 34))                      # embruns
-    for x, y in ((770, 60), (786, 52), (900, 40)): d.line([(x - 4, y - 2), (x - 1, y), (x + 1, y), (x + 4, y - 2)], fill=hexa('4a3a4c'))
+    feuilles(d, 110, 3, W, H - 10, (R['meleze'][3], R['meleze'][4], R['meleze'][5]), 60)
+    for j in range(26): x, y, q = 507 + r.uniform(-30, 30), 172 - r.uniform(0, 26) - 3 * vite(1, j / 9), r.uniform(3, 7); d.ellipse([x - q, y - q * .6, x + q, y + q * .6], fill=(240, 250, 250, 34))                      # embruns
+    for i, (x, y) in enumerate(((770, 60), (786, 52), (900, 40))): x, y, o = round(x + 9 * lent(1, i * .3)), round(y + 3 * lent(1, i * .3 + .25)), round(2 * vite(2, i * .3)); d.line([(x - 4, y - 2 + o), (x - 1, y), (x + 1, y), (x + 4, y - 2 + o)], fill=hexa('4a3a4c'))
     for (x0, y0), (x1, y1) in (((334, 316), (388, 318)), ((388, 318), (460, 348))):
         n = int(math.hypot(x1 - x0, y1 - y0))
         for k in range(n + 1):
             t = k / n; x, y = round(x0 + (x1 - x0) * t), round(y0 + (y1 - y0) * t + 28 * t * (1 - t)); d.point((x, y), hexa('f4ece0'))
-            if k % 6 in (2, 3, 4): [d.point((x, y + q), ((176, 63, 44), (242, 196, 86), (244, 236, 224), (86, 103, 138))[k // 6 % 4]) for q in range(1, 5 if k % 6 == 3 else 3)]
+            if k % 6 in (2, 3, 4): [d.point((x + (q > 2) * round(vite(1, k / 40)), y + q), ((176, 63, 44), (242, 196, 86), (244, 236, 224), (86, 103, 138))[k // 6 % 4]) for q in range(1, 5 if k % 6 == 3 else 3)]
 S.finir(sys.argv[1] if len(sys.argv) > 1 else '.', (264, 246, 226), 46, 44, 80, dessus, (5, 5))

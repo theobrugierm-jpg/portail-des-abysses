@@ -1,6 +1,7 @@
 # Meubles et objets d'intérieur du style « forêt » (maison d'Elodie), à l'échelle des sprites 64×64 :
 # un personnage fait ~50 px de haut, une porte ~48 px. Vue de dessus 3/4 : on voit le dessus ET la face avant.
 # Chaque fonction renvoie une Toile dont l'origine est le milieu du pied (face avant) du meuble.
+import os
 from pinceaux_foret import *
 
 R.update({
@@ -45,7 +46,7 @@ def toile(w, h): return Toile(w + 12, h + 12, None, h + 5)
 # ---------------- petites choses posées ----------------
 def bougie(t, x, y, h=5):
     t.rect(x - 2, y, x + 2, y, R['laiton'][3]); t.rect(x - 1, y - h, x + 1, y - 1, R['lin'][5]); t.rect(x + 1, y - h, x + 1, y - 1, R['lin'][3])
-    t.pt(x, y - h - 1, R['suie'][1]); t.pt(x, y - h - 2, R['feu'][4]); t.pt(x, y - h - 3, R['feu'][5]); t.pt(x, y - h - 4, R['feu'][3])
+    o = (0, 0, 1, 0, 0, -1, 0, 0)[(int(os.environ.get('IMAGE', 0)) // 2 + x) % 8]; t.pt(x, y - h - 1, R['suie'][1]); t.pt(x, y - h - 2, R['feu'][4]); t.pt(x, y - h - 3, R['feu'][5]); t.pt(x + o, y - h - 4, R['feu'][3])      # la flamme penche de temps en temps
     t.pt(x - 1, y - h - 2, R['feu'][3]); t.pt(x + 1, y - h - 2, R['feu'][2]); t.lueurs.append((x, y - h - 2, 1.0))
 
 
