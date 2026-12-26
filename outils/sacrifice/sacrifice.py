@@ -593,7 +593,7 @@ GP = {'n': '1e1016', 'w': 'fff8ea', 'i': '3c6a24', 'g': '6aa038', 'h': 'f4ffd8',
 def motif(v, x, y, lignes):
     for j, l in enumerate(lignes.split('/')):
         for i, c in enumerate(l):
-            if c != '.': v[y + j, x + i] = hx(GP[c])
+            if c != '.' and 0 <= y + j < v.shape[0] and 0 <= x + i < v.shape[1]: v[y + j, x + i] = hx(GP[c])
 
 
 def visage(v, clos):
@@ -625,7 +625,7 @@ def larme(a, t, r, l):
         u = min(1, q / 900) ** 1.6; y = y1 + (y2 - y1) * u
         for k in range(y1, round(y)): f[k, x] = hx(GP['c'])
         if q < 1050: goutte(f, x, y)
-        elif q < 1500: goutte(f, x, y2 + 80 * ((q - 1050) / 450) ** 2)
+        elif q < 1350: goutte(f, x, y2 + 40 * ((q - 1050) / 300) ** 2)
     return np.uint8(np.clip(v, 0, 255))
 
 
