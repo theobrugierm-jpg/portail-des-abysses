@@ -552,7 +552,6 @@ def image(n):
     if gris: m = a @ np.array((.3, .59, .11)); a[:] = np.where(corps[..., None], a, a * (1 - gris * 1.6) + m[..., None] * gris * 1.25)
     if g == 1 or g == 0:                                       # contact : une image sombre
         C.assombrir(a, .7); [C.poser(a, l[k][0], l[k][1], l[k][2]) for k in 'SL']; etoile(a, XC, SOL - 40, 30, 22, MIEL)
-    if epi and PLAN(t) and not SEC: return larme(a, t, r, l)
     dx, dy = C.secousse(r, SEC_) if not epi else (0, 0); dy = max(-MARGE, min(MARGE, dy)); x0 = min(max(cam + dx, 0), D.LARGE - LV); v = a[MARGE - dy:MARGE - dy + HV, x0:x0 + LV].copy()
     if RREG <= r < RREG + DREG and not SEC: regards(v, r - RREG)
     for t0, t1, qui, lg, h, ton in DITS:
@@ -574,11 +573,9 @@ def epilogue(a, t, r, l):
     """Une feuille verte descend, se pose dans la main d'Elodie et s'éteint."""
     if 'E' not in l: return
     e = l['E']; mx, my = e[1] + T.E3.OX + 50 + 0, e[2] + T.E3.OY + 36 + 6; u = entre(t, FEUILLE, PAUME); f = 1 - lisse((t - ETEINT + 600) / 900)
-    if t >= ETEINT + 900:                                      # de loin, la trace de la larme
-        for k in range(3): C._pt(a, e[1] + T.E3.OX + 41, e[2] + T.E3.OY + 35 + k, hx('bfe6f8' if k < 2 else 'ffffff'))
     if t < FEUILLE: return
     x, y = (mx + 74 * (1 - u) + 13 * math.sin(u * 11) * (1 - u), my - 84 * (1 - u)) if u < 1 else (mx, my); p = int(r / 170) % 2 if u < 1 else 0
-    if f > 0: halo(a, x, y, 26, (40, 110, 50), (.3 if PLAN(t) else .75) * f * (.85 + .15 * math.sin(r / 190)))
+    if f > 0: halo(a, x, y, 26, (40, 110, 50), .75 * f * (.85 + .15 * math.sin(r / 190)))
     c = VERT if f > .3 else [hx('3c4a30')] * 4 + [hx('6a7a4c')] * 3
     for i, j, k in ((-1, 0, 4), (0, 0, 6), (1, 0, 5), (2, -1 + p, 4), (0, -1 + 2 * p, 4), (1, -1, 5)): C._pt(a, x + i, y + j, c[k])
     if u < 1:
@@ -587,46 +584,8 @@ def epilogue(a, t, r, l):
         for i in range(8):
             q = (t - ETEINT + 200 - 90 * i) / 900
             if 0 < q < 1: C._pt(a, x + 5 * math.sin(4 * q + i) + i - 4, y - 24 * q, VERT[max(1, 5 - int(5 * q))])
-
-
-GP = {'n': '1e1016', 'w': 'fff8ea', 'i': '3c6a24', 'g': '6aa038', 'h': 'f4ffd8', 'b': 'b0705a', 'p': 'fde4cc', 'o': 'f2a884', 'f': 'd49a62', 'm': 'b85a4c', 'k': '2a2432', 'c': 'bfe6f8', 's': '5a9ccc', 'z': 'ffffff'}
-def motif(v, x, y, lignes):
-    for j, l in enumerate(lignes.split('/')):
-        for i, c in enumerate(l):
-            if c != '.' and 0 <= y + j < v.shape[0] and 0 <= x + i < v.shape[1]: v[y + j, x + i] = hx(GP[c])
-
-
-def visage(v, clos):
-    """Le visage d'Elodie redessiné à la taille du gros plan : frange, sourcils inquiets, regard baissé vers sa main."""
-    for y in range(80, 110):
-        g = 126 if y < 104 else 127 + (y - 104) // 2; d = 151 if y < 93 else 148 if y < 104 else 147 - (y - 104) // 2; v[y, g:d] = hx(GP['p'])
-        v[y, g:g + (2 if y < 100 else 3)] = hx(GP['o'])
-    for x in range(124, 153):                                  # la frange, en mèches
-        b = 87 - round(5 * max(0, (x - 132) / 14)) + (2, 1, 0, 1, 3, 2, 0)[x % 7] if x < 146 else 81 + (x - 145) * 2; v[78:b, x] = hx(GP['k'] if x % 7 not in (0, 6) else '1b1620')
-    motif(v, 127, 88, '......nnn/...nnnn../.nnn...../') ; motif(v, 141, 87, 'nn..../.nnn../...nnn')
-    if clos: motif(v, 127, 95, 'n........n/nn......nn/.nnn..nnn./...nnnn...'); motif(v, 142, 95, 'n....n/nn..nn/.nnnn.')
-    else: motif(v, 127, 92, '..nnnnnnn./.nnnnnnnnn/nnwwiihhin/n.wwiihhin/..wwiigginn/..wwiiggi./...wwiii../....bbbb..'); motif(v, 142, 92, '.nnnn./nnnnnn/wiihhn/wiihhn/wiiggn/wiigg./.wii../..bb..')
-    motif(v, 143, 101, 'o/oo'); motif(v, 137, 105, '.mmm./m...m'); motif(v, 128, 101, 'f..f./..f..'); motif(v, 146, 101, 'f')
-
-
-def goutte(v, x, y): motif(v, round(x) - 1, round(y) - 2, '.c./.c./czs/ccs/.s.')
-
-
-def larme(a, t, r, l):
-    """Gros plan : la scène agrandie trois fois et demie, aux contours adoucis, puis une larme dessinée à la taille de l'écran."""
-    e = l['E']; x0, y0 = e[1] + T.E3.OX - 7, e[2] + T.E3.OY + 4; w, h = 106, 58; Z = LV / 96; g = Image.fromarray(np.dstack([a[y0:y0 + h, x0:x0 + w], np.full((h, w), 255)]).astype(np.uint8), 'RGBA')
-    for _ in range(3): g = T.E.double(g)
-    i, j = ((np.arange(LV + 20) + .5) * 8 / Z).astype(int) + 16, ((np.arange(HV) + .5) * 8 / Z).astype(int) + 16; v = np.array(g)[j][:, i, :3].astype(float)
-    v = v[:, :LV]; f = v[:, 20:]; visage(f, t > ETEINT + 450)
-    for t0, x, y1, y2 in ((PAUME + 1500, 132, 99, 108), (ETEINT + 150, 145, 99, 107)):     # une larme perle, glisse le long de la joue, tombe
-        q = t - t0
-        if q < -700: continue
-        if q < 0: motif(f, x - 2, y1 - 1, 'czzc' if q > -350 else '.cz.'); continue
-        u = min(1, q / 900) ** 1.6; y = y1 + (y2 - y1) * u
-        for k in range(y1, round(y)): f[k, x] = hx(GP['c'])
-        if q < 1050: goutte(f, x, y)
-        elif q < 1350: goutte(f, x, y2 + 40 * ((q - 1050) / 300) ** 2)
-    return np.uint8(np.clip(v, 0, 255))
+    if t > PAUME + 300:                                        # les yeux mouillés : deux pixels bleus au bord des paupières, qui tremblent un peu
+        for i, (x, y) in enumerate(((41, 35), (45, 35))): C._pt(a, e[1] + T.E3.OX + x, e[2] + T.E3.OY + y, hx('a8defa' if int(r / 260 + i) % 3 == 0 else '4aa8e6'))
 
 
 def ecrire_film(im, out):
