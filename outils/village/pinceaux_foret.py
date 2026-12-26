@@ -206,6 +206,9 @@ def tex_toit(genre, u, v, g=0):
     if genre == 'chaume':
         val = .55 + (alea(u, v // 7, g) - .5) * .34 + (alea(u // 2, v // 3, g + 1) - .5) * .2
         return val - np.where(v % 9 == 8, .2, 0) * (alea(u // 3, v // 9, g) > .25)
+    if genre == 'lauze':                                  # dalles de pierre : rangs et largeurs irréguliers
+        rang = v // 5; larg = 6 + (alea(rang, 3, g) * 4).astype(int); dec = u + (alea(rang, 5, g) * 9).astype(int); tu = dec // larg
+        return .54 + (alea(rang, tu, g) - .5) * .42 + np.where(v % 5 == 0, .14, 0) - np.where(v % 5 == 4, .28, 0) - np.where(dec % larg == larg - 1, .16, 0)
     p, l = (4, 5) if genre != 'ardoise' else (3, 4)
     rang = v // p; dec = u + (rang % 2) * (l // 2) + g; tu = dec // l
     val = .56 + (alea(rang, tu, g) - .5) * .30
