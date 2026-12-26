@@ -5,7 +5,7 @@ import json, math, os, random, subprocess, sys
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw
-import partition as Q
+import partition as Q, duel as DL
 from partition import *
 import decor as D
 import duel_crepuscule as DU                                  # flammes, auras, gerbes d'étincelles : mêmes recettes que le duel au crépuscule
@@ -22,7 +22,7 @@ etinc, etoile, anneau, pouss, gerbe = (ici(f) for f in (C.etincelles, C.etoile, 
 RC = {k: reel(t) for k, t in dict(c1=C1, c2=C2, c3=C3, c4=C4, tombe=TOMBE, devie=DEVIE, f1=F1 + VOL, f2=F2 + VOL, f3=F3 + VOL, bloc=BLOC, stop=STOP, h1=H1, h2=H2, h3=H3, touche=TOUCHE, h4=H4, soll=SOLL, evs=EVS2, evl=EVL2, choc=CHOC).items()}
 GROS = 7; REXP = RC['choc'] + (GROS + 2) * C.IMAGE; RREG = reel(REG); DREG = 1500
 SEC_ = [(RC['c1'], .45, (1, .1)), (RC['c2'], .65, (-.6, 1)), (RC['c3'], .6, (-.6, -.8)), (RC['c4'], .95, (-1, .2)), (RC['tombe'], .6, (0, 1)), (RC['devie'], .7, (.6, .8)), (reel(POSE), .4, (0, 1)), (reel(LANCE), .3, (0, 1)), (RC['f1'], .35, (1, -.3)), (RC['f2'], .35, (1, .3)), (RC['f3'], .4, (1, 0)),
-        (reel(DECO), .5, (-1, 0)), (RC['bloc'], .95, (1, .2)), (RC['stop'], .8, (1, .5)), (RC['h1'], .35, (-1, 0)), (RC['h2'], .85, (0, 1)), (RC['touche'], .55, (.7, .7)), (RC['h4'], 1., (-1, -.5)), (RC['soll'], .5, (0, 1)), (reel(RECUL + 420), .4, (0, 1)), (RC['evs'], .9, (0, 1)), (RC['evl'], .5, (0, 1)), (reel(RUE), .5, (0, .6)), (REXP, 1.25, (.7, 1)), (REXP + 330, 1.1, (-.8, 1)), (REXP + 660, .9, (.6, .8)), (reel(CHUTE + 200), .25, (0, 1))]
+        (reel(DECO), .5, (-1, 0)), (RC['bloc'], .95, (1, .2)), (RC['stop'], .8, (1, .5)), (RC['h1'], .35, (-1, 0)), (RC['h2'], .85, (0, 1)), (RC['touche'], .55, (.7, .7)), (RC['h4'], 1., (-1, -.5)), (RC['soll'], .5, (0, 1)), (reel(RECUL + 420), .4, (0, 1)), (RC['evs'], .9, (0, 1)), (RC['evl'], .5, (0, 1)), (reel(RUE), .5, (0, .6)), (REXP, 1.25, (.7, 1)), (REXP + 330, 1.1, (-.8, 1)), (REXP + 660, .9, (.6, .8)), (reel(CHUTE + 200), .25, (0, 1))] + [(reel(t), f, v) for t, f, v in DL.SECOUSSES]
 
 
 # --- Vent.
@@ -112,6 +112,7 @@ def bulle(v, lignes, cx, cy, vers, age, duree, ton='normal'):
 
 DITS = [  # (début, fin, qui, lignes, hauteur au-dessus de la tête, ton)
     (ORDRE + 100, ORDRE + 1000, 'L', ['Mâchefer !'], 26, 'normal'), (ORDRE + 1050, NON - 250, 'L', ['Prends-la sur ton dos,', 'et cours !'], 30, 'normal'), (NON, TOURNE - 60, 'E', ['Non… Lisa !'], 24, 'normal'), (CRI, PARTI - 150, 'E', ['LISAAA !'], 34, 'crie'),
+    (REND, REND + 1450, 'S', ['Rends-toi.'], 20, 'normal'), (JAMAIS, JAMAIS + 1000, 'E', ['Jamais.'], 24, 'normal'), (DL.RELEVE, DL.RELEVE + 1300, 'S', ['Relève-toi.'], 20, 'normal'),
     (MOT1, MOT2 - 250, 'L', ['Tu as déjà perdu.'], 26, 'normal'), (MOT2, MOT2 + 2500, 'L', ['Elodie doit être loin,', 'maintenant.'], 30, 'normal'), (MOT3, MOT3 + 2550, 'S', ['Ce court acte de bravoure', 'te coûtera la vie.'], 22, 'normal'), (MOT4, MOT4 + 1100, 'L', ['Je sais.'], 26, 'normal'),
     (NOM, NOM + 1100, 'S', ['Ton nom ?'], 20, 'normal'), (REP, REP + 1700, 'L', ['Lisa. De Roc-aux-Cerfs.'], 26, 'normal'), (MOT5, MOT5 + 1700, 'L', ['Cours… Elo…'], 26, 'souffle')]
 
@@ -129,7 +130,7 @@ def poses(t, r):
         l['E'] = [im, round(x) - T.CX_E, round(y) - T.SOL_E, rep, x, SOL - y]
     li = Q.L.a(t)
     if li:
-        n, x, z, o, age = li; f = o.get('f', 3); ch = 0; lam = 0; ph = 0
+        n, x, z, o, age = li; pn = Q.L.pose(t); f = o.get('f', 3); ch = 0; lam = 0; ph = 0
         if t < DECO and t > CHARGE: ch = 0 if t < CHARGE + 500 else 1 if t < CHARGE + 1100 else 2 + int(r / 80) % 2
         elif o.get('ch') and t > EVL: ch = int(t > EVL + 400)
         if T.POSES_L[n]['arme'] == 'lame':
@@ -138,15 +139,17 @@ def poses(t, r):
             lam = round(lam / 4) * 4
         if o.get('dos') and m: x, y = sx + 1, sy + 11
         else: y = SOL - z
-        im, rep = T.lisa(n, f, o.get('expr'), ch, lam, ph); l['L'] = [im, round(x) - T.CX_L, round(y) - T.SOL_L, rep, x, SOL - y]
+        im, rep = T.lisa(pn, f, o.get('expr'), ch, lam, ph)
+        if o.get('m'): im = gd(im); rep = {k: (T.LL - 1 - v[0], v[1]) if isinstance(v, tuple) else v for k, v in rep.items()}
+        l['L'] = [im, round(x) - (T.LL - 1 - T.CX_L if o.get('m') else T.CX_L), round(y) - T.SOL_L, rep, x, SOL - y]
     s = Q.S.a(t)
     if s:
         n, x, z, o, _ = s; ev = EVS2 < t < CHOC + 400; ph = int(r / 90) % 8 + 1; vif = ph if EVS < t < COUVRE else 0; tiede = 0
-        im, rep = T.samson(n, vif, o.get('yeux'), t > CHOC + 400, ph if ev else 0); mir = not o.get('m')
-        l['S'] = [gd(im) if mir else im, round(x) - (T.E.L - 1 - T.SX if mir else T.SX), SOL - T.SSOL - round(z), rep, x, z]
+        im, rep = T.samson(Q.S.pose(t), vif, o.get('yeux'), t > CHOC + 400, ph if ev else 0); mir = not o.get('m')
+        l['S'] = [gd(im) if mir else im, round(x) - (T.E.L - 1 - T.SX if mir else T.SX), SOL - T.SSOL - round(z), rep, x, z, mir]
     return l
 def point_s(q, nom):
-    x, y = q[3][nom]; return q[1] + T.E.L - 1 - x, q[2] + y
+    x, y = q[3][nom]; return q[1] + (T.E.L - 1 - x if q[6] else x), q[2] + y
 def point(q, nom): return q[1] + q[3][nom][0], q[2] + q[3][nom][1]
 
 
@@ -184,7 +187,7 @@ def gros_plan(k):
 
 # --- Les regards : mêmes yeux dessinés que dans le duel, aux couleurs de Lisa et de Samson.
 import regards as RG
-LISA_R = dict(peau=('fde4cc', 'f4b896', 'd98a70', 'a85a50'), iris=('3a2a10', '7a5a1c', 'b08a30', 'a8e060'), poil=('2a1410', '4a2418', '7a4426', 'c08a4c'), cil='140a0c', soleil=1); SAMSON_R = dict(peau=('f6cba6', 'dc9068', 'b86044', '80382e'), iris=('6a2408', 'c05a0c', 'ffa028', 'fff09a'), poil=('5a140a', '96280c', 'd8521a', 'ff9a3a'), cil='1a080a', soleil=-1)
+LISA_R = dict(peau=('fde4cc', 'f4b896', 'd98a70', 'a85a50'), iris=('3a2210', '7a4c22', 'b8863e', 'f0cc78'), poil=('2a1410', '4a2418', '7a4426', 'c08a4c'), cil='140a0c', soleil=1); SAMSON_R = dict(peau=('f6cba6', 'dc9068', 'b86044', '80382e'), iris=('6a2408', 'c05a0c', 'ffa028', 'fff09a'), poil=('5a140a', '96280c', 'd8521a', 'ff9a3a'), cil='1a080a', soleil=-1)
 _R = {}
 def regards(v, age):
     if not _R: _R.update(e=RG.bande(LISA_R, True, 8), t=RG.bande(SAMSON_R, False, 4))
@@ -364,19 +367,102 @@ def effets(a, t, r, l, corps):
     for k in range(4): pouss(a, XLF - 14, SOL + 1, q(RUE) - 30 * k, -1, 2., 700, 180 + k); pouss(a, XSF + 18, SOL + 1, q(RUE) - 30 * k, 1, 2., 700, 184 + k)
 
 
+def fendre(a, x, y, sg, z, te, h, sol):
+    """Une vague lancée par une lame : croissant haut de h, bord d'attaque clair, traîne qui s'effiloche. sg : sens de la course."""
+    for j in range(-h, h + 1):
+        c = 1 - (j / (h + 1)) ** 2; w = 3 + 13 * c; X = x - sg * 15 * (1 - c ** .5); Y = y + j
+        if sol and Y > SOL + 2: continue
+        for i in range(int(w)):
+            k = i / w
+            if k < .55 or P.alea(int(X) - sg * i, j, int(z / 40)) > k - .15: C._pt(a, X - sg * i, Y, te[6 if k < .16 else 5 if k < .34 else 4 if k < .56 else 3 if k < .78 else 2])
+
+
+def effets_duel(a, t, r, l, corps):
+    """Ce que le duel laisse dans l'air : traînées de lame, chocs, flèches, vagues, poussière."""
+    q = lambda k: r - reel(k)
+    for t0, qui, dx, dy, R, a0, a1, ep, m, z in DL.TRAITS:
+        age = q(t0)
+        if not -2 < age < 150 or qui not in l: continue
+        # dessin de base : Samson vers la gauche, Lisa vers la droite
+        if m: dx, a0, a1 = -dx, math.pi - a0, math.pi - a1
+        te = (FEU if t > DL.D3A else C.ACIER) if qui == 'S' else VERT; C.croissant(a, l[qui][4] + dx, SOL - z + dy, R, a0, a1, ep, te, u=max(0, min(.95, age / 160)))
+    for i, (t0, x, y, f, ax, te) in enumerate(DL.COUPS):
+        z = q(t0)
+        if not 0 <= z < 1100: continue
+        v = max(0, 1 - z / 190); g = 300 + i
+        if te == 'B':                                                          # un coup de pied : pas d'acier, un souffle
+            etoile(a, x, y, z, round(12 * f), C.ACIER, axe=ax, duree=130); anneau(a, x, y, z, round(26 * f), 220, C.ACIER, 1, .7, g); etinc(a, x, y, z, ax, 12, 1.4, .24, 320, MIEL, g); continue
+        if te == 'T':                                                          # la lame frappe la terre
+            etoile(a, x, y, z, round(14 * f), FEU, axe=-1.57, duree=150); gerbe(a, x, y, z, ax, round(30 * f), .42, g); etinc(a, x, y + 1, z, -1.7, round(22 * f), 1.2, .42, 800, [*C.TERRE, *C.TERRE[-1:] * 3], g, SOL + 6); [pouss(a, x - 8 * k + 12, SOL + 1, z - 34 * k, (-1, 1)[k % 2], 1.2 * f, 680, g + k) for k in range(5)]; continue
+        if te == 'F':                                                          # la vague de feu fendue
+            etoile(a, x, y, z, 22, FEU, duree=170); gerbe(a, x, y, z, -2.6, 40, .5, g); gerbe(a, x, y, z, -.9, 22, .4, g + 60); etinc(a, x, y, z, -2., 26, 1.6, .4, 560, FEU, g, SOL + 5); anneau(a, x, y, z, 40, 280, FEU, 1, .7, g); halo(a, x, y, 60, (130, 66, 22), .7 * v, corps); [pouss(a, x - 10 * k, SOL + 1, z - 30 * k, -1, 1.3, 620, g + k) for k in range(3)]; continue
+        if te == 'V':                                                          # le croissant vert coupé en deux
+            etoile(a, x, y, z, 20, VERT, duree=170); etinc(a, x, y, z, -2.4, 34, 1.8, .42, 620, VERT, g, SOL + 5); gerbe(a, x, y, z, 2.6, 18, .4, g); feuilles(a, x, y, z, 40, g, 1.4); anneau(a, x, y, z, 38, 280, VERT, 1, .7, g); halo(a, x, y, 60, (60, 140, 66), .8 * v, corps); continue
+        mixte = te == 'M'; halo(a, x, y, 50 * f, (150, 120, 90) if not mixte else (150, 130, 70), .5 * v, corps); lueur(a, x, SOL, 80 * f, (120, 86, 44), .55 * v); etoile(a, x, y, z, round(12 * f), C.ACIER if z < 40 else FEU, axe=ax, duree=150)
+        if mixte:                                                              # moitié forêt, moitié braise
+            sg = 1 if t0 < DL.D3A + 5600 or t0 > DL.D3A + 7000 else -1; gerbe(a, x, y, z, -.7 if sg > 0 else -2.4, round(30 * f), .42 * f, g); etinc(a, x, y, z, -2.5 if sg > 0 else -.6, round(24 * f), 1.6, .36 * f, 520, VERT, g, SOL + 5); feuilles(a, x, y, z, round(9 * f), g, f); anneau(a, x, y, z, round(30 * f), 260, VERT if i % 2 else FEU, 1, .7, g)
+            if f >= 1.4: anneau(a, x, y, z - 60, round(44 * f), 340, FEU if i % 2 else VERT, 1, .7, g + 1); sol_choc(a, x, reel(t0), r, .55 * f, VERT if i % 2 else FEU) if y > SOL - 60 else None
+        else:
+            gerbe(a, x, y, z, ax, round(30 * f), .4 * min(1.2, f), g); gerbe(a, x, y, z, ax + 2.4, round(10 * f), .3, g + 50, 420)
+            if f > 1.1: anneau(a, x, y, z, round(28 * f), 240, C.ACIER, 1, .7, g)
+            if f >= .9: feuilles(a, x, y, z, 7, g, .8)                         # l'arc est une branche vivante : il perd des feuilles
+    for i, (t0, t1, x0, y0, x1, y1, fin) in enumerate(DL.FLECHES):
+        u = (t - t0) / (t1 - t0); an = math.degrees(math.atan2(y0 - y1, x0 - x1)); ca, sa = math.cos(math.radians(an)), math.sin(math.radians(an))
+        if 0 <= u < 1: x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u; [C._pt(a, x + (19 + j) * ca, y + (19 + j) * sa, (236, 246, 222)) for j in range(26) if (j + 8) < math.hypot(x - x0, y - y0)]; fleche(a, x, y, an, 18)
+        z = q(t1)
+        if fin == 'ricoche' and 0 <= z < 700: w = z / 700; vx, h = ((58, 66), (-40, 50), (44, 34), (-52, 72))[i % 4]; vx *= 1 if x1 > x0 else -1; fleche(a, x1 + vx * w, y1 - 4 * h * w * (1 - w) + (SOL + 2 - y1) * w, an + 50 * int(z / 40), 14, True)
+        if fin == 'plante' and t >= t1 and t < CHOC: fleche(a, x1, y1, an + 5 * math.exp(-z / 90) * math.cos(z / 11), 13, True)
+        if fin == 'coupe' and 0 <= z < 700:
+            w = z / 700
+            for k, (vx, h) in enumerate(((-34, 44), (-62, 20))): fleche(a, x1 + vx * w, y1 - 4 * h * w * (1 - w) + (SOL + 2 - y1) * w, an + (60 - 110 * k) * int(z / 45), 8, True)
+    for t0, t1, x0, x1, y0, y1, te in DL.VAGUES:
+        u = (t - t0) / (t1 - t0)
+        if 0 <= u < 1:
+            x = x0 + (x1 - x0) * u; sg = 1 if x1 > x0 else -1; feu = te == 'F'; y = SOL - 14 if feu else SOL - y0 + (y0 - y1) * u; fendre(a, x, y, sg, r, FEU if feu else VERT, 24 if feu else 17, feu); lueur(a, x, SOL, 100, (170, 72, 20) if feu else (60, 150, 70), .8); halo(a, x, y, 46, (120, 60, 20) if feu else (50, 120, 54), .6, corps)
+            if feu: DU.braises(a, x - sg * 20, r, .8, 24)
+            else: feuilles(a, x - sg * 10, y, r % 260, 8, int(r / 260), .5)
+        if te == 'F':
+            for k in range(9): xk = x0 + (x1 - x0) * k / 9; z = q(t0 + (t1 - t0) * k / 9); pouss(a, xk, SOL + 1, z, 1, 1.2, 620, 400 + k); etinc(a, xk, SOL, z, -1.5, 7, 1., .2, 520, FEU, 410 + k, SOL + 4)
+    t0, t1, x, y = Q.VERROU
+    if t0 < t < t1:                                                            # lames engagées : le métal et la lumière crissent
+        w = (t - t0) / (t1 - t0); z = r % 150; k = int(r / 150)
+        gerbe(a, x, y, z + 4, -.8, 9, .38, 500 + k, 300, .9); etinc(a, x, y, z + 4, -2.3, 9, 1., .36, 300, VERT, 520 + k, SOL + 5); etoile(a, x, y, 40 + r % 60, round(8 + 6 * w), MIEL, duree=140); halo(a, x, y, 52 + 14 * w, (130, 110, 60), .65, corps); lueur(a, x, SOL + 1, 110, (120, 100, 44), .7); DU.pierres(a, x, r, .5 + .5 * w, 13); [pouss(a, x + sg * (22 + 8 * w), SOL + 1, (r + 60 * i) % 220, sg, 1., 380, k + i) for i, sg in enumerate((-1, 1))]
+    z = q(Q.CROISE)
+    if 0 <= z < 420:                                                           # le croisement : deux traits qui se dépassent
+        w = z / 420; h = max(0, 5 * (1 - w))
+        for x in range(214, 387):
+            for j in range(-int(h), int(h) + 1): C._pt(a, x, SOL - 30 + j - (x - 300) * .02, VERT[6 - min(4, abs(j))] if x > 300 else FEU[6 - min(4, abs(j))]) if abs(x - 300) < 90 * (1 - .3 * w) else None
+    z = q(Q.GRAND)
+    if 0 <= z < 700: sol_choc(a, XC, reel(Q.GRAND), r, 1.3, C.ACIER)
+    for i, (t0, x, sg, f) in enumerate(DL.POUSSIERE): pouss(a, x, SOL + 1, q(t0), sg, f, 540, 430 + i)
+
+
+def silhouettes(a, n, l):
+    """Traînée de vitesse : la silhouette d'il y a deux et quatre images, tramée, à la couleur du personnage."""
+    t = TABLE[n][0]
+    if not any(d < t < f for d, f in DL.FENETRES): return
+    fort = t > DL.D3A
+    for k in (4, 2):
+        if n < k: continue
+        av = poses(TABLE[n - k][0], (n - k) * C.IMAGE)
+        for qui, te in (('S', (118, 40, 36) if not fort else FEU[3]), ('L', (44, 118, 66) if not fort else VERT[3])):
+            if qui not in l or qui not in av or math.hypot(l[qui][4] - av[qui][4], l[qui][5] - av[qui][5]) < 5 * k: continue
+            im, x, y = av[qui][:3]; j, i = np.nonzero(im[..., 3] > 0); X, Y = i + x, j + y; m = (X >= 0) & (X < D.LARGE) & (Y >= 0) & (Y < D.HAUT) & ((X + Y) % 2 == 0) & ((Y % 2 == 0) | (k == 2)); a[Y[m], X[m]] = a[Y[m], X[m]] * .25 + np.array(te, float) * .75
+
+
 _DA = {}
 def auras(a, t, r, l, corps_de):
     """Derrière les corps : feu de Samson, lumière de Lisa."""
-    s, li = l.get('S'), l.get('L'); f = lisse((t - EVS2) / 1500) if EVS2 <= t < CHOC + 40 else 0; g = lisse((t - EVL) / 1500) if EVL <= t < CHOC + 40 else 0; serre = lisse((t - ELAN) / 400); z = r - RC['evs']
+    s, li = l.get('S'), l.get('L'); f = lisse((t - EVS2) / 1500) if EVS2 <= t < CHOC + 40 else 0; g = lisse((t - EVL) / 1500) if EVL <= t < CHOC + 40 else 0; serre = max(lisse((t - ELAN) / 400), .9 * lisse((t - DL.D3A) / 500) * (t < ELAN)); vive = DL.D3A < t < REG; z = r - RC['evs']
     if f and s:
         xs = s[4]; h = (6 + 46 * f ** .8) * (1 - .45 * serre); lueur(a, xs, SOL + 2, 90 + 80 * f, (170, 72, 20), .85 * f * (.92 + .08 * math.sin(r / 37))); x0 = int(max(0, xs - 90)); v = a[:, x0:x0 + 180]; DU.flammes(v, corps_de['S'][:, x0:x0 + 180], r, h, graine=2, bord=2 + round(3 * f)); DU.braises(a, xs, r, f, 46)
         if 0 <= z < 540:                                      # la colonne de l'éveil
             u = z / 620; w = 26 * math.sin(math.pi * min(1, .25 + u * .8)); n = D.bruit(xx / 4., (yy + r * .25) / 10., 5); k = np.abs(xx - xs) / np.maximum(1, w * (.7 + .7 * n)); m = (k < 1) & (yy < SOL + 2) & ~corps_de['S']; a[m] = np.array(FEU, float)[np.clip(6 - (k * 5).astype(int), 1, 6)][m]
-        sol_choc(a, xs, RC['evs'], r, 1.3, FEU); DU.pierres(a, xs, r, .8 * f, 11)
+        sol_choc(a, xs, RC['evs'], r, 1.3, FEU); DU.pierres(a, xs, r, .8 * f, 11) if not vive else None
         for k in range(8): pouss(a, xs - 34 + 10 * k, SOL + 2, z - 40 * k, (1, -1)[k % 2], 1.8, 800, 190 + k)
     if g and li:
         xl = li[4]; lueur(a, xl, SOL + 2, 80 + 60 * g, (60, 156, 70), .85 * g); x0 = int(max(0, xl - 90)); v = a[:, x0:x0 + 180]; DU.aura_terre(v, corps_de['L'][:, x0:x0 + 180], xl - x0, r, g * (1 - .3 * serre)); halo(a, xl, SOL - 26, 46 + 26 * g, (30, 74, 38), .5 * g, None)
-        for i in range(int(30 * g)):                          # des feuilles de lumière montent en spirale, sans hâte
+        for i in range(int((10 if vive else 30) * g)):                          # des feuilles de lumière montent en spirale, sans hâte
             u = (r / 2600 + i * .377) % 1; an = i * 2.4 + 5 * u; X, Y = xl + (14 + 20 * math.sin(math.pi * u)) * math.cos(an), SOL + 4 - 78 * u; c = VERT[3 + i % 3]; C._pt(a, X, Y, c); C._pt(a, X + 1, Y - (i % 2), c)
         z = r - RC['evl']; sol_choc(a, xl, RC['evl'], r, 1., VERT); feuilles(a, xl, SOL - 30, z, 40, 12, 1.3)
         if 0 <= z < 380: m = D.nd.binary_dilation(corps_de['L'], iterations=int(1 + 5 * math.sin(math.pi * z / 380))); a[m] = VERT[5]
@@ -426,6 +512,7 @@ def image(n):
     if t > DOS - 460 and 'M' in l: ordre = [k for k in 'SMEL' if k in l]
     if t < SAUT and 'M' in l: ordre = [k for k in 'SEML' if k in l]
     if apres: ordre = [k for k in ('LS' if t < RETIRE else 'SL') if k in l]
+    if not SEC: silhouettes(a, n, l)
     for k in ordre:
         q = l[k]; im = q[0]
         if apres and t < RETIRE and k == 'S':                 # sa lame disparaît dans le corps de Lisa et ressort dans son dos
@@ -439,7 +526,7 @@ def image(n):
             u = x - x1 + 17; h = 0 if u < 3 else 1 if u < 8 else 2
             for j in range(-h - 1, h + 2): C._pt(a, x, y + j, hx('1e1216') if abs(j) > h else C.ACIER[-1] if j < 0 else FEU[4] if j == 0 and u > 6 else hx('b8c4d4'))
         C._pt(a, x1 - 18, y, hx('1e1216'))
-    if not SEC and not epi: effets(a, t, r, l, corps)
+    if not SEC and not epi: effets(a, t, r, l, corps); effets_duel(a, t, r, l, corps)
     if apres and not SEC:
         if DISSOUT < t < DISSOUT + 3200 and 'L' in l:             # la lame verte se défait en feuilles
             mx, my = XLP + 24, SOL - 36
@@ -466,7 +553,7 @@ def image(n):
     if RREG <= r < RREG + DREG and not SEC: regards(v, r - RREG)
     for t0, t1, qui, lg, h, ton in DITS:
         if t0 <= t < t1 and qui in l:
-            q = poses(t0, reel(t0)).get('S') if qui == 'S' else l[qui]; X, Y = (point_s(q, 'tete') if qui == 'S' else point(q, 'tete') if 'tete' in q[3] else (q[4] + 2, q[2] + T.SOL_E - 44)); X += (-4 if qui == 'S' else 6); X -= cam; Y -= MARGE; bulle(v, lg, X + (14 if qui == 'S' else -6), max(20, Y - 10 - h), (X, Y - 11), r - reel(t0), 1e9, ton)
+            q = poses(t0, reel(t0)).get('S') if qui == 'S' else l[qui]; X, Y = (point_s(q, 'tete') if qui == 'S' else point(q, 'tete') if 'tete' in q[3] else (q[4] + 2, q[2] + T.SOL_E - 44)); dos_ = -1 if qui == 'S' and not q[6] else 1; X += 4 * dos_ if qui == 'S' else 6; X -= cam; Y -= MARGE; bulle(v, lg, X + (-14 * dos_ if qui == 'S' else -6), max(20, Y - 10 - h), (X, Y - 11), r - reel(t0), 1e9, ton)
     titre(v, r)
     if NOIR < t < EPIL + 500: v *= 1 - (lisse((t - NOIR) / 330) if t < EPIL else 1 - lisse((t - EPIL) / 500))
     if t > FONDU: v *= 1 - np.floor(lisse((t - FONDU) / 1000) * 8) / 8
@@ -498,7 +585,7 @@ def epilogue(a, t, r, l):
 
 def ecrire_film(im, out):
     """Film ×4 aux pixels nets (H.264), affiche et chapitres pour la page de lecture."""
-    k = 4; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{LV}x{HV}', '-r', '30', '-i', '-', '-vf', f'scale=iw*{k}:ih*{k}:flags=neighbor,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-tune', 'animation', '-g', '30', '-movflags', '+faststart', os.path.join(out, 'sacrifice-lisa.mp4')], stdin=subprocess.PIPE)
+    k = 4; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{LV}x{HV}', '-r', '30', '-i', '-', '-vf', f'scale=iw*{k}:ih*{k}:flags=neighbor,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-tune', 'animation', '-g', '30', '-movflags', '+faststart', os.path.join(out, 'sacrifice-lisa.mp4')], stdin=subprocess.PIPE)
     for i in im: p.stdin.write(i.tobytes())
     p.stdin.close(); p.wait()
     for nom, t, d in (('choc', CHOC, 3), ('eveil', REG - 100, 0), ('fin', DISSOUT - 300, 0)): Image.fromarray(im[int(np.searchsorted(Q._T, t)) + d]).resize((LV * k, HV * k), 0).save(os.path.join(out, nom + '.png'))

@@ -289,7 +289,7 @@ Constaté en montant `outils/loup/attaque_loup.py` :
 - Une bulle ne couvre jamais un visage ni la gueule : la placer sur du sol vide.
 
 ### Essai du sacrifice (« Et si… Lisa contre Samson », 26/12/2026, en attente de l'avis de Théo)
-Constaté en montant `outils/sacrifice/` (76 s, 2 283 images) :
+Constaté en montant `outils/sacrifice/` (76 s, puis 2 min 11 dans la version longue) :
 - **Points de contact calculés.** `croiser` cherche où l'arme de l'un passe sur la lame de l'autre et en déduit la place des acteurs. Viser moins de 5 px d'écart en hauteur ; au-delà, corriger la pose, pas la position.
 - **Reculer entre deux coups.** L'attaquant arme son coup 20 px plus loin et ne revient qu'à la dernière image, sinon les armes traversent les corps pendant l'attente.
 - **Gros plan d'impact à deux lames.** Retracer les armes en grand, en X, et poser l'étoile blanche derrière elles et au croisement seulement.
@@ -299,6 +299,12 @@ Constaté en montant `outils/sacrifice/` (76 s, 2 283 images) :
 - **Yeux fermés.** Repeindre toute la hauteur de l'œil (5 px), sinon l'iris reste visible.
 - **Corps allongé.** Aplatir cape et cheveux avant de faire tourner le sprite, puis poser le dos au sol.
 - **Voile de poussière opaque** avant de changer de décor, sinon les couleurs du dessous transparaissent.
+- **Regard naturel** (retour de Théo, 26/12 : des yeux trop appuyés font « un effet très peu naturel »). Visage de 4 px d'œil : sourcil brun plutôt que noir, cil noir, iris en deux tons proches de la couleur du personnage, un seul pixel de blanc cassé. Montrer trois essais grossis avant de choisir.
+- **Images intermédiaires.** Poses écrites en nombres, donc mélangeables : une ou deux images à 50 % et 85 % entre deux poses donnent la souplesse. Jamais avant un coup porté (`NET_`) : l'impact doit claquer.
+- **Épée à deux mains.** Si une main est à plus de 16 px de l'épaule, le bras paraît étiré : avancer l'épaule, puis ramener la garde (`tenue`). Garde à la hanche pour attendre, garde haute avant un grand coup.
+- **Une personnalité se lit dans les coups.** Samson, noble : il salue avant, attend qu'on se retourne, recule quand l'autre tombe. Pas de moulinet ni de geste moqueur.
+- **Long duel en trois temps.** Changer de distance à chaque temps (loin, au contact, dans les airs), et placer un souffle de 1 à 2 s entre deux salves. Un choc toutes les 200 à 300 ms, trois à six par salve, le dernier plus fort et tenu plus longtemps.
+- **Ne pas empiler les accessoires.** Une hache plantée juste sous les pieds brouille la pose : décaler l'action de 30 px.
 - **Scène longue.** Au-delà de 500 images, une planche WebP est trop grande (16 383 px par côté) : rendre un film MP4 agrandi ×4, sans flou.
 
 ## Limites de cette étude
