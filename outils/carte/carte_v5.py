@@ -316,6 +316,7 @@ L_('chene-premier', 'Chêne-Premier', 'Erigne', 'La Forêt de Vervaille', 'arbre
 L_('clairiere-couchant', 'Clairière du Couchant', 'Erigne', 'La Forêt de Vervaille', 'clairiere', 87.5, 130)
 L_('roc-aux-cerfs', 'Roc-aux-Cerfs', 'Erigne', 'Les Monts du Levant', 'village', 120, 112)
 L_('col-levant', 'Col du Levant', 'Erigne', 'Les Monts du Levant', 'memorial', 130, 116)
+L_('clairiere-grise', 'Clairière Grise', 'Erigne', 'Les Monts du Levant', 'clairiere', 99.5, 125.5)
 L_('fort-veneur', 'Fort-Veneur', 'Erigne', 'Les Monts du Levant', 'fort', 93, 124, False)   # caché
 # Salvène
 L_('port-salvene', 'Port-Salvène', 'Salvène', 'La Côte Dorée', 'capitale', 32, 100)
@@ -643,7 +644,7 @@ OFF = {  # décalage du nom par rapport à l'icône (en unités v3) et ancrage
     'port-salvene': (4, 2, 'lt'), 'anse-mouettes': (4, 1, 'lm'), 'atelier-marees': (4, -1, 'lm'), 'salines': (5, -2, 'lm'),
     'bouche-orbe': (4, 3, 'lt'), 'pierres-levees': (4, -1, 'lm'), 'phare-brumes': (-9, 3, 'lt'), 'iles-blanches': (0, 0, 'mm'),
     'ile-contrebandiers': (-5, 3, 'lt'),
-    'hautbrasier': (0, 2, 'mt'), 'academie': (5, -1, 'lm'), 'mont-ardent': (0, 2, 'mt'), 'terres-cendrees': (14, -3, 'mm'), 'clairiere-couchant': (-4, 0, 'rm'),
+    'hautbrasier': (0, 2, 'mt'), 'academie': (5, -1, 'lm'), 'mont-ardent': (0, 2, 'mt'), 'terres-cendrees': (14, -3, 'mm'), 'clairiere-couchant': (-4, 0, 'rm'), 'clairiere-grise': (0, 2, 'mt'),
     'fondebraise': (4, -4, 'lm'), 'rougecol': (5, -2, 'lm'),
     'lumen': (0, 2, 'mt'), 'clairval': (0, 3, 'mt'), 'observatoire': (-2, 3, 'rt'),
     'portail': (8, 0, 'lm'), 'cite-engloutie': (0, 0, 'mm'), 'camp-exiles': (-4, -1, 'rm'),

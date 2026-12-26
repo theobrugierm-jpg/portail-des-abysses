@@ -216,7 +216,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .film .livre-fermer { color: var(--encre); width: 44px; height: 44px; right: 8px; top: 6px; }
 .film h2 { margin: 0 52px 12px 0; font: 600 24px/36px var(--titre); color: var(--or-clair); }
 .film-ecran { position: relative; aspect-ratio: 16 / 9; background: #10150f; }
-.film-ecran canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.film-ecran canvas, .film-ecran video { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.film-ecran [hidden] { display: none; }
 .film-ecran p { position: absolute; inset: auto 0 45%; margin: 0; text-align: center; font-family: var(--titre); }
 .film-pied { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-family: var(--titre); font-size: 16px; }
 .film-pied button { min-width: 92px; height: 44px; color: var(--encre); background: var(--parchemin); border: 2px solid #120b08; }

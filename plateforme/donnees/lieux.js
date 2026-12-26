@@ -293,6 +293,7 @@ const INTERIEURS = {
 };
 
 // Scènes animées : lieu = clé du bâtiment (comme pour les livres). La planche range toutes les images côte à côte, à 30 images par seconde.
+// Une scène longue ne tient pas sur une planche : on donne alors « video » (fichier MP4) à la place de « planche » et « colonnes ».
 const FILMS = {
   'elodie-bois': {
     titre: 'Elodie fend la bûche', sousTitre: 'Une clairière, une hache et une bûche têtue', lieu: 'combe/maison-elodie',
@@ -311,5 +312,11 @@ const FILMS = {
     planche: 'plateforme/films/attaque-loup.webp', affiche: 'plateforme/films/attaque-loup-affiche.png',
     largeur: 320, hauteur: 180, colonnes: 16, images: 429,
     description: 'Un grand loup brun jaillit des buissons et frappe Elodie, qui bloque avec sa hache et vole en arrière. Trois flèches l’arrêtent ; Lisa accourt en criant « Elooo !!! ». Elodie répond « Je vais bien », se relève, et toutes deux font face au loup.'
+  },
+  'sacrifice-lisa': {
+    titre: 'Et si… Lisa contre Samson', sousTitre: 'Une histoire qui n’a pas eu lieu · 2 min 10', lieu: 'clairiere-grise',
+    video: 'plateforme/films/sacrifice-lisa.mp4', affiche: 'plateforme/films/sacrifice-lisa-affiche.png',
+    largeur: 640, hauteur: 360, images: 3897,
+    description: 'Et si… Samson domine Elodie dans une clairière grise. Lisa détourne son épée d’une flèche, confie Elodie à l’ours Mâchefer et reste seule face à lui. Le duel passe de l’arc au corps à corps, puis à la lame verte contre la lame de feu, jusqu’à une explosion. Lisa est vaincue, mais Elodie est sauvée ; Samson salue Lisa et renonce à la poursuite.'
   }
 };

@@ -78,6 +78,7 @@ Collines et montagnes au sud-est du Bosquet, pied sud de l’Échine, théâtre 
 
 - **Roc-aux-Cerfs** : village de chasseurs perché, fier d’avoir tenu les cols jusqu’à l’armistice. *Lisa.*
 - **Le Col du Levant** : champ de bataille de la guerre, avec un mémorial de pierres levées pour les morts de la Montagne. *Ormond.*
+- **Clairière Grise** : trouée d’herbe dans un coin de forêt, juste avant la frontière d’Ardance. Par temps couvert, on ne voit plus que les montagnes de l’Empire au-dessus des arbres.
 
 **Reliefs et eaux d’Erigne :** Cimes-Grises, l’Échine, Monts du Levant, Forêt de Vervaille, l’Orbe, la Vervonne, le Lac Miroir.
 

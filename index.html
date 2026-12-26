@@ -53,7 +53,7 @@
   <div class="film" role="dialog" aria-modal="true" aria-labelledby="filmTitre">
     <button class="livre-fermer" id="filmFermer" aria-label="Fermer la scène">✕</button>
     <h2 id="filmTitre"></h2>
-    <div class="film-ecran"><canvas id="filmToile" role="img"></canvas><p id="filmEtat" role="status"></p></div>
+    <div class="film-ecran"><canvas id="filmToile" role="img"></canvas><video id="filmVideo" muted playsinline preload="auto" hidden></video><p id="filmEtat" role="status"></p></div>
     <div class="film-pied">
       <button id="filmJouer">Lire</button>
       <input type="range" id="filmBarre" min="0" value="0" aria-label="Avancement de la scène">
