@@ -19,7 +19,7 @@ lointain(S, sommets(W, 330, [(120, 176, 150), (300, 206, 120), (690, 214, 110), 
 # la forêt de Vervaille, vers l'ouest (à droite quand on regarde le sud)
 vy = 176 + 8 * np.sin(PX / 47.) + 5 * np.sin(PX / 19.) + np.clip(880 - PX, 0, 300) * .42; m = PY > vy; m &= PX > 700; li = PY // 6; cx = (PX + (li % 2) * 4) // 8; bo = np.hypot((PX + (li % 2) * 4) % 8 - 3.5, (PY % 6 - 2) * 1.2); v = np.clip(.66 - bo * .10 + (alea(cx, li, 5) - .5) * .3, 0, .99); peindre(m, tons('epicea', v)); peindre(m & (n2 + (alea(cx, li, 7) - .5) * .5 > .52), tons('meleze', v)); k = np.clip(.66 - (PY - vy) / 130, .12, .66); S.sol[m] = (S.sol[m] * (1 - k[m][:, None]) + np.array((238, 204, 186)) * k[m][:, None]).astype(np.uint8); S.zones['vervaille'] = (790, 172, 952, 262)
 # mer de brume dans la vallée
-for i, (y0, c) in enumerate(((260, (238, 210, 200)), (284, (245, 221, 206)), (312, (252, 234, 218)))): b = y0 + np.sin(PX / (60. + i * 17) + i * 2) * 6 + np.sin(PX / (23. + i * 5)) * 2; S.sol[(PY > b - 5) & ((PX + PY) % 2 == 0)] = c; S.sol[PY > b] = c
+for i, (y0, c) in enumerate(((260, (238, 210, 200)), (284, (245, 221, 206)), (312, (252, 234, 218)))): b = y0 + np.sin(PX / (60. + i * 17) + i * 2) * 6 + np.sin(PX / (23. + i * 5)) * 2 + 2.2 * np.sin(PX / 70. + i * 2 + 2 * np.pi * L); S.sol[(PY > b - 5) & ((PX + PY) % 2 == 0)] = c; S.sol[PY > b] = c
 S.zones['vallee'] = (190, 250, 344, 330)
 for i in range(44): x = i * 23 + alea(i, 2, 7) * 12; poser(conifere(40 + int(alea(i, 1, 7) * 26), i, ('epicea', 'meleze', 'epicea')[i % 3]), int(x), 344 + int(alea(i, 3, 7) * 10), base=-50)
 # ---------------- la terrasse du guet ----------------
@@ -39,14 +39,13 @@ poser(table_orientation(), 470, 430, 'table', (8, 18)); poser(cloche_guet(), 290
 poser(lisa_p('d'), 548, 340, 'lisa', (3, 14)); poser(grand_chien('8a5a3a'), 520, 346, 'lisa', (3, 10))
 gens(388, 338, '3c4a6c', 'a09590', 1, 'd', coiffe='calot', tissu='41664c'); S.zones['guetteur'] = (374, 290, 402, 340); arc = Toile(50, 70, None, 60); arc_mur(arc, 0, -18, 34, 'neuf'); poser(arc.contour(), 404, 340, 'guetteur')
 poser(banc_long(80), 836, 420, 'banc', (6, 12)); [poser(assis_table(*k), x, 412, 'banc', base=421) for x, k in ((820, ('6e4734', 'a09590', 1)), (850, ('d9a84a', 'c58227', 0)))]
-poser(rocher_m(96, 3), 892, 352, 'bouquetin', (3, 10)); poser(rocher_m(48, 5), 826, 356, None, (3, 10)); poser(chevre_g('a88464', vers=-1, bouquetin=True), 886, 304, 'bouquetin', base=353)
-poser(aigle(), 366, 84, 'aigle'); e_ = Image.fromarray(aigle().a).resize((30, 17), 0); z = Toile(30, 17, 15, 8); z.a = np.array(e_); poser(z, 432, 58)
+poser(rocher_m(96, 3), 892, 352, 'bouquetin', (3, 10)); poser(rocher_m(48, 5), 826, 356, None, (3, 10)); poser(chevre_g('a88464', tete(1, 0, 5), vers=-1, bouquetin=True), 886, 304, 'bouquetin', base=353)
+poser(aigle(), *voler(366, 84), 'aigle'); e_ = Image.fromarray(aigle(.4).a).resize((30, 22), 0); z = Toile(30, 22, 15, 11); z.a = np.array(e_); poser(z, *voler(432, 58, 10, 3, .5))
 gens(610, 470, 'd9a84a', '5a392e', 0, 'q', enfant=True, bras='leve'); gens(642, 476, 'b05880', '2e1c26', 1, 'p', True, enfant=True); gens(418, 446, '5a8560', '7a4a34', 0, 'p', True, 'f4ece0'); gens(230, 462, '8b5f42', '2e1c26', 1, 'p', objet='sac')
 [poser(t, x, y, None, (3, 14)) for t, x, y in ((baquet_fleches(6, 2), 196, 424), (tonneau_int(), 30, 432), (tas_buches(5, 3), 60, 452))]
-for x, y, h, g in ((36, 548, 96, 'meleze'), (96, 560, 74, 'epicea'), (930, 540, 104, 'epicea'), (872, 556, 82, 'meleze'), (800, 566, 60, 'epicea')): poser(conifere(h, h, g), x, y)
+for x, y, h, g in ((36, 548, 96, 'meleze'), (96, 560, 74, 'epicea'), (930, 540, 104, 'epicea'), (872, 556, 82, 'meleze'), (800, 566, 60, 'epicea')): poser(vent(conifere(h, h, g), 2, x * .013), x, y)
 for i, (x, y, r_) in enumerate(((190, 520, 28), (232, 532, 14), (740, 516, 24), (330, 500, 12))): poser(rocher_m(r_, i), x, y, None, (3, 8))
 S.zones['retour'] = (410, 494, 560, 540); d, _ = distance(courbe([(485, 560), (480, 510), (474, 478)])); m = sol & (d < 30 + (n3 - .5) * 10); peindre(m, tons('sentier', np.clip(.62 + (n3 - .5) * .3, 0, .99)))
 def dessus(d):
-    r = random.Random(5)
-    for _ in range(110): x, y, c = r.randrange(W), r.randrange(60, H), R['meleze'][r.choice((3, 4))]; d.line([(x, y), (x + 1, y)], fill=tuple(int(v) for v in c))
+    feuilles(d, 80, 5, W, H - 20, (R['meleze'][3], R['meleze'][4]), 40)
 S.finir(sys.argv[1] if len(sys.argv) > 1 else '.', dessus=dessus, **AUTOMNE)
