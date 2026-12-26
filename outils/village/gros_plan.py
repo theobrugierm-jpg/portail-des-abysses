@@ -52,7 +52,7 @@ class GrosPlan:
             if any(abs(x - p) < ecart and abs(y - q) < 19 for p, q in s.pris) or not libre(x, y): continue
             vue = 'pqfdpq'[k % 6]; s.gens(x, y, ROBES[k % 10], CHEVEUX[(k * 5 + 1) % 6], (k * 3) % 5, vue, k % 2 == 0, 'f0e0c0' if k % 7 == 3 else None, (None, 'paille', None, 'foulard', None, 'turban', None)[k % 7], ('b8323a', '2f7f88', 'f0d8a0')[k % 3], 'bas', ('panier', None, None, 'sac', None, None, 'jarre', None)[k % 8] if vue != 'd' else None, enfant=k % 9 == 8, barbe=k % 6 == 3, chale=(None, 'e0a030', None, None)[k % 4], pas=2 + k % 2, nattes=k % 6 == 2); k += 1
 
-    def finir(s, sortie, ambiance=(260, 247, 230), soleil=54, ombre=58, halo=92, dessus=None):
+    def finir(s, sortie, ambiance=(260, 247, 230), soleil=54, ombre=58, halo=92, dessus=None, rayon=(12, 12)):
         """Ombres vers la droite, objets du fond vers l'avant, fumées, lumière par paliers tramés, puis étincelles."""
         om = Image.new('L', (W, H)); D = ImageDraw.Draw(om)
         for a, c, y, p, h in s.ombres: L = h * .9; D.polygon([(a, y - p), (c, y - p), (c + L, y - p + L * .16), (c + L, y + L * .10), (c + 2, y + 2), (a, y + 2)], fill=1)
@@ -60,8 +60,8 @@ class GrosPlan:
         for _, x, y, t in s.obj: i = t.img(); img.paste(i, (x - t.ox, y - t.oy), i)
         d = ImageDraw.Draw(img, 'RGBA')
         if dessus: dessus(d)
-        for k, (x, y, c) in enumerate(s.fumees):           # 1 = cheminée de forge (sombre), 3 = gril, 4 = vapeur
-            n, v, col, op, pas = {1: (20, 5, (84, 64, 82), 175, 5.5), 4: (13, 13, (255, 250, 240), 210, 4.6)}.get(c, (20, 5, (246, 226, 208), 118, 6.2)); N = n + (-n) % v
+        for k, (x, y, c) in enumerate(s.fumees):           # 1 = cheminée de forge (sombre), 2 = petite cheminée de village, 3 = gril, 4 = vapeur
+            n, v, col, op, pas = {1: (20, 5, (84, 64, 82), 175, 5.5), 4: (13, 13, (255, 250, 240), 210, 4.6), 2: (9, 3, (248, 238, 232), 150, 3.6)}.get(c, (20, 5, (246, 226, 208), 118, 6.2)); N = n + (-n) % v
             for i, j in sorted(((j + v * P) % N, j) for j in range(N)):
                 if i >= n: continue
                 g = .5 + .5 * math.cos(6.2832 * j / v); q = i / n; r = (2.4 + i * .8) * (.6 + .5 * g); cx = x + math.sin(i * .55 + k * 2) * 3 + i * i * (.13 if c != 4 else .03); cy = y - i * pas; d.ellipse([cx - r, cy - r * .85, cx + r, cy + r * .85], fill=(*col, int(op * (.3 + .7 * g) * (1 - q) ** 1.2)))
@@ -70,7 +70,7 @@ class GrosPlan:
         a = (a * np.array(ambiance)) >> 8; u = PX * .72 + PY * .69
         voile(np.clip(np.sin(u / 60) * .6 + np.sin(u / 23 + 1.3) * .4, 0, 1) * np.clip(1.05 - (PX + PY * .8) / 900, 0, 1), (255, 222, 140), soleil); voile(np.clip((PX + PY * .5 - 700) / 760, 0, 1), (96, 40, 92), ombre)
         for x, y, f in s.lueurs:
-            r = int(12 + f * 12); x0, x1, y0, y1 = max(0, int(x) - r), min(W, int(x) + r + 1), max(0, int(y) - r), min(H, int(y) + r + 1)
+            r = int(rayon[0] + f * rayon[1]); x0, x1, y0, y1 = max(0, int(x) - r), min(W, int(x) + r + 1), max(0, int(y) - r), min(H, int(y) + r + 1)
             if x1 > x0 and y1 > y0: z = np.s_[y0:y1, x0:x1]; voile(np.clip(1 - np.hypot(PX[z] - x, (PY[z] - y) * 1.15) / r, 0, 1) ** 1.4 * min(1, .4 + f * .22), (255, 150, 56), halo, z)
         a = np.clip(a, 0, 255).astype(np.uint8)
         for x, y, k in s.eclats:

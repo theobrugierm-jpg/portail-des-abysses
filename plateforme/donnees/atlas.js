@@ -330,7 +330,8 @@ const ATLAS = {
        "y": 65.88,
        "texte": "Village de chasseurs perché, fier d'avoir tenu les cols jusqu'à l'armistice.",
        "persos": [
-        "Lisa"
+        "Lisa",
+        "Clem"
        ]
       },
       {
