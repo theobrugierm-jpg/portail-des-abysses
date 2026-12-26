@@ -240,6 +240,18 @@
   "y_pct": 68.24
  },
  {
+  "id": "clairiere-grise",
+  "nom": "Clairière Grise",
+  "royaume": "Erigne",
+  "region": "Les Monts du Levant",
+  "type": "clairiere",
+  "x": 99.5,
+  "y": 125.5,
+  "visible": true,
+  "x_pct": 41.46,
+  "y_pct": 73.82
+ },
+ {
   "id": "fort-veneur",
   "nom": "Fort-Veneur",
   "royaume": "Erigne",

@@ -344,6 +344,16 @@ const ATLAS = {
        "persos": [
         "Ormond"
        ]
+      },
+      {
+       "id": "clairiere-grise",
+       "nom": "Clairière Grise",
+       "etiquette": "Clairière Grise",
+       "type": "clairiere",
+       "x": 41.46,
+       "y": 73.82,
+       "texte": "Trouée d'herbe dans un coin de forêt, juste avant la frontière d'Ardance. Par temps couvert, on ne voit plus que les montagnes de l'Empire au-dessus des arbres.",
+       "persos": []
       }
      ]
     }
