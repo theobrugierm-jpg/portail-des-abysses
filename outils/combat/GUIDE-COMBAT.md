@@ -294,6 +294,8 @@ Constaté en montant `outils/sacrifice/` (76 s, 2 283 images) :
 - **Reculer entre deux coups.** L'attaquant arme son coup 20 px plus loin et ne revient qu'à la dernière image, sinon les armes traversent les corps pendant l'attente.
 - **Gros plan d'impact à deux lames.** Retracer les armes en grand, en X, et poser l'étoile blanche derrière elles et au croisement seulement.
 - **Coup fatal lisible sans violence.** La lame disparaît dans la silhouette et ressort nette dans le dos ; pas de sang, des feuilles de lumière.
+- **Yeux lisibles en taille réelle** (retour de Théo, 26/12 : « on dirait que Lisa n'a plus d'yeux »). Un trait d'un pixel disparaît à l'écran : pupille d'au moins 2 px de large sur 3 de haut, sourcil marqué. Contrôler chaque regard à ×1, pas seulement en gros plan.
+- **Personne ne reste figé** (retour de Théo, 26/12, sur Samson « moins fixe, stoïque »). Respiration sur 4 temps, un geste ou un regard nouveau au moins toutes les 1,5 s, une réaction visible à chaque réplique de l'autre. La bulle, elle, reste immobile.
 - **Yeux fermés.** Repeindre toute la hauteur de l'œil (5 px), sinon l'iris reste visible.
 - **Corps allongé.** Aplatir cape et cheveux avant de faire tourner le sprite, puis poser le dos au sol.
 - **Voile de poussière opaque** avant de changer de décor, sinon les couleurs du dessous transparaissent.

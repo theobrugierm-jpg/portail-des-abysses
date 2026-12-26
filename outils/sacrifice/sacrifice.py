@@ -251,6 +251,7 @@ def camera():
 CAM = camera()
 ARCS = {  # t : (qui, dx, dy, rayon, angle de départ, angle d'arrivée, épaisseur, teintes) ; angles écran, en radians
     C1: ('E', 4, -30, 42, -2.9, -.35, 9, 'A'), C2: ('S', -2, -44, 46, -.30, -2.95, 11, 'A'), C3: ('S', -4, -28, 46, 2.4 - 6.283, -2.55, 10, 'A'), C4: ('S', -6, -34, 52, 3.0, 6.0 - 6.283 + 0, 13, 'A'), DEVIE - 34: ('S', 0, -46, 44, -1.2, -3.0, 8, 'A'), F1 + VOL: ('S', -4, -34, 44, 2.2, 3.9, 9, 'A'), F2 + VOL: ('S', -4, -36, 46, -1.3, -3.6, 10, 'A'), F3 + VOL: ('S', -4, -32, 48, .4, 3.3, 10, 'A'),
+    CRI + 1020: ('S', -4, -36, 46, -1.3, -3.6, 9, 'A'), MOT3: ('S', -4, -36, 48, -1.3, -3.6, 11, 'A'), BRULE: ('S', -4, -28, 50, 2.4 - 6.283, -2.55, 13, 'F'),
     H1: ('S', -8, -34, 56, .2, 3.05, 13, 'A'), H2: ('S', -8, -36, 54, -.9, -3.75, 13, 'A'), H3: ('S', -4, -30, 50, 1.9, 3.8, 11, 'A'), H4: ('S', -8, -30, 56, 1.6, 4.0, 14, 'A')}
 
 
@@ -259,9 +260,9 @@ def sol_choc(a, x, r0, r, f, teintes, haut=.2): q = r - r0; anneau(a, x, SOL + 2
 
 def effets(a, t, r, l, corps):
     q = lambda k: r - reel(k); s = l.get('S'); li = l.get('L'); e = l.get('E')
-    for t0, (qui, dx, dy, R, a0, a1, ep, _) in ARCS.items():
+    for t0, (qui, dx, dy, R, a0, a1, ep, te) in ARCS.items():
         age = r - reel(t0)
-        if -2 < age < 130 + (60 if t0 in (C4, H4, H1) else 0) and qui in l: C.croissant(a, l[qui][4] + dx, SOL + dy, R, a0, a1, ep, C.ACIER, u=max(0, min(.95, age / (150 if t0 not in (C4, H4, H1) else 210))))
+        if -2 < age < 130 + (60 if t0 in (C4, H4, H1) else 0) and qui in l: C.croissant(a, l[qui][4] + dx, SOL + dy, R, a0, a1, ep, FEU if te == 'F' else C.ACIER, u=max(0, min(.95, age / (150 if t0 not in (C4, H4, H1) else 210))))
     # chocs d'acier : (temps réel, point, force, axe des étincelles)
     for k, (x, y), f, ax, g in (('c1', P1, .9, -.6, 1), ('c2', P2, 1.15, -2.2, 2), ('c3', P3, 1.15, -1.9, 3), ('c4', P4, 1.7, 3.0, 4), ('devie', P5, 1.3, -.7, 5), ('h4', P7, 1.6, -2.3, 6)):
         z = r - RC[k]
@@ -444,7 +445,7 @@ def image(n):
             mx, my = XLP + 24, SOL - 36
             for i in range(6): feuilles(a, mx + 5 * i, my - 3 * i, r - reel(DISSOUT) - 90 * i, 9, 200 + i, .5, vie=2600, haut=.3)
         for k in range(3): pouss(a, XLP - 8 - 6 * k, SOL + 2, r - reel(GENOUX + 60) - 40 * k, (1, -1)[k % 2], .8, 560, 210 + k); pouss(a, XLP - 16 - 8 * k, SOL + 2, r - reel(CHUTE + 200) - 40 * k, (1, -1)[k % 2], 1.1, 760, 214 + k)
-        for i in range(9): pouss(a, XSPP + 34 + i * 13, SOL + 1, r - reel(PART + 100 + 200 * i), -1, .4, 360, 220 + i)
+        for i in range(5): pouss(a, XSPP + 34 + i * 13, SOL + 1, r - reel(PART + 100 + 200 * i), -1, .4, 360, 220 + i)
         rayon(a, XLP - 8, lisse((t - NET + 200) / 1800), r)
         if t > GIT + 200:                                     # la rune de l'arc bat encore, puis s'éteint
             f = 1 - lisse((t - PART) / 1500); x, y = XLP + 4, SOL + 3; b = .55 + .45 * math.sin(r / (260 + 240 * (1 - f)))
@@ -465,7 +466,7 @@ def image(n):
     if RREG <= r < RREG + DREG and not SEC: regards(v, r - RREG)
     for t0, t1, qui, lg, h, ton in DITS:
         if t0 <= t < t1 and qui in l:
-            q = l[qui]; X, Y = (point_s(q, 'tete') if qui == 'S' else point(q, 'tete') if 'tete' in q[3] else (q[4] + 2, q[2] + T.SOL_E - 44)); X += (-4 if qui == 'S' else 6); X -= cam; Y -= MARGE; bulle(v, lg, X + (14 if qui == 'S' else -6), max(20, Y - 10 - h), (X, Y - 11), r - reel(t0), 1e9, ton)
+            q = poses(t0, reel(t0)).get('S') if qui == 'S' else l[qui]; X, Y = (point_s(q, 'tete') if qui == 'S' else point(q, 'tete') if 'tete' in q[3] else (q[4] + 2, q[2] + T.SOL_E - 44)); X += (-4 if qui == 'S' else 6); X -= cam; Y -= MARGE; bulle(v, lg, X + (14 if qui == 'S' else -6), max(20, Y - 10 - h), (X, Y - 11), r - reel(t0), 1e9, ton)
     titre(v, r)
     if NOIR < t < EPIL + 500: v *= 1 - (lisse((t - NOIR) / 330) if t < EPIL else 1 - lisse((t - EPIL) / 500))
     if t > FONDU: v *= 1 - np.floor(lisse((t - FONDU) / 1000) * 8) / 8

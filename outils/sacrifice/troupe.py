@@ -35,7 +35,24 @@ def P(bassin=(0, 0), penche=0, tete=(0, 0), av=D0, ar=G0, garde=(46, 41), angle=
 
 
 POSES_S = {
-    'calme0': P(bassin=(0, -2), garde=(55, 42), angle=58, libre=(25, 47), vent=(98, 34, .5, 1.5)), 'calme1': P(bassin=(0, -1), garde=(55, 42), angle=58, libre=(25, 47), vent=(100, 34, 1.3, 1.5)),
+    # au repos il ne se fige jamais : respiration sur quatre temps, appuis et cape qui bougent
+    'calme0': P(bassin=(0, -2), garde=(55, 42), angle=58, libre=(25, 47), vent=(98, 34, .5, 2)), 'calme1': P(bassin=(1, -1), penche=1, garde=(55, 42), angle=54, libre=(25, 46), vent=(104, 34, 1.9, 2.4)),
+    'calme2': P(bassin=(1, 0), penche=1, tete=(0, 1), garde=(55, 41), angle=50, libre=(26, 45), vent=(110, 34, 3.4, 2.6)), 'calme3': P(bassin=(0, -1), garde=(55, 42), angle=55, libre=(25, 46), vent=(103, 34, 5, 2.2)),
+    'garde2': P(bassin=(1, 6), penche=2, av=(51, 0, 0), ar=(24, 0, 8), garde=(48, 39), angle=-36, vent=(118, 34, 3.6, 2.5)), 'garde3': P(bassin=(-2, 4), penche=-1, av=(49, 0, 0), ar=(22, 0, 0), garde=(46, 41), angle=-22, vent=(104, 34, 5, 2.5)),
+    # moulinet : l'épée fait un tour complet autour du poignet
+    'moul0': P(bassin=(0, 0), penche=1, garde=(56, 38), angle=130, libre=(25, 45), vent=(112, 34, 1, 2.5)), 'moul1': P(bassin=(0, 1), penche=0, garde=(57, 36), angle=205, libre=(24, 44), vent=(116, 34, 2.5, 2.5)),
+    'moul2': P(bassin=(0, 0), penche=0, garde=(57, 34), angle=285, libre=(24, 43), vent=(112, 34, 4, 2.5)), 'moul3': P(bassin=(0, -1), penche=1, garde=(57, 36), angle=365, libre=(24, 44), vent=(106, 34, 5.5, 2.5)),
+    'invite0': P(bassin=(0, 1), penche=2, tete=(1, 0), av=(47, 0, 0), garde=(30, 46), angle=128, libre=(57, 33), vent=(104, 34, 1, 2)), 'invite1': P(bassin=(0, 1), penche=1, tete=(0, -1), av=(47, 0, 0), garde=(30, 46), angle=132, libre=(53, 27), vent=(108, 34, 2.6, 2)),
+    'cherche0': P(bassin=(-1, 3), penche=-3, tete=(-2, 0), av=(48, 0, 0), ar=(24, 0, 0), garde=(50, 36), angle=-62, vent=(96, 34, 2, 2.5)), 'cherche1': P(bassin=(1, 4), penche=4, tete=(3, 0), av=(50, 0, 0), ar=(24, 0, 10), garde=(50, 39), angle=-34, vent=(118, 34, 3.6, 2.5)),
+    'incline': P(bassin=(0, 0), penche=-1, tete=(-2, 1), av=(47, 0, 0), ar=(28, 0, 0), garde=(60, 37), angle=16, libre=(24, 44), vent=(104, 34, 3, 2)),
+    'horizon0': P(bassin=(-1, -2), penche=-2, tete=(0, -1), av=(46, 0, 0), ar=(28, 0, 0), garde=(56, 40), angle=44, libre=(26, 42), vent=(92, 34, 1, 2.5)), 'horizon1': P(bassin=(-1, -2), penche=-2, tete=(1, -1), av=(46, 0, 0), ar=(28, 0, 0), garde=(56, 41), angle=47, libre=(26, 43), vent=(98, 34, 2.6, 2.5)),
+    'crispe0': P(bassin=(0, 1), penche=3, tete=(1, 3), av=(47, 0, 0), ar=(27, 0, 0), garde=(54, 43), angle=66, libre=(43, 34), vent=(100, 34, 2, 2)), 'crispe1': P(bassin=(0, 1), penche=3, tete=(2, 3), av=(47, 0, 0), ar=(27, 0, 0), garde=(55, 43), angle=63, libre=(44, 34), vent=(102, 34, 2.6, 2)),
+    'menace0': P(bassin=(5, 4), penche=6, tete=(2, 0), av=(55, 0, 0), ar=(26, 0, 20), garde=(28, 45), angle=140, libre=(60, 32), vent=(136, 35, 1, 3)), 'menace1': P(bassin=(5, 5), penche=7, tete=(2, 1), av=(55, 0, 0), ar=(26, 0, 20), garde=(28, 45), angle=136, libre=(58, 28), vent=(142, 35, 2.8, 3)),
+    'nom0': P(bassin=(0, -1), penche=1, tete=(1, 0), garde=(29, 46), angle=122, libre=(58, 37), vent=(100, 34, 1, 2)), 'nom1': P(bassin=(0, 0), penche=2, tete=(1, 1), garde=(29, 46), angle=120, libre=(59, 34), vent=(106, 34, 2.6, 2)),
+    'hoche': P(bassin=(0, 0), penche=3, tete=(2, 3), garde=(54, 42), angle=60, libre=(27, 44), vent=(100, 34, 2, 2)),
+    'rugit0': P(bassin=(-2, 3), penche=-5, tete=(-2, -1), av=(52, 0, 0), ar=(20, 0, 0), garde=(64, 25), angle=-48, libre=(12, 27), vent=(140, 36, 1, 3.5)), 'rugit1': P(bassin=(-2, 4), penche=-5, tete=(-3, -1), av=(52, 0, 0), ar=(20, 0, 0), garde=(65, 25), angle=-44, libre=(11, 26), vent=(152, 37, 3, 3.5)),
+    'perce2': P(bassin=(16, 11), penche=6, tete=(0, 2), av=(75, 0, 0), ar=(23, 0, 46), garde=(56, 38), angle=0, libre=(22, 41), vent=(107, 34, 3.4, 2)),
+    'main': P(bassin=(0, -1), penche=2, tete=(1, 2), garde=(54, 43), angle=68, libre=(51, 31), vent=(100, 34, 3.6, 1.6)), 'retient': P(bassin=(3, 2), penche=6, tete=(2, 1), av=(52, 0, 0), ar=(26, 0, 12), garde=(30, 46), angle=124, libre=(62, 39), vent=(84, 34, 2, 2)),
     'pas0': P(bassin=(0, 1), penche=1, av=(50, 0, -14), ar=(26, 0, 22), garde=(55, 42), angle=54, libre=(26, 46), vent=(112, 34, 0, 2)), 'pas1': P(bassin=(0, -1), penche=1, av=(41, 0, 0), ar=(36, 4, 25), garde=(54, 42), angle=57, libre=(25, 47), vent=(106, 34, 1.4, 2)),
     'pas2': P(bassin=(0, 1), penche=1, av=(28, 0, 24), ar=(50, 0, -12), garde=(55, 41), angle=60, libre=(24, 46), vent=(110, 34, 2.8, 2)), 'pas3': P(bassin=(0, -1), penche=1, av=(38, 4, 22), ar=(39, 0, 0), garde=(55, 42), angle=57, libre=(25, 47), vent=(105, 34, 4.2, 2)),
     # échanges avec Elodie
@@ -50,7 +67,7 @@ POSES_S = {
     # l'exécution, puis l'épée déviée
     'monte0': P(bassin=(0, 1), garde=(50, 28), angle=-60, vent=(104, 34, 1, 1.5)), 'execute': P(bassin=(-1, 1), penche=-2, av=(47, 0, 0), ar=(27, 0, 0), garde=(42, 13), angle=-100, vent=(104, 34, 2, 1.5)), 'execute1': P(bassin=(-1, 0), penche=-2, av=(47, 0, 0), ar=(27, 0, 0), garde=(42, 12), angle=-103, vent=(110, 34, 3, 1.8)),
     'abat': P(bassin=(5, 4), penche=5, tete=(0, 1), av=(54, 0, 0), ar=(26, 0, 22), garde=(56, 32), angle=2, vent=(150, 36, 2, 3)), 'devie': P(bassin=(2, 3), penche=1, tete=(-1, 0), av=(54, 0, -10), ar=(26, 0, 8), garde=(55, 41), angle=66, libre=(27, 36), vent=(78, 35, 3, 3)),
-    'guette': P(bassin=(0, 3), av=(48, 0, 0), ar=(25, 0, 0), garde=(50, 42), angle=36, vent=(104, 34, 2, 2)), 'garde0': P(bassin=(-1, 4), av=(49, 0, 0), ar=(24, 0, 0), garde=(47, 40), angle=-30, vent=(108, 34, 1, 2)), 'garde1': P(bassin=(-1, 5), av=(49, 0, 0), ar=(24, 0, 0), garde=(47, 40), angle=-28, vent=(111, 34, 2.4, 2)),
+    'guette': P(bassin=(0, 3), av=(48, 0, 0), ar=(25, 0, 0), garde=(50, 42), angle=36, vent=(104, 34, 2, 2)), 'garde0': P(bassin=(-1, 4), av=(49, 0, 0), ar=(24, 0, 0), garde=(47, 40), angle=-30, vent=(108, 34, 1, 2)), 'garde1': P(bassin=(0, 6), penche=1, av=(49, 0, 0), ar=(24, 0, 0), garde=(47, 40), angle=-28, vent=(111, 34, 2.4, 2)),
     'recul': P(bassin=(-4, 5), penche=-3, tete=(0, 1), av=(48, 3, -20), ar=(20, 0, 10), garde=(49, 34), angle=-58, vent=(60, 34, 3, 3)),
     # trois flèches : trois grands revers
     'd1': P(bassin=(4, 3), penche=3, av=(54, 0, 0), ar=(26, 0, 22), garde=(55, 25), angle=-52, vent=(140, 36, 2, 3)), 'd2': P(bassin=(5, 5), penche=3, av=(55, 0, 0), ar=(26, 0, 24), garde=(56, 41), angle=34, vent=(130, 36, 3, 3)), 'd3': P(bassin=(3, 4), penche=1, av=(54, 0, 0), ar=(25, 0, 16), garde=(57, 32), angle=-14, libre=(24, 40), vent=(152, 37, 4, 3)),
@@ -67,8 +84,8 @@ POSES_S = {
     'arrache': P(bassin=(-1, 3), penche=-1, av=(48, 0, 0), ar=(24, 0, 0), garde=(50, 44), angle=56, libre=(33, 27), vent=(104, 34, 4, 2)),
     'arc0': P(bassin=(-5, 8), penche=-2, tete=(0, 1), av=(48, 0, 0), ar=(19, 0, 0), garde=(27, 47), angle=142, vent=(102, 34, 1, 2)), 'arc1': P(bassin=(10, 1), penche=4, av=(62, 0, 0), ar=(25, 0, 44), garde=(61, 27), angle=-44, vent=(160, 39, 2, 3)), 'arc2': P(bassin=(9, 0), penche=1, av=(62, 0, 0), ar=(26, 0, 40), garde=(50, 12), angle=-96, vent=(132, 37, 3, 3)),
     # les mots, l'éveil
-    'pointe0': P(bassin=(0, -1), penche=1, av=(47, 0, 0), ar=(28, 0, 0), garde=(62, 34), angle=6, libre=(24, 46), vent=(100, 34, 1, 1.5)), 'pointe1': P(bassin=(0, 1), penche=1, av=(47, 0, 0), ar=(28, 0, 0), garde=(62, 34), angle=6, libre=(24, 46), vent=(103, 34, 2.2, 1.5)),
-    'eveil0': P(bassin=(0, 2), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(110, 35, 0, 2.5)), 'eveil1': P(bassin=(0, 2), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(126, 36, 1.6, 3)), 'eveil2': P(bassin=(0, 2), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(140, 36, 3.2, 3)), 'eveil3': P(bassin=(0, 1), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(130, 36, 4.8, 3)),
+    'pointe0': P(bassin=(0, -1), penche=1, av=(47, 0, 0), ar=(28, 0, 0), garde=(62, 34), angle=6, libre=(24, 46), vent=(100, 34, 1, 1.5)), 'pointe1': P(bassin=(1, 2), penche=3, av=(47, 0, 0), ar=(28, 0, 0), garde=(62, 34), angle=1, libre=(24, 46), vent=(103, 34, 2.2, 1.5)),
+    'eveil0': P(bassin=(0, 2), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(110, 35, 0, 2.5)), 'eveil1': P(bassin=(0, 4), penche=2, av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(126, 36, 1.6, 3)), 'eveil2': P(bassin=(0, 5), penche=3, tete=(0, 1), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(140, 36, 3.2, 3)), 'eveil3': P(bassin=(0, 1), av=(48, 0, 0), ar=(26, 0, 0), garde=(50, 35), angle=-86, vent=(130, 36, 4.8, 3)),
     'appel0': P(bassin=(-7, 8), penche=-3, tete=(0, 1), av=(47, 0, 0), ar=(17, 0, 0), garde=(24, 38), angle=172, vent=(116, 35, 1, 2.5)), 'appel1': P(bassin=(-7, 9), penche=-3, tete=(0, 1), av=(47, 0, 0), ar=(17, 0, 0), garde=(24, 38), angle=172, vent=(122, 35, 2.6, 2.5)),
     'rue': P(bassin=(8, 6), penche=10, av=(66, 10, -10), ar=(14, 9, 62), garde=(26, 37), angle=176, vent=(178, 40, 2, 3)), 'choc': P(bassin=(12, 8), penche=8, tete=(0, 1), av=(68, 0, 0), ar=(20, 0, 46), garde=(58, 29), angle=-4, vent=(176, 40, 2, 3)),
     # la fin
@@ -96,6 +113,9 @@ def braise(a, t):
     return r
 
 
+_cS = {'n': '38160e', 'p': 'fbdcb4', 'w': 'f4e6d8', 'o': 'e08a20'}
+_yS = lambda g, d: [(13 + i, 14 + j, _cS[c]) for j, l in enumerate(g.split()) for i, c in enumerate(l) if c != '.'] + [(18 + i, 14 + j, _cS[c]) for j, l in enumerate(d.split()) for i, c in enumerate(l) if c != '.']
+YEUX_S = {'clos': _yS('.ppp .ppp .nnn .npp', '.pp .pp .nn .p.'), 'plisse': _yS('nnpp .nnn .pno .ppp', '.pn nnn .no .p.'), 'grand': _yS('nnnn .wnw .wnw .wow', '.nn .nw .nw .o.')}
 _S = {}
 def samson(nom, vif=0, yeux=None, blesse=False, feu=0):
     """vif : la lame brûle. feu : forme éveillée (phase 1 à 8). yeux : 'clos' ou 'plisse'. blesse : la joue entaillée."""
@@ -106,10 +126,9 @@ def samson(nom, vif=0, yeux=None, blesse=False, feu=0):
     if base not in _S: _S[base] = np.array(E.pose((b[0], b[1] + DY), q['penche'], q['tete'], (pied(q['av']), pied(q['ar'])), (round(g[0]), round(g[1])), q['angle'], q['libre'] and m(q['libre']), q['vent'], bool(vif), vif).crop((0, 0, E.L, E.H)))
     a = _S[base].copy(); tx = 22 + E.X0 + b[0] + round(q['penche'] * 19 / 19) + q['tete'][0]; ty = 5 + b[1] + DY + q['tete'][1]          # coin de la tête
     if feu: a = braise(a, feu)
-    if yeux == 'clos':
-        for x, y, c in ((9, 12, 0), (10, 12, 0), (11, 12, 0), (9, 13, 2), (10, 13, 2), (11, 13, 2), (14, 12, 0), (15, 12, 0), (14, 13, 2), (15, 13, 2)): a[ty + y, tx + x] = ((90, 34, 26, 255), None, (*PEAU_S[0][:3], 255))[c]
+    for x, y, c in YEUX_S.get(yeux, ()): a[ty + y, tx + x] = rgba(hx(c))
     if blesse:
-        for x, y, c in ((10, 15, 'd02a30'), (11, 15, 'a01820'), (12, 14, 'd02a30'), (13, 14, 'a01820')): a[ty + y, tx + x] = rgba(hx(c))
+        for x, y, c in ((13, 20, 'a01820'), (14, 19, 'd02a30'), (15, 18, 'd02a30')): a[ty + y, tx + x] = rgba(hx(c))
     r = math.radians(q['angle']); rep = dict(garde=g, pointe=(g[0] + 33 * math.cos(r), g[1] + 33 * math.sin(r)), angle=q['angle'], tete=(tx + 9, ty + 9), torse=(E.X0 + 37 + b[0], 36 + b[1] + DY))
     _S[k] = a, rep; return _S[k]
 
@@ -228,7 +247,9 @@ POSES_L.update({
 })
 _C = {'n': '1e0c10', 'p': 'fde4cc', 'b': 'fff6e8', 'i': '8a5426'}
 _yL = lambda g, d: [(35 + i, 17 + j, _C[c]) for j, l in enumerate(g.split()) for i, c in enumerate(l) if c != '.'] + [(40 + i, 17 + j, _C[c]) for j, l in enumerate(d.split()) for i, c in enumerate(l) if c != '.']      # œil proche (4x5), œil lointain (2x5)
-YEUX_L = {'clos': _yL('pppp pppp nnnn pppp pppp', 'pp pp nn pp pp'), 'doux': _yL('pppp pnnp nppn pppp pppp', 'pp pn np pp pp'), 'plisse': _yL('pppp nnnn niip pppp pppp', 'pp nn ni pp pp'), 'ferme': _yL('nppp pnnp pppn pnnp pppp', 'pp pn np pn pp'), 'grand': _yL('nnnn nbbn nbii pbii ppbp', 'nn bn bi bi pp')}
+# Un regard se lit en taille réelle : pupille d'au moins deux pixels de large, iris noisette dessous, jamais un simple trait.
+YEUX_L = {None: _yL('nnnn pbnn pbnn pbii pppp', 'nn nn nn ii pp'), 'plisse': _yL('nnpp pnnn pbnn pbii pppp', 'pn nn nn ii pp'), 'grand': _yL('nnnn bnnn bnnn biin pbbp', 'nn nn nn ii pp'),
+          'clos': _yL('pppp pppp nppn nnnn pnnp', 'pp pp pn nn pp'), 'doux': _yL('pppp pnnp nnnn nppn pppp', 'pp nn nn pn pp'), 'ferme': _yL('nnpp pnnn ppnn nnnp nppp', 'pn nn np nn pn')}
 
 
 _L = {}
@@ -256,7 +277,7 @@ def lisa(nom, forme=3, expr=None, charge=0, lame=0, t=0):
     elif q['arme'] in ('bas', 'lame'): arc(im, *ma, q['incl'], None, False, forme, charge or (2 if lame else 0), 'bas')
     main(ma, PF)
     for (x, y), c in sorted(T.items()): met(plat(x, 29) + tx, y + ty + (flotte(x, 29) if x < 29 else 0), c)
-    for x, y, c in YEUX_L[expr] if expr else (): met(x + tx, y + ty, rgba(hx(c)))
+    for x, y, c in YEUX_L[expr]: met(x + tx, y + ty, rgba(hx(c)))
     e = b(33, 31); c = E.pli(e, mt, 8, 8.6, 1); V.membre(im, [(*e, 2.4), (*c, 2.1)], PE); V.membre(im, [(*c, 2.3), (*mt, 1.7)], CU); main(mt, PE)
     for (x, y), c in Q.items(): met(*b(x, y), c)
     im = im.crop((0, 0, LL, HL)); a = np.array(im)
