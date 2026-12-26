@@ -288,6 +288,17 @@ Constaté en montant `outils/loup/attaque_loup.py` :
 - Passer d'un profil à une vue de trois quarts : le faire pendant l'action d'un autre personnage (ici, Elodie qui se relève).
 - Une bulle ne couvre jamais un visage ni la gueule : la placer sur du sol vide.
 
+### Essai du sacrifice (« Et si… Lisa contre Samson », 26/12/2026, en attente de l'avis de Théo)
+Constaté en montant `outils/sacrifice/` (76 s, 2 283 images) :
+- **Points de contact calculés.** `croiser` cherche où l'arme de l'un passe sur la lame de l'autre et en déduit la place des acteurs. Viser moins de 5 px d'écart en hauteur ; au-delà, corriger la pose, pas la position.
+- **Reculer entre deux coups.** L'attaquant arme son coup 20 px plus loin et ne revient qu'à la dernière image, sinon les armes traversent les corps pendant l'attente.
+- **Gros plan d'impact à deux lames.** Retracer les armes en grand, en X, et poser l'étoile blanche derrière elles et au croisement seulement.
+- **Coup fatal lisible sans violence.** La lame disparaît dans la silhouette et ressort nette dans le dos ; pas de sang, des feuilles de lumière.
+- **Yeux fermés.** Repeindre toute la hauteur de l'œil (5 px), sinon l'iris reste visible.
+- **Corps allongé.** Aplatir cape et cheveux avant de faire tourner le sprite, puis poser le dos au sol.
+- **Voile de poussière opaque** avant de changer de décor, sinon les couleurs du dessous transparaissent.
+- **Scène longue.** Au-delà de 500 images, une planche WebP est trop grande (16 383 px par côté) : rendre un film MP4 agrandi ×4, sans flou.
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés.
