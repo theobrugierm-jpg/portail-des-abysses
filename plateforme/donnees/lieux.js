@@ -117,8 +117,8 @@ const SCENES = {
     image: 'plateforme/img/lieux/roc-aux-cerfs.png', largeur: 1920, hauteur: 1080,
     ambiance: 'Une fin d’après-midi d’automne, dans les Monts du Levant',
     batiments: [
-      { id: 'lisa', nom: 'La maison de Lisa', zone: [64.9, 28, 9.6, 14.8], nomEnHaut: true, interieur: 'maison-lisa', persos: ['Lisa', 'son cousin'],
-        texte: 'Sur la terrasse du haut, à deux pas de la cascade. Lisa y vit avec son cousin.' },
+      { id: 'lisa', nom: 'La maison de Lisa', zone: [64.9, 28, 9.6, 14.8], nomEnHaut: true, interieur: 'maison-lisa', persos: ['Lisa', 'Clem'],
+        texte: 'Sur la terrasse du haut, à deux pas de la cascade. Lisa y vit avec Clem, son cousin. Tous deux sont les neveux d’Ormond.' },
       { id: 'chasseurs', nom: 'La maison des chasseurs', zone: [21.8, 26.7, 11.7, 17.6], nomEnHaut: true, interieur: 'maison-chasseurs',
         texte: 'La plus haute bâtisse du village, avec ses grands bois de cerf au pignon. Les battues s’y préparent et s’y racontent.' },
       { id: 'auberge', nom: 'L’auberge', zone: [21.4, 51.1, 11.9, 15.2], nomEnHaut: true, interieur: 'auberge-roc',
@@ -424,7 +424,7 @@ const INTERIEURS = {
   },
   'maison-lisa': {
     nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png', largeur: 1920, hauteur: 1080,
-    ambiance: 'Le rez-de-chaussée, à la tombée du jour', persos: ['Lisa', 'son cousin'],
+    ambiance: 'Le rez-de-chaussée, à la tombée du jour', persos: ['Lisa', 'Clem'],
     texte: 'Une grande pièce de bois et de pierre, où tout est prêt pour repartir en montagne.',
     batiments: [
       { id: 'lisa', nom: 'Lisa', zone: [58.1, 35.6, 6.2, 13.6], persos: ['Lisa'],
@@ -437,10 +437,10 @@ const INTERIEURS = {
         texte: 'Des jambons fumés pendus au sec, à la bonne hauteur : trop haut pour le chien.' },
       { id: 'arc', nom: 'L’arc et le carquois', zone: [50.3, 6.7, 7.8, 15.6],
         texte: 'Accrochés près de la fenêtre, pour les attraper en passant.' },
-      { id: 'capes', nom: 'Les capes', zone: [59.1, 6.7, 10, 19.4], persos: ['Lisa', 'son cousin'],
+      { id: 'capes', nom: 'Les capes', zone: [59.1, 6.7, 10, 19.4], persos: ['Lisa', 'Clem'],
         texte: 'Deux capes, deux paires de bottes. La verte est à Lisa.' },
-      { id: 'cousin', nom: 'Le lit du cousin', zone: [70, 4.7, 11.2, 20], persos: ['son cousin'],
-        texte: 'Un lit clos avec son rideau bleu, bien au chaud dans la grande salle.' },
+      { id: 'cousin', nom: 'Le lit de Clem', zone: [70, 4.7, 11.2, 20], persos: ['Clem'],
+        texte: 'Un lit clos avec son rideau bleu, bien au chaud dans la grande salle. Clem approche de la trentaine et a laissé la chambre du haut à sa cousine.' },
       { id: 'table', nom: 'La table', zone: [40.2, 50.6, 13.4, 13.1],
         texte: 'Du pain, du fromage de la cave et deux chaises qui se font face.' },
       { id: 'fleches', nom: 'L’établi à flèches', zone: [61.4, 66.7, 15, 12.5], persos: ['Lisa'],
