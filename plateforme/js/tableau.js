@@ -37,6 +37,7 @@ const Tableau = (() => {
 
   // Colonnes à ne jamais couper : toute la scène animée, ou les personnages posés et un peu d'air autour.
   function zone() {
+    if (d.zone) return d.zone;
     if (d.film || !d.places) return [0, f.largeur];
     const x = Object.values(d.places).map(p => p[0]);
     return [Math.max(0, Math.min(...x) - 40), Math.min(f.largeur, Math.max(...x) + 40)];
@@ -53,7 +54,7 @@ const Tableau = (() => {
     const haut = (H + S) * k < h;            // téléphone tenu droit : l'image ne remplit plus la hauteur, on la pose au-dessus du dialogue
     const x = borner(w / 2 - (a + b) / 2 * k, w - L * k, 0);
     const manque = h - (H + S) * k, bande = haut && d.film && manque > h * .2;   // vraiment étroit : la scène seule, entre deux bandes sombres
-    const y = bande ? Math.max(56, (h - bulle - H * k) / 2) : haut ? (d.film ? manque : Math.max(56, h - bulle - H * k)) : borner(Math.min((h - H * k) / 2, h - bulle - 12 - bas * k), h - (H + S) * k, 0);
+    const y = bande ? Math.max(56, (h - bulle - H * k) / 2) : haut ? (d.film ? manque : Math.max(56, h - bulle - Math.max(H, bas) * k)) : borner(Math.min((h - H * k) / 2, h - bulle - 12 - bas * k), h - (H + S) * k, 0);
     toile.style.width = L * k + 'px'; toile.style.height = (H + S) * k + 'px';
     toile.style.clipPath = bande ? `inset(0 0 ${S * k}px 0)` : '';
     toile.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
@@ -86,7 +87,7 @@ const Tableau = (() => {
         toile.classList.toggle('arrive', !nouveau.suite && (!d || !d.film || d.film !== nouveau.film));
         const [largeur, hauteur] = nouveau.taille || [320, 180];
         d = nouveau; f = d.film ? FILMS[d.film] : { largeur, hauteur, planche: d.planche, colonnes: 4, images: 16, sol: !!d.planche };
-        f = { ...f, sous: f.sol ? 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
+        f = { ...f, sous: f.sol ? d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
         if (toile.width !== f.largeur || toile.height !== f.hauteur + f.sous) { toile.width = f.largeur; toile.height = f.hauteur + f.sous; }
         for (const id of d.ensuite || []) image(FILMS[id].planche);     // scènes possibles juste après : chargées d'avance
         n = d.film ? Math.max(d.boucle[0], Math.min(d.boucle[1], n)) : 0; sens = 1; ajouts = [];

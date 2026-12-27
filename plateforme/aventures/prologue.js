@@ -34,8 +34,13 @@ AVENTURE({
     'loup-face':   { film: 'attaque-loup', ensuite: ['loup-combat', 'loup-poids'], boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     maison:       { image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
                     places: { Elodie: [62, 158], 'Son père': [222, 158], Christine: [262, 162] } },
-    'maison-soir':{ image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172, lumiere: 'nuit',
-                    places: { Elodie: [62, 158], 'Son père': [222, 158], Christine: [262, 162] } },
+    // le dîner en gros plan (outils/aventure/diner.py) : tout le monde est déjà dessiné autour de la table ; sous = rangées de sol dessinées sous l'image, zone = colonnes à ne jamais couper, fond = image assombrie derrière, sur téléphone
+    diner:          { image: 'plateforme/img/aventure/diner.png', planche: 'plateforme/img/aventure/diner-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-trace':  { image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', suite: true, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-couteau':{ image: 'plateforme/img/aventure/diner-couteau.png', planche: 'plateforme/img/aventure/diner-couteau-animee.webp', suite: true, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-baume':  { image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', suite: true, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'aube-pierre':  { image: 'plateforme/img/aventure/aube-pierre.png', planche: 'plateforme/img/aventure/aube-pierre-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
+    'aube-baume':   { image: 'plateforme/img/aventure/aube-baume.png', planche: 'plateforme/img/aventure/aube-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'clairiere-soir': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [118, 142], Lisa: [206, 138] } },
     'clairiere-aube': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'aube', places: { Elodie: [118, 142], Lisa: [206, 138] } },
     village:      { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [50, 50, 1] },
@@ -418,9 +423,9 @@ Le mot reste entre elles un moment. On ne le prononce pas souvent, si près de l
 
 **Elodie :** On y va demain à l’aube.
 
-[[decor: maison-soir]]
+[[decor: diner]]
 
-[[persos: Elodie, Son père, Christine]]
+[[persos: Elodie, Lisa, Christine, Son père]]
 
 Au dîner, Lisa mange pour deux et parle pour quatre. De tout, sauf de Clem. Le père d’Elodie finit par poser sa cuillère.
 
@@ -444,11 +449,13 @@ Au dîner, Lisa mange pour deux et parle pour quatre. De tout, sauf de Clem. Le 
   ]
 });
 ETAPE({
-  id: 'verite', titre: 'La nouvelle', decor: 'maison-soir', persos: ['Elodie', 'Son père', 'Christine'],
+  id: 'verite', titre: 'La nouvelle', decor: 'diner', persos: ['Elodie', 'Lisa', 'Christine', 'Son père'],
   corps: `
 Elodie raconte tout. L’herbe noire. Clem. Les bottes. Au dernier mot, son père se lève, sans sa canne.
 
 **Son père :** Montre-moi. Dessine-les.
+
+[[decor: diner-trace]]
 
 Lisa trempe un doigt dans son verre et trace la semelle sur la table. Trois points, en triangle.
 
@@ -465,10 +472,14 @@ Personne ne parle pendant un long moment. Le feu craque.
 **Elodie :** Oui.
 
 [[si: matin=pere]]
+[[decor: diner-couteau]]
+
 Son père ouvre le coffre du fond et en sort un couteau à manche de corne, usé par une autre main que la sienne.
 
 **Son père :** Une lame prête. Tu te souviens ? Alors ramène-la-moi sans t’en être servie.
 [[sinon]]
+[[decor: diner-baume]]
+
 Christine pose devant elle un petit pot de baume, enveloppé dans un linge propre.
 
 **Christine :** Pour ceux que tu trouveras. Bêtes ou gens. Et respire, Elo. Moins vite qu’eux.
@@ -477,13 +488,19 @@ Christine pose devant elle un petit pot de baume, enveloppé dans un linge propr
   vers: 'depart'
 });
 ETAPE({
-  id: 'silence', titre: 'La nouvelle', decor: 'maison-soir', persos: ['Elodie', 'Son père', 'Christine'],
+  id: 'silence', titre: 'La nouvelle', decor: 'diner', persos: ['Elodie', 'Lisa', 'Christine', 'Son père'],
   corps: `
 **Elodie :** On est fatiguées, c’est tout. La journée a été longue.
 
 Son père la regarde un peu trop longtemps, puis il reprend sa cuillère.
 
 **Son père :** Elle l’a été pour tout le monde.
+
+[[si: matin=pere]]
+[[decor: aube-pierre]]
+[[sinon]]
+[[decor: aube-baume]]
+[[fin]]
 
 [[persos: Elodie]]
 

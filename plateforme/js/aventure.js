@@ -52,15 +52,15 @@ const Aventure = (() => {
     const d = RECIT.decors[id], [x, y, k] = d.cadre;
     decor.dataset.lumiere = d.lumiere || '';
     decor.innerHTML = '<picture>' + (d.animee ? `<source srcset="${echapper(d.animee)}" type="image/webp" media="(prefers-reduced-motion: no-preference)">` : '') +
-      `<img src="${echapper(d.image)}" alt="" draggable="false" style="transform-origin:${x}% ${y}%;transform:scale(${k})"></picture>`;
-    const pose = d.film || d.places;          // les personnages font partie de l'image
+      `<img src="${echapper(d.fond || d.image)}" alt="" draggable="false" style="transform-origin:${x}% ${y}%;transform:scale(${k})"></picture>`;
+    const pose = d.film || d.places || d.dedans; // les personnages font partie de l'image
     decor.classList.toggle('en-scene', !!pose);
     if (pose) Tableau.montrer(d); else Tableau.cacher();
   }
   // Elodie à gauche, les autres à droite, tournés vers elle
   function poserPersos(liste) {
     const d = RECIT.decors[decorActuel];
-    if (d.film || d.places) {              // décor tiré d'une scène animée : certains personnages y sont déjà dessinés
+    if (d.film || d.places || d.dedans) { // décor tiré d'une scène animée, ou gros plan : certains personnages y sont déjà dessinés
       const places = d.places || {};
       Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, place: places[n] })));
       liste = liste.filter(n => !places[n] && !(d.dedans || []).includes(n));
