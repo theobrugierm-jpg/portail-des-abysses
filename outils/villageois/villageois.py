@@ -29,13 +29,34 @@ def grille(im, x0, y0, g, **rampes):
             if ch not in '. ' and 0 <= x0 + i < N and 0 <= y0 + j < N: p[x0 + i, y0 + j] = pal[ch]
 
 
-MAIN = """
-.lll.
-lCCul
-lCuCl
-lCCul
-.lll.
+# mains au pixel, doigts séparés (jamais une boule) : poing fermé vu de côté, main ouverte qui montre, main au repos pouce en avant
+POING = """
+.llll.
+lpCCCl
+lCCCml
+lCCCCl
+lCuCml
+.lmuCl
+...ll.
 """
+OFFRE = """
+.....ll.
+.lllpCCl
+lpCCCll.
+lCCCCCCl
+.lmuCll.
+..llll..
+"""
+REPOS = """
+lCCul..
+lpCCul.
+lCCCCul
+lCuCulu
+lCuCul.
+.luul..
+"""
+
+
 BOTTE = """
 1111111..
 1343221..
@@ -53,31 +74,33 @@ def bottes(im, a, b, r=CUIR):
 
 
 def aubergiste():
-    """Rond, chauve, grosse moustache, tablier blanc, chope levée."""
+    """Costaud, chauve, grosse moustache : épaules larges, ventre en avant, tablier noué, chope levée et torchon à la main."""
     im = Image.new('RGBA', (N, N))
-    membre(im, [(27, 50, 4), (26, 56, 3.4)], SOMBRE); membre(im, [(38, 50, 4), (39, 55, 3.4)], SOMBRE)
+    membre(im, [(37, 47, 4), (39, 55, 3.2)], SOMBRE); membre(im, [(28, 47, 4.2), (27, 56, 3.4)], SOMBRE)
     bottes(im, (22, 56), (35, 55))
-    membre(im, [(42, 35, 4), (49, 41, 3.4)], LIN); membre(im, [(49, 41, 2.6), (52, 36, 2.2)], PEAU)          # bras levé
-    forme(im, [(25, 31), (39, 31), (45, 36), (47, 44), (45, 52), (40, 55), (24, 55), (19, 51), (18, 43), (20, 35)], VIN, 2,
-          [(3, (36, 32), (42, 35), (44, 43), (42, 50), (39, 46)), (1, (20, 40), (24, 38), (24, 53), (20, 49))])
-    forme(im, [(29, 31), (38, 31), (36, 37), (32, 37)], LIN, 3)                                              # chemise au col
-    forme(im, [(27, 38), (41, 38), (45, 44), (46, 58), (25, 58), (23, 45)], LIN, 3,
-          [(4, (36, 40), (41, 40), (43, 46), (43, 55), (38, 55)), (2, (25, 46), (29, 44), (28, 57), (26, 57)), (2, (34, 47), (33, 56))])
-    for x in range(22, 47): im.putpixel((x, 45), LIN[1 if x % 5 else 2])                                     # cordon du tablier
-    grille(im, 47, 24, """
-..WWpWW....
-.WWWWWWW...
-.144W4431..
-.13345431.1
-.133454311.
-.13344431.1
-.13344431.1
-.133444311.
-.12334431..
-.11111111..
+    membre(im, [(40, 32, 3.6), (45, 39, 3.2)], LIN); membre(im, [(46, 39, 2.7), (48, 32, 2.2)], PEAU)          # bras levé, manche roulée
+    forme(im, [(24, 28), (39, 28), (43, 32), (44, 39), (45, 44), (42, 50), (25, 50), (23, 43), (21, 34)], VIN, 2,
+          [(3, (36, 29), (40, 31), (42, 37), (40, 38), (37, 34)), (1, (22, 34), (26, 33), (27, 49), (24, 48))])
+    forme(im, [(30, 28), (38, 28), (37, 34), (34, 36)], LIN, 3)                                              # chemise au col
+    forme(im, [(31, 36), (40, 35), (43, 40), (44, 45), (42, 54), (27, 54), (27, 44)], LIN, 3,
+          [(4, (36, 37), (40, 37), (42, 42), (41, 45), (37, 44)), (4, (36, 48), (40, 48), (40, 53), (37, 53)), (2, (28, 45), (31, 43), (30, 53), (28, 53)), (2, (34, 47), (33, 53))])
+    for a, b in (((31, 36), (27, 29)), ((40, 35), (39, 29))):                                                # bretelles du tablier
+        for i in range(8): im.putpixel((round(a[0] + (b[0] - a[0]) * i / 7), round(a[1] + (b[1] - a[1]) * i / 7)), LIN[2])
+    for x in range(24, 45): im.putpixel((x, 46), LIN[0 if x < 28 else 1])                                    # cordon noué à la taille
+    grille(im, 48, 20, """
+...WWpWW..
+..WWWWWWW.
+..144W4431
+1113345431
+1.13345431
+1.13344431
+1.13344431
+1113344431
+..12334431
+..11111111
 """, t=OCRE)
-    grille(im, 49, 30, MAIN)
-    grille(im, 25, 12, """
+    grille(im, 45, 25, POING)
+    grille(im, 25, 9, """
 ......llllll.....
 ....llCCCppCll...
 ...lCCCCppppCCl..
@@ -99,34 +122,26 @@ def aubergiste():
 ......lmuuuul....
 .......lllll.....
 """, t=R('3a1c16 7c3c24 ac5c30 d08848 ecb470'))
-    membre(im, [(23, 36, 4.2), (18, 43, 3.6)], LIN); membre(im, [(18, 43, 2.8), (24, 48, 2.3)], PEAU); grille(im, 23, 46, MAIN)
-    forme(im, [(20, 32), (27, 31), (28, 34), (27, 42), (22, 42), (20, 36)], BLEU, 3, [(4, (22, 34), (26, 34)), (2, (21, 37), (27, 37)), (4, (22, 40), (26, 40))])   # torchon
+    membre(im, [(25, 33, 4), (21, 39, 3.6)], LIN); membre(im, [(21, 40, 2.8), (22, 45, 2.3)], PEAU)            # bras au repos
+    forme(im, [(18, 48), (25, 48), (26, 54), (24, 60), (21, 57), (18, 59), (17, 53)], BLEU, 3,
+          [(4, (22, 50), (24, 50), (24, 56)), (2, (19, 50), (20, 57)), (1, (21, 51), (21, 55))])             # torchon
+    for x in (18, 19, 20, 22, 23, 24): im.putpixel((x, 54), LIN[3])
+    grille(im, 19, 44, POING)
     return im
 
 
 def scieur():
-    """Grand et large, bonnet de laine, favoris, tablier de cuir, une planche sur l'épaule."""
+    """Grand et large, bonnet de laine, favoris, tablier de cuir, une planche portée en biais sur l'épaule."""
     im = Image.new('RGBA', (N, N))
     membre(im, [(27, 46, 4), (25, 55, 3.4)], SOMBRE); membre(im, [(37, 46, 4), (39, 54, 3.4)], SOMBRE)
     bottes(im, (21, 56), (35, 55), SOMBRE)
-    forme(im, [(23, 27), (39, 27), (46, 31), (43, 40), (42, 48), (23, 48), (22, 40), (18, 32)], ARDOISE, 2,
+    membre(im, [(42, 32, 4), (46, 39, 3.4), (46, 44, 2.8)], ARDOISE); grille(im, 44, 45, REPOS)               # bras au repos
+    forme(im, [(23, 27), (39, 27), (45, 31), (43, 40), (42, 48), (23, 48), (22, 40), (19, 32)], ARDOISE, 2,
           [(3, (36, 28), (43, 31), (41, 40), (37, 40)), (1, (22, 30), (22, 47)), (1, (20, 35), (43, 35)), (3, (30, 28), (30, 47)), (1, (40, 28), (40, 46))])
     forme(im, [(27, 34), (39, 34), (43, 41), (44, 55), (24, 55), (24, 41)], CUIR, 2,
           [(3, (35, 36), (39, 36), (41, 42), (41, 52), (37, 52)), (1, (26, 42), (29, 41), (28, 54), (25, 54))])
     for a, b in (((28, 33), (25, 28)), ((38, 33), (40, 28))):
         for i in range(6): im.putpixel((round(a[0] + (b[0] - a[0]) * i / 5), round(a[1] + (b[1] - a[1]) * i / 5)), CUIR[1])
-    grille(im, 31, 43, """
-11111111
-13344431
-11111111
-12333321
-12233321
-.111111.
-""", t=CUIR)
-    forme(im, [(1, 20), (60, 26), (61, 33), (1, 27)], PLANCHE, 3, [(4, (3, 21), (58, 27)), (2, (4, 25), (30, 28)), (2, (36, 27), (57, 30)), (1, (44, 29), (47, 29))])
-    for q, (x, y) in enumerate(((58, 28), (59, 30), (58, 31))): im.putpixel((x, y), PLANCHE[1 + q % 2])
-    membre(im, [(43, 32, 4), (49, 38, 3.4), (50, 33, 2.6)], ARDOISE)
-    grille(im, 47, 28, MAIN)
     grille(im, 24, 7, """
 ......1111111....
 ....1123334431...
@@ -145,13 +160,18 @@ def scieur():
 6787uuCCCCuCCCCl.
 67887rrCCuuCCrrl.
 .6787uCCCCCCCCul.
-.67887uCCnnnuul..
+.67887uCCCCCuul..
 ..6787uuCCCuul...
 ...667lmuuull....
 .....6lllll......
 """, t=MOUSSE, s=R('2a2224 54464a 85766f b8aca0'))
-    membre(im, [(21, 32, 4.4), (15, 40, 3.8), (21, 46, 3)], ARDOISE); grille(im, 21, 43, MAIN)
-    for x, y in ((30, 38), (34, 51), (27, 47), (38, 45), (24, 33), (17, 37)): im.putpixel((x, y), PLANCHE[4])      # sciure
+    # la planche repose sur l'épaule et monte derrière lui : elle passe loin de la tête et du cou
+    forme(im, [(8, 4), (38, 44), (33, 48), (2, 8)], PLANCHE, 3,
+          [(4, (9, 6), (36, 43), (35, 44), (8, 8)), (2, (4, 9), (33, 46), (33, 44), (6, 9)), (1, (13, 16), (16, 20)), (1, (22, 26), (24, 29))])
+    for a, b in (((8, 4), (2, 8)),):                                                                          # bout scié
+        for i in range(7): im.putpixel((round(a[0] + (b[0] - a[0]) * i / 6), round(a[1] + (b[1] - a[1]) * i / 6) + 1), PLANCHE[4])
+    membre(im, [(21, 33, 4.2), (20, 42, 3.6), (27, 42, 2.8)], ARDOISE); grille(im, 28, 39, POING)
+    for x, y in ((39, 38), (34, 52), (29, 50), (41, 46), (19, 36)): im.putpixel((x, y), PLANCHE[4])           # sciure
     return im
 
 
@@ -160,7 +180,7 @@ def marchand():
     im = Image.new('RGBA', (N, N))
     membre(im, [(29, 48, 3), (28, 56, 2.8)], SOMBRE); membre(im, [(36, 48, 3), (38, 55, 2.8)], SOMBRE)
     bottes(im, (24, 56), (34, 55))
-    membre(im, [(39, 34, 3.4), (45, 40, 3), (50, 37, 2.4)], BLEU); grille(im, 50, 33, MAIN)
+    membre(im, [(39, 34, 3.4), (45, 40, 3), (50, 37, 2.4)], BLEU); grille(im, 49, 32, OFFRE)
     forme(im, [(27, 30), (38, 30), (42, 34), (40, 42), (43, 57), (36, 58), (34, 46), (31, 58), (20, 57), (24, 42), (23, 34)], BLEU, 2,
           [(3, (37, 34), (40, 34), (39, 42), (41, 55), (38, 55), (36, 43)), (1, (25, 43), (28, 43), (25, 56), (22, 56)), (3, (30, 45), (28, 56))])
     forme(im, [(31, 31), (36, 31), (36, 42), (32, 42)], OCRE, 2, [(3, (34, 33), (34, 41))])
@@ -217,7 +237,7 @@ def marchand():
     forme(im, [(16, 43), (29, 43), (30, 48), (28, 57), (25, 54), (23, 60), (20, 55), (17, 57), (15, 49)], CUIR, 2,
           [(3, (24, 44), (28, 45), (27, 53), (24, 51)), (1, (18, 46), (18, 55)), (4, (26, 46), (26, 50)), (1, (22, 47), (22, 56))])
     forme(im, [(13, 42), (22, 41), (22, 47), (20, 53), (17, 50), (14, 54), (12, 48)], ARDOISE, 3, [(4, (18, 43), (18, 48)), (2, (14, 44), (14, 51))])
-    grille(im, 27, 43, MAIN)
+    grille(im, 26, 42, POING)
     return im
 
 
@@ -265,7 +285,7 @@ def lavandiere():
 .........1231.....
 ..........11......
 """, t=LIN)
-    membre(im, [(24, 37, 3.6), (27, 44, 3.2), (37, 47, 2.6)], PRUNE); grille(im, 37, 44, MAIN)
+    membre(im, [(24, 37, 3.6), (27, 44, 3.2), (37, 47, 2.6)], PRUNE); grille(im, 36, 43, POING)
     return im
 
 
