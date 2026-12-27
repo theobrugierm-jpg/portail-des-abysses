@@ -24,14 +24,14 @@ AVENTURE({
   },
   // cadre = [point visé en largeur %, en hauteur %, grossissement]
   // Décor tiré d'une scène animée : film = la scène, boucle = [première, dernière image] montrée en attendant,
-  // bas = rangée à garder au-dessus du dialogue, dedans = personnages déjà dessinés, places = où poser les autres [x, sol].
+  // bas = rangée à garder au-dessus du dialogue, dedans = personnages déjà dessinés, ensuite = scènes à charger d'avance, places = où poser les autres [x, sol].
   // Lieu où l'on pose les personnages : places, et planche = version animée (outils/aventure/decors_dialogue.py).
   // [[film: …]] se joue alors directement dans ce décor.
   decors: {
     'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    'loup-face':   { film: 'attaque-loup', boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
+    'loup-face':   { film: 'attaque-loup', ensuite: ['loup-combat', 'loup-poids'], boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     maison:       { image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
                     places: { Elodie: [62, 158], 'Son père': [222, 158], Christine: [262, 162] } },
     'maison-soir':{ image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172, lumiere: 'nuit',
@@ -44,8 +44,11 @@ AVENTURE({
     halle:        { image: 'plateforme/img/aventure/halle.png', planche: 'plateforme/img/aventure/halle-animee.webp', cadre: [50, 50, 1], bas: 166, places: { Elodie: [100, 158], 'Le marchand': [218, 156] } },
     lavoir:       { image: 'plateforme/img/aventure/lavoir.png', planche: 'plateforme/img/aventure/lavoir-animee.webp', cadre: [50, 50, 1], bas: 168, places: { Elodie: [96, 158], 'La lavandière': [228, 158] } },
     'foret-aube': { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 166, lumiere: 'aube', places: { Elodie: [120, 152], Lisa: [206, 146] } },
-    'loup-soigne':{ image: 'plateforme/img/aventure/loup-soigne.png', cadre: [50, 50, 1] },
-    'loup-abattu':{ image: 'plateforme/img/aventure/loup-abattu.png', cadre: [50, 50, 1] }
+    // les deux suites : suite = part de la dernière image de la scène d'avant, sans fondu
+    'combat-avant': { film: 'loup-combat', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
+    'combat-apres': { film: 'loup-combat', boucle: [262, 290], bas: 172, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
+    'poids-avant':  { film: 'loup-poids', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
+    'poids-apres':  { film: 'loup-poids', boucle: [388, 434], bas: 178, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] }
   }
 });
 
@@ -279,7 +282,7 @@ Le loup rugit, mais il ne saute pas. Trois flèches lui barrent le flanc. Ses pa
     { texte: 'L’abattre, avant qu’il ne blesse quelqu’un', retient: { loup: 'abattu' }, vers: 'loup-abattu',
       note: 'J’ai tué le grand loup. Le village dormira mieux. Moi, je ne sais pas.' },
     { texte: 'Baisser sa hache et tenter de le sauver', retient: { loup: 'sauve' }, vers: 'loup-sauve',
-      note: 'J’ai baissé ma hache devant le grand loup, et il s’est couché. Il est au ranch de maman, maintenant.' }
+      note: 'J’ai voulu arrêter le grand loup sans le tuer. Ma magie l’a écrasé au sol, et je suis tombée aussi. Lisa l’a soigné. Il est au ranch de maman, maintenant.' }
   ]
 });
 ETAPE({
@@ -287,15 +290,17 @@ ETAPE({
   corps: `
 **Elodie :** Tiens-le en joue. Je m’en occupe.
 
+[[decor: combat-avant]]
+
+[[film: loup-combat]]
+
+[[decor: combat-apres]]
+
 [[si: matin=pere]]
-Le loup bondit. Elodie pivote, et la lame affûtée du matin passe sans effort. Un seul coup. Il n’a pas eu le temps de souffrir.
+La lame affûtée du matin est passée sans effort. Il n’a pas eu le temps de souffrir.
 [[sinon]]
-Le loup bondit. Elodie frappe, trop bas, puis frappe encore. Il faut trois coups. Lisa détourne les yeux au dernier.
+La lame a accroché, au dernier coup. Elodie pense à la pierre que son père passait dessus, ce matin.
 [[fin]]
-
-[[decor: loup-abattu]]
-
-[[persos: ]]
 
 La forêt est toujours aussi silencieuse.
 
@@ -314,37 +319,39 @@ Elle a vu. La colère était partie d’un seul coup, comme une bougie qu’on s
 ETAPE({
   id: 'loup-sauve', titre: 'Le loup', decor: 'loup-face', persos: ['Elodie', 'Lisa'],
   corps: `
-**Lisa :** Elo. Ramasse ta hache. Elo !
+**Lisa :** Elo ? Qu’est-ce que tu fais ?
 
 [[si: matin=mere]]
-Elodie respire. Moins vite que lui. Elle fait un pas, les mains ouvertes, comme ce matin au-dessus du panier.
+Elodie respire. Moins vite que lui, comme ce matin au-dessus du panier.
 [[sinon]]
-Elodie avance d’un pas, les mains vides. Elle ne sait pas du tout ce qu’elle fait. Le loup gronde plus fort.
+Elodie ne sait pas du tout ce qu’elle va faire. Elle sait seulement ce qu’elle ne veut pas faire.
 [[fin]]
 
-Il s’élance. Elodie veut seulement le ralentir. Mais le poids déborde, comme ce matin. Il monte de la terre, il la traverse, et le loup s’arrête net, comme si l’air s’était changé en eau.
+[[decor: poids-avant]]
 
-[[si: magie=dite]]
-Plante tes pieds. Laisse le poids descendre. Elodie entend la voix de sa mère, et elle laisse faire. Le loup plie les pattes, doucement, et se couche.
-[[sinon]]
-Elodie serre les dents et garde tout dans ses bras. Le loup se couche. Elle tombe à genoux juste après lui, le nez en sang.
-[[fin]]
+[[film: loup-poids]]
 
-[[decor: loup-soigne]]
+[[decor: poids-apres]]
 
-[[persos: ]]
+Quand Elodie rouvre les yeux, la lumière a changé. Les flèches sont posées dans l’herbe. Lisa finit de nouer une bande de tissu autour du loup.
 
-[[si: magie=cachee]]
-**Lisa :** Tu saignes ! Je t’ai vue alourdir des haches et des seaux, Elo. Jamais un loup.
+**Lisa :** Ne te lève pas trop vite.
 
-**Elodie :** Moi non plus. Depuis ce matin, ça déborde. Ne le dis à personne.
-[[sinon]]
+**Elodie :** Il respire ?
+
+**Lisa :** Il dort. Comme toi, il y a une minute. Il me fallait quelque chose à faire de mes mains, alors je l’ai soigné.
+
 **Lisa :** Je t’ai vue alourdir des haches et des seaux, Elo. Jamais un loup.
 
-**Elodie :** Moi non plus. Depuis ce matin, ça déborde. Aide-moi, il faut retirer les flèches.
+[[si: magie=dite]]
+**Elodie :** Moi non plus. Depuis ce matin, ça déborde. J’ai planté mes pieds, comme maman me l’a montré. Ça n’a pas suffi.
+[[sinon]]
+**Elodie :** Moi non plus. Depuis ce matin, ça déborde. Ne le dis à personne.
+
+**Lisa :** Elo, tu es tombée d’un coup. J’ai cru que tu ne te relèverais pas.
 [[fin]]
 
-Il leur faut un long moment, deux chemises et beaucoup de patience. Le loup les regarde faire. Il n’a plus du tout l’air en colère. Il a l’air de se demander où il est.
+Le loup soupire dans son sommeil. Il n’a plus du tout l’air en colère.
 
 **Lisa :** Ta mère va nous tuer.
 
@@ -358,7 +365,7 @@ ETAPE({
   id: 'soir', titre: 'La nouvelle', decor: 'clairiere-soir', persos: ['Elodie', 'Lisa'],
   corps: `
 [[si: loup=sauve]]
-Christine est venue avec la charrette. Elle n’a pas posé de question. Elle a parlé au loup tout bas, et il est monté.
+Christine est venue avec la charrette. Elle n’a pas posé de question. Elle a parlé au loup tout bas jusqu’à ce qu’il se réveille, et il est monté. Puis elle a regardé Elodie, plus longtemps que lui.
 [[fin]]
 
 Le soir tombe derrière la maison. Lisa s’assoit sur le tronc couché. Pour la première fois de la journée, elle ne sourit pas.

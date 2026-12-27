@@ -18,6 +18,7 @@ const Tableau = (() => {
   function dessiner() {
     if (!d) return;
     const L = f.largeur, H = f.hauteur, vide = image(d.image), planche = f.planche && image(f.planche), grand = f.sol ? H + SOUS : H;
+    if (d.suite && !prete(planche)) return;   // suite d'une autre scène : on garde sa dernière image le temps du chargement
     c.imageSmoothingEnabled = false; c.clearRect(0, 0, L, H + SOUS);
     if (prete(vide)) {
       c.drawImage(vide, 0, 0, L, grand);
@@ -73,9 +74,10 @@ const Tableau = (() => {
     montrer(nouveau) {
       if (nouveau !== d) {
         // fondu seulement quand on arrive d'ailleurs : au sein d'une même scène, l'image s'enchaîne sans coupure
-        toile.classList.toggle('arrive', !d || !d.film || d.film !== nouveau.film);
+        toile.classList.toggle('arrive', !nouveau.suite && (!d || !d.film || d.film !== nouveau.film));
         const [largeur, hauteur] = nouveau.taille || [320, 180];
-        d = nouveau; f = d.film ? FILMS[d.film] : { largeur, hauteur, planche: d.planche, colonnes: 4, images: 16, sol: !!d.planche }; toile.width = f.largeur; toile.height = f.hauteur + SOUS;
+        d = nouveau; f = d.film ? FILMS[d.film] : { largeur, hauteur, planche: d.planche, colonnes: 4, images: 16, sol: !!d.planche }; if (toile.width !== f.largeur || toile.height !== f.hauteur + SOUS) { toile.width = f.largeur; toile.height = f.hauteur + SOUS; }
+        for (const id of d.ensuite || []) image(FILMS[id].planche);     // scènes possibles juste après : chargées d'avance
         n = d.film ? Math.max(d.boucle[0], Math.min(d.boucle[1], n)) : 0; sens = 1; ajouts = [];
       }
       decor.append(toile); caler(); dessiner();

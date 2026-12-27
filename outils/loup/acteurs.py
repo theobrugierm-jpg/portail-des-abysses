@@ -144,7 +144,7 @@ def lisa(nom, expr=None):
             a = s
         r = a, dict(main=(OX + 57, OY + 28))
         _L[nom, expr] = r; return r
-    q = dict(bassin=(0, 0), penche=0, corde=False, fleche=False, vent=0, phase=0, **{}); q.update(POSES_L[nom]); im = Image.new('RGBA', (LL, LL)); p = im.load(); bx, by = OX + q['bassin'][0], OY + q['bassin'][1]
+    q = dict(bassin=(0, 0), penche=0, corde=False, fleche=False, vent=0, phase=0, nue=False); q.update(POSES_L[nom]); im = Image.new('RGBA', (LL, LL)); p = im.load(); bx, by = OX + q['bassin'][0], OY + q['bassin'][1]
     pen = q['penche']; b = lambda x, y: (x + bx + round(pen * (43 - y) / 15), y + by + round(abs(pen) * max(0, 43 - y) / 60)); w, ph = q['vent'], q['phase']
     tx, ty = b(0, 26)[0], b(0, 26)[1] - 26
     flotte = lambda x, x0: round((-w * .30 * max(0, x0 - x)) + 1.4 * math.sin(x / 4 + ph) * min(1, max(0, x0 - x) / 10))       # cheveux et cape : les pointes montent avec la vitesse
@@ -156,10 +156,12 @@ def lisa(nom, expr=None):
     EC.jambe(im, (39 + bx, 46 + by), pied(q['pieds'][0]), True); EC.jambe(im, (34 + bx, 46 + by), pied(q['pieds'][1]), False)
     for (x, y), k in JUPE_L.items(): p[x + bx, y + by] = k
     for (x, y), k in BUSTE_L.items(): p[b(x, y)] = k
-    arc(im, *ma, q['incl'], mt if q['corde'] else None, q['fleche']); main(ma, PEAUF)
+    if not q['nue']: arc(im, *ma, q['incl'], mt if q['corde'] else None, q['fleche'])
+    main(ma, PEAUF)
     for (x, y), k in sorted(TETE_L.items()): p[x + tx, y + ty + (flotte(x, 29) if x < 29 else 0)] = k
     e = b(33, 31); c = E.pli(e, mt, 8, 8.6, 1 if not q['corde'] else 1); V.membre(im, [(*e, 2.4), (*c, 2.1)], PEAU); V.membre(im, [(*c, 2.3), (*mt, 1.7)], CUIR); main(mt, PEAU)
     for i, j, k in ((-2, -1, 2), (-1, -2, 3), (0, -2, 4), (1, -2, 3), (-2, 0, 1), (-1, -1, 3), (0, -1, 3), (1, -1, 3), (2, -1, 2), (-1, 0, 2), (0, 0, 3), (1, 0, 2), (-1, 1, 1), (0, 1, 1), (1, 1, 1)): p[round(e[0]) + i, round(e[1]) + j] = tuple(VERT[k]) + (255,)
+    if q.get('sol'): im.paste((0, 0, 0, 0), (0, SOL_L + 1, LL, LL))        # à genoux : la cape s'arrête au sol
     _L[nom, expr] = fini(im.crop((0, 0, LL, HL))), dict(main=ma); return _L[nom, expr]
 
 

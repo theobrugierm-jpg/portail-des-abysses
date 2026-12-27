@@ -310,6 +310,13 @@ Constaté en montant `outils/sacrifice/` (76 s, puis 2 min 11 dans la version lo
 - **Ne pas empiler les accessoires.** Une hache plantée juste sous les pieds brouille la pose : décaler l'action de 30 px.
 - **Scène longue.** Au-delà de 500 images, une planche WebP est trop grande (16 383 px par côté) : rendre un film MP4 agrandi ×4, sans flou.
 
+### Les deux suites du loup (`outils/loup/choix_loup.py`, 27/12/2026, en attente de l'avis de Théo)
+- **Scène qui en prolonge une autre** : partir exactement de sa dernière image (mêmes places, mêmes traces au sol), sinon l'enchaînement saute.
+- **Magie de gravité** : le contraire d'une explosion. La bête s'arrête en l'air, les pierres décollent, silence d'une demi-seconde, puis tout tombe droit : traits verticaux, cercles qui se resserrent, sol enfoncé qui reste marqué.
+- **Contact en l'air** : placer la bête à partir du fer de la hache ; si le coup passe sous le ventre, faire sauter Elodie plutôt que descendre la bête.
+- **Évanouissement** : deux paupières sombres se ferment sur la scène ; le changement de lumière au réveil dit que du temps a passé.
+- **Bête couchée** : elle occupe 180 px de long, garder 30 px libres entre son museau et le personnage.
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés.
