@@ -59,10 +59,10 @@ GESTES({
   'oeil-du-loup': { ...SOUVENIR_, img: 'oeil', de: [160, 6], suite: [0, 0, 0, 1, 2, 3, 4, 5, 6, 7], boucle: [8], ips: 4 },
 
   // ---------- le soir ----------
-  'charrette': { ...OBJET_, qui: 'charrette', img: 'charrette', de: [208, 142], cote: [216, 60], ancre: [108, 56] },
+  'charrette': { ...OBJET_, qui: 'charrette', img: 'charrette', de: [208, 156], cote: [216, 60], ancre: [108, 56] },
   'loup-dort': { ...OBJET_, qui: 'loup', img: 'loup', de: [196, 165], cote: [230, 120], ancre: [118, 110], boucle: [0, 1], ips: 4, lent: .3, tenir: 3200 },
   'loup-reveil': { ...OBJET_, qui: 'loup', img: 'loup', cote: [230, 120], ancre: [118, 110], suite: [2, 2, 2, 2, 3, 3, 3, 3, 4, 4], boucle: [4], ips: 4 },
-  'loup-monte': { ...OBJET_, qui: 'loup', img: 'loup', a: [198, 118], cote: [230, 120], ancre: [118, 110], t: 650, saut: 14, pas: [5], suite: [3, 3], boucle: [2], ips: 4, z: 60 },
+  'loup-monte': { ...OBJET_, qui: 'loup', img: 'loup', a: [198, 132], cote: [230, 120], ancre: [118, 110], t: 650, saut: 6, pas: [3], suite: [3, 3], boucle: [2], ips: 4, z: 60 },
   'christine-parle-loup': { qui: 'Christine', img: 'christine-genou', de: [66, 166], vers: 1, boucle: [1, 3], ips: 4, lent: .3, tenir: 7400 },
   'christine-regarde-elodie': { qui: 'Christine', img: 'christine-genou', suite: [0], boucle: [4], vers: -1, ips: 4 },
   'elodie-attend': { qui: 'Elodie', img: 'elodie-arret', de: [26, 162], boucle: [1] },
