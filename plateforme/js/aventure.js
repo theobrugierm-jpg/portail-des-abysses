@@ -1,12 +1,13 @@
 // Aventure à choix : lit les étapes écrites dans plateforme/aventures/, affiche décor, personnages, dialogues et choix.
-// La partie en cours (étape, choix retenus, cahier) est gardée dans le navigateur, sur cet appareil.
+// Trois parties (étape, choix retenus, cahier, inventaire) sont gardées dans le navigateur, sur cet appareil, à chaque écran.
 const RECIT = { etapes: {}, films: {}, gestes: {}, objets: {}, depart: [] };
 function AVENTURE(a) { Object.assign(RECIT, a); }
 function GESTES(g) { Object.assign(RECIT.gestes, g); }
 function ETAPE(e) { RECIT.etapes[e.id] = e; }
 
 const Aventure = (() => {
-  const CLE = 'varennes.aventure.v1';
+  const CLE = n => 'varennes.aventure.partie' + n, ANCIENNE = 'varennes.aventure.v1', PARTIES = 3;
+  let numero = 1, vuA = 0;  // la partie ouverte, et le moment du dernier écran (pour le temps de jeu)
   const $ = id => document.getElementById(id);
   const boite = $('aventure'), decor = $('avDecor'), persos = $('avPersos'), carte = $('avCarte'), dialogue = $('avDialogue');
   const nom = $('avNom'), texte = $('avTexte'), choix = $('avChoix'), suite = $('avSuite'), cahier = $('avCahier');
@@ -17,12 +18,27 @@ const Aventure = (() => {
   const voile = $('avVoile'), calme = matchMedia('(prefers-reduced-motion: reduce)');
 
   const neuve = () => ({ etape: RECIT.debut, pas: 0, retient: {}, notes: [], pile: [], objets: [...RECIT.depart] });
-  function lire() {
+  // la partie n, null si l'emplacement est vide, 'illisible' si on ne sait plus l'ouvrir (on ne l'écrase jamais sans demander)
+  function lire(n) {
+    let brut = null;
+    try { brut = localStorage.getItem(CLE(n)); } catch (e) { /* sauvegardes bloquées */ }
+    if (brut === null) return null;
     // une partie commencée avant l'inventaire reçoit les affaires de départ
-    try { const q = JSON.parse(localStorage.getItem(CLE)); if (q && RECIT.etapes[q.etape] && Array.isArray(q.pile)) return { objets: [...RECIT.depart, 'hache'], ...q }; } catch (e) { /* partie illisible : on recommence */ }
-    return neuve();
+    try { const q = JSON.parse(brut); if (q && Object.hasOwn(RECIT.etapes, q.etape) && Array.isArray(q.pile) && Array.isArray(q.notes)) return { objets: [...RECIT.depart, 'hache'], ...q }; } catch (e) { /* texte abîmé */ }
+    return 'illisible';
   }
-  function garder() { try { localStorage.setItem(CLE, JSON.stringify(p)); } catch (e) { /* navigation privée : on joue sans garder */ } }
+  function garder() {
+    const t = Date.now(); p.temps = (p.temps || 0) + Math.min(t - vuA, 120000); p.quand = vuA = t;     // une pause de plus de deux minutes ne compte pas
+    try { localStorage.setItem(CLE(numero), JSON.stringify(p)); } catch (e) { /* navigation privée : on joue sans garder */ }
+  }
+  // la partie unique d'avant les trois emplacements prend la première place libre
+  function reprendreAncienne() {
+    try {
+      const q = localStorage.getItem(ANCIENNE); if (q === null) return;
+      for (let n = 1; n <= PARTIES; n++) if (localStorage.getItem(CLE(n)) === null) { localStorage.setItem(CLE(n), q); localStorage.removeItem(ANCIENNE); return; }
+    } catch (e) { /* sauvegardes bloquées */ }
+  }
+  function peutGarder() { try { localStorage.setItem('varennes.essai', '1'); localStorage.removeItem('varennes.essai'); return true; } catch (e) { return false; } }
   const etape = () => RECIT.etapes[p.etape];
 
   // ---------- lecture du texte ----------
@@ -145,6 +161,7 @@ const Aventure = (() => {
       if (x.ordre === 'geste') for (const id of x.valeur.split(',')) gestes.push({ id: id.trim(), neuf: i > dernier });
       if (x.ordre === 'persos') qui = x.valeur.split(',').map(s => s.trim()).filter(Boolean);
     }
+    p.decor = d; garder();
     if (memeLieu(decorActuel, d)) { enDouceur(d); montrerPas(e, qui, true, gestes); prevoir(e); }
     else auNoir(() => { poserDecor(d); montrerPas(e, qui, false, gestes); prevoir(e); });
   }
@@ -174,7 +191,7 @@ const Aventure = (() => {
     if (e.carte && vus(e.carte).length >= e.carte.combien) return entrer(e.carte.vers);
     if (e.note) noter(e.note);
     p.retient['vu-' + id] = true;
-    ecrans = decouper(e.corps); sauterOrdres(); garder(); afficher();
+    ecrans = decouper(e.corps); sauterOrdres(); afficher();
   }
   // les changements de décor ou de personnages ne sont pas des écrans : on passe au suivant
   function sauterOrdres() {
@@ -183,7 +200,7 @@ const Aventure = (() => {
   function avancer() {
     const e = etape();
     if (passage || enFilm || e.fin || e.carte || !ferme()) return;
-    if (p.pas < ecrans.length - 1) { p.pas++; sauterOrdres(); garder(); afficher(); }
+    if (p.pas < ecrans.length - 1) { p.pas++; sauterOrdres(); afficher(); }
     else if (e.vers) entrer(e.vers);
   }
   // [[objet: +baume]] : Elodie reçoit un objet ; [[objet: -bois]] : elle ne l'a plus ; [[objet: hache=promise]] : sa description change
@@ -211,10 +228,17 @@ const Aventure = (() => {
   }
   function revenir() {
     if (!p.pile.length) return;
-    const pile = p.pile; p = { ...JSON.parse(pile.pop()), pile };
-    reprendre(); garder();
+    const pile = p.pile; p = { ...JSON.parse(pile.pop()), pile, temps: p.temps };
+    reprendre();
   }
   function recommencer() { p = neuve(); entrer(p.etape); }
+  // « Recommencer » efface la partie : le premier clic demande confirmation, le second le fait
+  function confirmer(b) {
+    if (b.dataset.sur) { oublier(b); cahier.hidden = true; recommencer(); return; }
+    b.dataset.sur = b.textContent; b.textContent = 'Effacer cette partie ? Clique encore'; b.classList.add('danger');
+    b.addEventListener('blur', () => oublier(b), { once: true });
+  }
+  function oublier(b) { if (b.dataset.sur) { b.textContent = b.dataset.sur; delete b.dataset.sur; b.classList.remove('danger'); } }
   function reprendre() {
     fermerFilm(); cahier.hidden = sac.hidden = $('avAnnonce').hidden = true;
     ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); sauterOrdres(); afficher();
@@ -266,7 +290,7 @@ const Aventure = (() => {
     const b = e.target.closest('button');
     if (b && b.dataset.objet) { const id = b.dataset.objet; montrerSac(id); sac.querySelector('.choisi').focus(); return; }
     if (b && b.dataset.i !== undefined) { choix.actions[+b.dataset.i](); return; }
-    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), sac: () => ouvrirSac(sac.hidden), 'fermer-sac': () => ouvrirSac(false), passer: Tableau.passer, revenir, recommencer: () => { cahier.hidden = true; recommencer(); } })[b.dataset.av](); return; }
+    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), sac: () => ouvrirSac(sac.hidden), 'fermer-sac': () => ouvrirSac(false), passer: Tableau.passer, revenir, recommencer: () => confirmer(b) })[b.dataset.av](); return; }
     if (e.target === cahier) { ouvrirCahier(false); return; }
     if (e.target === sac) { ouvrirSac(false); return; }
     if (e.target.closest('#avSac, #avCahier, #avFin, .av-barre')) return;
@@ -284,11 +308,25 @@ const Aventure = (() => {
   });
 
   return {
-    montrer() {
-      boite.hidden = false;
-      if (!p) { p = lire(); if (p.etape === RECIT.debut && !p.pas && !p.pile.length) entrer(p.etape); else reprendre(); }
-      else reprendre();
+    montrer(n) {
+      const q = lire(n);
+      if (q === 'illisible') { location.replace('#/aventure'); return; }
+      boite.hidden = false; decorActuel = ''; numero = n; vuA = Date.now(); boite.querySelectorAll('[data-sur]').forEach(oublier);
+      p = q || neuve(); if (q) reprendre(); else entrer(p.etape);
     },
+    // de quoi remplir l'écran des parties
+    parties() {
+      reprendreAncienne();
+      return Array.from({ length: PARTIES }, (_, i) => {
+        const n = i + 1, q = lire(n);
+        if (!q) return { n, vide: true };
+        if (q === 'illisible') return { n, illisible: true };
+        const e = RECIT.etapes[q.etape];
+        return { n, titre: e.titre, fini: !!e.fin, decor: RECIT.decors[q.decor] ? q.decor : e.decor, quand: q.quand, temps: q.temps, choix: q.pile.length, objets: q.objets.map(o => RECIT.objets[o]).filter(Boolean) };
+      });
+    },
+    supprimer(n) { try { localStorage.removeItem(CLE(n)); } catch (e) { /* rien à supprimer */ } },
+    peutGarder,
     cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
   };
 })();

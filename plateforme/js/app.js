@@ -1,4 +1,5 @@
 // Navigation de la plateforme : l'adresse (#/royaume/région/lieu/bâtiment?livre=… ou ?film=…) décide de ce qui s'affiche,
+// #/ = menu, #/monde = la carte, #/aventure = les parties, #/aventure/1 = la partie 1 ;
 // ce qui fait marcher le bouton « précédent » du navigateur et permet de partager un lien.
 const App = (() => {
   const panneau = document.getElementById('panneau'), scenePanneau = document.getElementById('scenePanneau');
@@ -13,7 +14,7 @@ const App = (() => {
     return { parts: p.split('/').filter(Boolean), livre: livre ? livre[1] : null, film: film ? film[1] : null };
   }
   function aller(p, livre) {
-    location.hash = '#/' + p + (livre ? '?livre=' + livre : '');
+    location.hash = '#/' + (p || 'monde') + (livre ? '?livre=' + livre : '');
   }
 
   // ---------- morceaux de panneau ----------
@@ -120,11 +121,19 @@ const App = (() => {
   // ---------- affichage ----------
   function afficher() {
     const { parts, livre, film } = lire();
+    const menu = parts[0] === 'aventure' ? !['1', '2', '3'].includes(parts[1]) && 'parties' : !parts.length && !livre && !film && 'accueil';
+    if (menu) {
+      Livre.fermer(); Film.fermer(); Lieu.cacher(); Aventure.cacher(); atlas.hidden = true; chemin = '';
+      document.title = menu === 'parties' ? 'L’Aventure d’Elodie · Varennes' : 'Varennes';
+      Menu.montrer(menu);
+      return;
+    }
+    Menu.cacher();
     if (parts[0] === 'aventure') {                // l'aventure à choix occupe tout l'écran
       Livre.fermer(); Film.fermer(); Lieu.cacher(); atlas.hidden = true; chemin = '';
-      filAriane([['Varennes', ''], [RECIT.sousTitre, 'aventure']]);
+      filAriane([['L’Aventure d’Elodie', 'aventure'], ['Partie ' + parts[1], '']]);
       document.title = 'L’aventure d’Elodie · Varennes';
-      Aventure.montrer();
+      Aventure.montrer(+parts[1]);
       return;
     }
     Aventure.cacher();
@@ -144,7 +153,7 @@ const App = (() => {
     const vue = vues[vues.length - 1];
     chemin = vue ? vue.base + (b ? '/' + b.id : '') : [R && R.id, rg && rg.id, l && l.id].filter(Boolean).join('/');
 
-    const items = [['Varennes', '']];
+    const items = [['Varennes', 'monde']];
     if (R) items.push([titreRoyaume(R), R.id]);
     if (rg) items.push([rg.nom, R.id + '/' + rg.id]);
     if (l) items.push([l.nom, `${R.id}/${rg.id}/${l.id}`]);
@@ -186,7 +195,7 @@ const App = (() => {
     const lv = e.target.closest('[data-livre]');
     if (lv) { aller(lv.dataset.base, lv.dataset.livre); return; }
     const fi = e.target.closest('[data-film]');
-    if (fi) { location.hash = '#/' + fi.dataset.base + '?film=' + fi.dataset.film; return; }
+    if (fi) { location.hash = '#/' + (fi.dataset.base || 'monde') + '?film=' + fi.dataset.film; return; }
     const a = e.target.closest('.panneau [data-aller]');
     if (a) aller(a.dataset.aller);
   });
