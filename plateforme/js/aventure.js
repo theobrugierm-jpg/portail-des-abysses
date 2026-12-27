@@ -53,15 +53,16 @@ const Aventure = (() => {
     decor.dataset.lumiere = d.lumiere || '';
     decor.innerHTML = '<picture>' + (d.animee ? `<source srcset="${echapper(d.animee)}" type="image/webp" media="(prefers-reduced-motion: no-preference)">` : '') +
       `<img src="${echapper(d.image)}" alt="" draggable="false" style="transform-origin:${x}% ${y}%;transform:scale(${k})"></picture>`;
-    decor.classList.toggle('en-scene', !!d.film);
-    if (d.film) Tableau.montrer(d); else Tableau.cacher();
+    const pose = d.film || d.places;          // les personnages font partie de l'image
+    decor.classList.toggle('en-scene', !!pose);
+    if (pose) Tableau.montrer(d); else Tableau.cacher();
   }
   // Elodie à gauche, les autres à droite, tournés vers elle
   function poserPersos(liste) {
     const d = RECIT.decors[decorActuel];
-    if (d.film) {                          // décor tiré d'une scène animée : certains personnages y sont déjà dessinés
+    if (d.film || d.places) {              // décor tiré d'une scène animée : certains personnages y sont déjà dessinés
       const places = d.places || {};
-      Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ img: RECIT.persos[n].img, place: places[n] })));
+      Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, place: places[n] })));
       liste = liste.filter(n => !places[n] && !(d.dedans || []).includes(n));
     }
     persos.innerHTML = liste.filter(n => RECIT.persos[n]).map(n =>
@@ -71,7 +72,7 @@ const Aventure = (() => {
     nom.textContent = e.nom || ''; nom.hidden = !e.nom;
     texte.className = e.nom ? '' : 'recit'; texte.innerHTML = enLigne(e.texte);
     persos.querySelectorAll('img').forEach(i => i.classList.toggle('parle', !e.nom || i.dataset.nom === e.nom));
-    dialogue.hidden = false;
+    Tableau.parler(e.nom); dialogue.hidden = false;
   }
   function montrerChoix(liste) {          // liste de { texte, faire }
     choix.innerHTML = liste.map((c, i) => `<button data-i="${i}"><i>${i + 1}</i><span>${enLigne(c.texte)}</span></button>`).join('');

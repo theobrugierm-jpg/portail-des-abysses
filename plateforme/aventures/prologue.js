@@ -13,10 +13,10 @@
 AVENTURE({
   id: 'prologue', titre: 'La lisière', sousTitre: 'L’aventure d’Elodie · prologue', statut: 'Dialogues provisoires', debut: 'matin',
   persos: {
-    'Elodie':    { img: 'plateforme/img/persos/elodie-f2.png' },
-    'Lisa':      { img: 'plateforme/img/persos/lisa-f2.png' },
-    'Christine': { img: 'plateforme/img/persos/mere-elodie.png' },
-    'Son père':  { img: 'plateforme/img/persos/pere-elodie.png' },
+    'Elodie':    { img: 'plateforme/img/persos/elodie-f2.png', pied: 61 },
+    'Lisa':      { img: 'plateforme/img/persos/lisa-f2.png', pied: 60 },
+    'Christine': { img: 'plateforme/img/persos/mere-elodie.png', pied: 62 },
+    'Son père':  { img: 'plateforme/img/persos/pere-elodie.png', pied: 62 },
     'L’aubergiste':  { img: 'plateforme/img/persos/aubergiste.png' },
     'Le scieur':     { img: 'plateforme/img/persos/scieur.png' },
     'Le marchand':   { img: 'plateforme/img/persos/marchand.png' },
@@ -25,24 +25,25 @@ AVENTURE({
   // cadre = [point visé en largeur %, en hauteur %, grossissement]
   // Décor tiré d'une scène animée : film = la scène, boucle = [première, dernière image] montrée en attendant,
   // bas = rangée à garder au-dessus du dialogue, dedans = personnages déjà dessinés, places = où poser les autres [x, sol].
+  // Lieu où l'on pose les personnages : places, et planche = version animée (outils/aventure/decors_dialogue.py).
   // [[film: …]] se joue alors directement dans ce décor.
   decors: {
     'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     'loup-face':   { film: 'attaque-loup', boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    maison:       { image: 'plateforme/img/interieurs/maison-elodie-rdc.png', cadre: [90, 0, 2.1] },
-    'maison-soir':{ image: 'plateforme/img/interieurs/maison-elodie-rdc.png', cadre: [90, 0, 2.1], lumiere: 'nuit' },
-    clairiere:    { image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
-    'clairiere-soir': { image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1], lumiere: 'soir' },
-    'clairiere-aube': { image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1], lumiere: 'aube' },
+    maison:       { image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
+                    places: { Elodie: [62, 158], 'Son père': [222, 158], Christine: [262, 162] } },
+    'maison-soir':{ image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172, lumiere: 'nuit',
+                    places: { Elodie: [62, 158], 'Son père': [222, 158], Christine: [262, 162] } },
+    'clairiere-soir': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [118, 142], Lisa: [206, 138] } },
+    'clairiere-aube': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'aube', places: { Elodie: [118, 142], Lisa: [206, 138] } },
     village:      { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [50, 50, 1] },
-    auberge:      { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [45, 36, 3] },
-    scierie:      { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [23, 18, 3] },
-    halle:        { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [70, 45, 3] },
-    lavoir:       { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [26, 78, 3] },
-    foret:        { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    'foret-aube': { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], lumiere: 'aube' },
+    auberge:      { image: 'plateforme/img/aventure/auberge.png', planche: 'plateforme/img/aventure/auberge-animee.webp', cadre: [50, 50, 1], bas: 164, places: { Elodie: [98, 152], 'L’aubergiste': [214, 152] } },
+    scierie:      { image: 'plateforme/img/aventure/scierie.png', planche: 'plateforme/img/aventure/scierie-animee.webp', cadre: [50, 50, 1], bas: 172, places: { Elodie: [84, 156], 'Le scieur': [240, 156] } },
+    halle:        { image: 'plateforme/img/aventure/halle.png', planche: 'plateforme/img/aventure/halle-animee.webp', cadre: [50, 50, 1], bas: 166, places: { Elodie: [100, 158], 'Le marchand': [218, 156] } },
+    lavoir:       { image: 'plateforme/img/aventure/lavoir.png', planche: 'plateforme/img/aventure/lavoir-animee.webp', cadre: [50, 50, 1], bas: 168, places: { Elodie: [96, 158], 'La lavandière': [228, 158] } },
+    'foret-aube': { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 166, lumiere: 'aube', places: { Elodie: [120, 152], Lisa: [206, 146] } },
     'loup-soigne':{ image: 'plateforme/img/aventure/loup-soigne.png', cadre: [50, 50, 1] },
     'loup-abattu':{ image: 'plateforme/img/aventure/loup-abattu.png', cadre: [50, 50, 1] }
   }
@@ -54,13 +55,13 @@ ETAPE({
   corps: `
 Combe-aux-Hêtres, un matin de printemps. Le feu a tenu toute la nuit, et la maison sent le pain chaud.
 
-Devant la cheminée, le père d’Elodie fait glisser une pierre sur le fil d’une hache. Sa canne est posée contre le fauteuil, assez près pour qu’il n’ait pas à la demander.
+Appuyé sur sa canne, le père d’Elodie examine le fil d’une hache. Il passe la pierre dessus depuis l’aube.
 
 **Son père :** Dix-huit ans de paix, qu’ils disent. Moi, j’affûte quand même.
 
 **Christine :** Dix-huit ans que tu me réveilles avec cette pierre.
 
-Christine est à genoux près du panier. Le levraut qu’elle a ramené du ranch tremble sous son bandage.
+Christine serre contre elle un levraut ramené du ranch. Il tremble sous son bandage.
 
 **Christine :** Elo, tu tombes bien. J’aurais besoin de deux mains de plus, il ne se laisse pas faire.
 
@@ -93,7 +94,7 @@ Il teste le fil du pouce, puis lui rend la hache.
 ETAPE({
   id: 'matin-mere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine'],
   corps: `
-Elodie s’agenouille et glisse ses mains sous le levraut. Elle sent son cœur battre, si vite qu’on ne peut pas compter.
+Elodie glisse ses mains sous le levraut. Elle sent son cœur battre, si vite qu’on ne peut pas compter.
 
 **Christine :** Ne serre pas. Respire. Moins vite que lui.
 
@@ -122,31 +123,35 @@ Derrière la maison, il ne reste qu’une bûche. La plus grosse, la plus noueus
 
 Le silence revient d’un coup. Les deux moitiés de la bûche sont couchées dans l’herbe, et la terre est fendue tout autour de la souche.
 
-Elodie regarde ses mains. Il y a eu cette lumière verte, et puis autre chose : pendant un instant, la hache a pesé aussi lourd qu’un arbre. Et pourtant, elle l’a levée.
+Alourdir une lame juste avant l’impact, Elodie le fait depuis ses douze ans. Un petit coup de pouce, rien de plus. Tout le village connaît sa façon de fendre le bois.
+
+Mais elle n’avait presque rien demandé, cette fois. Et la hache est tombée comme un arbre entier.
 
 [[persos: Elodie, Christine]]
 
-**Christine :** Elo ? Les assiettes ont tremblé. Tout va bien ?
+**Christine :** Elo ? Les assiettes ont tremblé jusque dans la cuisine. C’était toi ?
 `,
   choix: [
     { texte: 'Lui raconter ce qui s’est passé', retient: { magie: 'dite' }, vers: 'buche-dite',
-      note: 'La terre m’a répondu. J’en ai parlé à maman, et elle m’a montré comment poser mes pieds.' },
+      note: 'Ma magie a débordé ce matin. J’en ai parlé à maman, et elle m’a montré comment laisser descendre le poids.' },
     { texte: '« Ce n’est rien, elle était coriace »', retient: { magie: 'cachee' }, vers: 'buche-cachee',
-      note: 'La terre m’a répondu. Je n’en ai parlé à personne. Je ne saurais même pas quoi dire.' }
+      note: 'Ma magie a débordé ce matin. Je n’en ai parlé à personne. Je la connais depuis toujours, et je ne l’ai pas reconnue.' }
   ]
 });
 ETAPE({
   id: 'buche-dite', titre: 'La bûche', decor: 'buche-apres', persos: ['Elodie', 'Christine'],
   corps: `
-**Elodie :** La hache est devenue lourde. Vraiment lourde. Et il y avait de la lumière dans le fer.
+**Elodie :** J’ai alourdi la hache, comme d’habitude. Mais c’est venu tout seul. Dix fois trop fort. Comme si quelqu’un poussait avec moi.
 
 Christine s’accroupit et pose sa paume sur la terre fendue. Elle reste ainsi un moment.
 
-**Christine :** Beaucoup de gens ont un peu de Terre dans les mains. Toi, tu en as plus qu’un peu.
+**Christine :** Le sol est nerveux, depuis quelques jours. Mes bêtes le sentent aussi. Elles dorment debout.
 
-**Elodie :** C’est grave ?
+**Elodie :** Alors ça ne vient pas de moi ?
 
-**Christine :** C’est fatigant, surtout. Si ça revient, plante tes pieds et laisse le poids descendre. Ne le garde pas dans tes bras. D’accord ?
+**Christine :** La force est à toi. Je crois que tu en as toujours eu plus que tu ne le disais. Mais quelque chose l’a réveillée.
+
+**Christine :** Si ça revient, plante tes pieds et laisse le poids descendre. Ne le garde pas dans tes bras. D’accord ?
 
 **Elodie :** D’accord. Tu le diras à papa ?
 
@@ -157,11 +162,11 @@ Christine s’accroupit et pose sa paume sur la terre fendue. Elle reste ainsi u
 ETAPE({
   id: 'buche-cachee', titre: 'La bûche', decor: 'buche-apres', persos: ['Elodie', 'Christine'],
   corps: `
-**Elodie :** Ce n’est rien. Elle était coriace, c’est tout.
+**Elodie :** Ce n’est rien. Elle était coriace, j’ai appuyé un peu fort.
 
 Christine regarde la terre fendue, puis les mains de sa fille. Elle ouvre la bouche et la referme.
 
-**Christine :** Si tu le dis. Pense à boire un peu d’eau.
+**Christine :** Un peu fort. Bon. Pense à boire un peu d’eau.
 
 [[persos: Elodie]]
 
@@ -317,7 +322,7 @@ Elodie respire. Moins vite que lui. Elle fait un pas, les mains ouvertes, comme 
 Elodie avance d’un pas, les mains vides. Elle ne sait pas du tout ce qu’elle fait. Le loup gronde plus fort.
 [[fin]]
 
-Il s’élance. Alors le poids revient. Il monte de la terre, il traverse Elodie, et le loup s’arrête net, comme si l’air s’était changé en eau.
+Il s’élance. Elodie veut seulement le ralentir. Mais le poids déborde, comme ce matin. Il monte de la terre, il la traverse, et le loup s’arrête net, comme si l’air s’était changé en eau.
 
 [[si: magie=dite]]
 Plante tes pieds. Laisse le poids descendre. Elodie entend la voix de sa mère, et elle laisse faire. Le loup plie les pattes, doucement, et se couche.
@@ -330,13 +335,13 @@ Elodie serre les dents et garde tout dans ses bras. Le loup se couche. Elle tomb
 [[persos: ]]
 
 [[si: magie=cachee]]
-**Lisa :** Tu saignes ! C’était quoi, ça ? Depuis quand tu sais faire ça ?
+**Lisa :** Tu saignes ! Je t’ai vue alourdir des haches et des seaux, Elo. Jamais un loup.
 
-**Elodie :** Depuis ce matin. Ne le dis à personne.
+**Elodie :** Moi non plus. Depuis ce matin, ça déborde. Ne le dis à personne.
 [[sinon]]
-**Lisa :** C’était quoi, ça ? Depuis quand tu sais faire ça ?
+**Lisa :** Je t’ai vue alourdir des haches et des seaux, Elo. Jamais un loup.
 
-**Elodie :** Depuis ce matin. Aide-moi, il faut retirer les flèches.
+**Elodie :** Moi non plus. Depuis ce matin, ça déborde. Aide-moi, il faut retirer les flèches.
 [[fin]]
 
 Il leur faut un long moment, deux chemises et beaucoup de patience. Le loup les regarde faire. Il n’a plus du tout l’air en colère. Il a l’air de se demander où il est.
