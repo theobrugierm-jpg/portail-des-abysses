@@ -599,7 +599,7 @@ Lisa trempe un doigt dans son verre et trace la semelle sur la table. Trois poin
 
 Personne ne parle pendant un long moment. Le feu craque.
 
-**Christine :** Tu vas y aller, de toute façon. Pas vrai ?
+**Christine :** Tu vas y aller, de toute façon.
 
 **Elodie :** Oui.
 
