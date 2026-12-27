@@ -266,10 +266,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-persos .a-droite ~ .a-droite { right: 210px; }
 .av-barre { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
 .av-barre h1 { margin: 0 auto 0 0; padding: 4px 14px; font-size: 20px; color: var(--or-clair); background: #241812; border: 2px solid #120b08; }
-.av-barre button, .av-boutons button, .av-boutons a {
+.av-barre button, .av-barre a, .av-boutons button, .av-boutons a {
   min-height: 44px; padding: 6px 14px; font: 600 16px var(--titre); color: var(--encre); background: var(--parchemin); border: 2px solid #3a2418; text-decoration: none; display: inline-flex; align-items: center;
 }
-.av-barre button:hover:not(:disabled), .av-boutons :is(button, a):hover { background: var(--or-clair); }
+.av-barre a:hover, .av-barre button:hover:not(:disabled), .av-boutons :is(button, a):hover { background: var(--or-clair); }
 .av-barre button:disabled { opacity: .5; cursor: default; }
 .av-dialogue { position: absolute; left: 0; right: 0; bottom: 18px; width: min(1000px, 94vw); margin: auto; display: flex; flex-direction: column; gap: 10px; }
 .av-bulle { position: relative; min-height: 132px; padding: 24px 56px 20px 28px; color: var(--encre); background: var(--parchemin); border: 4px solid #3a2418; box-shadow: 0 0 0 3px #c9ae7c inset, 0 6px 0 rgba(0, 0, 0, .4); }
@@ -314,6 +314,52 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .aventure ul { margin: 16px 0; padding: 0; list-style: none; }
 .aventure li { padding: 9px 0; font-style: italic; line-height: 1.4; border-bottom: 1px solid #c9ae7c; }
 .av-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* ---------- menu et parties ---------- */
+.au-menu .barre { display: none; }
+.menu { position: relative; height: 100dvh; overflow: auto; font-family: var(--titre); color: var(--parchemin); }
+.menu-fond { position: fixed; inset: 0; }
+.menu-fond img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.menu-fond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(20, 13, 26, .72), rgba(20, 13, 26, .5) 45%, rgba(20, 13, 26, .78)); }
+.menu-corps { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 28px 24px; }
+.menu-titre { margin: 0; font-size: clamp(64px, 11vh, 112px); line-height: 1; color: var(--or-clair); text-shadow: 0 5px 0 #6b2f1d, 0 10px 0 rgba(0, 0, 0, .55); }
+.menu-titre.petit { font-size: clamp(38px, 6.5vh, 60px); text-shadow: 0 4px 0 #6b2f1d, 0 7px 0 rgba(0, 0, 0, .55); }
+.menu-sous, .menu-alerte { margin: -10px 0 0; font: 21px/1.4 var(--texte); text-align: center; text-shadow: 0 2px 3px #000; }
+.menu-alerte { margin: 0; padding: 8px 16px; color: var(--encre); background: var(--or-clair); text-shadow: none; }
+.menu-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: min(980px, 100%, 120vh); }
+.menu-carte, .slot { color: var(--encre); background: var(--parchemin); border: 4px solid #3a2418; box-shadow: 0 0 0 3px #c9ae7c inset, 0 7px 0 rgba(0, 0, 0, .45); }
+.menu-carte { display: flex; flex-direction: column; padding: 14px 14px 18px; text-decoration: none; }
+.menu-carte b { margin-top: 14px; font-size: 28px; line-height: 1.15; }
+.menu-carte small, .slot small { font: 19px/1.35 var(--texte); color: #4e3524; }
+.menu-carte:is(:hover, :focus-visible), .slot:has(.slot-jouer:is(a:hover, a:focus-visible)) { background: #fff6da; border-color: var(--or); outline: none; }
+.menu-image { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1b1d33; border: 3px solid #3a2418; }
+.menu-image > * { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.menu-image::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.menu-image[data-lumiere=soir]::after { background: linear-gradient(#e08a5a, #8a5a8c); }
+.menu-image[data-lumiere=nuit]::after { background: radial-gradient(circle at 36% 30%, #ffd9a0, #5a4a7a 70%); }
+.menu-image[data-lumiere=aube]::after { background: linear-gradient(#f0c8b8, #9aa8d8); }
+.menu-archive, .menu-retour { color: var(--parchemin2); font-size: 16px; text-shadow: 0 2px 3px #000; padding: 10px 14px; }
+.menu-retour { font-size: 19px; }
+:is(.menu-archive, .menu-retour):is(:hover, :focus-visible) { color: var(--or-clair); outline: none; text-decoration-thickness: 3px; }
+.menu-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: min(1180px, 100%); }
+.slot { position: relative; min-height: 400px; display: flex; }
+.slot-jouer { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 14px; color: inherit; text-decoration: none; outline: none; }
+.slot-num { min-height: 40px; display: flex; align-items: center; font-size: 19px; color: #6b2f1d; }
+.slot-jouer b { margin-top: 10px; font-size: 25px; line-height: 1.15; }
+.slot-objets { display: flex; gap: 4px; margin-top: auto; padding-top: 8px; min-height: 48px; }
+.slot-objets img { width: 40px; height: 40px; image-rendering: pixelated; }
+.slot-croix { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; color: #6b2f1d; background: none; border: 2px solid transparent; font-size: 18px; }
+.slot-croix:is(:hover, :focus-visible) { color: #fff; background: #9b2d1c; border-color: #3a2418; outline: none; }
+.slot-vide { background: rgba(243, 230, 198, .82); }
+.slot-vide .slot-jouer { align-items: center; justify-content: center; text-align: center; }
+.slot-vide .slot-num { position: absolute; left: 18px; top: 14px; }
+.slot-plus { font-size: 72px; line-height: 1; color: #6b2f1d; }
+.slot-confirme { flex-direction: column; justify-content: center; padding: 22px; text-align: center; }
+.slot-confirme p { margin: 0; font: 20px/1.4 var(--texte); }
+.slot-confirme b { display: block; margin-bottom: 6px; font: 600 25px/1.2 var(--titre); }
+.slot-confirme .av-boutons { justify-content: center; }
+.av-boutons button.danger { color: #fff; background: #9b2d1c; }
+.av-boutons button.danger:is(:hover, :focus-visible) { background: #7a1f12; }
 
 /* ---------- téléphone ---------- */
 @media (max-width: 899px) {

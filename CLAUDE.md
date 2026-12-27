@@ -17,10 +17,11 @@
 | `plateforme/js/carte.js` | Zoom animé, zones surlignées, icônes des lieux |
 | `plateforme/js/lieu.js` | Vue d'une image à visiter : village ou ville (Champirault, Combe-aux-Hêtres, Fondebraise, Roc-aux-Cerfs) ou intérieur (maison d'Elodie, maison de Lisa, marché, Rue des Forges et Grande Place de Fondebraise…) |
 | `plateforme/js/livre.js` | Registre des textes, mise en forme, lecture page par page |
-| `plateforme/js/app.js` | Navigation par l'adresse (`#/royaume/région/lieu/bâtiment?livre=id`) et fiches du panneau |
+| `plateforme/js/app.js` | Navigation par l'adresse (`#/` menu, `#/monde` carte, `#/royaume/région/lieu/bâtiment?livre=id`, `#/aventure` parties, `#/aventure/1` partie 1) et fiches du panneau |
+| `plateforme/js/menu.js` | Menu d'accueil (Aventure d'Elodie ou Exploration du monde) et écran des trois parties : reprise, nouvelle partie, suppression avec confirmation (Théo, 27/12/2026) |
 | `plateforme/js/film.js` | Lecteur des scènes animées (pause, ralenti, relecture), planche WebP ou vidéo MP4, ouvert par `?film=id` |
 | `plateforme/js/tableau.js` | Scène animée jouée directement dans le décor de l'aventure (décors de `prologue.js` avec `film`, `boucle`, `bas`, `dedans`, `places`) ; avec « animations réduites », le lecteur habituel s'ouvre |
-| `plateforme/js/aventure.js` | Moteur de l'aventure à choix (`#/aventure`) : décors, dialogues, choix, promenade, cahier, sauvegarde `localStorage` (clé `varennes.aventure.v1`) |
+| `plateforme/js/aventure.js` | Moteur de l'aventure à choix (`#/aventure/1` à `3`) : décors, dialogues, choix, promenade, cahier, sauvegarde automatique à chaque écran dans `localStorage` (clés `varennes.aventure.partie1` à `partie3` ; l'ancienne clé `varennes.aventure.v1` est rangée dans la première place libre). Ne jamais renommer l'`id` d'une `ETAPE` publiée : les parties arrêtées là deviendraient illisibles |
 | `plateforme/aventures/*.js` | Texte de l'aventure : `AVENTURE({...})` (personnages, décors) et une `ETAPE({...})` par moment. Mode d'emploi en tête de `prologue.js`. `gestes.js` : ce que font personnages et objets pendant qu'on lit (`[[geste: …]]`) |
 | `plateforme/films/` | Une planche WebP par scène animée (toutes les images côte à côte), ou un MP4 pour une scène longue, et son affiche |
 | `plateforme/img/` | Carte sans noms, images des lieux, portraits, objets, vignettes des scènes |

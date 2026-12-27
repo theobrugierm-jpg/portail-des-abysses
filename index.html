@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Varennes : carte interactive</title>
+<title>Varennes</title>
 <meta name="claude:search" content="Carte interactive en pixel art d’un continent de fantasy : on zoome sur un royaume, une région, puis un lieu. Un village enneigé s'ouvre en grand avec ses bâtiments cliquables, et les scènes de l'histoire se lisent dans un livre à double page. Atlas illustré façon carte de monde de RPG.">
-<meta name="description" content="Carte interactive du continent de Varennes : royaumes, régions, lieux et histoires.">
+<meta name="description" content="Varennes : l’aventure à choix d’Elodie et la carte interactive du continent, ses royaumes, ses lieux et ses histoires.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plateforme/style.css">
 </head>
 <body>
+<section class="menu" id="menu" aria-label="Menu" hidden>
+  <picture class="menu-fond" id="menuFond"></picture>
+  <div class="menu-corps" id="menuCorps"></div>
+</section>
+
 <header class="barre">
-  <a class="marque" href="#/">Varennes</a>
+  <a class="marque" href="#/" title="Menu principal">☰ Menu</a>
   <nav class="fil" id="fil" aria-label="Où suis-je"></nav>
   <a class="jouer" href="#/aventure" title="L'aventure d'Elodie, prologue">▶ <span>L’aventure d’Elodie</span></a>
   <a class="archive" href="jeu/index.html" title="L'ancien jeu gacha, gardé en archive">Jeu (archive)</a>
 </header>
 
-<main class="atlas" id="atlas">
+<main class="atlas" id="atlas" hidden>
   <section class="vue" id="vue" aria-label="Carte">
     <div class="monde" id="monde">
       <img class="fond" src="plateforme/img/carte-varennes.png" alt="Carte du continent de Varennes" draggable="false">
@@ -43,6 +48,7 @@
   <div class="av-carte" id="avCarte" hidden></div>
   <div class="av-barre">
     <h1 id="avTitre"></h1>
+    <a href="#/aventure" title="Revenir aux parties sauvegardées">Parties</a>
     <button id="avRetour" data-av="revenir" title="Revenir au dernier choix">↶ Dernier choix</button>
     <button id="avCahierOuvrir" data-av="cahier">Cahier</button>
     <button id="avSacOuvrir" data-av="sac" title="Ouvrir l’inventaire (touche I)">Inventaire</button>
@@ -58,7 +64,7 @@
     <h2>Fin du prologue</h2>
     <p>Voici ce qu’Elodie a écrit dans son cahier. L’histoire s’en souviendra.</p>
     <ul id="avFinNotes"></ul>
-    <div class="av-boutons"><button data-av="revenir">Changer le dernier choix</button><button data-av="recommencer">Recommencer</button><a href="#/">Retour à la carte</a></div>
+    <div class="av-boutons"><button data-av="revenir">Changer le dernier choix</button><button data-av="recommencer">Recommencer</button><a href="#/monde">Explorer le monde</a></div>
   </div>
   <div class="av-annonce" id="avAnnonce" role="status" hidden></div>
   <div class="av-cahier" id="avSac" hidden>
@@ -119,6 +125,7 @@
 <script src="plateforme/js/aventure.js"></script>
 <script src="plateforme/aventures/prologue.js"></script>
 <script src="plateforme/aventures/gestes.js"></script>
+<script src="plateforme/js/menu.js"></script>
 <script src="plateforme/js/app.js"></script>
 </body>
 </html>
