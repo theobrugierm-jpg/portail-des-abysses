@@ -4,7 +4,7 @@
 const Tableau = (() => {
   const boite = document.getElementById('aventure'), decor = document.getElementById('avDecor'), dialogue = document.getElementById('avDialogue');
   const toile = document.createElement('canvas'), c = toile.getContext('2d');
-  const IPS = 30, SOUS = 56;                 // images par seconde ; rangées de sol ajoutées sous l'image, derrière le dialogue
+  const IPS = 30;                            // images par seconde
   const images = {};
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   let d = null, f = null, n = 0, sens = 1, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0;
@@ -17,9 +17,9 @@ const Tableau = (() => {
 
   function dessiner() {
     if (!d) return;
-    const L = f.largeur, H = f.hauteur, vide = image(d.image), planche = f.planche && image(f.planche), grand = f.sol ? H + SOUS : H;
+    const L = f.largeur, H = f.hauteur, vide = image(d.image), planche = f.planche && image(f.planche), S = f.sous, grand = f.sol ? H + S : H;
     if (d.suite && !prete(planche)) return;   // suite d'une autre scène : on garde sa dernière image le temps du chargement
-    c.imageSmoothingEnabled = false; c.clearRect(0, 0, L, H + SOUS);
+    c.imageSmoothingEnabled = false; c.clearRect(0, 0, L, H + S);
     if (prete(vide)) {
       c.drawImage(vide, 0, 0, L, grand);
       if (!f.sol) { c.save(); c.translate(0, 2 * H); c.scale(1, -1); c.drawImage(vide, 0, 0, L, H); c.restore(); }   // pas de sol dessiné dessous : on le prolonge en miroir
@@ -35,19 +35,28 @@ const Tableau = (() => {
     }
   }
 
-  // Place l'image : plein écran ; pendant un dialogue, elle remonte pour que la bulle ne cache pas l'action.
+  // Colonnes à ne jamais couper : toute la scène animée, ou les personnages posés et un peu d'air autour.
+  function zone() {
+    if (d.film || !d.places) return [0, f.largeur];
+    const x = Object.values(d.places).map(p => p[0]);
+    return [Math.max(0, Math.min(...x) - 40), Math.min(f.largeur, Math.max(...x) + 40)];
+  }
+
+  // Place l'image : plein écran tant que personne ne sort du cadre ; dans une fenêtre étroite, on recule pour garder
+  // tout le monde et le sol dessiné sous l'image remplit le bas. Pendant un dialogue, elle remonte au-dessus de la bulle.
   function caler() {
     if (!d || !boite.clientWidth) return;
-    const w = boite.clientWidth, h = boite.clientHeight, L = f.largeur, H = f.hauteur;
+    const w = boite.clientWidth, h = boite.clientHeight, L = f.largeur, H = f.hauteur, S = f.sous, borner = (v, a, b) => Math.max(a, Math.min(b, v));
     const bulle = dialogue.hidden ? 0 : h - dialogue.offsetTop;
-    const haut = w / h < 1.1;                // téléphone tenu droit : toute la largeur de la scène, au-dessus du dialogue
-    const large = d.film ? L : Math.min(L, 236);   // sans scène à montrer en entier, on se rapproche des personnages
-    const k = haut ? w / large : Math.max(w / L, h / H);
-    const bas = d.bas || H;                  // dernière rangée de l'image à garder visible
-    const y = haut ? Math.max(56, (h - bulle - H * k) / (d.film ? 2 : 1)) : (h - H * k) / 2 - Math.min(SOUS * k, Math.max(0, bulle + 12 - (h - ((h - H * k) / 2 + bas * k))));
-    toile.style.width = L * k + 'px'; toile.style.height = (H + SOUS) * k + 'px';
-    toile.style.clipPath = haut && d.film ? `inset(0 0 ${SOUS * k}px 0)` : '';
-    toile.style.transform = `translate(${Math.round((w - L * k) / 2)}px, ${Math.round(y)}px)`;
+    const [a, b] = zone(), bas = d.bas || H;  // bas : dernière rangée de l'image à garder visible
+    const k = Math.min(Math.max(w / L, h / H), w / (b - a));
+    const haut = (H + S) * k < h;            // téléphone tenu droit : l'image ne remplit plus la hauteur, on la pose au-dessus du dialogue
+    const x = borner(w / 2 - (a + b) / 2 * k, w - L * k, 0);
+    const manque = h - (H + S) * k, bande = haut && d.film && manque > h * .2;   // vraiment étroit : la scène seule, entre deux bandes sombres
+    const y = bande ? Math.max(56, (h - bulle - H * k) / 2) : haut ? (d.film ? manque : Math.max(56, h - bulle - H * k)) : borner(Math.min((h - H * k) / 2, h - bulle - 12 - bas * k), h - (H + S) * k, 0);
+    toile.style.width = L * k + 'px'; toile.style.height = (H + S) * k + 'px';
+    toile.style.clipPath = bande ? `inset(0 0 ${S * k}px 0)` : '';
+    toile.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
 
   function pas(t) {
@@ -76,7 +85,9 @@ const Tableau = (() => {
         // fondu seulement quand on arrive d'ailleurs : au sein d'une même scène, l'image s'enchaîne sans coupure
         toile.classList.toggle('arrive', !nouveau.suite && (!d || !d.film || d.film !== nouveau.film));
         const [largeur, hauteur] = nouveau.taille || [320, 180];
-        d = nouveau; f = d.film ? FILMS[d.film] : { largeur, hauteur, planche: d.planche, colonnes: 4, images: 16, sol: !!d.planche }; if (toile.width !== f.largeur || toile.height !== f.hauteur + SOUS) { toile.width = f.largeur; toile.height = f.hauteur + SOUS; }
+        d = nouveau; f = d.film ? FILMS[d.film] : { largeur, hauteur, planche: d.planche, colonnes: 4, images: 16, sol: !!d.planche };
+        f = { ...f, sous: f.sol ? 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
+        if (toile.width !== f.largeur || toile.height !== f.hauteur + f.sous) { toile.width = f.largeur; toile.height = f.hauteur + f.sous; }
         for (const id of d.ensuite || []) image(FILMS[id].planche);     // scènes possibles juste après : chargées d'avance
         n = d.film ? Math.max(d.boucle[0], Math.min(d.boucle[1], n)) : 0; sens = 1; ajouts = [];
       }
