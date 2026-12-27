@@ -14,6 +14,7 @@
 <header class="barre">
   <a class="marque" href="#/">Varennes</a>
   <nav class="fil" id="fil" aria-label="Où suis-je"></nav>
+  <a class="jouer" href="#/aventure" title="L'aventure d'Elodie, prologue">▶ <span>L’aventure d’Elodie</span></a>
   <a class="archive" href="jeu/index.html" title="L'ancien jeu gacha, gardé en archive">Jeu (archive)</a>
 </header>
 
@@ -37,6 +38,46 @@
   <aside class="panneau" id="scenePanneau"></aside>
 </section>
 
+<section class="aventure" id="aventure" aria-label="L’aventure d’Elodie" hidden>
+  <div class="av-decor" id="avDecor"></div>
+  <div class="av-carte" id="avCarte" hidden></div>
+  <div class="av-barre">
+    <h1 id="avTitre"></h1>
+    <button id="avRetour" data-av="revenir" title="Revenir au dernier choix">↶ Dernier choix</button>
+    <button id="avCahierOuvrir" data-av="cahier">Cahier</button>
+    <button id="avSacOuvrir" data-av="sac" title="Ouvrir l’inventaire (touche I)">Inventaire</button>
+  </div>
+  <div class="av-voile" id="avVoile"></div>
+  <button class="av-passer" id="avPasser" data-av="passer">Passer</button>
+  <div class="av-dialogue" id="avDialogue" hidden>
+    <div class="av-persos" id="avPersos"></div>
+    <div class="av-bulle"><b id="avNom"></b><p id="avTexte" aria-live="polite"></p><button id="avSuite" class="av-suite" aria-label="Continuer">▼</button></div>
+    <div class="av-choix" id="avChoix" hidden></div>
+  </div>
+  <div class="av-fin" id="avFin" hidden>
+    <h2>Fin du prologue</h2>
+    <p>Voici ce qu’Elodie a écrit dans son cahier. L’histoire s’en souviendra.</p>
+    <ul id="avFinNotes"></ul>
+    <div class="av-boutons"><button data-av="revenir">Changer le dernier choix</button><button data-av="recommencer">Recommencer</button><a href="#/">Retour à la carte</a></div>
+  </div>
+  <div class="av-annonce" id="avAnnonce" role="status" hidden></div>
+  <div class="av-cahier" id="avSac" hidden>
+    <div class="av-sac" role="dialog" aria-modal="true" aria-labelledby="avSacTitre">
+      <button class="livre-fermer" id="avSacFermer" data-av="fermer-sac" aria-label="Fermer l’inventaire">✕</button>
+      <h2 id="avSacTitre">Les affaires d’Elodie</h2>
+      <div class="av-sac-corps"><div class="av-grille" id="avSacGrille"></div><div class="av-objet" id="avSacObjet" aria-live="polite"></div></div>
+    </div>
+  </div>
+  <div class="av-cahier" id="avCahier" hidden>
+    <div role="dialog" aria-modal="true" aria-labelledby="avCahierTitre">
+      <button class="livre-fermer" id="avCahierFermer" data-av="fermer" aria-label="Fermer le cahier">✕</button>
+      <h2 id="avCahierTitre">Le cahier d’Elodie</h2>
+      <ul id="avNotes"></ul>
+      <div class="av-boutons"><button data-av="recommencer">Recommencer le prologue</button></div>
+    </div>
+  </div>
+</section>
+
 <div class="livre-fond" id="livre" hidden>
   <div class="livre" role="dialog" aria-modal="true" aria-labelledby="livreTitre">
     <button class="livre-fermer" id="livreFermer" aria-label="Fermer le livre">✕</button>
@@ -58,6 +99,7 @@
       <button id="filmJouer">Lire</button>
       <input type="range" id="filmBarre" min="0" value="0" aria-label="Avancement de la scène">
       <button id="filmRalenti" aria-pressed="false">Ralenti</button>
+      <button id="filmSuite" hidden>Passer</button>
     </div>
   </div>
 </div>
@@ -73,6 +115,10 @@
 <script src="plateforme/js/carte.js"></script>
 <script src="plateforme/js/film.js"></script>
 <script src="plateforme/js/lieu.js"></script>
+<script src="plateforme/js/tableau.js"></script>
+<script src="plateforme/js/aventure.js"></script>
+<script src="plateforme/aventures/prologue.js"></script>
+<script src="plateforme/aventures/gestes.js"></script>
 <script src="plateforme/js/app.js"></script>
 </body>
 </html>

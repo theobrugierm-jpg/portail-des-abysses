@@ -600,6 +600,19 @@ const FILMS = {
     largeur: 320, hauteur: 180, colonnes: 16, images: 429,
     description: 'Un grand loup brun jaillit des buissons et frappe Elodie, qui bloque avec sa hache et vole en arrière. Trois flèches l’arrêtent ; Lisa accourt en criant « Elooo !!! ». Elodie répond « Je vais bien », se relève, et toutes deux font face au loup.'
   },
+  // Les deux suites de « L'attaque du loup », jouées seulement dans l'aventure d'Elodie (pas de « lieu » : elles n'apparaissent pas sur la carte).
+  'loup-combat': {
+    titre: 'Le combat', sousTitre: 'Elodie et Lisa contre le loup',
+    planche: 'plateforme/films/loup-combat.webp', affiche: 'plateforme/films/loup-combat-affiche.png',
+    largeur: 320, hauteur: 180, colonnes: 16, images: 291,
+    description: 'Le loup esquive la flèche de Lisa et charge Elodie, qui saute en arrière et le repousse d’un coup de hache. Il se jette alors sur Lisa. Elodie bondit et l’arrête en plein saut. Le loup retombe, tente de se relever, puis ne bouge plus.'
+  },
+  'loup-poids': {
+    titre: 'Le poids', sousTitre: 'La magie d’Elodie déborde',
+    planche: 'plateforme/films/loup-poids.webp', affiche: 'plateforme/films/loup-poids-affiche.png',
+    largeur: 320, hauteur: 180, colonnes: 16, images: 435,
+    description: 'Elodie lâche sa hache et avance les mains vides. Le loup bondit : sa magie de gravité l’arrête en l’air, puis l’écrase au sol jusqu’à ce qu’il perde connaissance. Elodie s’évanouit à son tour, et Lisa accourt. Quand elle rouvre les yeux, le loup dort, un pansement autour du flanc, et Lisa est à genoux près de lui.'
+  },
   'sacrifice-lisa': {
     titre: 'Et si… Lisa contre Samson', sousTitre: 'Une histoire qui n’a pas eu lieu · 2 min 10', lieu: 'clairiere-grise',
     video: 'plateforme/films/sacrifice-lisa.mp4', affiche: 'plateforme/films/sacrifice-lisa-affiche.png',

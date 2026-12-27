@@ -285,6 +285,8 @@ Diagonales régulières ? Aucune pièce ombrée tout autour ? Une seule matière
 Règles communes à tous nos dessins, décisions et limites de la veille : `../GUIDE-CREATION.md`. Armes : `../armes/GUIDE-ARMES.md`.
 Ici, seulement ce qui manquait aux sections 1 à 13.
 
+**Bras à la bonne longueur (retour de Théo, 27/12/2026, scène du dîner).** Ne jamais étirer un bras pour atteindre un objet : on rapproche le personnage. Sur un sprite 64×64, compter 7 à 8 px de l'épaule au coude, puis 7 à 9 px du coude à la main ; à table, le coude est plié et la main repose près du corps.
+
 ### Clarté : guider l'œil vers le visage
 - **Du clair en haut vers le sombre en bas.** Tête et buste portent le contraste et la couleur vive ; jambes et pieds s'effacent. [P1]
 - Mesure sur nos formes 1 (clarté moyenne du tiers haut, du milieu, du bas, de 0 à 1) :
@@ -341,6 +343,9 @@ Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
 
 **Eris, gardienne du Phare des Brumes (validée par Théo le 23/12/2026) : ses retours, valables pour tous.** Script : `../eris/eris.py`.
 - Des aplats trop larges paraissent « simplistes » : dessiner plis, mèches et doigts au pixel, viser des aplats d'environ 2,5 px de large en moyenne.
+- Une main n'est jamais une boule : poing aux doigts marqués sur le bord, main ouverte ou main au repos (`POING`, `OFFRE`, `REPOS` dans `outils/villageois/villageois.py`). [retour de Théo, 27/12]
+- Un personnage corpulent garde des épaules, une taille et des jambes : le ventre avance, le corps ne devient pas un rond. [27/12]
+- Un objet porté à l'épaule passe à côté de la tête : il ne croise ni le cou ni le visage. [27/12]
 - Une arme ne sépare jamais la main de son avant-bras : poignet et manchette restent visibles, dans l'axe du bras.
 - Bras courts : la main tient l'arme près du corps.
 - Un couvre-chef suit l'arrondi et l'inclinaison du crâne : bord en biais, haut sur le front et bas sur la nuque, mailles courbes, mèches qui en sortent.
