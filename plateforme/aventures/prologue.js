@@ -27,6 +27,11 @@ AVENTURE({
   // bas = rangée à garder au-dessus du dialogue, dedans = personnages déjà dessinés, ensuite = scènes à charger d'avance, places = où poser les autres [x, sol].
   // Lieu où l'on pose les personnages : places, et planche = version animée (outils/aventure/decors_dialogue.py).
   // [[film: …]] se joue alors directement dans ce décor.
+  // Courtes scènes propres à l'aventure (outils/aventure/diner.py) : ips = images par seconde, sol = planche avec son sol dessiné.
+  films: {
+    'diner-poing':  { planche: 'plateforme/films/diner-poing.webp', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 26, ips: 12 },
+    'diner-coffre': { planche: 'plateforme/films/diner-coffre.webp', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 64, ips: 12 }
+  },
   decors: {
     'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
@@ -42,7 +47,11 @@ AVENTURE({
     // le dîner en gros plan (outils/aventure/diner.py) : tout le monde est déjà dessiné autour de la table ; sous = rangées de sol dessinées sous l'image, zone = colonnes à ne jamais couper, fond = image assombrie derrière, sur téléphone
     diner:          { lieu: 'diner', image: 'plateforme/img/aventure/diner.png', planche: 'plateforme/img/aventure/diner-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'diner-trace':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-couteau':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-couteau.png', planche: 'plateforme/img/aventure/diner-couteau-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-poing':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-poing.png', planche: 'plateforme/img/aventure/diner-poing-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-hache':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-hache.png', planche: 'plateforme/img/aventure/diner-hache-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    // fixe = courte scène jouée sur place, sans bouger le cadre ; décrite dans « films » ci-dessous
+    'avant-poing':  { lieu: 'diner', film: 'diner-poing', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-trace.png', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'avant-coffre':  { lieu: 'diner', film: 'diner-coffre', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-poing.png', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'aube-pierre':  { image: 'plateforme/img/aventure/aube-pierre.png', planche: 'plateforme/img/aventure/aube-pierre-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'aube-baume':   { image: 'plateforme/img/aventure/aube-baume.png', planche: 'plateforme/img/aventure/aube-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
@@ -470,6 +479,12 @@ Lisa trempe un doigt dans son verre et trace la semelle sur la table. Trois poin
 
 **Christine :** Assieds-toi. Ta jambe.
 
+[[decor: avant-poing]]
+
+[[film: diner-poing]]
+
+[[decor: diner-poing]]
+
 **Son père :** Ils ont signé. Ils ont signé, et ils sont chez nous.
 
 Personne ne parle pendant un long moment. Le feu craque.
@@ -479,9 +494,15 @@ Personne ne parle pendant un long moment. Le feu craque.
 **Elodie :** Oui.
 
 [[si: matin=pere]]
-[[decor: diner-couteau]]
+Son père ne répond pas. Il prend sa canne et s’en va ouvrir le coffre du fond.
 
-Son père ouvre le coffre du fond et en sort un couteau à manche de corne, usé par une autre main que la sienne.
+[[decor: avant-coffre]]
+
+[[film: diner-coffre]]
+
+[[decor: diner-hache]]
+
+C’est la hache d’Elodie. Il l’a affûtée une dernière fois, avant le dîner.
 
 **Son père :** Une lame prête. Tu te souviens ? Alors ramène-la-moi sans t’en être servie.
 [[sinon]]

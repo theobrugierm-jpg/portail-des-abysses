@@ -1,7 +1,10 @@
 """Le dîner chez Elodie, en gros plan : la table servie et les quatre personnages autour (demande de Théo, 27/12/2026).
 Image de 224 x 110 pixels, plus 74 rangées de sol dessous (gros plan). Personnages tirés des sprites validés, armes et objets retirés, bras redessinés.
-Versions : diner (le repas), diner-trace (l'empreinte sur la table, le père debout), diner-couteau et diner-baume (le cadeau posé),
+Versions : diner (le repas), diner-trace (l'empreinte sur la table, le père debout), diner-poing (il vient de taper sur la table),
+diner-hache (Elodie a repris sa hache) et diner-baume (le pot de Christine),
 aube-pierre et aube-baume (la table vide, le mot d'Elodie).
+Deux courtes scènes : film-poing (il tape deux fois sur la table) et film-coffre (il sort chercher la hache et la donne à Elodie)
+-> plateforme/films/diner-<nom>.webp, 12 images par seconde.
 Usage : python3 outils/aventure/diner.py [version…] -> plateforme/img/aventure/<version>.png et <version>-animee.webp (16 images)"""
 import os, subprocess, sys, tempfile
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI); sys.path.insert(0, os.path.join(ICI, '..', 'mere-elodie'))
@@ -16,7 +19,7 @@ hx = ME.hx
 BRASSARD = [hx(c) for c in ('140909', '38201e', '643828', '945a34', 'c48a4c')]
 CHAIR = [hx(c) for c in ('7a3428', 'c86a52', 'f4a07c', 'fde4cc', 'fde4cc')]
 LAINE = [hx(c) for c in ('4a3028', '5e4030', '7e5a3c', '9a7450', 'b08a60')]
-VERSIONS = ('diner', 'diner-trace', 'diner-couteau', 'diner-baume', 'aube-pierre', 'aube-baume')
+VERSIONS = ('diner', 'diner-trace', 'diner-poing', 'diner-hache', 'diner-baume', 'aube-pierre', 'aube-baume')
 
 
 # ---------------- personnages ----------------
@@ -45,11 +48,14 @@ def couche(im, miroir=False, souffle=0, taille=34):
 def souffle(dec): return int(math.sin(2 * math.pi * (IMAGE_ / 32 + dec)) > .2)
 
 
-def elodie(ecrit=False):
+def elodie(ecrit=False, geste=None):
+    """geste : 'prend' = une main tendue vers son père, 'tient' = la hache dans la main du fond."""
     corps = effacer(ouvrir('elodie-f2'), lambda x, y: y < 43 and x < 47 and not (y > 35 and x > 42) and not (y > 36 and x < 31))
     bras = Image.new('RGBA', (64, 64))
-    ME.membre(bras, [(44, 34, 2.1), (43, 38, 1.9)], BRASSARD); main(bras, 41, 40)
-    if ecrit: ME.membre(bras, [(28, 34, 2.4), (33, 40, 2)], BRASSARD); main(bras, 35, 42)
+    if geste == 'tient': ME.membre(bras, [(43, 34, 2.1), (45, 37, 1.9)], BRASSARD); main(bras, 46, 38)
+    else: ME.membre(bras, [(44, 34, 2.1), (43, 38, 1.9)], BRASSARD); main(bras, 41, 40)
+    if geste == 'prend': ME.membre(bras, [(28, 32, 2.4), (24, 36, 2)], BRASSARD); main(bras, 20, 36)
+    elif ecrit: ME.membre(bras, [(28, 34, 2.4), (33, 40, 2)], BRASSARD); main(bras, 35, 42)
     else:
         ME.membre(bras, [(28, 34, 2.4), (32, 39, 2)], BRASSARD); main(bras, 34, 40)
     return corps, bras
@@ -72,6 +78,52 @@ def pere(debout=False):
         j = Image.new('RGBA', (64, 64)); ME.membre(j, [(33, 38, 4), (47, 41, 3.6), (48, 54, 2.8)], LAINE); ME.membre(j, [(48, 52, 2.6), (46, 57, 2.4)], ME.BOTTE); j.alpha_composite(corps); corps = j
     ME.membre(bras, [(25, 26, 2.9), (27, 33, 2.8)], ME.LIN); ME.membre(bras, [(27, 33, 2.6), (35, 41 if debout else 35, 2)], ME.LIN); main(bras, 37, 42 if debout else 35)
     return corps, bras
+
+
+# bras du père debout : coude, puis main
+GESTES = dict(table=((27, 33), (37, 42)), arme=((33, 30), (42, 27)), leve=((36, 23), (43, 15)), frappe=((31, 34), (38, 42)), tend=((31, 32), (38, 34)))
+
+
+def pere_debout(geste):
+    corps, _ = pere(True); bras = Image.new('RGBA', (64, 64)); (cx, cy), (mx, my) = GESTES[geste]
+    ME.membre(bras, [(25, 26, 2.9), (cx, cy, 2.7)], ME.LIN); ME.membre(bras, [(cx, cy, 2.6), (mx - 1.5, my - (0 if geste in ('table', 'tend') else -1), 2)], ME.LIN)
+    if geste in ('table', 'tend'): main(bras, mx, my)
+    else: ME.membre(bras, [(mx, my, 2.9), (mx + 1, my, 2.7)], CHAIR)          # poing fermé
+    return corps, bras
+
+
+def pere_marche(pas):
+    """Il boite, appuyé sur sa canne ; pas = 0 à 3."""
+    s = ouvrir('pere-elodie'); im = Image.new('RGBA', (64, 64)); bas = 50; d = (0, 2, 0, -2)[pas]
+    pieds = s.crop((0, bas, 64, 64)); g, dr = pieds.crop((0, 0, 31, 14)), pieds.crop((31, 0, 40, 14))
+    im.paste(g, (d, bas), g); im.paste(dr, (31 - d, bas), dr); c = s.crop((40, bas, 64, 64)); im.paste(c, (40, bas), c)
+    h = s.crop((0, 0, 64, bas + 1)); im.paste(h, (0, pas % 2), h); return im
+
+
+def hache(miroir=False):
+    """La hache d'Elodie tenue droite ; origine = la main."""
+    t = Toile(40, 44, 20, 32); f = ouvrir('elodie-f2').crop((47, 22, 60, 36)); a = np.array(f); bois = (a[..., 0].astype(int) > a[..., 2].astype(int) + 20); a[bois] = 0
+    t.rect(-1, -22, 1, 6, hexa('1c0e08')); t.rect(0, -21, 0, 5, hexa('a06a34')); k = Toile(13, 14, 0, 0); k.a = a; t.coller(k, -2, -24)
+    if miroir: t.a = t.a[:, ::-1].copy(); t.ox = t.w - 1 - t.ox
+    return t
+
+
+# ---------------- les deux courtes scènes : une ligne par image ----------------
+def jeu_poing():
+    """Deux coups : le bras monte, tient en l'air, tombe d'un coup ; la vaisselle saute, tout le monde sursaute."""
+    b = dict(geste='table'); m = dict(geste='arme'); l = dict(geste='leve', dy=-1); f = dict(geste='frappe', dx=1, dy=1)
+    return [b, b, m, l, l, l, {**f, 'saut': 3, 'peur': 1, 'secousse': 1}, {**f, 'saut': 2, 'peur': 1, 'secousse': -1}, {**f, 'peur': 1}, f, m, l, l, l, l,
+            {**f, 'saut': 5, 'peur': 2, 'secousse': 2, 'gouttes': 1}, {**f, 'saut': 5, 'peur': 2, 'secousse': 2, 'gouttes': 2}, {**f, 'saut': 3, 'peur': 2, 'secousse': -1, 'gouttes': 3}, {**f, 'saut': 1, 'peur': 2, 'secousse': 1, 'gouttes': 4}, {**f, 'peur': 1}, {**f, 'peur': 1}] + [f] * 5
+
+
+def jeu_coffre():
+    """Il prend sa canne, sort du champ, revient la hache à la main et la tend à Elodie."""
+    f = dict(geste='frappe', dx=1, dy=1); va = [dict(marche=i % 4, x=47 - round(i * 70 / 17), vers=-1) for i in range(18)]; revient = [dict(marche=i % 4, x=-23 + round(i * 70 / 17), vers=1) for i in range(18)]
+    tend = dict(geste='tend', hache=(56, 97)); prend = dict(geste='tend', dx=4, elodie='prend', hache=(64, 91)); fin = dict(geste='table', elodie='tient')
+    return [f, f, dict(geste='table'), dict(geste='table')] + va + [dict(absent=True)] * 9 + revient + [tend, tend, tend, prend, prend, prend, dict(geste='table', elodie='prend', hache=(66, 86)), dict(geste='table', hache=(80, 84)), dict(geste='table', hache=(90, 84))] + [fin] * 6
+
+
+FILMS = dict(poing=jeu_poing, coffre=jeu_coffre); POSES = {'diner-trace': dict(geste='table'), 'diner-baume': dict(geste='table'), 'diner-poing': dict(geste='frappe', dx=1, dy=1), 'diner-hache': dict(geste='table', elodie='tient')}
 
 
 def christine():
@@ -134,9 +186,6 @@ def empreinte(t, x, y):
     for i, j in ((-11, 0), (-4, -2), (-4, 2)): t.rect(x + i, y + j - 1, x + i + 1, y + j, hexa('2c1410'))
 
 
-def couteau(t, x, y): t.ombrer(t.boite(x - 12, y + 1, x + 14, y + 2), .3); t.rect(x - 12, y - 3, x - 2, y, R['lin'][4]); t.rect(x - 12, y - 3, x - 2, y - 3, R['lin'][5]); t.rect(x - 12, y, x - 2, y, R['bois'][3]); t.rect(x - 1, y - 4, x, y + 1, R['laiton'][4]); t.peindre(t.boite(x + 1, y - 3, x + 14, y) & (t.X - x < 14 - (y - t.Y) * 1.4), R['fer'][4]); t.rect(x + 1, y - 1, x + 12, y, R['fer'][5])
-
-
 def baume(t, x, y): t.peindre(ell(t, x, y, 10, 3), R['lin'][4]); t.peindre(ell(t, x, y - 1, 9, 2.4), R['lin'][5]); t.peindre(ell(t, x, y - 5, 5, 4.6), tons('drapvert', np.clip(.62 - (t.X - x) * .06, 0, .99))); t.rect(x - 4, y - 11, x + 4, y - 9, R['lin'][4]); t.rect(x - 4, y - 11, x + 4, y - 11, R['lin'][5]); t.rect(x - 4, y - 8, x + 4, y - 8, R['rougeet'][3])
 
 
@@ -148,7 +197,8 @@ def plateau(t):
     t.rect(47, AVA, 177, AVA, R['neuf'][5]); t.rect(47, AVA + 1, 177, AVA + 6, R['neuf'][2]); t.rect(47, AVA + 6, 177, AVA + 6, R['neuf'][0]); t.rect(47, AVA + 1, 47, AVA + 6, R['neuf'][4])
 
 
-def scene(v):
+def scene(v, jeu=None):
+    jeu = jeu or POSES.get(v, {}); peur = jeu.get('peur', 0)
     s = Scene(); t = s.t; aube = v.startswith('aube'); mur = 78; trace = v not in ('diner',) and not aube
     s.plancher(0, mur, LG, HT + SOUS, 4); s.mur_face(0, LG, mur, mur, 4, 56)
     fenetre_int(t, 28, 52, 28, 28, 'rougeet'); t.ombrer(t.boite(14, 24, 42, 51) & (t.a[..., 1] > t.a[..., 0]) , .74, (14, 18, 52)); [t.pt(x, y, hexa('dfe8ff')) for x, y in ((24, 28), (33, 31), (27, 34), (22, 40))]
@@ -166,26 +216,39 @@ def scene(v):
     if aube: (a, b), x = elodie(True), 104; s.poser(couche(a, False, souffle(0)), x, 47, 60); bras.append((couche(b), x, 47))
     else:
         u = max(0, math.sin(2 * math.pi * (IMAGE_ / 32 - .12))) ** .5 if not trace else 0
-        for (a, b), x, y, m, d in ((elodie(), 82, 47, False, 0), (lisa(round(u * 3) / 3), 143, 47, True, .3)): s.poser(couche(a, m, souffle(d)), x, y, 60); bras.append((couche(b, m), x, y))
+        for (a, b), x, y, m, d in ((elodie(geste=jeu.get('elodie')), 82 + peur - (3 if jeu.get('elodie') == 'prend' else 0), 47 - peur // 2, False, 0), (lisa(round(u * 3) / 3), 143 + peur, 47 - peur // 2, True, .3)): s.poser(couche(a, m, souffle(d)), x, y, 60); bras.append((couche(b, m), x, y))
     # la table et ce qu'elle porte
-    p = Toile(LG, 170, 0, 0); plateau(p)
+    p = Toile(LG, 170, 0, 0); plateau(p); nu = p.a.copy()
     if aube:
         cruche(p, 74, 100, 'drapbleu', 14); gobelet(p, 148, 106); bougie(p, 138, 104, 8)
         p.ombrer(p.poly([(106, 97), (128, 95), (130, 106), (107, 108)]), .3); p.peindre(p.poly([(105, 96), (127, 94), (129, 104), (106, 106)]), R['lin'][5]); [p.ligne(108, 98 + i * 3, 123 - i * 3, 97 + i * 3, hexa('4a3a4a')) for i in range(3)]
     else:
-        marmite(p, 112, 103); fromage(p, 143, 118) if not trace else empreinte(p, 143, 114)
-        pain(p, 83, 117); fruits(p, 111, 118) if v in ('diner', 'diner-trace') else (couteau if v == 'diner-couteau' else baume)(p, 110, 118)
+        if trace: empreinte(p, 143, 114); nu = p.a.copy()
+        else: fromage(p, 143, 118)
+        marmite(p, 112, 103); pain(p, 83, 117); (baume if v == 'diner-baume' else fruits)(p, 111, 118)
         ecuelle(p, 87, 98, 'c8742c'); ecuelle(p, 134, 99, None); ecuelle(p, 134, 96, 'c8742c'); ecuelle(p, 65, 109, 'c8742c'); ecuelle(p, 159, 109, 'c8742c')
         gobelet(p, 71, 98); gobelet(p, 158, 97); bougie(p, 127, 117, 9); cuillere(p, 56, 116); cuillere(p, 168, 116, -1)
+        if jeu.get('saut'):                                    # le coup de poing : la vaisselle saute, la table ne bouge pas
+            n = jeu['saut']; k = Toile(LG, 170, 0, 0); k.a = p.a.copy(); k.a[(p.a == nu).all(-1)] = 0; p.a = nu; p.coller(k, 0, -n)
+        if jeu.get('gouttes'):
+            u = jeu['gouttes']; [p.rect(112 + dx * u, 88 - round(h * u - 1.6 * u * u), 113 + dx * u, 89 - round(h * u - 1.6 * u * u), hexa('e8893a')) for dx, h in ((-5, 7), (-3, 9), (2, 10), (5, 7), (7, 5))]
     s.poser(p.contour(), 0, 0, 200)
     if not aube:
         def cote(c, x, y):                                     # en bout de table : le buste passe devant le plateau, les jambes dessous
             haut = Toile(64, 64, 32, 0); haut.a[:34] = c.a[:34]; s.poser(c, x, y, 100); s.poser(haut, x, y, 484)
-        debout = v == 'diner-trace' or v in ('diner-couteau', 'diner-baume'); x, y = (47, 63) if debout else (45, 75)
-        a, b = pere(debout); cote(couche(a, False, souffle(.55), 30), x, y); bras.append((couche(b), x, y))
-        a, b = christine(); cote(couche(a, True, souffle(.8), 30), 179, 75); bras.append((couche(b, True), 179, 75))
-        k = toile(12, 60); k.ligne(-3, 0, 2, -46, R['neuf'][2], 2); k.ligne(-3, -46, 4, -47, R['neuf'][3], 3); s.poser(k.contour(), 30, 140, 95)     # la canne, posée contre sa chaise
+        if 'marche' in jeu:
+            x = jeu['x']; s.poser(couche(pere_marche(jeu['marche']), jeu['vers'] < 0), x, 63, 100)
+            if jeu['vers'] > 0: s.poser(hache(True), x - 10, 102 + jeu['marche'] % 2, 99)
+        elif not jeu.get('absent'):
+            debout = 'geste' in jeu; x, y = (47 + jeu.get('dx', 0), 63 + jeu.get('dy', 0)) if debout else (45, 75)
+            a, b = pere_debout(jeu['geste']) if debout else pere(); cote(couche(a, False, souffle(.55), 30), x, y); bras.append((couche(b), x, y))
+        a, b = christine(); cote(couche(a, True, souffle(.8), 30), 179 + peur, 75); bras.append((couche(b, True), 179 + peur, 75))
+        if not ('marche' in jeu or jeu.get('absent')): k = toile(12, 60); k.ligne(-3, 0, 2, -46, R['neuf'][2], 2); k.ligne(-3, -46, 4, -47, R['neuf'][3], 3); s.poser(k.contour(), 30, 140, 95)     # la canne, posée contre sa chaise
+    h = jeu.get('hache') or (jeu.get('elodie') == 'tient' and (96, 85))
+    if h: s.poser(hache(), *h, 484.5)
     for b, x, y in bras: s.poser(b, x, y, 485)
+    if jeu.get('saut', 0) > 2:                                 # éclat autour du poing
+        k = toile(40, 30); [k.ligne(round(math.cos(q) * 5), round(math.sin(q) * 4) - 6, round(math.cos(q) * (7 + jeu['saut'])), round(math.sin(q) * (6 + jeu['saut'] * .7)) - 6, hexa('fff4d0')) for q in (-2.4, -1.6, -.8, 0, .7)]; s.poser(k, 56, 112, 486)
     return s
 
 
@@ -210,18 +273,23 @@ def fumet(im):
 
 
 def image(v, chemin):
-    IE.SORTIE = tempfile.mkdtemp(); im = scene(v).finir(v).convert('RGB').crop((0, 0, LG, HT + SOUS)); im = eclairer(im, v.startswith('aube'))
+    jeu = FILMS[v[5:]]()[int(os.environ['MOMENT'])] if v.startswith('film-') else None; dy = (jeu or {}).get('secousse', 0)
+    IE.SORTIE = tempfile.mkdtemp(); im = scene(v, jeu).finir(v).convert('RGB').crop((0, 0, LG, HT + SOUS)); im = eclairer(im, v.startswith('aube'))
     if not v.startswith('aube'): im = fumet(im)
-    im.crop((CX, CY, CX + LF, CY + HF)).save(chemin)
+    im.crop((CX, CY + dy, CX + LF, CY + dy + HF)).save(chemin)
 
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--image': image(sys.argv[2], sys.argv[3]); sys.exit()
     from concurrent.futures import ThreadPoolExecutor
-    noms = sys.argv[1:] or VERSIONS
+    noms = sys.argv[1:] or [*VERSIONS, *(f'film-{n}' for n in FILMS)]
+    def images(n):                                              # (temps du décor, moment de la scène) ; une scène finit juste avant la première image de la boucle
+        if n.startswith('film-'): k = len(FILMS[n[5:]]()); return [((i - k) % 32, i) for i in range(k)]
+        return [(i * 2, 0) for i in range(NB_)]
     with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(os.cpu_count()) as ex:
-        list(ex.map(lambda q: subprocess.run([sys.executable, __file__, '--image', q[0], f'{d}/{q[0]}-{q[1]}.png'], env={**os.environ, 'IMAGE': str(q[1] * 2)}, check=True), [(n, i) for n in noms for i in range(NB_)]))
+        list(ex.map(lambda q: subprocess.run([sys.executable, __file__, '--image', q[0], f'{d}/{q[0]}-{q[1]}.png'], env={**os.environ, 'IMAGE': str(q[2][0]), 'MOMENT': str(q[2][1])}, check=True), [(n, i, q) for n in noms for i, q in enumerate(images(n))]))
         for n in noms:
-            pl = Image.new('RGB', (LF * 4, HF * 4))
-            for i in range(NB_): pl.paste(Image.open(f'{d}/{n}-{i}.png'), (i % 4 * LF, i // 4 * HF))
-            Image.open(f'{d}/{n}-0.png').save(f'{DEST}/{n}.png'); pl.save(f'{DEST}/{n}-animee.webp', lossless=True, quality=80, method=4)
+            film = n.startswith('film-'); k, col = len(images(n)), 8 if film else 4; pl = Image.new('RGB', (LF * col, HF * -(-k // col)))
+            for i in range(k): pl.paste(Image.open(f'{d}/{n}-{i}.png'), (i % col * LF, i // col * HF))
+            if not film: Image.open(f'{d}/{n}-0.png').save(f'{DEST}/{n}.png')
+            pl.save(f'{RACINE}/plateforme/films/diner-{n[5:]}.webp' if film else f'{DEST}/{n}-animee.webp', lossless=True, quality=80, method=4); print(n, k, 'images')

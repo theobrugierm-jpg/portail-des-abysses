@@ -138,7 +138,8 @@ const Aventure = (() => {
     if (e.choix && p.pas === ecrans.length - 1) montrerChoix(e.choix.map(c => ({ texte: c.texte, faire: () => choisir(c) })));
   }
   function lancerFilm(id) {
-    const ensuite = () => { enFilm = false; boite.classList.remove('projection'); avancer(); };
+    const ensuite = () => { enFilm = false; boite.classList.remove('projection', 'fixe'); avancer(); };
+    if (RECIT.films[id]) { if (calme.matches) return ensuite(); boite.classList.add('fixe'); }   // courte scène : le titre et les boutons restent
     dialogue.hidden = true; enFilm = true;
     if (Tableau.peut(id)) { boite.classList.add('projection'); Tableau.jouer(ensuite); } else Film.ouvrir(id, ensuite);
   }
@@ -178,7 +179,7 @@ const Aventure = (() => {
     fermerFilm(); cahier.hidden = true;
     ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); afficher();
   }
-  function fermerFilm() { if (enFilm) { enFilm = false; boite.classList.remove('projection'); Tableau.arreter(); Film.fermer(); } }
+  function fermerFilm() { if (enFilm) { enFilm = false; boite.classList.remove('projection', 'fixe'); Tableau.arreter(); Film.fermer(); } }
 
   // ---------- promenade ----------
   const vus = c => c.lieux.filter(l => p.retient['vu-' + l.vers]);

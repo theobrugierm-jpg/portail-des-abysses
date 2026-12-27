@@ -247,7 +247,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-passer { display: none; position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 8px 18px; font: 600 17px var(--titre); color: var(--encre); background: var(--parchemin); border: 2px solid #3a2418; cursor: pointer; }
 .av-passer:hover { background: var(--or-clair); }
 .projection .av-passer { display: block; }
-.projection .av-barre { display: none; }
+.projection:not(.fixe) .av-barre { display: none; }
 .av-decor::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
 .av-decor[data-lumiere=soir]::after { background: linear-gradient(#e08a5a, #8a5a8c); }
 .av-decor[data-lumiere=nuit]::after { background: radial-gradient(circle at 36% 30%, #ffd9a0, #5a4a7a 70%); }
