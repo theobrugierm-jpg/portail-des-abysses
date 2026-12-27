@@ -1,13 +1,15 @@
 // Scènes animées jouées dans le décor de l'aventure, sans fenêtre : le décor montre une image de la scène
 // (la bûche entière, la bûche fendue…), puis la scène part de là et le dialogue reprend sur sa dernière image.
 // Sert aussi aux décors sans scène (lavoir, auberge…) : les personnages y sont posés sur le sol, à la même échelle que le lieu.
+// Gestes : pendant qu'on lit une réplique, un personnage ou un objet marche, tend la main, s'assoit… (liste « gestes » de prologue.js).
 const Tableau = (() => {
   const boite = document.getElementById('aventure'), decor = document.getElementById('avDecor'), dialogue = document.getElementById('avDialogue');
   const toile = document.createElement('canvas'), c = toile.getContext('2d');
   const IPS = 30;                            // images par seconde
   const images = {};
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  let d = null, f = null, n = 0, sens = 1, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0, bouge = 0, hautBulle = 0;
+  let d = null, f = null, n = 0, sens = 1, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0, bouge = 0, hautBulle = 0, hautVu = 0, coteVu = [0, 320];
+  let entree = null;                         // « entree » d'un décor : quelques images jouées une fois, pendant qu'on lit, avant sa boucle habituelle
   const FONDU = 450;                         // durée des fondus légers, en millièmes de seconde
 
   const filmDe = id => FILMS[id] || RECIT.films[id];        // scène du site, ou courte scène propre à l'aventure
@@ -29,16 +31,54 @@ const Tableau = (() => {
     if (planche && prete(planche)) c.drawImage(planche, n % f.colonnes * L, Math.floor(n / f.colonnes) * grand, L, grand, 0, 0, L, grand);
     if (joue) return;
     const t = performance.now();
-    for (const a of ajouts) {                // personnages posés dans le décor : même taille que ceux des scènes (64 pixels)
-      const i = image(a.img), [x, sol] = a.place;
-      if (!prete(i)) continue;
+    const profondeur = a => (a.g ? situer(a.g, t - a.debut).y + (a.g.z || 0) : a.place[1]);     // le plus proche de nous se dessine en dernier
+    for (const a of ajouts.map(a => alors(a, t)).sort((a, b) => profondeur(a) - profondeur(b))) {
       const u = Math.min(1, (t - (a.entre || a.sort || -FONDU)) / FONDU);     // il arrive ou s'en va en fondu
       c.globalAlpha = a.sort ? 1 - u : u;
+      if (a.g) { tracerGeste(a, t - a.debut); c.globalAlpha = 1; continue; }
+      if (!a.img) continue;
+      const i = image(a.img), [x, sol] = a.place;   // personnage posé, sans geste : même taille que dans les scènes (64 pixels)
+      if (!prete(i)) { c.globalAlpha = 1; continue; }
       const pose = a.images && !calme.matches ? Math.floor(t / 110) % a.images : 0, cote = i.naturalWidth / (a.images || 1);
       const saut = a.nom === parle && !calme.matches && performance.now() - depuis < 700 && Math.floor((performance.now() - depuis) / 140) % 2 ? 1 : 0;   // un petit mouvement quand on prend la parole
       c.fillStyle = 'rgba(30, 24, 50, .32)'; c.beginPath(); c.ellipse(x, sol - 1, 17, 3, 0, 0, 7); c.fill();
       c.save(); c.translate(x, sol - saut); if (a.nom !== 'Elodie') c.scale(-1, 1); c.drawImage(i, pose * cote, 0, cote, i.naturalHeight, -32, -(a.pied || 63), 64, 64); c.restore(); c.globalAlpha = 1;
     }
+  }
+
+  // Plusieurs gestes à la suite : tant que le dernier n'a pas commencé, on montre celui d'avant.
+  function alors(a, t) { let b = a; while (b.avant && t < b.debut) b = b.avant; return b === a ? a : { ...b, entre: a.entre, sort: a.sort }; }
+  // Point atteint sur un trajet à étapes (de, par…, a) quand on en a parcouru la part k, et le côté vers lequel on marche.
+  function surChemin(points, k) {
+    const longs = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1])), total = longs.reduce((s, l) => s + l, 0);
+    let reste = total * k, dir = 0;
+    for (let i = 0; i < longs.length; i++) {
+      const [x0, y0] = points[i], [x1, y1] = points[i + 1]; dir = Math.sign(x1 - x0) || dir;
+      if (reste <= longs[i] || i === longs.length - 1) { const u = longs[i] ? Math.min(1, reste / longs[i]) : 1; return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, dir]; }
+      reste -= longs[i];
+    }
+  }
+  // Où en est un geste après t millièmes de seconde : place, image, sens. Trois temps : le trajet (de -> a), la suite d'images jouée une fois, puis la boucle.
+  function situer(g, t) {
+    const ips = g.ips || 8, trajet = g.t || 0, un = v => v === undefined ? [] : v, suite = un(g.suite), boucle = g.boucle || [suite.length ? suite[suite.length - 1] : 0];
+    const u = trajet ? Math.max(0, Math.min(1, t / trajet)) : 1, k = g.doux ? u * u * (3 - 2 * u) : u;
+    const [x, sol, dir] = surChemin([g.de, ...(g.par || []), g.a], k), y = sol - (g.saut || 0) * 4 * u * (1 - u);
+    const marche = u < 1, pas = g.pas || boucle, fait = Math.max(0, t - trajet) / 1000 * ips;
+    const n = marche ? pas[Math.floor(t / 1000 * (g.cadence || 9)) % pas.length] : fait < suite.length ? suite[Math.floor(fait)] : boucle[Math.floor((fait - suite.length) * (g.lent || .5)) % boucle.length];
+    const sens = marche && dir ? dir * (g.recule ? -1 : 1) : g.vers || (g.qui === 'Elodie' ? 1 : -1);
+    return { x, y, n, sens, fini: !marche && fait >= suite.length };
+  }
+  function tracerGeste(a, t) {
+    const g = a.g, i = image(g.img), [l, h] = g.cote || [96, 80], [ax, ay] = g.ancre || [48, 76];
+    const fige = calme.matches ? 1e9 : t, e = situer(g, fige);
+    if (g.encadre) { e.y = Math.ceil(hautVu) + 2; e.x = Math.max(coteVu[0] + ax + 3, Math.min(coteVu[1] - ax - 3, e.x)); }          // un souvenir encadré reste toujours sous les boutons
+    if (!prete(i) || g.sort && e.fini) return;
+    if (g.fond) c.globalAlpha *= Math.min(1, Math.max(0, fige) / g.fond);
+    if (g.efface) c.globalAlpha *= Math.max(0, 1 - fige / g.efface);
+    if (g.ombre !== 0) { c.fillStyle = 'rgba(30, 24, 50, .32)'; c.beginPath(); c.ellipse(Math.round(e.x), e.y - 1, g.ombre || 17, 3, 0, 0, 7); c.fill(); }
+    const m = Math.round(i.naturalWidth / l), saut = a.nom === parle && !calme.matches && e.fini && performance.now() - depuis < 700 && Math.floor((performance.now() - depuis) / 140) % 2 ? 1 : 0;
+    c.save(); c.translate(Math.round(e.x), Math.round(e.y) - saut); if (e.sens < 0) c.scale(-1, 1);
+    c.drawImage(i, e.n % m * l, Math.floor(e.n / m) * h, l, h, -ax, -ay, l, h); c.restore();
   }
 
   // Colonnes à ne jamais couper : toute la scène animée, ou les personnages posés et un peu d'air autour.
@@ -64,6 +104,8 @@ const Tableau = (() => {
     const y = bande ? Math.max(56, (h - bulle - H * k) / 2) : haut ? (libre ? manque : Math.max(56, h - bulle - Math.max(H, bas) * k)) : borner(Math.min((h - H * k) / 2, h - bulle - 12 - bas * k), h - (H + S) * k, 0);
     toile.style.width = L * k + 'px'; toile.style.height = (H + S) * k + 'px';
     toile.style.clipPath = bande ? `inset(0 0 ${S * k}px 0)` : '';
+    hautVu = Math.max(0, (68 - y) / k);       // première rangée de l'image visible sous les boutons
+    coteVu = [-x / k, (w - x) / k];          // et ses colonnes visibles
     toile.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
 
@@ -71,11 +113,12 @@ const Tableau = (() => {
     if (!d) { tour = 0; return; }
     tour = requestAnimationFrame(pas);
     if (t < bouge) dessiner(); else if (ajouts.some(a => a.sort)) { ajouts = ajouts.filter(a => !a.sort); dessiner(); }
-    if (ajouts.length && (t - depuis < 900 || ajouts.some(a => a.images))) dessiner();
+    if (ajouts.length && (t - depuis < 900 || ajouts.some(a => a.images || a.g))) dessiner();
     if (!f.planche || !prete(image(f.planche))) { avant = t; return; }
-    reste += Math.min(100, t - avant) * (joue ? f.ips || IPS : d.film ? IPS / 2 : 7) / 1000; avant = t;
+    reste += Math.min(100, t - avant) * (joue || entree ? f.ips || IPS : d.film ? IPS / 2 : 7) / 1000; avant = t;
     let k = Math.floor(reste); if (!k) return;
     reste -= k;
+    if (entree) { n = Math.min(f.images - 1, n + k); if (n === f.images - 1) finirEntree(); dessiner(); return; }
     if (joue) { n = Math.min(f.images - 1, n + k); dessiner(); if (n === f.images - 1) finir(); return; }
     if (!d.film) { if (!calme.matches) { n = (n + k) % f.images; dessiner(); } return; }   // eau, feu, roue : la boucle repart du début
     const [a, b] = d.boucle;                 // en attente : quelques images calmes, en aller-retour
@@ -83,6 +126,7 @@ const Tableau = (() => {
     while (k--) { if (n >= b) sens = -1; else if (n <= a) sens = 1; n += sens; }
     dessiner();
   }
+  function finirEntree() { f = { ...entree, sous: f.sous }; entree = null; n = 0; }
   function finir() { const suivant = apres; joue = false; apres = null; if (suivant) suivant(); }
   new ResizeObserver(caler).observe(boite); new ResizeObserver(caler).observe(dialogue);
 
@@ -97,6 +141,8 @@ const Tableau = (() => {
         f = { ...f, sous: f.sol ? d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
         if (toile.width !== f.largeur || toile.height !== f.hauteur + f.sous) { toile.width = f.largeur; toile.height = f.hauteur + f.sous; }
         for (const id of d.ensuite || []) image(filmDe(id).planche);     // scènes possibles juste après : chargées d'avance
+        entree = null;
+        if (d.entree && !calme.matches) { image(f.planche); entree = f; f = { ...f, ...d.entree }; }
         n = d.film ? Math.max(d.boucle[0], Math.min(d.boucle[1], n)) : 0; sens = 1; ajouts = [];
       }
       decor.append(toile); caler(); dessiner();
@@ -108,12 +154,13 @@ const Tableau = (() => {
       const t = performance.now(), la = n => ajouts.some(a => a.nom === n && !a.sort);
       if (doux && !calme.matches) {
         const partis = ajouts.filter(a => !a.sort && !liste.some(b => b.nom === a.nom)).map(a => ({ ...a, sort: t, entre: 0 }));
-        ajouts = [...partis, ...liste.map(a => la(a.nom) ? a : { ...a, entre: t })]; bouge = t + FONDU + 60;
+        ajouts = [...partis, ...liste.map(a => la(a.nom) || a.neuf ? a : { ...a, entre: t })]; bouge = t + FONDU + 60;
       } else ajouts = liste;
       dessiner(); caler();
     },
-    charger(x) { image(x.image); if (x.planche) image(x.planche); if (x.film) image(filmDe(x.film).planche); for (const q of Object.values(x.poses || {})) image(q.img); },
-    pret() { return !d || (prete(image(d.image)) && (!f.planche || prete(image(f.planche))) && ajouts.every(a => prete(image(a.img)))); },
+    charger(x) { image(x.image); if (x.planche) image(x.planche); if (x.entree) image(x.entree.planche); if (x.film) image(filmDe(x.film).planche); for (const q of Object.values(x.poses || {})) image(q.img); },
+    chargerGeste(g) { image(g.img); },
+    pret() { return !d || (prete(image(d.image)) && (!f.planche || prete(image(f.planche))) && ajouts.every(a => !(a.g || a).img || prete(image((a.g || a).img)))); },
     // copie de l'image affichée, à poser par-dessus la suivante puis à effacer doucement
     copie() {
       if (!d || d.film) return null;

@@ -1,4 +1,4 @@
-// Prologue de l'aventure d'Elodie : « La lisière ». DIALOGUES PROVISOIRES (Claude, 27/12/2026), à réécrire par Théo.
+// Prologue de l'aventure d'Elodie : « La lisière ». Dialogues de Claude relus et corrigés par Théo (27/12/2026).
 //
 // Comment modifier le texte : chaque ETAPE a un « corps ». Une ligne vide sépare deux écrans.
 //   **Lisa :** bonjour            -> Lisa parle
@@ -6,12 +6,30 @@
 //   [[decor: maison]]             -> change l'image de fond (liste DECORS ci-dessous)
 //   [[persos: Elodie, Lisa]]      -> qui est à l'écran ; [[persos: ]] pour personne
 //   [[film: attaque-loup]]        -> lance une scène animée (liste FILMS de donnees/lieux.js)
+//   [[geste: christine-paume]]    -> un geste joué pendant l'écran suivant (liste dans gestes.js)
+//   [[objet: +baume]]             -> Elodie reçoit un objet ; -bois : elle ne l'a plus ; hache=promise : sa description change
 //   [[si: loup=sauve]] … [[sinon]] … [[fin]]  -> ce passage n'apparaît que si le joueur a fait ce choix
 // À la fin d'une étape : « choix » (le joueur décide), « carte » (il se promène) ou « vers » (on enchaîne).
 // Un choix peut retenir quelque chose (retient) et écrire une ligne dans le cahier d'Elodie (note).
 
 AVENTURE({
-  id: 'prologue', titre: 'La lisière', sousTitre: 'L’aventure d’Elodie · prologue', statut: 'Dialogues provisoires', debut: 'matin',
+  id: 'prologue', titre: 'La lisière', sousTitre: 'L’aventure d’Elodie · prologue', statut: 'Prologue en cours', debut: 'matin',
+  // Inventaire : ce qu'Elodie possède ou reçoit. depart = ce qu'elle a déjà ; etats = une autre description, selon l'histoire.
+  depart: ['cahier'],
+  objets: {
+    cahier: { nom: 'Le cahier d’Elodie', img: 'plateforme/img/aventure/objets/cahier.png',
+      texte: 'Elle y note ses choix, le soir, en quelques lignes. Une feuille de hêtre séchée garde la page.', origine: 'À Elodie depuis toujours.' },
+    hache: { nom: 'La hache d’Elodie', img: 'plateforme/img/aventure/objets/hache.png',
+      texte: 'Une hache de bûcheronne au manche de hêtre. Elodie sait l’alourdir juste avant l’impact. Elle sert à fendre du bois.',
+      etats: { affutee: 'Une hache de bûcheronne au manche de hêtre, affûtée ce matin avec son père. « Quand elle chante, elle est prête. »',
+        promise: 'Affûtée une dernière fois par son père, avant le dîner. « Ramène-la-moi sans t’en être servie. »' }, origine: 'À Elodie. C’est son père qui l’affûte.' },
+    bois: { nom: 'Du bois à livrer', img: 'plateforme/img/aventure/objets/bois.png',
+      texte: 'Des bûches bien sèches, liées par une corde. On les attend au village.', origine: 'Fendu derrière la maison.' },
+    baume: { nom: 'Le pot de baume', img: 'plateforme/img/aventure/objets/baume.png',
+      texte: 'Un petit pot enveloppé dans un linge propre. Pour ceux qu’elle trouvera, bêtes ou gens.', origine: 'Donné par Christine.' },
+    pierre: { nom: 'La pierre à affûter', img: 'plateforme/img/aventure/objets/pierre.png',
+      texte: 'Creusée par des années d’usage. Elle garde une lame prête, et ça évite souvent de s’en servir.', origine: 'Laissée par son père, sans un mot.' }
+  },
   persos: {
     'Elodie':    { img: 'plateforme/img/persos/elodie-f2.png', pied: 61 },
     'Lisa':      { img: 'plateforme/img/persos/lisa-f2.png', pied: 60 },
@@ -35,34 +53,38 @@ AVENTURE({
   decors: {
     'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
+    'buche-seule': { image: 'plateforme/img/aventure/buche-seule.png', taille: [288, 162], zone: [40, 260], bas: 158, places: { Elodie: [110, 131], Christine: [198, 143] }, cadre: [50, 60, 1] },
     'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     'loup-face':   { film: 'attaque-loup', ensuite: ['loup-combat', 'loup-poids'], boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     // poses = un personnage dans une autre attitude (images = nombre d'images côte à côte) ; lieu = même endroit : on passe de l'un à l'autre en fondu léger, sans noir
     maison:       { lieu: 'maison', image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
-                    places: { Elodie: [62, 158], 'Son père': [227, 159], Christine: [271, 162] },
+                    zone: [58, 320], places: { Elodie: [76, 158], 'Son père': [260, 159], Christine: [299, 162] },
                     poses: { Elodie: { img: 'plateforme/img/aventure/elodie-sans-hache.png' }, 'Son père': { img: 'plateforme/img/aventure/pere-affute.png', images: 8 } } },
-    'maison-hache':{ lieu: 'maison', image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
-                    places: { Elodie: [62, 158], 'Son père': [227, 159], Christine: [271, 162] },
-                    poses: { 'Son père': { img: 'plateforme/img/aventure/pere-assis.png' } } },
+    // la même salle avant l'aube, et les parents couchés
+    'salle-nuit': { lieu: 'maison', image: 'plateforme/img/aventure/salle-nuit.png', planche: 'plateforme/img/aventure/salle-nuit-animee.webp', cadre: [50, 50, 1], bas: 130, lumiere: 'nuit', zone: [0, 220], places: {} },
     // le dîner en gros plan (outils/aventure/diner.py) : tout le monde est déjà dessiné autour de la table ; sous = rangées de sol dessinées sous l'image, zone = colonnes à ne jamais couper, fond = image assombrie derrière, sur téléphone
     diner:          { lieu: 'diner', image: 'plateforme/img/aventure/diner.png', planche: 'plateforme/img/aventure/diner-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-trace':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    // entree = un geste joué une fois à l'arrivée, avant la boucle : il pose sa cuillère, il se lève, Lisa trace la semelle, Christine donne le pot
+    'diner-calme': { lieu: 'diner', image: 'plateforme/img/aventure/diner-calme.png', planche: 'plateforme/img/aventure/diner-calme-animee.webp', entree: { planche: 'plateforme/films/diner-pose.webp', colonnes: 8, images: 32, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-leve': { lieu: 'diner', image: 'plateforme/img/aventure/diner-leve.png', planche: 'plateforme/img/aventure/diner-leve-animee.webp', entree: { planche: 'plateforme/films/diner-leve.webp', colonnes: 8, images: 32, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-trace':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', entree: { planche: 'plateforme/films/diner-trace.webp', colonnes: 8, images: 25, ips: 7 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'diner-poing':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-poing.png', planche: 'plateforme/img/aventure/diner-poing-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'diner-hache':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-hache.png', planche: 'plateforme/img/aventure/diner-hache-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     // fixe = courte scène jouée sur place, sans bouger le cadre ; décrite dans « films » ci-dessous
     'avant-poing':  { lieu: 'diner', film: 'diner-poing', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-trace.png', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'avant-coffre':  { lieu: 'diner', film: 'diner-coffre', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-poing.png', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', entree: { planche: 'plateforme/films/diner-baume.webp', colonnes: 8, images: 17, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'aube-pierre':  { image: 'plateforme/img/aventure/aube-pierre.png', planche: 'plateforme/img/aventure/aube-pierre-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'aube-baume':   { image: 'plateforme/img/aventure/aube-baume.png', planche: 'plateforme/img/aventure/aube-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
-    'clairiere-soir': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [118, 142], Lisa: [206, 138] } },
-    'clairiere-aube': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'aube', places: { Elodie: [118, 142], Lisa: [206, 138] } },
+    'clairiere-soir': { zone: [2, 264], image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [130, 143], Lisa: [206, 138] } },
+    charrette:    { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 170, lumiere: 'soir', zone: [6, 314], places: { Elodie: [26, 162], Christine: [66, 166] } },
+    'clairiere-aube': { zone: [4, 270], image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'aube', places: { Elodie: [172, 145], Lisa: [214, 142] } },
     village:      { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [50, 50, 1] },
     auberge:      { image: 'plateforme/img/aventure/auberge.png', planche: 'plateforme/img/aventure/auberge-animee.webp', cadre: [50, 50, 1], bas: 164, places: { Elodie: [98, 152], 'L’aubergiste': [214, 152] } },
     scierie:      { image: 'plateforme/img/aventure/scierie.png', planche: 'plateforme/img/aventure/scierie-animee.webp', cadre: [50, 50, 1], bas: 172, places: { Elodie: [84, 156], 'Le scieur': [240, 156] } },
     halle:        { image: 'plateforme/img/aventure/halle.png', planche: 'plateforme/img/aventure/halle-animee.webp', cadre: [50, 50, 1], bas: 166, places: { Elodie: [100, 158], 'Le marchand': [218, 156] } },
     lavoir:       { image: 'plateforme/img/aventure/lavoir.png', planche: 'plateforme/img/aventure/lavoir-animee.webp', cadre: [50, 50, 1], bas: 168, places: { Elodie: [96, 158], 'La lavandière': [228, 158] } },
-    'foret-aube': { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 166, lumiere: 'aube', places: { Elodie: [120, 152], Lisa: [206, 146] } },
+    'foret-aube': { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 166, lumiere: 'aube', zone: [40, 320], places: { Elodie: [142, 153], Lisa: [96, 146] } },
     // les deux suites : suite = part de la dernière image de la scène d'avant, sans fondu
     'combat-avant': { film: 'loup-combat', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     'combat-apres': { film: 'loup-combat', boucle: [262, 290], bas: 172, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
@@ -75,7 +97,9 @@ AVENTURE({
 ETAPE({
   id: 'matin', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine', 'Son père'],
   corps: `
-Combe-aux-Hêtres, un matin de printemps. Le feu a tenu toute la nuit, et la maison sent le pain chaud.
+[[geste: levraut-tremble]]
+
+Combe-aux-Hêtres, un matin de printemps. Le feu a tenu toute la nuit, et la maison sent le pain et le café chauds.
 
 Assis sur son tabouret, le père d’Elodie passe la pierre sur le fil d’une hache. Il n’a pas arrêté depuis l’aube.
 
@@ -99,6 +123,8 @@ Christine serre contre elle un levraut ramené du ranch. Il tremble sous son ban
 ETAPE({
   id: 'matin-pere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine', 'Son père'],
   corps: `
+[[geste: levraut-tremble, elodie-vers-pere, elodie-tient-manche, pere-affute]]
+
 Elodie s’approche et tient le manche bien droit. La pierre passe, repasse. Son père ne regarde pas la lame, il l’écoute.
 
 **Son père :** Tu entends ? Quand elle chante, elle est prête.
@@ -107,7 +133,9 @@ Elodie s’approche et tient le manche bien droit. La pierre passe, repasse. Son
 
 **Son père :** C’est toujours pour du bois. Jusqu’au jour où quelqu’un arrive par la lisière.
 
-[[decor: maison-hache]]
+[[geste: pere-rend, elodie-reprend, elodie-epaule]]
+
+[[objet: +hache, hache=affutee]]
 
 Il teste le fil du pouce, puis lui rend la hache.
 
@@ -118,13 +146,17 @@ Il teste le fil du pouce, puis lui rend la hache.
 ETAPE({
   id: 'matin-mere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine', 'Son père'],
   corps: `
+[[geste: levraut-tremble, christine-approche, levraut-tremble, elodie-approche, elodie-mains]]
+
 Elodie glisse ses mains sous le levraut. Elle sent son cœur battre, si vite qu’on ne peut pas compter.
 
-**Christine :** Ne serre pas. Respire. Moins vite que lui.
+**Christine :** Ne serre pas, ma puce. Respire. Moins vite que lui.
 
 **Elodie :** Et ça suffit ?
 
 **Christine :** Une bête blessée ne sait pas que tu veux l’aider. Il faut que ton corps le lui dise avant tes mains.
+
+[[geste: levraut-calme]]
 
 Peu à peu, le petit animal cesse de trembler. Christine termine son nœud sans un mot, puis pose un instant sa main sur celle de sa fille.
 
@@ -137,6 +169,8 @@ Peu à peu, le petit animal cesse de trembler. Christine termine son nœud sans 
 ETAPE({
   id: 'buche', titre: 'La bûche', decor: 'buche-avant', persos: ['Elodie'],
   corps: `
+[[objet: +hache]]
+
 Derrière la maison, il ne reste qu’une bûche. La plus grosse, la plus noueuse. Celle que tout le monde a laissée pour plus tard.
 
 **Elodie :** À nous deux.
@@ -153,6 +187,8 @@ Mais elle n’avait presque rien demandé, cette fois. Et la hache est tombée c
 
 [[persos: Elodie, Christine]]
 
+[[geste: christine-accourt]]
+
 **Christine :** Elo ? Les assiettes ont tremblé jusque dans la cuisine. C’était toi ?
 `,
   choix: [
@@ -163,36 +199,50 @@ Mais elle n’avait presque rien demandé, cette fois. Et la hache est tombée c
   ]
 });
 ETAPE({
-  id: 'buche-dite', titre: 'La bûche', decor: 'buche-apres', persos: ['Elodie', 'Christine'],
+  id: 'buche-dite', titre: 'La bûche', decor: 'buche-seule', persos: ['Elodie', 'Christine'],
   corps: `
+[[geste: elodie-souche, christine-la]]
+
 **Elodie :** J’ai alourdi la hache, comme d’habitude. Mais c’est venu tout seul. Dix fois trop fort. Comme si quelqu’un poussait avec moi.
+
+[[geste: christine-paume]]
 
 Christine s’accroupit et pose sa paume sur la terre fendue. Elle reste ainsi un moment.
 
-**Christine :** Le sol est nerveux, depuis quelques jours. Mes bêtes le sentent aussi. Elles dorment debout.
+**Christine :** Le sol est nerveux, depuis quelques jours. Les bêtes le sentent aussi. Elles dorment debout.
 
 **Elodie :** Alors ça ne vient pas de moi ?
+
+[[geste: christine-releve]]
 
 **Christine :** La force est à toi. Je crois que tu en as toujours eu plus que tu ne le disais. Mais quelque chose l’a réveillée.
 
 **Christine :** Si ça revient, plante tes pieds et laisse le poids descendre. Ne le garde pas dans tes bras. D’accord ?
 
-**Elodie :** D’accord. Tu le diras à papa ?
+**Elodie :** D’accord. Tu penses que je devrais en parler à Papa ?
+
+[[objet: +bois]]
 
 **Christine :** Tu le lui diras toi-même. Quand tu voudras.
 `,
   vers: 'village'
 });
 ETAPE({
-  id: 'buche-cachee', titre: 'La bûche', decor: 'buche-apres', persos: ['Elodie', 'Christine'],
+  id: 'buche-cachee', titre: 'La bûche', decor: 'buche-seule', persos: ['Elodie', 'Christine'],
   corps: `
+[[geste: elodie-souche, christine-la]]
+
 **Elodie :** Ce n’est rien. Elle était coriace, j’ai appuyé un peu fort.
+
+[[geste: christine-hesite]]
 
 Christine regarde la terre fendue, puis les mains de sa fille. Elle ouvre la bouche et la referme.
 
-**Christine :** Un peu fort. Bon. Pense à boire un peu d’eau.
+**Christine :** Un peu fort, hein… Bon. Pense à boire un peu d’eau.
 
-[[persos: Elodie]]
+[[geste: christine-repart, elodie-botte, terre-fissure]]
+
+[[objet: +bois]]
 
 Quand elle est partie, Elodie recouvre la fissure du bout de sa botte. Ses bras lui font mal jusqu’aux épaules.
 `,
@@ -218,13 +268,19 @@ ETAPE({
   id: 'auberge', titre: 'L’auberge', decor: 'auberge', persos: ['Elodie', 'L’aubergiste'],
   note: 'À l’auberge, on parle de deux chasseurs venus d’ailleurs. Leurs semelles laissent trois clous en triangle.',
   corps: `
+[[geste: pile-de-bois, aubergiste-compte]]
+
 L’aubergiste compte les bûches en silence, puis baisse la voix.
 
 **L’aubergiste :** J’ai eu deux chasseurs, avant-hier. Pas d’ici. Ils ont payé d’avance et ils n’ont rien raconté.
 
 **Elodie :** Des chasseurs qui ne se vantent pas ?
 
+[[geste: aubergiste-montre]]
+
 **L’aubergiste :** Et qui repartent sans une seule peau sur le dos. Regarde ce qu’ils ont fait à mon plancher.
+
+[[geste: souvenir-clous]]
 
 Près de la porte, le bois est marqué. Trois petits trous en triangle, à chaque pas.
 `,
@@ -234,9 +290,15 @@ ETAPE({
   id: 'scierie', titre: 'La scierie', decor: 'scierie', persos: ['Elodie', 'Le scieur'],
   note: 'À la scierie, un tronc avait le cœur noir et froid. Le scieur ne veut plus y toucher.',
   corps: `
+[[geste: scieur-montre]]
+
 La grande roue tourne, mais la scie est arrêtée. Le scieur montre un tronc ouvert en deux, un peu à l’écart des autres.
 
+[[geste: scieur-tete, elodie-touche]]
+
 **Le scieur :** Trente ans de métier, et je n’ai jamais vu ça. Touche.
+
+[[geste: elodie-froid, souffle-froid]]
 
 Le cœur du bois est noir. Pas brûlé, pas pourri. Noir, et froid comme une pierre de cave.
 
@@ -250,6 +312,8 @@ ETAPE({
   id: 'halle', titre: 'La halle du marché', decor: 'halle', persos: ['Elodie', 'Le marchand'],
   note: 'À la halle, un marchand attend Clem, le cousin de Lisa. Il n’est pas venu, et ça ne lui ressemble pas.',
   corps: `
+[[geste: marchand-range]]
+
 Sous la halle, un marchand de peaux range déjà son étal, à moitié vide.
 
 **Le marchand :** Tu connais bien les gens de Roc-aux-Cerfs, toi. Tu as vu Clem ?
@@ -257,6 +321,8 @@ Sous la halle, un marchand de peaux range déjà son étal, à moitié vide.
 **Elodie :** Le cousin de Lisa ? Non. Il devait venir ?
 
 **Le marchand :** Il y a deux jours, avec dix peaux déjà payées. En six ans, il n’a jamais eu une heure de retard.
+
+[[geste: marchand-hausse, marchand-guette]]
 
 Il hausse les épaules, mais il jette encore un coup d’œil vers le chemin des montagnes.
 `,
@@ -266,15 +332,23 @@ ETAPE({
   id: 'lavoir', titre: 'Le lavoir', decor: 'lavoir', persos: ['Elodie', 'La lavandière'],
   note: 'Au lavoir, une biche est venue boire au milieu des gens, sans peur. La vieille femme dit qu’elle ne les voyait pas.',
   corps: `
+[[geste: lavandiere-essore]]
+
 Au lavoir, une vieille femme essore un drap. Elle est seule, à une heure où elles sont d’ordinaire une dizaine.
 
 **La lavandière :** Les autres ne veulent plus venir. À cause de la biche.
 
 **Elodie :** Quelle biche ?
 
+[[geste: biche-boit]]
+
 **La lavandière :** Elle est venue boire hier, là, entre nous. J’aurais pu la toucher. On se disait que c’était joli.
 
+[[geste: lavandiere-dernier]]
+
 Elle tord son drap une dernière fois.
+
+[[geste: biche-regarde]]
 
 **La lavandière :** Et puis elle a levé la tête. Elle nous regardait, ma petite, mais elle ne nous voyait pas.
 `,
@@ -285,6 +359,8 @@ Elle tord son drap une dernière fois.
 ETAPE({
   id: 'foret', titre: 'Le loup', decor: 'loup-avant', persos: ['Elodie'],
   corps: `
+[[objet: -bois]]
+
 Pour rentrer, Elodie coupe par la forêt. C’est le chemin le plus court. Elle le connaît par cœur.
 
 Au bout d’un moment, elle remarque ce qui la dérange. Il n’y a plus un seul oiseau.
@@ -329,7 +405,11 @@ La forêt est toujours aussi silencieuse.
 
 **Elodie :** Non.
 
+[[geste: oeil-du-loup]]
+
 Elle a vu. La colère était partie d’un seul coup, comme une bougie qu’on souffle. À la fin, ce n’était plus qu’un loup.
+
+[[geste: souvenir-fin]]
 
 **Elodie :** On ne pouvait pas le laisser descendre au village.
 
@@ -365,7 +445,7 @@ Quand Elodie rouvre les yeux, la lumière a changé. Les flèches sont posées d
 **Lisa :** Je t’ai vue alourdir des haches et des seaux, Elo. Jamais un loup.
 
 [[si: magie=dite]]
-**Elodie :** Moi non plus. Depuis ce matin, ça déborde. J’ai planté mes pieds, comme maman me l’a montré. Ça n’a pas suffi.
+**Elodie :** Moi non plus. Depuis ce matin, ça déborde. J’ai planté mes pieds, comme ma mère me l’a montré. Ça n’a pas suffi.
 [[sinon]]
 **Elodie :** Moi non plus. Depuis ce matin, ça déborde. Ne le dis à personne.
 
@@ -374,9 +454,9 @@ Quand Elodie rouvre les yeux, la lumière a changé. Les flèches sont posées d
 
 Le loup soupire dans son sommeil. Il n’a plus du tout l’air en colère.
 
-**Lisa :** Ta mère va nous tuer.
+**Lisa :** Qu’est-ce qu’on va bien pouvoir dire à ta mère ?
 
-**Elodie :** Ma mère va lui trouver un nom.
+**Elodie :** On l’a trouvé comme ça et on s’est dit qu’on ne pouvait pas le laisser comme ça.
 `,
   vers: 'soir'
 });
@@ -386,14 +466,30 @@ ETAPE({
   id: 'soir', titre: 'La nouvelle', decor: 'clairiere-soir', persos: ['Elodie', 'Lisa'],
   corps: `
 [[si: loup=sauve]]
+[[decor: charrette]]
+
+[[persos: Elodie, Christine]]
+
+[[geste: charrette, elodie-attend, christine-parle-loup, christine-regarde-elodie, loup-dort, loup-reveil, loup-monte]]
+
 Christine est venue avec la charrette. Elle n’a pas posé de question. Elle a parlé au loup tout bas jusqu’à ce qu’il se réveille, et il est monté. Puis elle a regardé Elodie, plus longtemps que lui.
+
+[[decor: clairiere-soir]]
+
+[[persos: Elodie, Lisa]]
 [[fin]]
+
+[[geste: lisa-s-assoit, lisa-assise]]
 
 Le soir tombe derrière la maison. Lisa s’assoit sur le tronc couché. Pour la première fois de la journée, elle ne sourit pas.
 
 **Elodie :** Tu n’as pas couru depuis Roc-aux-Cerfs pour me sauver d’un loup.
 
-**Lisa :** Non. C’est Clem.
+[[geste: lisa-tete-basse]]
+
+**Lisa :** Non. C’est Clem, mon cousin.
+
+[[geste: lisa-raconte]]
 
 **Lisa :** Il est parti chasser il y a cinq jours, du côté de la frontière. Il devait rentrer le lendemain.
 
@@ -403,23 +499,33 @@ Le soir tombe derrière la maison. Lisa s’assoit sur le tronc couché. Pour la
 **Lisa :** Tu vois. Même lui l’a remarqué.
 [[fin]]
 
+[[geste: lisa-raconte, souvenir-traces]]
+
 **Lisa :** J’ai suivi ses traces. Elles s’arrêtent au milieu d’une clairière. Plus rien. Et autour, l’herbe est noire.
 
 [[si: vu-scierie]]
+[[geste: souvenir-herbe]]
+
 **Elodie :** Noire, et froide ? Comme une pierre de cave ?
 
 **Lisa :** Comment tu sais ça ?
 
 **Elodie :** Il y a un arbre à la scierie. Il vient du Bosquet.
 [[sinon]]
+[[geste: souvenir-herbe]]
+
 **Elodie :** Brûlée ?
 
 **Lisa :** Non. Froide. Je n’ai pas réussi à garder la main dessus.
 [[fin]]
 
 [[si: vu-lavoir]]
+[[geste: souvenir-biche]]
+
 Elodie repense à la biche du lavoir, celle qui regardait sans voir. Elle n’en dit rien. Pas tout de suite.
 [[fin]]
+
+[[geste: lisa-raconte, souvenir-bottes]]
 
 **Lisa :** Et il y avait des empreintes. Des bottes. Pas les nôtres.
 
@@ -431,15 +537,19 @@ Lisa la fixe sans répondre. C’est une réponse.
 **Elodie :** Deux hommes ont dormi à l’auberge. Ils se disaient chasseurs.
 [[fin]]
 
+[[geste: souvenir-fin, lisa-tete-basse]]
+
 **Lisa :** Je crois que ce sont des bottes d’Ardance, Elo.
 
 Le mot reste entre elles un moment. On ne le prononce pas souvent, si près de la maison.
+
+[[geste: lisa-raconte]]
 
 **Lisa :** J’ai fait prévenir mon oncle, à Haute-Roche. Le temps qu’il arrive, les traces auront disparu. L’herbe noire descend vers le Bosquet. J’y vais demain à l’aube.
 
 **Elodie :** On y va demain à l’aube.
 
-[[decor: diner]]
+[[decor: diner-calme]]
 
 [[persos: Elodie, Lisa, Christine, Son père]]
 
@@ -465,7 +575,7 @@ Au dîner, Lisa mange pour deux et parle pour quatre. De tout, sauf de Clem. Le 
   ]
 });
 ETAPE({
-  id: 'verite', titre: 'La nouvelle', decor: 'diner', persos: ['Elodie', 'Lisa', 'Christine', 'Son père'],
+  id: 'verite', titre: 'La nouvelle', decor: 'diner-leve', persos: ['Elodie', 'Lisa', 'Christine', 'Son père'],
   corps: `
 Elodie raconte tout. L’herbe noire. Clem. Les bottes. Au dernier mot, son père se lève, sans sa canne.
 
@@ -485,11 +595,11 @@ Lisa trempe un doigt dans son verre et trace la semelle sur la table. Trois poin
 
 [[decor: diner-poing]]
 
-**Son père :** Ils ont signé. Ils ont signé, et ils sont chez nous.
+**Son père :** Ils ont signé. Ils ont signé, et ils sont chez nous !!!
 
 Personne ne parle pendant un long moment. Le feu craque.
 
-**Christine :** Tu vas y aller, de toute façon.
+**Christine :** Tu vas y aller, de toute façon. Pas vrai ?
 
 **Elodie :** Oui.
 
@@ -502,11 +612,15 @@ Son père ne répond pas. Il prend sa canne et s’en va ouvrir le coffre du fon
 
 [[decor: diner-hache]]
 
+[[objet: +hache, hache=promise]]
+
 C’est la hache d’Elodie. Il l’a affûtée une dernière fois, avant le dîner.
 
 **Son père :** Une lame prête. Tu te souviens ? Alors ramène-la-moi sans t’en être servie.
 [[sinon]]
 [[decor: diner-baume]]
+
+[[objet: +baume]]
 
 Christine pose devant elle un petit pot de baume, enveloppé dans un linge propre.
 
@@ -516,13 +630,23 @@ Christine pose devant elle un petit pot de baume, enveloppé dans un linge propr
   vers: 'depart'
 });
 ETAPE({
-  id: 'silence', titre: 'La nouvelle', decor: 'diner', persos: ['Elodie', 'Lisa', 'Christine', 'Son père'],
+  id: 'silence', titre: 'La nouvelle', decor: 'diner-calme', persos: ['Elodie', 'Lisa', 'Christine', 'Son père'],
   corps: `
 **Elodie :** On est fatiguées, c’est tout. La journée a été longue.
+
+[[decor: diner]]
 
 Son père la regarde un peu trop longtemps, puis il reprend sa cuillère.
 
 **Son père :** Elle l’a été pour tout le monde.
+
+[[decor: salle-nuit]]
+
+[[persos: Elodie]]
+
+[[geste: elodie-descend, elodie-continue, marche-grince]]
+
+Bien avant l’aube, Elodie descend l’escalier, ses bottes à la main. La quatrième marche grince. Elle grince toujours.
 
 [[si: matin=pere]]
 [[decor: aube-pierre]]
@@ -530,17 +654,21 @@ Son père la regarde un peu trop longtemps, puis il reprend sa cuillère.
 [[decor: aube-baume]]
 [[fin]]
 
-[[persos: Elodie]]
-
-Bien avant l’aube, Elodie descend l’escalier, ses bottes à la main. La quatrième marche grince. Elle grince toujours.
+[[geste: filet-allume]]
 
 Sur la table, elle laisse un mot. « Je reviens vite. Ne vous inquiétez pas. » Elle le relit, et le trouve idiot. Elle le laisse quand même.
 
 [[si: matin=pere]]
+[[objet: +pierre]]
+
 Près de l’âtre, la pierre à affûter est posée bien en vue, sur un chiffon propre. Hier soir, elle n’y était pas.
 [[sinon]]
+[[objet: +baume]]
+
 Près de la porte, il y a un petit pot de baume, enveloppé dans un linge. Hier soir, il n’y était pas.
 [[fin]]
+
+[[geste: filet-eteint]]
 
 Sous la porte de la chambre de ses parents, un filet de lumière s’éteint.
 `,
@@ -552,8 +680,14 @@ ETAPE({
   id: 'depart', titre: 'Le départ', decor: 'clairiere-aube', persos: ['Elodie', 'Lisa'],
   corps: `
 [[si: depart=dit]]
+[[persos: Elodie, Lisa, Son père]]
+
+[[geste: pere-veille, elodie-part, elodie-attend-lisa, lisa-part]]
+
 À l’aube, son père est debout devant la porte. Il ne fait pas de signe. Il reste là, bien droit, jusqu’à ce qu’elles aient passé le tas de bois.
 [[sinon]]
+[[geste: elodie-part, elodie-attend-lisa, lisa-part]]
+
 À l’aube, la maison dort. Ou elle fait très bien semblant.
 [[fin]]
 
@@ -571,15 +705,27 @@ ETAPE({
 
 [[decor: foret-aube]]
 
+[[persos: Elodie, Lisa]]
+
+[[geste: elodie-foret, elodie-debout, lisa-foret]]
+
 Elles dépassent le gros hêtre. Aucune des deux ne le fait remarquer.
 
 [[si: loup=sauve]]
+[[geste: souvenir-hurle]]
+
 Loin derrière, du côté du ranch, un loup hurle une fois. Pas de colère, cette fois. On dirait presque un au revoir.
 [[sinon]]
+[[geste: souvenir-ranch]]
+
 Loin derrière, du côté du ranch, rien ne bouge. D’habitude, à cette heure, on entend les bêtes.
 [[fin]]
 
+[[geste: souvenir-fin, elodie-s-arrete, elodie-baisse-yeux, brin-noir]]
+
 Puis Elodie s’arrête. À ses pieds, entre deux racines, un brin d’herbe est noir.
+
+[[geste: elodie-genou, dix-brins]]
 
 Un peu plus loin, il y en a dix. Et derrière, le chemin qui descend vers le Bosquet.
 `,

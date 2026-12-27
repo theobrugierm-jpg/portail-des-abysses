@@ -1,0 +1,55 @@
+---
+title: "L'aventure d'Elodie · Prologue « La lisière »"
+---
+flowchart TB
+  D(["Le matin, à Combe-aux-Hêtres<br/>Inventaire : le cahier"]):::scene
+  D --> C1{"CHOIX 1<br/>Qui aider ?"}:::choix
+  C1 -->|"Tenir la hache<br/>pour son père"| A1["1A · La voie du père<br/>La hache est affûtée"]:::suite
+  C1 -->|"Tenir le levraut<br/>pour sa mère"| B1["1B · La voie de la mère<br/>Elodie apprend à respirer<br/>moins vite que la bête"]:::suite
+  A1 --> O1[/"+ Hache (affûtée)"/]:::objet
+  B1 --> O2[/"+ Hache (non affûtée),<br/>prise à la bûche"/]:::objet
+  O1 --> S2(["La bûche : la magie déborde"]):::scene
+  O2 --> S2
+  S2 --> C2{"CHOIX 2<br/>En parler à sa mère ?"}:::choix
+  C2 -->|"Lui raconter"| A2["2A · Christine lui montre<br/>comment laisser descendre<br/>le poids"]:::suite
+  C2 -->|"« Ce n'est rien »"| B2["2B · Elodie cache la fissure<br/>et garde le secret"]:::suite
+  A2 --> O3[/"+ Bois à livrer"/]:::objet
+  B2 --> O3
+  O3 --> C3{"CHOIX 3<br/>Deux arrêts sur quatre<br/>au village"}:::choix
+  C3 --> V1["L'auberge<br/>Trois clous en triangle"]:::suite
+  C3 --> V2["La scierie<br/>Un tronc au cœur<br/>noir et froid"]:::suite
+  C3 --> V3["La halle<br/>Clem n'est pas venu"]:::suite
+  C3 --> V4["Le lavoir<br/>La biche qui<br/>ne voyait pas"]:::suite
+  V1 & V2 & V3 & V4 --> O4[/"− Bois livré"/]:::objet
+  O4 --> S4(["La forêt : le grand loup attaque"]):::scene
+  S4 --> C4{"CHOIX 4<br/>Que faire du loup ?"}:::choix
+  C4 -->|"L'abattre"| A4["4A · Le loup meurt"]:::suite
+  C4 -->|"Baisser sa hache"| B4["4B · La gravité l'écrase,<br/>Elodie s'évanouit,<br/>Lisa le soigne"]:::suite
+  A4 --> E4A["Si 1A : la lame passe sans effort<br/>Si 1B : la lame accroche"]:::effet
+  B4 --> E4B["Si 1B : elle respire comme le matin<br/>Si 2A : « j'ai planté mes pieds »<br/>Si 2B : « ne le dis à personne »"]:::effet
+  E4A --> R4A["Christine : « j'aurais juste<br/>voulu le voir avant »"]:::suite
+  E4B --> R4B["Christine emmène le loup<br/>au ranch, en charrette"]:::suite
+  R4A --> S5(["Le soir : Clem a disparu"]):::scene
+  R4B --> S5
+  S5 --> E5["Ce qu'Elodie a appris au village change la discussion<br/>Auberge : elle reconnaît les trois clous<br/>Scierie : elle sait que l'herbe noire est froide<br/>Halle : le marchand attendait Clem<br/>Lavoir : elle repense à la biche, et se tait"]:::effet
+  E5 --> C5{"CHOIX 5<br/>Que dire à ses parents ?"}:::choix
+  C5 -->|"Toute la vérité"| A5["5A · Le père reconnaît<br/>les bottes d'Ardance"]:::suite
+  C5 -->|"Rien, partir<br/>avant l'aube"| B5["5B · Elodie laisse<br/>un mot sur la table"]:::suite
+  A5 -->|"si 1A"| P1[/"Hache réaffûtée<br/>« Ramène-la-moi sans<br/>t'en être servie »"/]:::objet
+  A5 -->|"si 1B"| P2[/"+ Pot de baume<br/>donné par Christine"/]:::objet
+  B5 -->|"si 1A"| P3[/"+ Pierre à affûter<br/>laissée près de l'âtre"/]:::objet
+  B5 -->|"si 1B"| P4[/"+ Pot de baume<br/>laissé près de la porte"/]:::objet
+  P1 & P2 --> F1["Le père veille,<br/>debout devant la porte"]:::suite
+  P3 & P4 --> F2["La maison dort,<br/>ou fait semblant"]:::suite
+  F1 --> S6(["Le départ vers le Bosquet"]):::scene
+  F2 --> S6
+  S6 --> E6["Si 4A : le ranch reste silencieux<br/>Si 4B : un loup hurle au loin, comme un au revoir"]:::effet
+  E6 --> Z(["Fin du prologue : les premiers brins d'herbe noire"]):::scene
+  Z -.-> M["GARDÉ EN MÉMOIRE POUR LA SUITE (à écrire ensemble)<br/>voie du père ou de la mère · magie dite ou cachée · indices trouvés<br/>loup mort ou vivant · parents prévenus ou non · contenu de l'inventaire"]:::suivre
+
+  classDef scene fill:#4b3426,stroke:#2a1a12,color:#fff6df,stroke-width:2px
+  classDef choix fill:#e2ad3b,stroke:#6b2f1d,color:#2a1a12,stroke-width:3px
+  classDef suite fill:#fbf3dc,stroke:#8a6a48,color:#2a1a12
+  classDef effet fill:#d9e8d0,stroke:#4f7a43,color:#1d3318,stroke-width:2px
+  classDef objet fill:#cfe0ee,stroke:#3f6688,color:#142b3e,stroke-width:2px
+  classDef suivre fill:#eadcf0,stroke:#7a5390,color:#2f1b3b,stroke-width:2px,stroke-dasharray:6 4

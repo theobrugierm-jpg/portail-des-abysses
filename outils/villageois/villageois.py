@@ -73,12 +73,12 @@ def bottes(im, a, b, r=CUIR):
     grille(im, *b, BOTTE, t=r); grille(im, *a, BOTTE, t=r)
 
 
-def aubergiste():
+def aubergiste(geste=None):
     """Costaud, chauve, grosse moustache : épaules larges, ventre en avant, tablier noué, chope levée et torchon à la main."""
     im = Image.new('RGBA', (N, N))
     membre(im, [(37, 47, 4), (39, 55, 3.2)], SOMBRE); membre(im, [(28, 47, 4.2), (27, 56, 3.4)], SOMBRE)
     bottes(im, (22, 56), (35, 55))
-    membre(im, [(40, 32, 3.6), (45, 39, 3.2)], LIN); membre(im, [(46, 39, 2.7), (48, 32, 2.2)], PEAU)          # bras levé, manche roulée
+    if not geste: membre(im, [(40, 32, 3.6), (45, 39, 3.2)], LIN); membre(im, [(46, 39, 2.7), (48, 32, 2.2)], PEAU)          # bras levé, manche roulée
     forme(im, [(24, 28), (39, 28), (43, 32), (44, 39), (45, 44), (42, 50), (25, 50), (23, 43), (21, 34)], VIN, 2,
           [(3, (36, 29), (40, 31), (42, 37), (40, 38), (37, 34)), (1, (22, 34), (26, 33), (27, 49), (24, 48))])
     forme(im, [(30, 28), (38, 28), (37, 34), (34, 36)], LIN, 3)                                              # chemise au col
@@ -87,7 +87,8 @@ def aubergiste():
     for a, b in (((31, 36), (27, 29)), ((40, 35), (39, 29))):                                                # bretelles du tablier
         for i in range(8): im.putpixel((round(a[0] + (b[0] - a[0]) * i / 7), round(a[1] + (b[1] - a[1]) * i / 7)), LIN[2])
     for x in range(24, 45): im.putpixel((x, 46), LIN[0 if x < 28 else 1])                                    # cordon noué à la taille
-    grille(im, 48, 20, """
+    if not geste:
+        grille(im, 48, 20, """
 ...WWpWW..
 ..WWWWWWW.
 ..144W4431
@@ -99,7 +100,8 @@ def aubergiste():
 ..12334431
 ..11111111
 """, t=OCRE)
-    grille(im, 45, 25, POING)
+        grille(im, 45, 25, POING)
+    else: (cx, cy), (mx, my) = geste; membre(im, [(40, 32, 3.6), (cx, cy, 3.2)], LIN); membre(im, [(cx, cy, 2.7), (mx, my, 2.2)], PEAU); grille(im, mx - 1, my - 3, OFFRE)      # il montre du doigt
     grille(im, 25, 9, """
 ......llllll.....
 ....llCCCppCll...
@@ -130,12 +132,12 @@ def aubergiste():
     return im
 
 
-def scieur():
+def scieur(geste=None):
     """Grand et large, bonnet de laine, favoris, tablier de cuir, une planche portée en biais sur l'épaule."""
     im = Image.new('RGBA', (N, N))
     membre(im, [(27, 46, 4), (25, 55, 3.4)], SOMBRE); membre(im, [(37, 46, 4), (39, 54, 3.4)], SOMBRE)
     bottes(im, (21, 56), (35, 55), SOMBRE)
-    membre(im, [(42, 32, 4), (46, 39, 3.4), (46, 44, 2.8)], ARDOISE); grille(im, 44, 45, REPOS)               # bras au repos
+    bras = geste or ((46, 39), (46, 44)); membre(im, [(42, 32, 4), (*bras[0], 3.4), (*bras[1], 2.8)], ARDOISE); grille(im, *((bras[1][0], bras[1][1] - 3, OFFRE) if geste else (44, 45, REPOS)))               # bras au repos
     forme(im, [(23, 27), (39, 27), (45, 31), (43, 40), (42, 48), (23, 48), (22, 40), (19, 32)], ARDOISE, 2,
           [(3, (36, 28), (43, 31), (41, 40), (37, 40)), (1, (22, 30), (22, 47)), (1, (20, 35), (43, 35)), (3, (30, 28), (30, 47)), (1, (40, 28), (40, 46))])
     forme(im, [(27, 34), (39, 34), (43, 41), (44, 55), (24, 55), (24, 41)], CUIR, 2,
@@ -175,12 +177,14 @@ def scieur():
     return im
 
 
-def marchand():
+def marchand(geste=None, peau=False):
     """Mince, chapeau à plume, barbiche, long manteau bleu, des peaux sur le bras."""
     im = Image.new('RGBA', (N, N))
     membre(im, [(29, 48, 3), (28, 56, 2.8)], SOMBRE); membre(im, [(36, 48, 3), (38, 55, 2.8)], SOMBRE)
     bottes(im, (24, 56), (34, 55))
-    membre(im, [(39, 34, 3.4), (45, 40, 3), (50, 37, 2.4)], BLEU); grille(im, 49, 32, OFFRE)
+    (cx, cy), (mx, my) = geste or ((45, 40), (50, 37))
+    if peau: forme(im, [(mx - 3, my), (mx + 9, my - 1), (mx + 8, my + 9), (mx + 5, my + 7), (mx + 3, my + 12), (mx, my + 8), (mx - 4, my + 10)], CUIR, 2, [(3, (mx + 3, my), (mx + 7, my), (mx + 6, my + 6), (mx + 3, my + 6))])
+    membre(im, [(39, 34, 3.4), (cx, cy, 3), (mx, my, 2.4)], BLEU); grille(im, mx - 1, my - 5, OFFRE)
     forme(im, [(27, 30), (38, 30), (42, 34), (40, 42), (43, 57), (36, 58), (34, 46), (31, 58), (20, 57), (24, 42), (23, 34)], BLEU, 2,
           [(3, (37, 34), (40, 34), (39, 42), (41, 55), (38, 55), (36, 43)), (1, (25, 43), (28, 43), (25, 56), (22, 56)), (3, (30, 45), (28, 56))])
     forme(im, [(31, 31), (36, 31), (36, 42), (32, 42)], OCRE, 2, [(3, (34, 33), (34, 41))])
@@ -241,7 +245,34 @@ def marchand():
     return im
 
 
-def lavandiere():
+def panier(im):
+    membre(im, [(40, 38, 3), (46, 43, 2.6)], PRUNE)
+    forme(im, [(37, 36), (41, 32), (46, 33), (50, 30), (55, 33), (58, 38), (57, 42), (37, 42)], LIN, 3,
+          [(4, (42, 34), (46, 35), (44, 39)), (4, (50, 32), (54, 34), (53, 38)), (2, (47, 35), (48, 41)), (2, (39, 38), (42, 41)), (1, (55, 36), (54, 41))])
+    forme(im, [(36, 41), (59, 41), (56, 51), (39, 51)], PLANCHE, 2)
+    p = im.load()
+    for y in range(42, 51):
+        for x in range(37, 59):
+            if p[x, y] == PLANCHE[2]: p[x, y] = PLANCHE[1 if y % 3 == 0 else 3 if (x // 2 + y // 3) % 2 else 2]
+    for x in range(36, 60): p[x, 41] = PLANCHE[3 if x % 3 else 1]; p[x, 42] = PLANCHE[2 if x % 3 else 1]
+
+
+def essorer(im, k):
+    """Le drap tordu entre ses deux poings ; k = 0 à 3, les plis tournent."""
+    membre(im, [(40, 37, 3), (47, 41, 2.6), (54, 38, 2.4)], PRUNE)
+    p = im.load()
+    for x in range(38, 60):
+        e = 3.4 - 1.1 * abs(((x + k * 2) % 8) - 4) / 4
+        for y in range(34, 46):
+            d = y - 40
+            if abs(d) <= e: p[x, y] = LIN[1] if abs(d) > e - 1 else LIN[4 if (x + d + k * 2) % 8 < 3 else 2 if (x + d + k * 2) % 8 > 6 else 3]
+    for i, x in enumerate((42, 47, 52)):                                                                   # l'eau goutte
+        y = 45 + (k * 4 + i * 5) % 16
+        for j in (0, 1): p[x, y + j] = BLEU[4 - j]
+    forme(im, [(57, 37), (61, 39), (62, 48), (59, 53), (57, 46)], LIN, 3, [(2, (59, 41), (59, 50))]); grille(im, 53, 36 + (k + 1) % 2, POING)
+
+
+def lavandiere(tord=None):
     """Petite, voûtée, fichu blanc et châle, un panier de linge dans les bras."""
     im = Image.new('RGBA', (N, N))
     bottes(im, (25, 56), (34, 56), SOMBRE)
@@ -252,15 +283,8 @@ def lavandiere():
           [(3, (36, 33), (41, 37), (41, 42), (37, 43)), (1, (22, 38), (25, 36), (25, 45), (22, 44)), (1, (29, 34), (33, 46))])
     for i, x in enumerate(range(21, 43)):                                                                    # franges du châle
         if i % 2: im.putpixel((x, 47 if x < 36 else 46), PRUNE[1 + i % 3])
-    membre(im, [(40, 38, 3), (46, 43, 2.6)], PRUNE)
-    forme(im, [(37, 36), (41, 32), (46, 33), (50, 30), (55, 33), (58, 38), (57, 42), (37, 42)], LIN, 3,
-          [(4, (42, 34), (46, 35), (44, 39)), (4, (50, 32), (54, 34), (53, 38)), (2, (47, 35), (48, 41)), (2, (39, 38), (42, 41)), (1, (55, 36), (54, 41))])
-    forme(im, [(36, 41), (59, 41), (56, 51), (39, 51)], PLANCHE, 2)
-    p = im.load()
-    for y in range(42, 51):
-        for x in range(37, 59):
-            if p[x, y] == PLANCHE[2]: p[x, y] = PLANCHE[1 if y % 3 == 0 else 3 if (x // 2 + y // 3) % 2 else 2]
-    for x in range(36, 60): p[x, 41] = PLANCHE[3 if x % 3 else 1]; p[x, 42] = PLANCHE[2 if x % 3 else 1]
+    if tord is None: panier(im)
+    else: essorer(im, tord)
     grille(im, 24, 14, """
 ......1111111.....
 ....1123444431....
@@ -285,7 +309,8 @@ def lavandiere():
 .........1231.....
 ..........11......
 """, t=LIN)
-    membre(im, [(24, 37, 3.6), (27, 44, 3.2), (37, 47, 2.6)], PRUNE); grille(im, 36, 43, POING)
+    if tord is None: membre(im, [(24, 37, 3.6), (27, 44, 3.2), (37, 47, 2.6)], PRUNE); grille(im, 36, 43, POING)
+    else: membre(im, [(24, 37, 3.6), (28, 44, 3.2), (36, 41, 2.6)], PRUNE); grille(im, 35, 37 + tord % 2, POING)
     return im
 
 

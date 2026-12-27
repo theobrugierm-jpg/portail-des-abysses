@@ -1,7 +1,8 @@
 // Aventure à choix : lit les étapes écrites dans plateforme/aventures/, affiche décor, personnages, dialogues et choix.
 // La partie en cours (étape, choix retenus, cahier) est gardée dans le navigateur, sur cet appareil.
-const RECIT = { etapes: {} };
+const RECIT = { etapes: {}, films: {}, gestes: {}, objets: {}, depart: [] };
 function AVENTURE(a) { Object.assign(RECIT, a); }
+function GESTES(g) { Object.assign(RECIT.gestes, g); }
 function ETAPE(e) { RECIT.etapes[e.id] = e; }
 
 const Aventure = (() => {
@@ -15,9 +16,10 @@ const Aventure = (() => {
   let passage = 0;         // passage au noir en cours : on attend avant de répondre aux clics
   const voile = $('avVoile'), calme = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const neuve = () => ({ etape: RECIT.debut, pas: 0, retient: {}, notes: [], pile: [] });
+  const neuve = () => ({ etape: RECIT.debut, pas: 0, retient: {}, notes: [], pile: [], objets: [...RECIT.depart] });
   function lire() {
-    try { const q = JSON.parse(localStorage.getItem(CLE)); if (q && RECIT.etapes[q.etape] && Array.isArray(q.pile)) return q; } catch (e) { /* partie illisible : on recommence */ }
+    // une partie commencée avant l'inventaire reçoit les affaires de départ
+    try { const q = JSON.parse(localStorage.getItem(CLE)); if (q && RECIT.etapes[q.etape] && Array.isArray(q.pile)) return { objets: [...RECIT.depart, 'hache'], ...q }; } catch (e) { /* partie illisible : on recommence */ }
     return neuve();
   }
   function garder() { try { localStorage.setItem(CLE, JSON.stringify(p)); } catch (e) { /* navigation privée : on joue sans garder */ } }
@@ -59,13 +61,29 @@ const Aventure = (() => {
     decor.classList.toggle('en-scene', !!pose);
     if (pose) Tableau.montrer(d); else Tableau.cacher();
   }
+  const sprite = (n, place, d) => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place });
+  const duree = g => (g.t || 0) + (g.suite || []).length / (g.ips || 8) * 1000 + (g.tenir || 0);
+  // Enchaîne les gestes de chacun : chaque geste part de là où le précédent s'est arrêté. Ceux de l'écran en cours se jouent, les autres sont déjà finis.
+  function suivre(gestes, places, d) {
+    const qui = {}, t = performance.now();
+    for (const { id, neuf } of gestes) {
+      const g = RECIT.gestes[id], la = qui[g.qui], ici = la ? la.g.a : places[g.qui] || g.de || g.a;
+      const debut = neuf ? (la && la.neuf ? la.debut + duree(la.g) : t) + (g.attente || 0) : -1e7;      // deux gestes du même personnage : l'un après l'autre
+      const complet = { ...g, img: `plateforme/img/aventure/gestes/${g.img}.png`, de: g.de || ici, a: g.a || g.de || ici };
+      const avant = la ? la : places[g.qui] && RECIT.persos[g.qui] ? sprite(g.qui, places[g.qui], d) : { nom: g.qui, place: complet.de };
+      qui[g.qui] = { nom: g.qui, g: complet, neuf, debut, avant };
+    }
+    return qui;
+  }
   // Elodie à gauche, les autres à droite, tournés vers elle
-  function poserPersos(liste, doux) {
+  function poserPersos(liste, doux, gestes) {
     const d = RECIT.decors[decorActuel];
     if (d.film || d.places || d.dedans) { // décor tiré d'une scène animée, ou gros plan : certains personnages y sont déjà dessinés
       const places = d.places || {};
-      Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place: places[n] })), doux);
-      liste = liste.filter(n => !places[n] && !(d.dedans || []).includes(n));
+      const bougent = suivre(gestes || [], places, d);
+      const poses = liste.filter(n => places[n] && !bougent[n]).map(n => sprite(n, places[n], d));
+      Tableau.ajouter([...poses, ...Object.values(bougent).filter(a => !RECIT.persos[a.nom] || liste.includes(a.nom))], doux);
+      liste = liste.filter(n => !places[n] && !bougent[n] && !(d.dedans || []).includes(n));
     }
     persos.innerHTML = liste.filter(n => RECIT.persos[n]).map(n =>
       `<img src="${echapper(RECIT.persos[n].img)}" alt="${echapper(n)}" data-nom="${echapper(n)}" class="${n === 'Elodie' ? 'a-gauche' : 'a-droite'}">`).join('');
@@ -109,24 +127,29 @@ const Aventure = (() => {
     requestAnimationFrame(guetter);
   }
   // images des décors qui peuvent venir ensuite, chargées d'avance pour que le fondu ne tombe jamais sur du vide
+  let prevues = null;
   function prevoir(e) {
+    if (prevues === ecrans) return; prevues = ecrans;
     const suivantes = [e.vers, ...(e.choix || []).map(c => c.vers)].map(v => (RECIT.etapes[v] || {}).decor);
     for (const id of [...ecrans.filter(x => x.ordre === 'decor').map(x => x.valeur), ...suivantes]) if (RECIT.decors[id]) Tableau.charger(RECIT.decors[id]);
+    for (const x of ecrans) if (x.ordre === 'geste') for (const id of x.valeur.split(',')) Tableau.chargerGeste({ img: `plateforme/img/aventure/gestes/${RECIT.gestes[id.trim()].img}.png` });
   }
 
   // Rejoue décor et personnages jusqu'au pas courant, puis affiche ce pas.
   function afficher() {
     const e = etape();
-    let d = e.decor, qui = e.persos || [];
-    for (const x of ecrans.slice(0, p.pas + 1)) {
-      if (x.ordre === 'decor') d = x.valeur;
+    let d = e.decor, qui = e.persos || [], gestes = [];
+    const vus = ecrans.slice(0, p.pas + 1), dernier = vus.slice(0, -1).findLastIndex(x => !x.ordre || x.ordre === 'film');     // l'écran lu juste avant
+    for (const [i, x] of vus.entries()) {
+      if (x.ordre === 'decor') { d = x.valeur; gestes = []; }
+      if (x.ordre === 'geste') for (const id of x.valeur.split(',')) gestes.push({ id: id.trim(), neuf: i > dernier });
       if (x.ordre === 'persos') qui = x.valeur.split(',').map(s => s.trim()).filter(Boolean);
     }
-    if (memeLieu(decorActuel, d)) { enDouceur(d); montrerPas(e, qui, true); }
-    else auNoir(() => { poserDecor(d); montrerPas(e, qui, false); prevoir(e); });
+    if (memeLieu(decorActuel, d)) { enDouceur(d); montrerPas(e, qui, true, gestes); prevoir(e); }
+    else auNoir(() => { poserDecor(d); montrerPas(e, qui, false, gestes); prevoir(e); });
   }
-  function montrerPas(e, qui, doux) {
-    poserPersos(qui, doux);
+  function montrerPas(e, qui, doux, gestes) {
+    poserPersos(qui, doux, gestes);
     $('avTitre').textContent = e.titre;
     $('avRetour').disabled = !p.pile.length;
     dialogue.classList.toggle('promenade', !!e.carte); carte.hidden = true; $('avFin').hidden = true; montrerChoix([]);
@@ -154,12 +177,29 @@ const Aventure = (() => {
     ecrans = decouper(e.corps); sauterOrdres(); garder(); afficher();
   }
   // les changements de décor ou de personnages ne sont pas des écrans : on passe au suivant
-  function sauterOrdres() { while (ecrans[p.pas] && ecrans[p.pas].ordre && ecrans[p.pas].ordre !== 'film') p.pas++; }
+  function sauterOrdres() {
+    while (ecrans[p.pas] && ecrans[p.pas].ordre && ecrans[p.pas].ordre !== 'film') { const x = ecrans[p.pas]; if (x.ordre === 'objet') ranger(x.valeur); p.pas++; }
+  }
   function avancer() {
     const e = etape();
-    if (passage || enFilm || e.fin || e.carte || !cahier.hidden) return;
+    if (passage || enFilm || e.fin || e.carte || !ferme()) return;
     if (p.pas < ecrans.length - 1) { p.pas++; sauterOrdres(); garder(); afficher(); }
     else if (e.vers) entrer(e.vers);
+  }
+  // [[objet: +baume]] : Elodie reçoit un objet ; [[objet: -bois]] : elle ne l'a plus ; [[objet: hache=promise]] : sa description change
+  function ranger(valeur) {
+    for (const v of valeur.split(',').map(s => s.trim())) {
+      const [id, etat] = v.replace(/^[+-]/, '').split('=');
+      if (etat) p.retient['objet-' + id] = etat;
+      if (v[0] === '-') p.objets = p.objets.filter(o => o !== id);
+      else if (!p.objets.includes(id)) { p.objets.push(id); annoncer(id); }
+    }
+  }
+  let annonce = 0;
+  function annoncer(id) {
+    const o = RECIT.objets[id], a = $('avAnnonce');
+    a.innerHTML = `<img src="${echapper(o.img)}" alt=""><span>Ajouté à l’inventaire<b>${echapper(o.nom)}</b></span>`;
+    a.hidden = false; clearTimeout(annonce); annonce = setTimeout(() => { a.hidden = true; }, 3600);
   }
   function noter(n) { if (!p.notes.includes(n)) p.notes.push(n); }
   // avant chaque décision, on garde une copie de la partie pour pouvoir revenir en arrière
@@ -176,8 +216,8 @@ const Aventure = (() => {
   }
   function recommencer() { p = neuve(); entrer(p.etape); }
   function reprendre() {
-    fermerFilm(); cahier.hidden = true;
-    ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); afficher();
+    fermerFilm(); cahier.hidden = sac.hidden = $('avAnnonce').hidden = true;
+    ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); sauterOrdres(); afficher();
   }
   function fermerFilm() { if (enFilm) { enFilm = false; boite.classList.remove('projection', 'fixe'); Tableau.arreter(); Film.fermer(); } }
 
@@ -199,18 +239,37 @@ const Aventure = (() => {
   }
   function ouvrirCahier(oui) {
     if (enFilm) return;
-    $('avNotes').innerHTML = lignes() || '<li class="vide">Les pages sont encore blanches.</li>';
+    sac.hidden = true; $('avNotes').innerHTML = lignes() || '<li class="vide">Les pages sont encore blanches.</li>';
     cahier.hidden = !oui; (oui ? $('avCahierFermer') : $('avCahierOuvrir')).focus();
+  }
+
+  // ---------- inventaire ----------
+  const sac = $('avSac'), ferme = () => cahier.hidden && sac.hidden;
+  let choisi = '';
+  function ouvrirSac(oui) {
+    if (enFilm) return;
+    sac.hidden = !oui; if (oui) { cahier.hidden = true; $('avAnnonce').hidden = true; montrerSac(p.objets.includes(choisi) ? choisi : p.objets[0]); }
+    (oui ? sac.querySelector('.choisi') || $('avSacFermer') : $('avSacOuvrir')).focus();
+  }
+  function montrerSac(id) {
+    choisi = id; const o = RECIT.objets[id], cases = Math.max(9, Math.ceil(p.objets.length / 3) * 3);
+    $('avSacGrille').innerHTML = Array.from({ length: cases }, (_, i) => {
+      const q = RECIT.objets[p.objets[i]];
+      return q ? `<button data-objet="${echapper(p.objets[i])}" class="${p.objets[i] === id ? 'choisi' : ''}" aria-pressed="${p.objets[i] === id}"><img src="${echapper(q.img)}" alt="" draggable="false"><span>${echapper(q.nom)}</span></button>` : '<i></i>';
+    }).join('');
+    $('avSacObjet').innerHTML = o ? `<div class="av-socle"><img src="${echapper(o.img)}" alt="" draggable="false"></div><h3>${echapper(o.nom)}</h3><p>${enLigne((o.etats || {})[p.retient['objet-' + id]] || o.texte)}</p><p class="origine">${enLigne(o.origine)}</p>` : '<p>Le sac est vide.</p>';
   }
 
   // ---------- commandes ----------
   boite.addEventListener('click', e => {
     if (passage) return;
     const b = e.target.closest('button');
+    if (b && b.dataset.objet) { const id = b.dataset.objet; montrerSac(id); sac.querySelector('.choisi').focus(); return; }
     if (b && b.dataset.i !== undefined) { choix.actions[+b.dataset.i](); return; }
-    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), passer: Tableau.passer, revenir, recommencer: () => { cahier.hidden = true; recommencer(); } })[b.dataset.av](); return; }
+    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), sac: () => ouvrirSac(sac.hidden), 'fermer-sac': () => ouvrirSac(false), passer: Tableau.passer, revenir, recommencer: () => { cahier.hidden = true; recommencer(); } })[b.dataset.av](); return; }
     if (e.target === cahier) { ouvrirCahier(false); return; }
-    if (e.target.closest('#avCahier, #avFin, .av-barre')) return;
+    if (e.target === sac) { ouvrirSac(false); return; }
+    if (e.target.closest('#avSac, #avCahier, #avFin, .av-barre')) return;
     if (choix.hidden) avancer();
   });
   document.addEventListener('keydown', e => {
@@ -218,6 +277,8 @@ const Aventure = (() => {
     if (Tableau.enCours() && e.key === 'Escape') { e.stopImmediatePropagation(); Tableau.passer(); return; }
     if (enFilm) return;
     if (!cahier.hidden) { if (e.key === 'Escape') ouvrirCahier(false); return; }
+    if ((e.key === 'i' || e.key === 'I') && !e.ctrlKey && !e.metaKey && !e.altKey) { ouvrirSac(sac.hidden); return; }
+    if (!sac.hidden) { if (e.key === 'Escape') ouvrirSac(false); return; }
     if (/^[1-9]$/.test(e.key) && !choix.hidden && choix.actions[+e.key - 1]) choix.actions[+e.key - 1]();
     else if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && choix.hidden && !e.target.closest('.av-barre button, .av-fin button, a')) { e.preventDefault(); avancer(); }
   });
@@ -228,6 +289,6 @@ const Aventure = (() => {
       if (!p) { p = lire(); if (p.etape === RECIT.debut && !p.pas && !p.pile.length) entrer(p.etape); else reprendre(); }
       else reprendre();
     },
-    cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = true; boite.hidden = true; } }
+    cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
   };
 })();

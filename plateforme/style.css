@@ -292,6 +292,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-fin h2, .av-cahier h2 { margin: 0 44px 8px 0; font: 600 30px var(--titre); }
 .av-cahier { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 12, 20, .7); }
 .av-cahier > div { position: relative; width: min(680px, 92vw); max-height: 88%; overflow: auto; padding: 28px 36px; }
+.av-cahier > .av-sac { width: min(860px, 94vw); }
+.av-sac-corps { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; margin-top: 14px; }
+.av-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; }
+.av-grille > * { aspect-ratio: 1 / 1.12; background: rgba(107, 47, 29, .1); border: 2px solid #c9ae7c; }
+.av-grille button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; padding: 8px 6px; color: var(--encre); font: 600 15px/1.15 var(--titre); cursor: pointer; }
+.av-grille button:is(:hover, :focus-visible) { background: var(--or-clair); outline: none; }
+.av-grille button.choisi { border: 3px solid #6b2f1d; background: #fff6da; }
+.av-grille img { width: 64px; height: 64px; image-rendering: pixelated; }
+.av-objet h3 { margin: 12px 0 4px; font: 600 25px var(--titre); }
+.av-objet p { margin: 0 0 8px; line-height: 1.4; }
+.av-objet .origine { font-size: 17px; font-style: italic; color: #6b4a34; }
+.av-socle { display: grid; place-items: center; height: 280px; background: radial-gradient(ellipse at 50% 45%, #fff8e2, #dcc08c 78%); border: 2px solid #c9ae7c; }
+.av-socle img { width: 256px; height: 256px; image-rendering: pixelated; }
+.av-annonce { position: absolute; right: 16px; top: 74px; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 10px; font: 16px/1.25 var(--texte); color: var(--encre); background: var(--parchemin); border: 3px solid #3a2418; pointer-events: none; }
+.av-annonce[hidden] { display: none; }
+.av-annonce b { display: block; font: 600 19px var(--titre); }
+.av-annonce img { width: 64px; height: 64px; image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) { .av-annonce { animation: av-parait .35s ease-out; } }
 .av-cahier .livre-fermer { width: 44px; height: 44px; }
 .aventure ul { margin: 16px 0; padding: 0; list-style: none; }
 .aventure li { padding: 9px 0; font-style: italic; line-height: 1.4; border-bottom: 1px solid #c9ae7c; }
