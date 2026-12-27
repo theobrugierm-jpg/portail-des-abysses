@@ -43,6 +43,7 @@ const App = (() => {
   function pContinent() {
     return `<h1>${CONTINENT.nom}</h1><div class="sous">le continent</div>` +
       CONTINENT.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
+      '<h3>Jouer</h3>' + bouton('aventure', '<span><b>▶ L’aventure d’Elodie</b><small>Prologue · tes choix changent l’histoire</small></span>', 'entrer') +
       '<h3>Les royaumes</h3>' + ATLAS.royaumes.map(R => {
         const plus = ROYAUME_PLUS[R.id];
         return bouton(R.id, `<i class="puce" style="background:${plus.couleur}"></i><span><b>${echapper(titreRoyaume(R))}</b>` +
@@ -119,6 +120,14 @@ const App = (() => {
   // ---------- affichage ----------
   function afficher() {
     const { parts, livre, film } = lire();
+    if (parts[0] === 'aventure') {                // l'aventure à choix occupe tout l'écran
+      Livre.fermer(); Film.fermer(); Lieu.cacher(); atlas.hidden = true; chemin = '';
+      filAriane([['Varennes', ''], [RECIT.sousTitre, 'aventure']]);
+      document.title = 'L’aventure d’Elodie · Varennes';
+      Aventure.montrer();
+      return;
+    }
+    Aventure.cacher();
     const R = ATLAS.royaumes.find(r => r.id === parts[0]) || null;
     const rg = R && R.regions.find(r => r.id === parts[1]) || null;
     const l = rg && rg.lieux.find(x => x.id === parts[2]) || null;
@@ -184,7 +193,7 @@ const App = (() => {
   retour.addEventListener('click', () => remonter());
   document.addEventListener('keydown', e => {
     if (Film.ouvert()) {
-      if (e.key === 'Escape') App.fermerLivre();
+      if (e.key === 'Escape') Film.quitter();
       else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); Film.basculer(); }
       return;
     }

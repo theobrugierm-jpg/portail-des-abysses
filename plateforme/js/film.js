@@ -8,13 +8,16 @@ const Film = (() => {
   const jouer = document.getElementById('filmJouer'), ralenti = document.getElementById('filmRalenti'), barre = document.getElementById('filmBarre');
   const IPS = 30;                            // images par seconde, pour toutes les scènes
   const planches = {};                       // images déjà chargées
+  let apres = null;                          // dans l'aventure : ce qu'on fait une fois la scène fermée
   let f = null, planche = null, pret = false, n = 0, joue = false, avant = 0, reste = 0;
 
+  const suite = document.getElementById('filmSuite');
   const auRalenti = () => ralenti.getAttribute('aria-pressed') === 'true';
   function dessiner() {
     if (planche) toile.getContext('2d').drawImage(planche, n % f.colonnes * f.largeur, Math.floor(n / f.colonnes) * f.hauteur, f.largeur, f.hauteur, 0, 0, f.largeur, f.hauteur);
     barre.value = n;
     jouer.textContent = joue ? 'Pause' : n >= f.images - 1 ? 'Revoir' : 'Lire';
+    suite.textContent = n >= f.images - 1 ? 'Continuer' : 'Passer';
   }
   function pas(t) {
     if (!joue) return;
@@ -42,13 +45,21 @@ const Film = (() => {
   jouer.addEventListener('click', () => joue ? pause() : lancer());
   ralenti.addEventListener('click', () => { ralenti.setAttribute('aria-pressed', !auRalenti()); video.playbackRate = auRalenti() ? .5 : 1; });
   barre.addEventListener('input', () => { if (!pret) return; placer(+barre.value); pause(); });
-  document.getElementById('filmFermer').addEventListener('click', () => App.fermerLivre());
-  boite.addEventListener('click', e => { if (e.target === boite) App.fermerLivre(); });
+  document.getElementById('filmFermer').addEventListener('click', () => quitter());
+  suite.addEventListener('click', () => quitter());
+  boite.addEventListener('click', e => { if (e.target === boite && !apres) quitter(); });
   video.addEventListener('waiting', () => { if (joue) etat.textContent = 'Chargement…'; });
   for (const signal of ['playing', 'seeked', 'pause']) video.addEventListener(signal, () => { if (pret) etat.textContent = ''; });
 
+  function fermer() {
+    joue = false; boite.hidden = true; apres = null;
+    if (f && f.video) { video.onloadedmetadata = video.onerror = null; video.pause(); video.removeAttribute('src'); video.load(); }   // arrête aussi le téléchargement
+  }
+  function quitter() { const suivant = apres; if (suivant) { fermer(); suivant(); } else App.fermerLivre(); }
+
   return {
-    ouvrir(id) {
+    ouvrir(id, ensuite) {
+      apres = ensuite || null; suite.hidden = !apres; suite.textContent = 'Passer';
       f = FILMS[id]; planche = null; pret = false; n = 0; joue = false; video.pause();
       document.getElementById('filmTitre').textContent = f.titre;
       toile.hidden = !!f.video; video.hidden = !f.video;
@@ -76,10 +87,7 @@ const Film = (() => {
       im.onerror = () => { delete planches[id]; rate(); };
       im.src = f.planche;
     },
-    fermer() {
-      joue = false; boite.hidden = true;
-      if (f && f.video) { video.onloadedmetadata = video.onerror = null; video.pause(); video.removeAttribute('src'); video.load(); }   // arrête aussi le téléchargement
-    },
+    fermer, quitter,
     ouvert() { return !boite.hidden; },
     basculer() { if (joue) pause(); else lancer(); }
   };

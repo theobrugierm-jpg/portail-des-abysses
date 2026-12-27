@@ -225,6 +225,61 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .film-pied button:disabled { opacity: .5; cursor: default; }
 .film-pied input { flex: 1; min-width: 0; height: 44px; accent-color: var(--or); cursor: pointer; }
 
+/* ---------- aventure à choix ---------- */
+.jouer { font-size: 15px; color: var(--encre); background: var(--or); border: 2px solid #120b08; padding: 4px 12px; text-decoration: none; white-space: nowrap; }
+.jouer:hover { background: var(--or-clair); }
+.aventure { position: relative; height: calc(100dvh - var(--barre)); overflow: hidden; background: #10150f; font-family: var(--titre); }
+.av-decor, .av-decor img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.av-decor img { object-fit: cover; image-rendering: pixelated; user-select: none; }
+.av-decor::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.av-decor[data-lumiere=soir]::after { background: linear-gradient(#e08a5a, #8a5a8c); }
+.av-decor[data-lumiere=nuit]::after { background: radial-gradient(circle at 36% 30%, #ffd9a0, #5a4a7a 70%); }
+.av-decor[data-lumiere=aube]::after { background: linear-gradient(#f0c8b8, #9aa8d8); }
+/* la carte de la promenade recouvre exactement le décor « cover » en 16/9 */
+.av-carte { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 16 / 9; width: max(100%, calc((100dvh - var(--barre)) * 16 / 9)); }
+.av-carte .bat { border-color: rgba(255, 233, 168, .75); background: rgba(255, 240, 200, .1); }
+.av-carte .bat:hover { background: rgba(255, 240, 200, .28); }
+.av-carte .bat-nom { font-size: 16px; }
+.av-persos { position: relative; height: min(300px, 38dvh); margin-bottom: -14px; pointer-events: none; }
+.av-persos:empty { display: none; }
+.av-persos img { position: absolute; bottom: 0; height: 100%; image-rendering: pixelated; filter: brightness(.62); transition: filter .15s; }
+.av-persos img.parle { filter: none; }
+.av-persos .a-gauche { left: 0; }
+.av-persos .a-droite { right: 0; transform: scaleX(-1); }
+.av-persos .a-droite ~ .a-droite { right: 210px; }
+.av-barre { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+.av-barre h1 { margin: 0 auto 0 0; padding: 4px 14px; font-size: 20px; color: var(--or-clair); background: #241812; border: 2px solid #120b08; }
+.av-barre button, .av-boutons button, .av-boutons a {
+  min-height: 44px; padding: 6px 14px; font: 600 16px var(--titre); color: var(--encre); background: var(--parchemin); border: 2px solid #3a2418; text-decoration: none; display: inline-flex; align-items: center;
+}
+.av-barre button:hover:not(:disabled), .av-boutons :is(button, a):hover { background: var(--or-clair); }
+.av-barre button:disabled { opacity: .5; cursor: default; }
+.av-dialogue { position: absolute; left: 0; right: 0; bottom: 18px; width: min(1000px, 94vw); margin: auto; display: flex; flex-direction: column; gap: 10px; }
+.av-bulle { position: relative; min-height: 132px; padding: 24px 56px 20px 28px; color: var(--encre); background: var(--parchemin); border: 4px solid #3a2418; box-shadow: 0 0 0 3px #c9ae7c inset, 0 6px 0 rgba(0, 0, 0, .4); }
+.av-bulle b { position: absolute; left: 20px; top: -20px; padding: 3px 14px; font-size: 19px; font-weight: 600; color: var(--or-clair); background: #3a2418; }
+.av-bulle p { margin: 0; font: 23px/1.4 var(--texte); }
+.av-bulle p.recit { font-style: italic; color: #4e3524; }
+.av-suite { position: absolute; right: 8px; bottom: 8px; width: 44px; height: 44px; color: #9b3d14; background: none; border: 0; font-size: 20px; }
+@media (prefers-reduced-motion: no-preference) { .av-suite { animation: av-saute 1s steps(2) infinite; } }
+@keyframes av-saute { 50% { transform: translateY(4px); } }
+.av-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* pendant la promenade, le dialogue se fait petit pour laisser voir le village */
+.promenade .av-bulle { min-height: 0; padding: 14px 24px; }
+.promenade .av-choix { grid-template-columns: repeat(4, 1fr); }
+.av-choix button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; text-align: left; font: 600 18px/1.25 var(--titre); color: var(--parchemin); background: #3a2418; border: 3px solid var(--or); }
+.av-choix button:hover, .av-choix button:focus-visible { color: var(--encre); background: var(--or-clair); outline: none; }
+.av-choix i { font-style: normal; color: var(--or); }
+.av-choix button:is(:hover, :focus-visible) i { color: #9b3d14; }
+.av-fin, .av-cahier > div { color: #2e1c12; background: radial-gradient(ellipse at center, #f7ecd0 55%, #e9d3a5 100%); border: 4px solid #3a2418; box-shadow: 0 0 0 6px #6b2f1d, 0 20px 60px rgba(0, 0, 0, .6); font-family: var(--texte); font-size: 20px; }
+.av-fin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(720px, 92vw); max-height: 88%; overflow: auto; padding: 28px 36px; }
+.av-fin h2, .av-cahier h2 { margin: 0 44px 8px 0; font: 600 30px var(--titre); }
+.av-cahier { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 12, 20, .7); }
+.av-cahier > div { position: relative; width: min(680px, 92vw); max-height: 88%; overflow: auto; padding: 28px 36px; }
+.av-cahier .livre-fermer { width: 44px; height: 44px; }
+.aventure ul { margin: 16px 0; padding: 0; list-style: none; }
+.aventure li { padding: 9px 0; font-style: italic; line-height: 1.4; border-bottom: 1px solid #c9ae7c; }
+.av-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
 /* ---------- téléphone ---------- */
 @media (max-width: 899px) {
   .livre { padding: 40px 22px 12px; background: radial-gradient(ellipse at center, #f7ecd0 55%, #e9d3a5 100%); }
@@ -241,4 +296,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .scene-vue { padding: 0; }
   .scene-image { height: auto; width: 100%; }
   .bat-nom { font-size: 10px; }
+  .jouer { font-size: 13px; padding: 4px 8px; }
+  .av-persos { height: 190px; }
+  .av-persos .a-droite ~ .a-droite { right: 92px; }
+  .av-dialogue { bottom: 10px; }
+  .av-bulle { min-height: 170px; padding: 22px 44px 16px 18px; }
+  .av-bulle p { font-size: 20px; }
+  .av-choix, .promenade .av-choix { grid-template-columns: 1fr; gap: 6px; }
+  .av-choix button { font-size: 16px; min-height: 46px; }
+  .av-barre { padding: 8px; gap: 6px; }
+  .av-barre h1 { font-size: 16px; }
+  .av-barre button { padding: 6px 10px; font-size: 14px; }
+  .av-fin, .av-cahier > div { padding: 22px 20px; font-size: 18px; }
 }
