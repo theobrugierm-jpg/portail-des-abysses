@@ -53,9 +53,17 @@ const Aventure = (() => {
     decor.dataset.lumiere = d.lumiere || '';
     decor.innerHTML = '<picture>' + (d.animee ? `<source srcset="${echapper(d.animee)}" type="image/webp" media="(prefers-reduced-motion: no-preference)">` : '') +
       `<img src="${echapper(d.image)}" alt="" draggable="false" style="transform-origin:${x}% ${y}%;transform:scale(${k})"></picture>`;
+    decor.classList.toggle('en-scene', !!d.film);
+    if (d.film) Tableau.montrer(d); else Tableau.cacher();
   }
   // Elodie à gauche, les autres à droite, tournés vers elle
   function poserPersos(liste) {
+    const d = RECIT.decors[decorActuel];
+    if (d.film) {                          // décor tiré d'une scène animée : certains personnages y sont déjà dessinés
+      const places = d.places || {};
+      Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ img: RECIT.persos[n].img, place: places[n] })));
+      liste = liste.filter(n => !places[n] && !(d.dedans || []).includes(n));
+    }
     persos.innerHTML = liste.filter(n => RECIT.persos[n]).map(n =>
       `<img src="${echapper(RECIT.persos[n].img)}" alt="${echapper(n)}" data-nom="${echapper(n)}" class="${n === 'Elodie' ? 'a-gauche' : 'a-droite'}">`).join('');
   }
@@ -91,8 +99,9 @@ const Aventure = (() => {
     if (e.choix && p.pas === ecrans.length - 1) montrerChoix(e.choix.map(c => ({ texte: c.texte, faire: () => choisir(c) })));
   }
   function lancerFilm(id) {
+    const ensuite = () => { enFilm = false; boite.classList.remove('projection'); avancer(); };
     dialogue.hidden = true; enFilm = true;
-    Film.ouvrir(id, () => { enFilm = false; avancer(); });
+    if (Tableau.peut(id)) { boite.classList.add('projection'); Tableau.jouer(ensuite); } else Film.ouvrir(id, ensuite);
   }
 
   // ---------- déroulement ----------
@@ -130,7 +139,7 @@ const Aventure = (() => {
     fermerFilm(); cahier.hidden = true;
     ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); afficher();
   }
-  function fermerFilm() { if (enFilm) { enFilm = false; Film.fermer(); } }
+  function fermerFilm() { if (enFilm) { enFilm = false; boite.classList.remove('projection'); Tableau.arreter(); Film.fermer(); } }
 
   // ---------- promenade ----------
   const vus = c => c.lieux.filter(l => p.retient['vu-' + l.vers]);
@@ -158,13 +167,15 @@ const Aventure = (() => {
   boite.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b && b.dataset.i !== undefined) { choix.actions[+b.dataset.i](); return; }
-    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), revenir, recommencer: () => { cahier.hidden = true; recommencer(); } })[b.dataset.av](); return; }
+    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), passer: Tableau.passer, revenir, recommencer: () => { cahier.hidden = true; recommencer(); } })[b.dataset.av](); return; }
     if (e.target === cahier) { ouvrirCahier(false); return; }
     if (e.target.closest('#avCahier, #avFin, .av-barre')) return;
     if (choix.hidden) avancer();
   });
   document.addEventListener('keydown', e => {
-    if (boite.hidden || enFilm || e.repeat) return;
+    if (boite.hidden || e.repeat) return;
+    if (Tableau.enCours() && e.key === 'Escape') { e.stopImmediatePropagation(); Tableau.passer(); return; }
+    if (enFilm) return;
     if (!cahier.hidden) { if (e.key === 'Escape') ouvrirCahier(false); return; }
     if (/^[1-9]$/.test(e.key) && !choix.hidden && choix.actions[+e.key - 1]) choix.actions[+e.key - 1]();
     else if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && choix.hidden && !e.target.closest('.av-barre button, .av-fin button, a')) { e.preventDefault(); avancer(); }
@@ -176,6 +187,6 @@ const Aventure = (() => {
       if (!p) { p = lire(); if (p.etape === RECIT.debut && !p.pas && !p.pile.length) entrer(p.etape); else reprendre(); }
       else reprendre();
     },
-    cacher() { if (!boite.hidden) { fermerFilm(); cahier.hidden = true; boite.hidden = true; } }
+    cacher() { if (!boite.hidden) { fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = true; boite.hidden = true; } }
   };
 })();

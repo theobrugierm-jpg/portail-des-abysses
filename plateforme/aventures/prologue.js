@@ -16,10 +16,21 @@ AVENTURE({
     'Elodie':    { img: 'plateforme/img/persos/elodie-f2.png' },
     'Lisa':      { img: 'plateforme/img/persos/lisa-f2.png' },
     'Christine': { img: 'plateforme/img/persos/mere-elodie.png' },
-    'Son père':  { img: 'plateforme/img/persos/pere-elodie.png' }
+    'Son père':  { img: 'plateforme/img/persos/pere-elodie.png' },
+    'L’aubergiste':  { img: 'plateforme/img/persos/aubergiste.png' },
+    'Le scieur':     { img: 'plateforme/img/persos/scieur.png' },
+    'Le marchand':   { img: 'plateforme/img/persos/marchand.png' },
+    'La lavandière': { img: 'plateforme/img/persos/lavandiere.png' }
   },
   // cadre = [point visé en largeur %, en hauteur %, grossissement]
+  // Décor tiré d'une scène animée : film = la scène, boucle = [première, dernière image] montrée en attendant,
+  // bas = rangée à garder au-dessus du dialogue, dedans = personnages déjà dessinés, places = où poser les autres [x, sol].
+  // [[film: …]] se joue alors directement dans ce décor.
   decors: {
+    'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
+    'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
+    'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
+    'loup-face':   { film: 'attaque-loup', boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     maison:       { image: 'plateforme/img/interieurs/maison-elodie-rdc.png', cadre: [90, 0, 2.1] },
     'maison-soir':{ image: 'plateforme/img/interieurs/maison-elodie-rdc.png', cadre: [90, 0, 2.1], lumiere: 'nuit' },
     clairiere:    { image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
@@ -99,13 +110,15 @@ Peu à peu, le petit animal cesse de trembler. Christine termine son nœud sans 
 
 // ---------- 2. La bûche ----------
 ETAPE({
-  id: 'buche', titre: 'La bûche', decor: 'clairiere', persos: ['Elodie'],
+  id: 'buche', titre: 'La bûche', decor: 'buche-avant', persos: ['Elodie'],
   corps: `
 Derrière la maison, il ne reste qu’une bûche. La plus grosse, la plus noueuse. Celle que tout le monde a laissée pour plus tard.
 
 **Elodie :** À nous deux.
 
 [[film: elodie-bois]]
+
+[[decor: buche-apres]]
 
 Le silence revient d’un coup. Les deux moitiés de la bûche sont couchées dans l’herbe, et la terre est fendue tout autour de la souche.
 
@@ -123,7 +136,7 @@ Elodie regarde ses mains. Il y a eu cette lumière verte, et puis autre chose : 
   ]
 });
 ETAPE({
-  id: 'buche-dite', titre: 'La bûche', decor: 'clairiere', persos: ['Elodie', 'Christine'],
+  id: 'buche-dite', titre: 'La bûche', decor: 'buche-apres', persos: ['Elodie', 'Christine'],
   corps: `
 **Elodie :** La hache est devenue lourde. Vraiment lourde. Et il y avait de la lumière dans le fer.
 
@@ -142,13 +155,15 @@ Christine s’accroupit et pose sa paume sur la terre fendue. Elle reste ainsi u
   vers: 'village'
 });
 ETAPE({
-  id: 'buche-cachee', titre: 'La bûche', decor: 'clairiere', persos: ['Elodie', 'Christine'],
+  id: 'buche-cachee', titre: 'La bûche', decor: 'buche-apres', persos: ['Elodie', 'Christine'],
   corps: `
 **Elodie :** Ce n’est rien. Elle était coriace, c’est tout.
 
 Christine regarde la terre fendue, puis les mains de sa fille. Elle ouvre la bouche et la referme.
 
 **Christine :** Si tu le dis. Pense à boire un peu d’eau.
+
+[[persos: Elodie]]
 
 Quand elle est partie, Elodie recouvre la fissure du bout de sa botte. Ses bras lui font mal jusqu’aux épaules.
 `,
@@ -171,7 +186,7 @@ ETAPE({
   }
 });
 ETAPE({
-  id: 'auberge', titre: 'L’auberge', decor: 'auberge', persos: ['Elodie'],
+  id: 'auberge', titre: 'L’auberge', decor: 'auberge', persos: ['Elodie', 'L’aubergiste'],
   note: 'À l’auberge, on parle de deux chasseurs venus d’ailleurs. Leurs semelles laissent trois clous en triangle.',
   corps: `
 L’aubergiste compte les bûches en silence, puis baisse la voix.
@@ -187,7 +202,7 @@ Près de la porte, le bois est marqué. Trois petits trous en triangle, à chaqu
   vers: 'village'
 });
 ETAPE({
-  id: 'scierie', titre: 'La scierie', decor: 'scierie', persos: ['Elodie'],
+  id: 'scierie', titre: 'La scierie', decor: 'scierie', persos: ['Elodie', 'Le scieur'],
   note: 'À la scierie, un tronc avait le cœur noir et froid. Le scieur ne veut plus y toucher.',
   corps: `
 La grande roue tourne, mais la scie est arrêtée. Le scieur montre un tronc ouvert en deux, un peu à l’écart des autres.
@@ -203,7 +218,7 @@ Le cœur du bois est noir. Pas brûlé, pas pourri. Noir, et froid comme une pie
   vers: 'village'
 });
 ETAPE({
-  id: 'halle', titre: 'La halle du marché', decor: 'halle', persos: ['Elodie'],
+  id: 'halle', titre: 'La halle du marché', decor: 'halle', persos: ['Elodie', 'Le marchand'],
   note: 'À la halle, un marchand attend Clem, le cousin de Lisa. Il n’est pas venu, et ça ne lui ressemble pas.',
   corps: `
 Sous la halle, un marchand de peaux range déjà son étal, à moitié vide.
@@ -219,7 +234,7 @@ Il hausse les épaules, mais il jette encore un coup d’œil vers le chemin des
   vers: 'village'
 });
 ETAPE({
-  id: 'lavoir', titre: 'Le lavoir', decor: 'lavoir', persos: ['Elodie'],
+  id: 'lavoir', titre: 'Le lavoir', decor: 'lavoir', persos: ['Elodie', 'La lavandière'],
   note: 'Au lavoir, une biche est venue boire au milieu des gens, sans peur. La vieille femme dit qu’elle ne les voyait pas.',
   corps: `
 Au lavoir, une vieille femme essore un drap. Elle est seule, à une heure où elles sont d’ordinaire une dizaine.
@@ -239,13 +254,15 @@ Elle tord son drap une dernière fois.
 
 // ---------- 4. Le loup ----------
 ETAPE({
-  id: 'foret', titre: 'Le loup', decor: 'foret', persos: ['Elodie'],
+  id: 'foret', titre: 'Le loup', decor: 'loup-avant', persos: ['Elodie'],
   corps: `
 Pour rentrer, Elodie coupe par la forêt. C’est le chemin le plus court. Elle le connaît par cœur.
 
 Au bout d’un moment, elle remarque ce qui la dérange. Il n’y a plus un seul oiseau.
 
 [[film: attaque-loup]]
+
+[[decor: loup-face]]
 
 [[persos: Elodie, Lisa]]
 
@@ -261,7 +278,7 @@ Le loup rugit, mais il ne saute pas. Trois flèches lui barrent le flanc. Ses pa
   ]
 });
 ETAPE({
-  id: 'loup-abattu', titre: 'Le loup', decor: 'foret', persos: ['Elodie', 'Lisa'],
+  id: 'loup-abattu', titre: 'Le loup', decor: 'loup-face', persos: ['Elodie', 'Lisa'],
   corps: `
 **Elodie :** Tiens-le en joue. Je m’en occupe.
 
@@ -290,7 +307,7 @@ Elle a vu. La colère était partie d’un seul coup, comme une bougie qu’on s
   vers: 'soir'
 });
 ETAPE({
-  id: 'loup-sauve', titre: 'Le loup', decor: 'foret', persos: ['Elodie', 'Lisa'],
+  id: 'loup-sauve', titre: 'Le loup', decor: 'loup-face', persos: ['Elodie', 'Lisa'],
   corps: `
 **Lisa :** Elo. Ramasse ta hache. Elo !
 
