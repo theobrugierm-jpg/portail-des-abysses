@@ -32,13 +32,18 @@ AVENTURE({
     'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
     'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
     'loup-face':   { film: 'attaque-loup', ensuite: ['loup-combat', 'loup-poids'], boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    maison:       { image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
-                    places: { Elodie: [62, 158], 'Son père': [222, 158], Christine: [262, 162] } },
+    // poses = un personnage dans une autre attitude (images = nombre d'images côte à côte) ; lieu = même endroit : on passe de l'un à l'autre en fondu léger, sans noir
+    maison:       { lieu: 'maison', image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
+                    places: { Elodie: [62, 158], 'Son père': [227, 159], Christine: [271, 162] },
+                    poses: { Elodie: { img: 'plateforme/img/aventure/elodie-sans-hache.png' }, 'Son père': { img: 'plateforme/img/aventure/pere-affute.png', images: 8 } } },
+    'maison-hache':{ lieu: 'maison', image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
+                    places: { Elodie: [62, 158], 'Son père': [227, 159], Christine: [271, 162] },
+                    poses: { 'Son père': { img: 'plateforme/img/aventure/pere-assis.png' } } },
     // le dîner en gros plan (outils/aventure/diner.py) : tout le monde est déjà dessiné autour de la table ; sous = rangées de sol dessinées sous l'image, zone = colonnes à ne jamais couper, fond = image assombrie derrière, sur téléphone
-    diner:          { image: 'plateforme/img/aventure/diner.png', planche: 'plateforme/img/aventure/diner-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-trace':  { image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', suite: true, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-couteau':{ image: 'plateforme/img/aventure/diner-couteau.png', planche: 'plateforme/img/aventure/diner-couteau-animee.webp', suite: true, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-baume':  { image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', suite: true, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    diner:          { lieu: 'diner', image: 'plateforme/img/aventure/diner.png', planche: 'plateforme/img/aventure/diner-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-trace':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-couteau':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-couteau.png', planche: 'plateforme/img/aventure/diner-couteau-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'aube-pierre':  { image: 'plateforme/img/aventure/aube-pierre.png', planche: 'plateforme/img/aventure/aube-pierre-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'aube-baume':   { image: 'plateforme/img/aventure/aube-baume.png', planche: 'plateforme/img/aventure/aube-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'clairiere-soir': { image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [118, 142], Lisa: [206, 138] } },
@@ -63,7 +68,7 @@ ETAPE({
   corps: `
 Combe-aux-Hêtres, un matin de printemps. Le feu a tenu toute la nuit, et la maison sent le pain chaud.
 
-Appuyé sur sa canne, le père d’Elodie examine le fil d’une hache. Il passe la pierre dessus depuis l’aube.
+Assis sur son tabouret, le père d’Elodie passe la pierre sur le fil d’une hache. Il n’a pas arrêté depuis l’aube.
 
 **Son père :** Dix-huit ans de paix, qu’ils disent. Moi, j’affûte quand même.
 
@@ -83,15 +88,17 @@ Christine serre contre elle un levraut ramené du ranch. Il tremble sous son ban
   ]
 });
 ETAPE({
-  id: 'matin-pere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Son père'],
+  id: 'matin-pere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine', 'Son père'],
   corps: `
-Elodie s’assoit sur le tabouret et tient le manche bien droit. La pierre passe, repasse. Son père ne regarde pas la lame, il l’écoute.
+Elodie s’approche et tient le manche bien droit. La pierre passe, repasse. Son père ne regarde pas la lame, il l’écoute.
 
 **Son père :** Tu entends ? Quand elle chante, elle est prête.
 
 **Elodie :** Prête pour quoi ? C’est pour du bois.
 
 **Son père :** C’est toujours pour du bois. Jusqu’au jour où quelqu’un arrive par la lisière.
+
+[[decor: maison-hache]]
 
 Il teste le fil du pouce, puis lui rend la hache.
 
@@ -100,7 +107,7 @@ Il teste le fil du pouce, puis lui rend la hache.
   vers: 'buche'
 });
 ETAPE({
-  id: 'matin-mere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine'],
+  id: 'matin-mere', titre: 'Le matin', decor: 'maison', persos: ['Elodie', 'Christine', 'Son père'],
   corps: `
 Elodie glisse ses mains sous le levraut. Elle sent son cœur battre, si vite qu’on ne peut pas compter.
 

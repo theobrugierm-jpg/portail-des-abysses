@@ -234,6 +234,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* scène animée jouée dans le décor (tableau.js) */
 .av-decor canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
 @media (prefers-reduced-motion: no-preference) { .av-decor canvas { transition: transform .45s ease-out; } .av-decor canvas.arrive { transition: none; } }
+/* passages d'une scène à l'autre : voile noir entre deux lieux, fondu léger dans le même lieu */
+.av-voile { position: absolute; inset: 0; z-index: 20; background: #0b0a0c; opacity: 0; pointer-events: none; transition: opacity .55s ease-out; }
+.av-voile.ferme { opacity: 1; pointer-events: auto; transition: opacity .34s ease-in; }
+.av-voile.direct { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .av-decor canvas.trace { transition: opacity .5s ease; } .av-decor canvas.trace.part { opacity: 0; }
+  .av-dialogue, .av-fin { animation: av-parait .35s ease-out; }
+}
+@keyframes av-parait { from { opacity: 0; } }
 .av-decor.en-scene img { filter: brightness(.45); }
 .av-passer { display: none; position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 8px 18px; font: 600 17px var(--titre); color: var(--encre); background: var(--parchemin); border: 2px solid #3a2418; cursor: pointer; }
 .av-passer:hover { background: var(--or-clair); }

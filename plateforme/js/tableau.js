@@ -7,7 +7,8 @@ const Tableau = (() => {
   const IPS = 30;                            // images par seconde
   const images = {};
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  let d = null, f = null, n = 0, sens = 1, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0;
+  let d = null, f = null, n = 0, sens = 1, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0, bouge = 0;
+  const FONDU = 450;                         // durée des fondus légers, en millièmes de seconde
 
   function image(src) {
     if (!images[src]) { const i = images[src] = new Image(); i.onload = dessiner; i.onerror = () => { delete images[src]; if (joue && f && f.planche === src) finir(); }; i.src = src; }
@@ -26,12 +27,16 @@ const Tableau = (() => {
     }
     if (planche && prete(planche)) c.drawImage(planche, n % f.colonnes * L, Math.floor(n / f.colonnes) * grand, L, grand, 0, 0, L, grand);
     if (joue) return;
+    const t = performance.now();
     for (const a of ajouts) {                // personnages posés dans le décor : même taille que ceux des scènes (64 pixels)
       const i = image(a.img), [x, sol] = a.place;
       if (!prete(i)) continue;
+      const u = Math.min(1, (t - (a.entre || a.sort || -FONDU)) / FONDU);     // il arrive ou s'en va en fondu
+      c.globalAlpha = a.sort ? 1 - u : u;
+      const pose = a.images && !calme.matches ? Math.floor(t / 110) % a.images : 0, cote = i.naturalWidth / (a.images || 1);
       const saut = a.nom === parle && !calme.matches && performance.now() - depuis < 700 && Math.floor((performance.now() - depuis) / 140) % 2 ? 1 : 0;   // un petit mouvement quand on prend la parole
       c.fillStyle = 'rgba(30, 24, 50, .32)'; c.beginPath(); c.ellipse(x, sol - 1, 17, 3, 0, 0, 7); c.fill();
-      c.save(); c.translate(x, sol - saut); if (a.nom !== 'Elodie') c.scale(-1, 1); c.drawImage(i, -32, -(a.pied || 63), 64, 64); c.restore();
+      c.save(); c.translate(x, sol - saut); if (a.nom !== 'Elodie') c.scale(-1, 1); c.drawImage(i, pose * cote, 0, cote, i.naturalHeight, -32, -(a.pied || 63), 64, 64); c.restore(); c.globalAlpha = 1;
     }
   }
 
@@ -63,7 +68,8 @@ const Tableau = (() => {
   function pas(t) {
     if (!d) { tour = 0; return; }
     tour = requestAnimationFrame(pas);
-    if (ajouts.length && t - depuis < 900) dessiner();
+    if (t < bouge) dessiner(); else if (ajouts.some(a => a.sort)) { ajouts = ajouts.filter(a => !a.sort); dessiner(); }
+    if (ajouts.length && (t - depuis < 900 || ajouts.some(a => a.images))) dessiner();
     if (!f.planche || !prete(image(f.planche))) { avant = t; return; }
     reste += Math.min(100, t - avant) * (joue ? IPS : d.film ? IPS / 2 : 7) / 1000; avant = t;
     let k = Math.floor(reste); if (!k) return;
@@ -83,8 +89,7 @@ const Tableau = (() => {
     peut(id) { return !!d && d.film === id && !calme.matches; },
     montrer(nouveau) {
       if (nouveau !== d) {
-        // fondu seulement quand on arrive d'ailleurs : au sein d'une même scène, l'image s'enchaîne sans coupure
-        toile.classList.toggle('arrive', !nouveau.suite && (!d || !d.film || d.film !== nouveau.film));
+        toile.classList.toggle('arrive', !d || !nouveau.film || d.film !== nouveau.film);   // nouvelle image : elle se cale d'un coup, sans glisser
         const [largeur, hauteur] = nouveau.taille || [320, 180];
         d = nouveau; f = d.film ? FILMS[d.film] : { largeur, hauteur, planche: d.planche, colonnes: 4, images: 16, sol: !!d.planche };
         f = { ...f, sous: f.sol ? d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
@@ -96,7 +101,23 @@ const Tableau = (() => {
       if (!tour) { avant = performance.now(); tour = requestAnimationFrame(pas); }
     },
     parler(nom) { parle = nom || ''; depuis = performance.now(); },
-    ajouter(liste) { ajouts = liste; dessiner(); caler(); },
+    // doux : même endroit, les nouveaux venus et ceux qui partent passent en fondu
+    ajouter(liste, doux) {
+      const t = performance.now(), la = n => ajouts.some(a => a.nom === n && !a.sort);
+      if (doux && !calme.matches) {
+        const partis = ajouts.filter(a => !a.sort && !liste.some(b => b.nom === a.nom)).map(a => ({ ...a, sort: t, entre: 0 }));
+        ajouts = [...partis, ...liste.map(a => la(a.nom) ? a : { ...a, entre: t })]; bouge = t + FONDU + 60;
+      } else ajouts = liste;
+      dessiner(); caler();
+    },
+    charger(x) { image(x.image); if (x.planche) image(x.planche); if (x.film) image(FILMS[x.film].planche); for (const q of Object.values(x.poses || {})) image(q.img); },
+    pret() { return !d || (prete(image(d.image)) && (!f.planche || prete(image(f.planche))) && ajouts.every(a => prete(image(a.img)))); },
+    // copie de l'image affichée, à poser par-dessus la suivante puis à effacer doucement
+    copie() {
+      if (!d || d.film) return null;
+      const k = document.createElement('canvas'); k.width = toile.width; k.height = toile.height; k.getContext('2d').drawImage(toile, 0, 0);
+      k.className = 'trace'; k.style.cssText = toile.style.cssText; return k;
+    },
     jouer(ensuite) { joue = true; apres = ensuite; n = d.boucle[0]; reste = 0; ajouts = []; caler(); dessiner(); },
     passer() { if (joue) { n = f.images - 1; dessiner(); finir(); } },
     arreter() { joue = false; apres = null; if (d && d.film) { n = d.boucle[0]; dessiner(); } },

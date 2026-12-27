@@ -12,6 +12,8 @@ const Aventure = (() => {
   let p = null;            // la partie : { etape, pas, retient, notes, pile }
   let ecrans = [];         // écrans de l'étape en cours, une fois les conditions résolues
   let decorActuel = '', enFilm = false;
+  let passage = 0;         // passage au noir en cours : on attend avant de répondre aux clics
+  const voile = $('avVoile'), calme = matchMedia('(prefers-reduced-motion: reduce)');
 
   const neuve = () => ({ etape: RECIT.debut, pas: 0, retient: {}, notes: [], pile: [] });
   function lire() {
@@ -58,11 +60,11 @@ const Aventure = (() => {
     if (pose) Tableau.montrer(d); else Tableau.cacher();
   }
   // Elodie à gauche, les autres à droite, tournés vers elle
-  function poserPersos(liste) {
+  function poserPersos(liste, doux) {
     const d = RECIT.decors[decorActuel];
     if (d.film || d.places || d.dedans) { // décor tiré d'une scène animée, ou gros plan : certains personnages y sont déjà dessinés
       const places = d.places || {};
-      Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, place: places[n] })));
+      Tableau.ajouter(liste.filter(n => places[n]).map(n => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place: places[n] })), doux);
       liste = liste.filter(n => !places[n] && !(d.dedans || []).includes(n));
     }
     persos.innerHTML = liste.filter(n => RECIT.persos[n]).map(n =>
@@ -80,6 +82,38 @@ const Aventure = (() => {
     suite.hidden = !!liste.length;
   }
 
+  // ---------- passages d'une scène à l'autre ----------
+  // Même endroit : rien ne s'éteint, l'image change en fondu léger. Autre endroit ou autre moment : court passage au noir.
+  function memeLieu(a, b) {
+    const x = RECIT.decors[a], y = RECIT.decors[b];
+    return !!x && (a === b || !!y.suite || !!x.film && x.film === y.film || !!x.lieu && x.lieu === y.lieu);
+  }
+  function arreterPassage() { clearTimeout(passage); passage = 0; voile.className = 'av-voile'; }
+  function auNoir(faire) {
+    if (calme.matches) return faire();
+    clearTimeout(passage);
+    voile.className = 'av-voile ferme' + (decorActuel ? '' : ' direct');      // à l'ouverture, on part directement du noir
+    passage = setTimeout(() => {
+      faire();
+      const ouvrir = () => { voile.className = 'av-voile'; passage = 0; };
+      const limite = performance.now() + 1500, guetter = () => { passage = setTimeout(() => Tableau.pret() || performance.now() > limite ? ouvrir() : guetter(), 60); };
+      guetter();
+    }, decorActuel ? 360 : 0);
+  }
+  function enDouceur(id) {
+    const trace = id !== decorActuel && !RECIT.decors[id].film && !calme.matches && Tableau.copie();
+    poserDecor(id);
+    if (!trace) return;
+    decor.append(trace);
+    const limite = performance.now() + 1500, guetter = () => { if (Tableau.pret() || performance.now() > limite) { trace.classList.add('part'); setTimeout(() => trace.remove(), 520); } else setTimeout(guetter, 40); };
+    requestAnimationFrame(guetter);
+  }
+  // images des décors qui peuvent venir ensuite, chargées d'avance pour que le fondu ne tombe jamais sur du vide
+  function prevoir(e) {
+    const suivantes = [e.vers, ...(e.choix || []).map(c => c.vers)].map(v => (RECIT.etapes[v] || {}).decor);
+    for (const id of [...ecrans.filter(x => x.ordre === 'decor').map(x => x.valeur), ...suivantes]) if (RECIT.decors[id]) Tableau.charger(RECIT.decors[id]);
+  }
+
   // Rejoue décor et personnages jusqu'au pas courant, puis affiche ce pas.
   function afficher() {
     const e = etape();
@@ -88,7 +122,11 @@ const Aventure = (() => {
       if (x.ordre === 'decor') d = x.valeur;
       if (x.ordre === 'persos') qui = x.valeur.split(',').map(s => s.trim()).filter(Boolean);
     }
-    poserDecor(d); poserPersos(qui);
+    if (memeLieu(decorActuel, d)) { enDouceur(d); montrerPas(e, qui, true); }
+    else auNoir(() => { poserDecor(d); montrerPas(e, qui, false); prevoir(e); });
+  }
+  function montrerPas(e, qui, doux) {
+    poserPersos(qui, doux);
     $('avTitre').textContent = e.titre;
     $('avRetour').disabled = !p.pile.length;
     dialogue.classList.toggle('promenade', !!e.carte); carte.hidden = true; $('avFin').hidden = true; montrerChoix([]);
@@ -118,7 +156,7 @@ const Aventure = (() => {
   function sauterOrdres() { while (ecrans[p.pas] && ecrans[p.pas].ordre && ecrans[p.pas].ordre !== 'film') p.pas++; }
   function avancer() {
     const e = etape();
-    if (enFilm || e.fin || e.carte || !cahier.hidden) return;
+    if (passage || enFilm || e.fin || e.carte || !cahier.hidden) return;
     if (p.pas < ecrans.length - 1) { p.pas++; sauterOrdres(); garder(); afficher(); }
     else if (e.vers) entrer(e.vers);
   }
@@ -135,7 +173,7 @@ const Aventure = (() => {
     const pile = p.pile; p = { ...JSON.parse(pile.pop()), pile };
     reprendre(); garder();
   }
-  function recommencer() { p = neuve(); decorActuel = ''; entrer(p.etape); }
+  function recommencer() { p = neuve(); entrer(p.etape); }
   function reprendre() {
     fermerFilm(); cahier.hidden = true;
     ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); afficher();
@@ -166,6 +204,7 @@ const Aventure = (() => {
 
   // ---------- commandes ----------
   boite.addEventListener('click', e => {
+    if (passage) return;
     const b = e.target.closest('button');
     if (b && b.dataset.i !== undefined) { choix.actions[+b.dataset.i](); return; }
     if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), passer: Tableau.passer, revenir, recommencer: () => { cahier.hidden = true; recommencer(); } })[b.dataset.av](); return; }
@@ -174,7 +213,7 @@ const Aventure = (() => {
     if (choix.hidden) avancer();
   });
   document.addEventListener('keydown', e => {
-    if (boite.hidden || e.repeat) return;
+    if (boite.hidden || e.repeat || passage) return;
     if (Tableau.enCours() && e.key === 'Escape') { e.stopImmediatePropagation(); Tableau.passer(); return; }
     if (enFilm) return;
     if (!cahier.hidden) { if (e.key === 'Escape') ouvrirCahier(false); return; }
@@ -188,6 +227,6 @@ const Aventure = (() => {
       if (!p) { p = lire(); if (p.etape === RECIT.debut && !p.pas && !p.pile.length) entrer(p.etape); else reprendre(); }
       else reprendre();
     },
-    cacher() { if (!boite.hidden) { fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = true; boite.hidden = true; } }
+    cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = true; boite.hidden = true; } }
   };
 })();
