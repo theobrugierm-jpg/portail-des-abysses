@@ -64,11 +64,11 @@ Certaines personnes, particulièrement sensibles à la magie ou entraînées à 
 
 **Tobie :** Vous avez l'œil fin, vous aussi.
 
-**L'étranger** *(il rit, et reprend le vouvoiement comme on remet un gant)* : Mes passions l'exigent. Je suis mage moi-même, voyez-vous, alors j'ai naturellement appris à observer les flux. Et je suis émerveillé par les magies de feu que vous avez ici. C'est si loin de la mienne : je suis un mage de la Terre.
+**L'étranger** *(il rit, et reprend le vouvoiement comme on remet un gant)* : Mes passions l'exigent. Je suis mage moi-même, voyez-vous, alors j'ai naturellement appris à observer les flux. Et je suis émerveillé par les magies de feu que vous avez ici. C'est si loin de la mienne : je suis un mage de l'Eau.
 
-La curiosité de Tobie fut piquée. Un mage, cet homme dont il ne percevait rien ? Et un mage de la Terre, venu de Lumen ? Ce serait donc un Déphasé.
+La curiosité de Tobie fut piquée. Un mage, cet homme dont il ne percevait rien ? Et un mage de l'Eau, venu de Lumen ? Ce serait donc un Déphasé.
 
-**Tobie :** Un mage de la Terre ?
+**Tobie :** Un mage de l'Eau ?
 
 **L'étranger :** Eh oui. Je suis un « Égaré du souffle ».
 
