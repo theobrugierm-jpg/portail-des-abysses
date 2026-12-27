@@ -48,10 +48,10 @@ def souffle(dec): return int(math.sin(2 * math.pi * (IMAGE_ / 32 + dec)) > .2)
 def elodie(ecrit=False):
     corps = effacer(ouvrir('elodie-f2'), lambda x, y: y < 43 and x < 47 and not (y > 35 and x > 42) and not (y > 36 and x < 31))
     bras = Image.new('RGBA', (64, 64))
-    ME.membre(bras, [(43, 37, 2.2), (45, 45, 2)], BRASSARD); main(bras, 44, 47)
-    if ecrit: ME.membre(bras, [(29, 36, 2.6), (34, 46, 2.2)], BRASSARD); main(bras, 36, 49)
+    ME.membre(bras, [(44, 34, 2.1), (43, 38, 1.9)], BRASSARD); main(bras, 41, 40)
+    if ecrit: ME.membre(bras, [(28, 34, 2.4), (33, 40, 2)], BRASSARD); main(bras, 35, 42)
     else:
-        ME.membre(bras, [(29, 36, 2.6), (30, 46, 2.2)], BRASSARD); main(bras, 32, 48)
+        ME.membre(bras, [(28, 34, 2.4), (32, 39, 2)], BRASSARD); main(bras, 34, 40)
     return corps, bras
 
 
@@ -59,9 +59,9 @@ def lisa(leve):
     """leve : 0 = main sur la table, 1 = tartine à la bouche."""
     s = ouvrir('lisa-f2'); clair = {hx('e4dcc0'), hx('c0b090')}; p0 = s.copy().load()
     corps = effacer(s, lambda x, y: y < 43 and x < 46 and not (x > 42 and p0[x, y] in clair) and not (y > 38 and x > 42))
-    bras = Image.new('RGBA', (64, 64)); ME.membre(bras, [(42, 37, 2.2), (45, 46, 2)], BRASSARD); main(bras, 45, 48)
-    mx, my = round(33 + 6 * leve), round(47 - 21 * leve)
-    ME.membre(bras, [(27, 36, 2.6), (30, 41 - 3 * leve, 2.4), (mx - 1, my + 1, 2)], BRASSARD); main(bras, mx, my)
+    bras = Image.new('RGBA', (64, 64)); ME.membre(bras, [(43, 34, 2.1), (43, 38, 1.9)], BRASSARD); main(bras, 42, 40)
+    mx, my = round(33 + 4 * leve), round(40 - 12 * leve)
+    ME.membre(bras, [(27, 33, 2.4), (29, 36, 2.3), (mx - 1, my + 1, 1.9)], BRASSARD); main(bras, mx, my)
     d = ImageDraw.Draw(bras); d.rectangle([mx - 1, my - 5, mx + 5, my - 2], fill=hx('8e5430')); d.rectangle([mx, my - 5, mx + 4, my - 3], fill=hx('f6dca0')); d.line([mx, my - 5, mx + 3, my - 5], fill=hx('fff4d0'))
     return corps, bras
 
@@ -69,16 +69,15 @@ def lisa(leve):
 def pere(debout=False):
     corps = effacer(ouvrir('pere-elodie'), lambda x, y: (y < 38 or debout) and x < 41 and not (34 < y < 42 and x < 25) and not (y > 32 and x > 38)); bras = Image.new('RGBA', (64, 64))
     if not debout:                                             # assis : cuisse vers la table, jambe raide devant
-        j = Image.new('RGBA', (64, 64)); ME.membre(j, [(33, 38, 4), (47, 41, 3.6), (48, 54, 2.8)], LAINE); ME.membre(j, [(48, 52, 2.6), (48, 57, 2.6), (52, 58, 2)], ME.BOTTE); j.alpha_composite(corps); corps = j
-    b = 38 if not debout else 48
-    ME.membre(bras, [(25, 26, 2.9), (27, 33, 2.8)], ME.LIN); ME.membre(bras, [(27, 33, 2.6), (41, b - 3, 2)], ME.LIN); main(bras, 43, b - 3)
+        j = Image.new('RGBA', (64, 64)); ME.membre(j, [(33, 38, 4), (47, 41, 3.6), (48, 54, 2.8)], LAINE); ME.membre(j, [(48, 52, 2.6), (46, 57, 2.4)], ME.BOTTE); j.alpha_composite(corps); corps = j
+    ME.membre(bras, [(25, 26, 2.9), (27, 33, 2.8)], ME.LIN); ME.membre(bras, [(27, 33, 2.6), (35, 41 if debout else 35, 2)], ME.LIN); main(bras, 37, 42 if debout else 35)
     return corps, bras
 
 
 def christine():
-    corps = ME.dessine(False, False); efface = effacer(corps, lambda x, y: y < 41 and not (y > 33 and x < 27) and not (x > 42 and y > 28))
-    j = Image.new('RGBA', (64, 64)); ME.membre(j, [(33, 38, 4.4), (47, 41, 4), (48, 53, 2.8)], ME.TOILE); ME.membre(j, [(48, 50, 3), (48, 57, 2.8), (52, 58, 2)], ME.BOTTE); j.alpha_composite(efface)
-    bras = Image.new('RGBA', (64, 64)); ME.membre(bras, [(24, 27, 2.6), (27, 34, 2.6), (42, 35, 2)], ME.PEAU); ME.grille(bras, 18, 18, '\n'.join(ME.BRAS.strip('\n').split('\n')[:9])); main(bras, 44, 35)
+    corps = ME.dessine(False, False); efface = effacer(corps, lambda x, y: y < 41 and not (y > 33 and x < 27) and not (x > 42 and y > 22))
+    j = Image.new('RGBA', (64, 64)); ME.membre(j, [(33, 38, 4.4), (47, 41, 4), (48, 53, 2.8)], ME.TOILE); ME.membre(j, [(48, 50, 3), (46, 57, 2.4)], ME.BOTTE); j.alpha_composite(efface)
+    bras = Image.new('RGBA', (64, 64)); ME.membre(bras, [(24, 27, 2.6), (27, 33, 2.5), (35, 35, 2)], ME.PEAU); ME.grille(bras, 18, 18, '\n'.join(ME.BRAS.strip('\n').split('\n')[:9])); main(bras, 37, 35)
     return j, bras
 
 
@@ -161,18 +160,18 @@ def scene(v):
     # sous la table et devant : tapis, chien endormi, banc
     t.coller(tapis_long(150, 50, 'rougeet', 'lin'), 112, 186)
     s.poser(chien_couche(), 74, 190); s.poser(banc_long(64), 150, 196)
-    c1, c2 = chaise_cote(), chaise_cote(); c2.a = c2.a[:, ::-1].copy(); c2.ox = c2.w - 1 - c2.ox; s.poser(c1, 39, 133, 90); s.poser(c2, 185, 133, 90)
+    c1, c2 = chaise_cote(), chaise_cote(); c2.a = c2.a[:, ::-1].copy(); c2.ox = c2.w - 1 - c2.ox; s.poser(c1, 44, 133, 90); s.poser(c2, 180, 133, 90)
     # derrière la table
     bras = []
-    if aube: (a, b), x = elodie(True), 104; s.poser(couche(a, False, souffle(0)), x, 42, 60); bras.append((couche(b), x, 42))
+    if aube: (a, b), x = elodie(True), 104; s.poser(couche(a, False, souffle(0)), x, 47, 60); bras.append((couche(b), x, 47))
     else:
         u = max(0, math.sin(2 * math.pi * (IMAGE_ / 32 - .12))) ** .5 if not trace else 0
-        for (a, b), x, y, m, d in ((elodie(), 80, 42, False, 0), (lisa(round(u * 3) / 3), 146, 43, True, .3)): s.poser(couche(a, m, souffle(d)), x, y, 60); bras.append((couche(b, m), x, y))
+        for (a, b), x, y, m, d in ((elodie(), 82, 47, False, 0), (lisa(round(u * 3) / 3), 143, 47, True, .3)): s.poser(couche(a, m, souffle(d)), x, y, 60); bras.append((couche(b, m), x, y))
     # la table et ce qu'elle porte
     p = Toile(LG, 170, 0, 0); plateau(p)
     if aube:
-        cruche(p, 74, 100, 'drapbleu', 14); gobelet(p, 148, 106); bougie(p, 136, 104, 8)
-        p.ombrer(p.poly([(100, 107), (122, 105), (124, 116), (101, 118)]), .3); p.peindre(p.poly([(99, 106), (121, 104), (123, 114), (100, 116)]), R['lin'][5]); [p.ligne(102, 108 + i * 3, 117 - i * 3, 107 + i * 3, hexa('4a3a4a')) for i in range(3)]
+        cruche(p, 74, 100, 'drapbleu', 14); gobelet(p, 148, 106); bougie(p, 138, 104, 8)
+        p.ombrer(p.poly([(106, 97), (128, 95), (130, 106), (107, 108)]), .3); p.peindre(p.poly([(105, 96), (127, 94), (129, 104), (106, 106)]), R['lin'][5]); [p.ligne(108, 98 + i * 3, 123 - i * 3, 97 + i * 3, hexa('4a3a4a')) for i in range(3)]
     else:
         marmite(p, 112, 103); fromage(p, 143, 118) if not trace else empreinte(p, 143, 114)
         pain(p, 83, 117); fruits(p, 111, 118) if v in ('diner', 'diner-trace') else (couteau if v == 'diner-couteau' else baume)(p, 110, 118)
@@ -180,10 +179,12 @@ def scene(v):
         gobelet(p, 71, 98); gobelet(p, 158, 97); bougie(p, 127, 117, 9); cuillere(p, 56, 116); cuillere(p, 168, 116, -1)
     s.poser(p.contour(), 0, 0, 200)
     if not aube:
-        debout = v == 'diner-trace' or v in ('diner-couteau', 'diner-baume'); y = 60 if debout else 75
-        a, b = pere(debout); s.poser(couche(a, False, souffle(.55), 30), 40, y, 100); bras.append((couche(b), 40, y))
-        a, b = christine(); s.poser(couche(a, True, souffle(.8), 30), 185, 75, 100); bras.append((couche(b, True), 185, 75))
-        k = toile(12, 60); k.ligne(-3, 0, 2, -46, R['neuf'][2], 2); k.ligne(-3, -46, 4, -47, R['neuf'][3], 3); s.poser(k.contour(), 50, 150, 210)     # la canne, posée contre la table
+        def cote(c, x, y):                                     # en bout de table : le buste passe devant le plateau, les jambes dessous
+            haut = Toile(64, 64, 32, 0); haut.a[:34] = c.a[:34]; s.poser(c, x, y, 100); s.poser(haut, x, y, 484)
+        debout = v == 'diner-trace' or v in ('diner-couteau', 'diner-baume'); x, y = (47, 63) if debout else (45, 75)
+        a, b = pere(debout); cote(couche(a, False, souffle(.55), 30), x, y); bras.append((couche(b), x, y))
+        a, b = christine(); cote(couche(a, True, souffle(.8), 30), 179, 75); bras.append((couche(b, True), 179, 75))
+        k = toile(12, 60); k.ligne(-3, 0, 2, -46, R['neuf'][2], 2); k.ligne(-3, -46, 4, -47, R['neuf'][3], 3); s.poser(k.contour(), 30, 140, 95)     # la canne, posée contre sa chaise
     for b, x, y in bras: s.poser(b, x, y, 485)
     return s
 

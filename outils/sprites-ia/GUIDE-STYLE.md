@@ -285,6 +285,8 @@ Diagonales régulières ? Aucune pièce ombrée tout autour ? Une seule matière
 Règles communes à tous nos dessins, décisions et limites de la veille : `../GUIDE-CREATION.md`. Armes : `../armes/GUIDE-ARMES.md`.
 Ici, seulement ce qui manquait aux sections 1 à 13.
 
+**Bras à la bonne longueur (retour de Théo, 27/12/2026, scène du dîner).** Ne jamais étirer un bras pour atteindre un objet : on rapproche le personnage. Sur un sprite 64×64, compter 7 à 8 px de l'épaule au coude, puis 7 à 9 px du coude à la main ; à table, le coude est plié et la main repose près du corps.
+
 ### Clarté : guider l'œil vers le visage
 - **Du clair en haut vers le sombre en bas.** Tête et buste portent le contraste et la couleur vive ; jambes et pieds s'effacent. [P1]
 - Mesure sur nos formes 1 (clarté moyenne du tiers haut, du milieu, du bas, de 0 à 1) :
