@@ -8,12 +8,13 @@
 //   [[film: attaque-loup]]        -> lance une scène animée (liste FILMS de donnees/lieux.js)
 //   [[geste: christine-paume]]    -> un geste joué pendant l'écran suivant (liste dans gestes.js)
 //   [[objet: +baume]]             -> Elodie reçoit un objet ; -bois : elle ne l'a plus ; hache=promise : sa description change
+//   [[son: branche]]              -> un petit son avec l’écran suivant (liste dans outils/sons/sons.py)
 //   [[si: loup=sauve]] … [[sinon]] … [[fin]]  -> ce passage n'apparaît que si le joueur a fait ce choix
 // À la fin d'une étape : « choix » (le joueur décide), « carte » (il se promène) ou « vers » (on enchaîne).
 // Un choix peut retenir quelque chose (retient) et écrire une ligne dans le cahier d'Elodie (note).
 
 AVENTURE({
-  id: 'prologue', titre: 'La lisière', sousTitre: 'L’aventure d’Elodie · prologue', statut: 'Prologue en cours', debut: 'matin',
+  id: 'prologue', nom: 'Prologue', titre: 'La lisière', debut: 'matin',
   // Inventaire : ce qu'Elodie possède ou reçoit. depart = ce qu'elle a déjà ; etats = une autre description, selon l'histoire.
   depart: ['cahier'],
   objets: {
@@ -731,4 +732,4 @@ Un peu plus loin, il y en a dix. Et derrière, le chemin qui descend vers le Bos
 `,
   vers: 'fin'
 });
-ETAPE({ id: 'fin', titre: 'Fin du prologue', decor: 'foret-aube', persos: [], fin: true });
+ETAPE({ id: 'fin', titre: 'Fin du prologue', decor: 'foret-aube', persos: [], fin: true, vers: 'seuil' });

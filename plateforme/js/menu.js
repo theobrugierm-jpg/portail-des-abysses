@@ -11,7 +11,7 @@ const Menu = (() => {
       '<b>L’Aventure d’Elodie</b><small>Une histoire où tes choix comptent</small></a>' +
       '<a class="menu-carte" href="#/monde"><span class="menu-image"><img src="plateforme/img/carte-varennes.png" alt=""></span>' +
       '<b>Exploration du monde</b><small>La carte du continent, ses lieux et ses récits</small></a></div>' +
-      '<a class="menu-archive" href="jeu/index.html">Ancien jeu gacha (archive)</a>';
+      '<p class="menu-bas"><a class="menu-archive" href="#/credits">Crédits</a><a class="menu-archive" href="jeu/index.html">Ancien jeu gacha (archive)</a></p>';
   }
 
   const quand = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
@@ -28,7 +28,7 @@ const Menu = (() => {
     if (s.illisible) return `<article class="slot slot-vide">${croix}<div class="slot-jouer">${titre}<b>Partie illisible</b><small>Elle ne peut plus être ouverte.</small></div></article>`;
     return `<article class="slot">${croix}<a class="slot-jouer" href="#/aventure/${s.n}">${titre}` +
       `<span class="menu-image" data-lumiere="${echapper(RECIT.decors[s.decor].lumiere || '')}"><canvas data-decor="${echapper(s.decor)}" data-qui="Elodie" width="160" height="90"></canvas></span>` +
-      `<b>${echapper(s.fini ? 'Prologue terminé' : s.titre)}</b><small>Prologue : ${echapper(RECIT.titre)}</small>` +
+      `<b>${echapper(s.fini ? s.chapitre.nom + ' terminé' : s.titre)}</b><small>${echapper(s.chapitre.nom)} : ${echapper(s.chapitre.titre)}</small>` +
       `<small>${duree(s.temps)} de jeu · ${s.choix} choix</small>${s.quand ? `<small>${quand(s.quand)}</small>` : ''}` +
       `<span class="slot-objets">${s.objets.map(o => `<img src="${echapper(o.img)}" alt="${echapper(o.nom)}" title="${echapper(o.nom)}">`).join('')}</span></a></article>`;
   }
@@ -36,6 +36,17 @@ const Menu = (() => {
     return '<h1 class="menu-titre petit">L’Aventure d’Elodie</h1><p class="menu-sous">Choisis une partie. Elle se sauvegarde toute seule pendant que tu joues.</p>' +
       (Aventure.peutGarder() ? '' : '<p class="menu-alerte">Ton navigateur bloque les sauvegardes : ta partie sera perdue en quittant la page.</p>') +
       `<div class="menu-slots">${Aventure.parties().map(partie).join('')}</div><a class="menu-retour" href="#/">← Menu principal</a>`;
+  }
+
+  // Auteurs à citer : obligatoire pour les musiques (licence CC BY 4.0). Tout nouvel emprunt CC BY s'ajoute ici.
+  function credits() {
+    const lien = (url, nom) => `<a href="${url}" target="_blank" rel="noopener">${nom}</a>`;
+    return '<h1 class="menu-titre petit">Crédits</h1><div class="menu-credits">' +
+      '<h2>Histoire et univers</h2><p>Théo</p>' +
+      `<h2>Musique</h2><p>« A Town in the Hills », « Battle! », « Campfire Stories », « Farewell Waltz », « Leaving Shore » et « Sunrise Over the Ruins », par <b>Lulle Music</b>, ` +
+      `tirées de ${lien('https://store.godotengine.org/asset/lulle-music/emotional-and-cinematic-music-pack-for-rpgs/', 'Emotional and Cinematic Music Pack for RPGs')}, ` +
+      `licence ${lien('https://creativecommons.org/licenses/by/4.0/deed.fr', 'CC BY 4.0')}. Volume et format modifiés.</p>` +
+      `<h2>Sons</h2><p>« RPG Audio » de ${lien('https://kenney.nl', 'Kenney')} (CC0), et des sons fabriqués pour le jeu.</p></div><a class="menu-retour" href="#/">← Menu principal</a>`;
   }
 
   // Petite image d'un décor de l'aventure, avec ses personnages posés au sol
@@ -58,7 +69,7 @@ const Menu = (() => {
   }
 
   function dessiner(cible) {
-    corps.innerHTML = ecran === 'parties' ? parties() : accueil();
+    corps.innerHTML = ({ parties, credits }[ecran] || accueil)();
     corps.querySelectorAll('canvas').forEach(vignette);
     const recente = ecran === 'parties' && Aventure.parties().filter(s => s.quand).sort((a, b) => b.quand - a.quand)[0];
     const f = corps.querySelector(cible || (recente ? `a[href="#/aventure/${recente.n}"]` : 'a'));
@@ -73,7 +84,7 @@ const Menu = (() => {
   // au clavier : flèches pour passer d'un choix à l'autre, Entrée pour valider, Échap pour revenir
   document.addEventListener('keydown', e => {
     if (boite.hidden) return;
-    if (e.key === 'Escape') { if (aSupprimer) corps.querySelector('[data-menu=garder]').click(); else if (ecran === 'parties') location.hash = '#/'; return; }
+    if (e.key === 'Escape') { if (aSupprimer) corps.querySelector('[data-menu=garder]').click(); else if (ecran !== 'accueil') location.hash = '#/'; return; }
     const pas = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!pas) return;
     e.preventDefault();
     const l = [...corps.querySelectorAll(aSupprimer ? '.slot-confirme button' : 'a, button')], i = l.indexOf(document.activeElement);

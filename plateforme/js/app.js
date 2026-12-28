@@ -1,5 +1,5 @@
 // Navigation de la plateforme : l'adresse (#/royaume/région/lieu/bâtiment?livre=… ou ?film=…) décide de ce qui s'affiche,
-// #/ = menu, #/monde = la carte, #/aventure = les parties, #/aventure/1 = la partie 1 ;
+// #/ = menu, #/credits = les auteurs à citer, #/monde = la carte, #/aventure = les parties, #/aventure/1 = la partie 1 ;
 // ce qui fait marcher le bouton « précédent » du navigateur et permet de partager un lien.
 const App = (() => {
   const panneau = document.getElementById('panneau'), scenePanneau = document.getElementById('scenePanneau');
@@ -44,7 +44,7 @@ const App = (() => {
   function pContinent() {
     return `<h1>${CONTINENT.nom}</h1><div class="sous">le continent</div>` +
       CONTINENT.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
-      '<h3>Jouer</h3>' + bouton('aventure', '<span><b>▶ L’aventure d’Elodie</b><small>Prologue · tes choix changent l’histoire</small></span>', 'entrer') +
+      '<h3>Jouer</h3>' + bouton('aventure', '<span><b>▶ L’aventure d’Elodie</b><small>Prologue et chapitre 1 · tes choix changent l’histoire</small></span>', 'entrer') +
       '<h3>Les royaumes</h3>' + ATLAS.royaumes.map(R => {
         const plus = ROYAUME_PLUS[R.id];
         return bouton(R.id, `<i class="puce" style="background:${plus.couleur}"></i><span><b>${echapper(titreRoyaume(R))}</b>` +
@@ -121,7 +121,7 @@ const App = (() => {
   // ---------- affichage ----------
   function afficher() {
     const { parts, livre, film } = lire();
-    const menu = parts[0] === 'aventure' ? !['1', '2', '3'].includes(parts[1]) && 'parties' : !parts.length && !livre && !film && 'accueil';
+    const menu = parts[0] === 'aventure' ? !['1', '2', '3'].includes(parts[1]) && 'parties' : parts[0] === 'credits' ? 'credits' : !parts.length && !livre && !film && 'accueil';
     if (menu) {
       Livre.fermer(); Film.fermer(); Lieu.cacher(); Aventure.cacher(); atlas.hidden = true; chemin = '';
       document.title = menu === 'parties' ? 'L’Aventure d’Elodie · Varennes' : 'Varennes';

@@ -50,6 +50,7 @@
     <h1 id="avTitre"></h1>
     <a href="#/aventure" title="Revenir aux parties sauvegardées">Parties</a>
     <button id="avRetour" data-av="revenir" title="Revenir au dernier choix">↶ Dernier choix</button>
+    <button id="avSon" data-av="son" title="Couper ou remettre le son (touche M)">Son : oui</button>
     <button id="avCahierOuvrir" data-av="cahier">Cahier</button>
     <button id="avSacOuvrir" data-av="sac" title="Ouvrir l’inventaire (touche I)">Inventaire</button>
   </div>
@@ -61,11 +62,12 @@
     <div class="av-choix" id="avChoix" hidden></div>
   </div>
   <div class="av-fin" id="avFin" hidden>
-    <h2>Fin du prologue</h2>
-    <p>Voici ce qu’Elodie a écrit dans son cahier. L’histoire s’en souviendra.</p>
+    <h2 id="avFinTitre"></h2>
+    <p id="avFinTexte"></p>
     <ul id="avFinNotes"></ul>
-    <div class="av-boutons"><button data-av="revenir">Changer le dernier choix</button><button data-av="recommencer">Recommencer</button><a href="#/monde">Explorer le monde</a></div>
+    <div class="av-boutons"><button data-av="continuer" id="avFinSuite" class="principal" hidden></button><button data-av="revenir">Changer le dernier choix</button><button data-av="recommencer">Recommencer</button><a href="#/monde">Explorer le monde</a></div>
   </div>
+  <div class="av-cahier" id="avFenetre" hidden><div class="av-fenetre" id="avFenetreCorps" role="dialog" aria-labelledby="avFenetreTitre"></div></div>
   <div class="av-annonce" id="avAnnonce" role="status" hidden></div>
   <div class="av-cahier" id="avSac" hidden>
     <div class="av-sac" role="dialog" aria-modal="true" aria-labelledby="avSacTitre">
@@ -121,10 +123,14 @@
 <script src="plateforme/js/carte.js"></script>
 <script src="plateforme/js/film.js"></script>
 <script src="plateforme/js/lieu.js"></script>
+<script src="plateforme/js/sons.js"></script>
 <script src="plateforme/js/tableau.js"></script>
 <script src="plateforme/js/aventure.js"></script>
 <script src="plateforme/aventures/prologue.js"></script>
 <script src="plateforme/aventures/gestes.js"></script>
+<script src="plateforme/aventures/chapitre-1.js"></script>
+<script src="plateforme/aventures/chapitre-1-suite.js"></script>
+<script src="plateforme/aventures/sons.js"></script>
 <script src="plateforme/js/menu.js"></script>
 <script src="plateforme/js/app.js"></script>
 </body>

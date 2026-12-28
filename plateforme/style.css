@@ -254,6 +254,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-decor[data-lumiere=aube]::after { background: linear-gradient(#f0c8b8, #9aa8d8); }
 /* la carte de la promenade recouvre exactement le décor « cover » en 16/9 */
 .av-carte { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 16 / 9; width: max(100%, calc((100dvh - var(--barre)) * 16 / 9)); }
+.av-carte.en-scene { transform: none; aspect-ratio: auto; }
 .av-carte .bat { border-color: rgba(255, 233, 168, .75); background: rgba(255, 240, 200, .1); }
 .av-carte .bat:hover { background: rgba(255, 240, 200, .28); }
 .av-carte .bat-nom { font-size: 16px; }
@@ -313,6 +314,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-cahier .livre-fermer { width: 44px; height: 44px; }
 .aventure ul { margin: 16px 0; padding: 0; list-style: none; }
 .aventure li { padding: 9px 0; font-style: italic; line-height: 1.4; border-bottom: 1px solid #c9ae7c; }
+.av-cahier > .av-fenetre { width: min(520px, 92vw); text-align: center; }
+.av-fenetre h2 { margin: 16px 0 6px; }
+.av-fenetre .av-socle { height: 220px; }
+.av-fenetre .av-socle img { width: 192px; height: 192px; }
+.av-fenetre .av-boutons { justify-content: center; }
 .av-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 /* ---------- menu et parties ---------- */
@@ -340,6 +346,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu-image[data-lumiere=aube]::after { background: linear-gradient(#f0c8b8, #9aa8d8); }
 .menu-archive, .menu-retour { color: var(--parchemin2); font-size: 16px; text-shadow: 0 2px 3px #000; padding: 10px 14px; }
 .menu-retour { font-size: 19px; }
+.menu-bas { margin: 0; text-align: center; }
+.menu-credits { max-width: 640px; padding: 8px 28px 20px; color: var(--encre, #2c1c12); background: var(--parchemin); border: 3px solid #3a2418; font: 19px/1.5 var(--texte); }
+.menu-credits h2 { margin: 16px 0 4px; font-size: 21px; }
+.menu-credits p { margin: 0; }
+.menu-credits a { color: #8a3512; }
 :is(.menu-archive, .menu-retour):is(:hover, :focus-visible) { color: var(--or-clair); outline: none; text-decoration-thickness: 3px; }
 .menu-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; width: min(1180px, 100%); }
 .slot { position: relative; min-height: 400px; display: flex; }
@@ -390,3 +401,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .av-barre button { padding: 6px 10px; font-size: 14px; }
   .av-fin, .av-cahier > div { padding: 22px 20px; font-size: 18px; }
 }
+.av-boutons button.principal { background: var(--or-clair); font-weight: 700; }

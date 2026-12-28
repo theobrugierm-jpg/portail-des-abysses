@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écouter les sons de l’aventure</title>
+<style>
+  body { margin: 0; padding: 32px 20px 60px; color: #2c1c12; background: #eadcb8; font: 18px/1.5 Georgia, serif; }
+  main { max-width: 920px; margin: auto; }
+  h1 { margin: 0 0 6px; font-size: 30px; } h2 { margin: 34px 0 10px; font-size: 22px; } p { margin: 0 0 12px; max-width: 62ch; }
+  div { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  button { min-height: 44px; padding: 8px 14px; font: inherit; text-align: left; color: #2c1c12; background: #fbf3dc; border: 2px solid #3a2418; cursor: pointer; }
+  button:hover { background: #f3d98b; } button:focus-visible { outline: 3px solid #9b3d14; outline-offset: 2px; } button.joue { color: #fbf3dc; background: #3a2418; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Les sons de l’aventure</h1>
+  <p>Clique pour écouter, clique encore pour arrêter. Le nom affiché est celui à donner pour demander un changement.</p>
+  <h2>Ambiances</h2><p>Fabriquées pour le jeu. Elles tournent en boucle.</p><div id="ambiances"></div>
+  <h2>Sons fabriqués pour le jeu</h2><div id="maison"></div>
+  <h2>Sons de Kenney</h2><p>Pack « RPG Audio », libre de droits (CC0), kenney.nl.</p><div id="kenney"></div>
+</main>
+<script>
+  const FABRIQUES = 'pas-herbe-1 pas-herbe-2 pas-herbe-3 pas-herbe-4 pas-lourd choc-terre craquement branche feuillage fleche fleche-touche corde siffle grogne rugit plainte brame naseaux magie onde affute acier gouttes poing corps bois-fendu explosion'.split(' ');
+  let joue = null;
+  const arreter = () => { if (joue) { joue.a.pause(); joue.b.classList.remove('joue'); } joue = null; };
+  const SONS = { recu(sons, duree) {
+    for (const [nom, mp3] of Object.entries(sons)) {
+      const b = document.createElement('button'); b.textContent = nom;
+      b.addEventListener('click', () => {
+        const encore = joue && joue.b === b; arreter(); if (encore) return;
+        const a = new Audio('data:audio/mpeg;base64,' + mp3); a.loop = !!duree; if (duree) a.volume = .5; a.onended = arreter; joue = { a, b }; b.classList.add('joue'); a.play();
+      });
+      document.getElementById(duree ? 'ambiances' : FABRIQUES.includes(nom) ? 'maison' : 'kenney').append(b);
+    }
+  } };
+</script>
+<script src="feu.js"></script><script src="vent.js"></script><script src="feuilles.js"></script><script src="oiseaux.js"></script><script src="eau.js"></script><script src="grillons.js"></script><script src="faille.js"></script><script src="effets.js"></script>
+</body>
+</html>

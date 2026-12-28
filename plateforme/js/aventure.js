@@ -1,9 +1,18 @@
 // Aventure à choix : lit les étapes écrites dans plateforme/aventures/, affiche décor, personnages, dialogues et choix.
 // Trois parties (étape, choix retenus, cahier, inventaire) sont gardées dans le navigateur, sur cet appareil, à chaque écran.
-const RECIT = { etapes: {}, films: {}, gestes: {}, objets: {}, depart: [] };
-function AVENTURE(a) { Object.assign(RECIT, a); }
+const RECIT = { etapes: {}, films: {}, gestes: {}, objets: {}, persos: {}, decors: {}, depart: [], chapitres: {} };
+let chapitreEnCours = '';                       // chaque ETAPE appartient au dernier chapitre ouvert par AVENTURE
+// Un chapitre ajoute ses décors, personnages et objets à ceux des précédents ; le début de la partie reste celui du premier.
+function AVENTURE(a) {
+  for (const k of ['persos', 'decors', 'films', 'objets']) Object.assign(RECIT[k], a[k]);
+  RECIT.chapitres[a.id] = { nom: a.nom, titre: a.titre }; chapitreEnCours = a.id;
+  if (!RECIT.debut) { RECIT.debut = a.debut; RECIT.depart = a.depart || []; }
+}
 function GESTES(g) { Object.assign(RECIT.gestes, g); }
-function ETAPE(e) { RECIT.etapes[e.id] = e; }
+function ETAPE(e) {
+  if (RECIT.etapes[e.id]) console.error('Deux étapes portent le même nom : ' + e.id);      // la seconde effacerait la première
+  RECIT.etapes[e.id] = { chapitre: chapitreEnCours, ...e };
+}
 
 const Aventure = (() => {
   const CLE = n => 'varennes.aventure.partie' + n, ANCIENNE = 'varennes.aventure.v1', PARTIES = 3;
@@ -42,11 +51,14 @@ const Aventure = (() => {
   const etape = () => RECIT.etapes[p.etape];
 
   // ---------- lecture du texte ----------
-  // « loup=sauve » : ce choix a été fait ; « vu-halle » : cette étape a été vue
+  // « loup=sauve » : ce choix a été fait ; « vu-halle » : cette étape a été vue ; « a-baume » : Elodie possède cet objet
   function vrai(condition) {
+    if (condition.startsWith('a-')) return p.objets.includes(condition.slice(2).trim());
     const [cle, valeur] = condition.split('=').map(s => s.trim());
     return valeur === undefined ? !!p.retient[cle] : p.retient[cle] === valeur;
   }
+  // « vers » : le nom d'une étape, ou une liste [[condition, étape], …, étape] ; la première condition vraie l'emporte
+  const suivante = vers => Array.isArray(vers) ? vers.map(v => Array.isArray(v) ? vrai(v[0]) && v[1] : v).find(Boolean) : vers;
   function decouper(corps) {
     const sortie = []; let garde = true;
     for (const bloc of (corps || '').trim().replace(/^(\[\[(?:si:[^\]]*|sinon|fin)\]\])$/gm, '\n$1\n').split(/\n\s*\n/)) {
@@ -79,15 +91,25 @@ const Aventure = (() => {
   }
   const sprite = (n, place, d) => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place });
   const duree = g => (g.t || 0) + (g.suite || []).length / (g.ips || 8) * 1000 + (g.tenir || 0);
-  // Enchaîne les gestes de chacun : chaque geste part de là où le précédent s'est arrêté. Ceux de l'écran en cours se jouent, les autres sont déjà finis.
+  // le bras bandé d'Elodie se voit jusqu'à la fin du chapitre 1
+  const dessin = g => `plateforme/img/aventure/gestes/${g.img}${g.img === 'elodie-suite' && p.retient.cerf === 'doux' ? '-bande' : ''}.png`;
+  // Enchaîne les gestes de chacun : chaque geste part de là où le précédent s'est arrêté. Ceux de l'écran en cours se jouent, les autres sont déjà
+  // finis, sauf s'ils se jouent encore : si on lit vite, une marche se termine au lieu de sauter à l'arrivée.
   function suivre(gestes, places, d) {
     const qui = {}, t = performance.now();
     for (const { id, neuf } of gestes) {
-      const g = RECIT.gestes[id], la = qui[g.qui], ici = la ? la.g.a : places[g.qui] || g.de || g.a;
-      const debut = neuf ? (la && la.neuf ? la.debut + duree(la.g) : t) + (g.attente || 0) : -1e7;      // deux gestes du même personnage : l'un après l'autre
-      const complet = { ...g, img: `plateforme/img/aventure/gestes/${g.img}.png`, de: g.de || ici, a: g.a || g.de || ici };
+      const vif = !neuf && Tableau.geste(id);
+      if (vif) { qui[vif.nom] = { ...vif, neuf: false }; continue; }
+      const g = RECIT.gestes[id], la = qui[g.qui], marche = !!(g.a || g.de);
+      const ici = la ? (neuf && !la.neuf && marche && Tableau.place(g.qui)) || la.g.a : neuf && Tableau.place(g.qui) || places[g.qui] || g.de || g.a;
+      const attend = la && (la.neuf ? la.debut + duree(la.g) : marche ? 0 : la.debut + (la.g.t || 0));     // l'un après l'autre ; rester sur place attend la fin de la marche
+      const debut = neuf ? Math.max(t, attend || 0) + (g.attente || 0) : -1e7;
+      const cadrer = p => [Tableau.bord(p[0], (g.cote || [96])[0] / 2 + 4 + (g.retrait || 0)), p[1]];
+      const depart = g.reprend ? !la && neuf && Tableau.place(g.qui) || g.a : g.de || ici;
+      const complet = { ...g, img: dessin(g), de: cadrer(depart), a: cadrer(g.a || g.de || ici) };
+      if (g.vitesse) complet.t = Math.hypot(complet.a[0] - complet.de[0], complet.a[1] - complet.de[1]) / g.vitesse * 1000;     // pixels par seconde
       const avant = la ? la : places[g.qui] && RECIT.persos[g.qui] ? sprite(g.qui, places[g.qui], d) : { nom: g.qui, place: complet.de };
-      qui[g.qui] = { nom: g.qui, g: complet, neuf, debut, avant };
+      qui[g.qui] = { nom: g.qui, id, g: complet, neuf, debut, avant };
     }
     return qui;
   }
@@ -146,31 +168,38 @@ const Aventure = (() => {
   let prevues = null;
   function prevoir(e) {
     if (prevues === ecrans) return; prevues = ecrans;
-    const suivantes = [e.vers, ...(e.choix || []).map(c => c.vers)].map(v => (RECIT.etapes[v] || {}).decor);
+    const suivantes = [...[e.vers].flat(2), ...(e.choix || []).map(c => c.vers)].map(v => (RECIT.etapes[v] || {}).decor);
     for (const id of [...ecrans.filter(x => x.ordre === 'decor').map(x => x.valeur), ...suivantes]) if (RECIT.decors[id]) Tableau.charger(RECIT.decors[id]);
-    for (const x of ecrans) if (x.ordre === 'geste') for (const id of x.valeur.split(',')) Tableau.chargerGeste({ img: `plateforme/img/aventure/gestes/${RECIT.gestes[id.trim()].img}.png` });
+    for (const x of ecrans) if (x.ordre === 'geste') for (const id of x.valeur.split(',')) Tableau.chargerGeste({ img: dessin(RECIT.gestes[id.trim()]) });
+    for (const x of ecrans) if (x.ordre === 'musique' || x.ordre === 'decor') Sons.prevoirMusique(x);
+    Sons.prevoir(ecrans.filter(x => x.ordre === 'geste').flatMap(x => x.valeur.split(',').map(s => s.trim())), ecrans.filter(x => x.ordre === 'film').map(x => x.valeur));
   }
 
   // Rejoue décor et personnages jusqu'au pas courant, puis affiche ce pas.
   function afficher() {
     const e = etape();
-    let d = e.decor, qui = e.persos || [], gestes = [];
+    let d = e.decor, qui = e.persos || [], gestes = [], sons = [], air;       // air : musique demandée par le texte ; sinon celle du décor
+    Sons.chapitre(etape().chapitre);
     const vus = ecrans.slice(0, p.pas + 1), dernier = vus.slice(0, -1).findLastIndex(x => !x.ordre || x.ordre === 'film');     // l'écran lu juste avant
     for (const [i, x] of vus.entries()) {
-      if (x.ordre === 'decor') { d = x.valeur; gestes = []; }
+      if (x.ordre === 'decor') { d = x.valeur; gestes = []; air = undefined; }
+      if (x.ordre === 'musique') air = x.valeur;
       if (x.ordre === 'geste') for (const id of x.valeur.split(',')) gestes.push({ id: id.trim(), neuf: i > dernier });
+      if (x.ordre === 'son' && i > dernier) sons.push(x.valeur);
       if (x.ordre === 'persos') qui = x.valeur.split(',').map(s => s.trim()).filter(Boolean);
     }
     p.decor = d; garder();
-    if (memeLieu(decorActuel, d)) { enDouceur(d); montrerPas(e, qui, true, gestes); prevoir(e); }
-    else auNoir(() => { poserDecor(d); montrerPas(e, qui, false, gestes); prevoir(e); });
+    if (memeLieu(decorActuel, d)) { enDouceur(d); montrerPas(e, qui, true, gestes); Sons.musique(air, d); sons.forEach(s => Sons.jouer(s, .7)); prevoir(e); }
+    else auNoir(() => { poserDecor(d); montrerPas(e, qui, false, gestes); Sons.musique(air, d); sons.forEach(s => Sons.jouer(s, .7)); prevoir(e); });
   }
   function montrerPas(e, qui, doux, gestes) {
+    const change = SONS.ecrans[p.etape]; Sons.lieu(change && p.pas >= change[0] ? change[1] : decorActuel);
     poserPersos(qui, doux, gestes);
     $('avTitre').textContent = e.titre;
     $('avRetour').disabled = !p.pile.length;
-    dialogue.classList.toggle('promenade', !!e.carte); carte.hidden = true; $('avFin').hidden = true; montrerChoix([]);
-    if (e.fin) return montrerFin();
+    dialogue.classList.toggle('promenade', !!e.carte); carte.hidden = true; $('avFin').hidden = fenetre.hidden = true; montrerChoix([]);
+    if (e.fin) return montrerFin(e);
+    if (e.fenetre) return montrerFenetre(e);
     if (e.carte) return montrerCarte(e.carte);
     const x = ecrans[p.pas];
     if (x.ordre === 'film') return lancerFilm(x.valeur);
@@ -199,9 +228,9 @@ const Aventure = (() => {
   }
   function avancer() {
     const e = etape();
-    if (passage || enFilm || e.fin || e.carte || !ferme()) return;
+    if (passage || enFilm || e.fin || e.carte || e.fenetre || !ferme()) return;
     if (p.pas < ecrans.length - 1) { p.pas++; sauterOrdres(); afficher(); }
-    else if (e.vers) entrer(e.vers);
+    else if (e.vers) entrer(suivante(e.vers));
   }
   // [[objet: +baume]] : Elodie reçoit un objet ; [[objet: -bois]] : elle ne l'a plus ; [[objet: hache=promise]] : sa description change
   function ranger(valeur) {
@@ -216,14 +245,14 @@ const Aventure = (() => {
   function annoncer(id) {
     const o = RECIT.objets[id], a = $('avAnnonce');
     a.innerHTML = `<img src="${echapper(o.img)}" alt=""><span>Ajouté à l’inventaire<b>${echapper(o.nom)}</b></span>`;
-    a.hidden = false; clearTimeout(annonce); annonce = setTimeout(() => { a.hidden = true; }, 3600);
+    Sons.jouer('sac', .35); a.hidden = false; clearTimeout(annonce); annonce = setTimeout(() => { a.hidden = true; }, 3600);
   }
   function noter(n) { if (!p.notes.includes(n)) p.notes.push(n); }
   // avant chaque décision, on garde une copie de la partie pour pouvoir revenir en arrière
   function marquer() { const { pile, ...photo } = p; pile.push(JSON.stringify(photo)); }
   function choisir(c) {
     marquer(); Object.assign(p.retient, c.retient);
-    if (c.note) noter(c.note);
+    if (c.note) { noter(c.note); Sons.jouer('page', .3); }
     entrer(c.vers);
   }
   function revenir() {
@@ -240,7 +269,7 @@ const Aventure = (() => {
   }
   function oublier(b) { if (b.dataset.sur) { b.textContent = b.dataset.sur; delete b.dataset.sur; b.classList.remove('danger'); } }
   function reprendre() {
-    fermerFilm(); cahier.hidden = sac.hidden = $('avAnnonce').hidden = true;
+    fermerFilm(); cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; Tableau.vider();
     ecrans = decouper(etape().corps); p.pas = Math.max(0, Math.min(p.pas, ecrans.length - 1)); sauterOrdres(); afficher();
   }
   function fermerFilm() { if (enFilm) { enFilm = false; boite.classList.remove('projection', 'fixe'); Tableau.arreter(); Film.fermer(); } }
@@ -249,20 +278,35 @@ const Aventure = (() => {
   const vus = c => c.lieux.filter(l => p.retient['vu-' + l.vers]);
   function montrerCarte(c) {
     const restants = c.lieux.filter(l => !vus(c).includes(l));
+    const scene = !!RECIT.decors[decorActuel].places;      // dans un décor en scène, les zones sont en % de la scène (320 x 180)
+    carte.classList.toggle('en-scene', scene); if (!scene) carte.style.cssText = '';
     const actions = restants.map(l => ({ texte: l.nom, faire: () => { marquer(); entrer(l.vers); } }));
     carte.innerHTML = restants.map((l, i) => `<button class="bat" data-i="${i}" style="left:${l.zone[0]}%;top:${l.zone[1]}%;width:${l.zone[2]}%;height:${l.zone[3]}%"><span class="bat-nom">${echapper(l.nom)}</span></button>`).join('');
     carte.hidden = false;
-    montrerTexte({ texte: vus(c).length ? c.encore : c.invite }); montrerChoix(actions);
+    montrerTexte({ texte: vus(c).length ? c.encore : c.invite }); montrerChoix(actions); Tableau.caler();
   }
 
   // ---------- fin et cahier ----------
   const lignes = () => p.notes.map(n => `<li>${enLigne(n)}</li>`).join('');
-  function montrerFin() {
+  function montrerFin(e) {
     dialogue.hidden = true; $('avFin').hidden = false;
+    $('avFinTitre').textContent = e.titre; $('avFinTexte').textContent = e.texte || 'Voici ce qu’Elodie a écrit dans son cahier. L’histoire s’en souviendra.';
+    const c = e.vers && RECIT.chapitres[RECIT.etapes[e.vers].chapitre], b = $('avFinSuite');
+    b.hidden = !c; if (c) b.textContent = `Continuer : ${c.nom}, ${c.titre}`;
     $('avFinNotes').innerHTML = lignes();
+  }
+  // Une fenêtre propose d'utiliser un objet : son image, une phrase et les choix de l'étape
+  const fenetre = $('avFenetre');
+  function montrerFenetre(e) {
+    const o = RECIT.objets[e.fenetre.objet];
+    dialogue.hidden = true; fenetre.hidden = false; choix.actions = e.choix.map(c => () => choisir(c));
+    $('avFenetreCorps').innerHTML = `<div class="av-socle"><img src="${echapper(o.img)}" alt="" draggable="false"></div><h2 id="avFenetreTitre">${echapper(e.fenetre.titre)}</h2><p>${enLigne(e.fenetre.texte)}</p>` +
+      `<div class="av-boutons">${e.choix.map((c, i) => `<button data-i="${i}">${echapper(c.texte)}</button>`).join('')}</div>`;
+    fenetre.querySelector('.av-boutons button').focus({ preventScroll: true });
   }
   function ouvrirCahier(oui) {
     if (enFilm) return;
+    if (oui === cahier.hidden) Sons.jouer(oui ? 'cahier' : 'cahier-ferme', .4);
     sac.hidden = true; $('avNotes').innerHTML = lignes() || '<li class="vide">Les pages sont encore blanches.</li>';
     cahier.hidden = !oui; (oui ? $('avCahierFermer') : $('avCahierOuvrir')).focus();
   }
@@ -272,6 +316,7 @@ const Aventure = (() => {
   let choisi = '';
   function ouvrirSac(oui) {
     if (enFilm) return;
+    if (oui === sac.hidden) Sons.jouer('sac', .3);
     sac.hidden = !oui; if (oui) { cahier.hidden = true; $('avAnnonce').hidden = true; montrerSac(p.objets.includes(choisi) ? choisi : p.objets[0]); }
     (oui ? sac.querySelector('.choisi') || $('avSacFermer') : $('avSacOuvrir')).focus();
   }
@@ -290,21 +335,22 @@ const Aventure = (() => {
     const b = e.target.closest('button');
     if (b && b.dataset.objet) { const id = b.dataset.objet; montrerSac(id); sac.querySelector('.choisi').focus(); return; }
     if (b && b.dataset.i !== undefined) { choix.actions[+b.dataset.i](); return; }
-    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), sac: () => ouvrirSac(sac.hidden), 'fermer-sac': () => ouvrirSac(false), passer: Tableau.passer, revenir, recommencer: () => confirmer(b) })[b.dataset.av](); return; }
+    if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), sac: () => ouvrirSac(sac.hidden), son: Sons.basculer, 'fermer-sac': () => ouvrirSac(false), passer: Tableau.passer, continuer: () => entrer(etape().vers), revenir, recommencer: () => confirmer(b) })[b.dataset.av](); return; }
     if (e.target === cahier) { ouvrirCahier(false); return; }
     if (e.target === sac) { ouvrirSac(false); return; }
-    if (e.target.closest('#avSac, #avCahier, #avFin, .av-barre')) return;
+    if (e.target.closest('#avSac, #avCahier, #avFin, #avFenetre, .av-barre')) return;
     if (choix.hidden) avancer();
   });
   document.addEventListener('keydown', e => {
     if (boite.hidden || e.repeat || passage) return;
     if (Tableau.enCours() && e.key === 'Escape') { e.stopImmediatePropagation(); Tableau.passer(); return; }
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) { Sons.basculer(); return; }
     if (enFilm) return;
     if (!cahier.hidden) { if (e.key === 'Escape') ouvrirCahier(false); return; }
     if ((e.key === 'i' || e.key === 'I') && !e.ctrlKey && !e.metaKey && !e.altKey) { ouvrirSac(sac.hidden); return; }
     if (!sac.hidden) { if (e.key === 'Escape') ouvrirSac(false); return; }
-    if (/^[1-9]$/.test(e.key) && !choix.hidden && choix.actions[+e.key - 1]) choix.actions[+e.key - 1]();
-    else if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && choix.hidden && !e.target.closest('.av-barre button, .av-fin button, a')) { e.preventDefault(); avancer(); }
+    if (/^[1-9]$/.test(e.key) && !(choix.hidden && fenetre.hidden) && choix.actions[+e.key - 1]) choix.actions[+e.key - 1]();
+    else if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && choix.hidden && fenetre.hidden && !e.target.closest('.av-barre button, .av-fin button, a')) { e.preventDefault(); avancer(); }
   });
 
   return {
@@ -322,11 +368,11 @@ const Aventure = (() => {
         if (!q) return { n, vide: true };
         if (q === 'illisible') return { n, illisible: true };
         const e = RECIT.etapes[q.etape];
-        return { n, titre: e.titre, fini: !!e.fin, decor: RECIT.decors[q.decor] ? q.decor : e.decor, quand: q.quand, temps: q.temps, choix: q.pile.length, objets: q.objets.map(o => RECIT.objets[o]).filter(Boolean) };
+        return { n, titre: e.titre, fini: !!e.fin && !e.aSuivre, chapitre: RECIT.chapitres[e.chapitre], decor: RECIT.decors[q.decor] ? q.decor : e.decor, quand: q.quand, temps: q.temps, choix: q.pile.length, objets: q.objets.map(o => RECIT.objets[o]).filter(Boolean) };
       });
     },
     supprimer(n) { try { localStorage.removeItem(CLE(n)); } catch (e) { /* rien à supprimer */ } },
     peutGarder,
-    cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
+    cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); Sons.silence(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
   };
 })();
