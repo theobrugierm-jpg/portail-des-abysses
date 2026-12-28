@@ -819,7 +819,7 @@ ETAPE({
   corps: `
 [[geste: carr-elodie-entre, carr-lisa-entre]]
 
-Au matin, les traces se séparent. Les bottes descendent vers le sud. L’herbe noire vient des hauts.
+Au matin, les traces se séparent. Les bottes descendent vers le sud. L’herbe noire descend d’en haut, passe derrière elles et file droit vers Combe-aux-Hêtres.
 
 [[geste: l-debout-g]]
 
@@ -832,11 +832,15 @@ Elodie regarde de l’autre côté. Sous ses pieds, elle sent encore ce poids, t
 [[geste: l-montre]]
 
 **Lisa :** Elo ? C’est par là.
+
+[[geste: e-montre-g, l-debout-g]]
+
+**Elodie :** Et l’herbe, elle va par là. Chez moi. Chez papa et maman.
 `,
   choix: [
-    { texte: 'Remonter l’herbe noire', retient: { route: 'ombre' }, vers: 'route-ombre',
-      note: 'J’ai choisi l’herbe noire, pour maman, pour papa, pour le village. Lisa est partie chercher Clem sans moi. On ne s’était jamais quittées comme ça.' },
-    { texte: 'Suivre les bottes', retient: { route: 'bottes' }, vers: 'route-bottes',
+    { texte: 'Remonter l’herbe noire, pour protéger ses parents', retient: { route: 'ombre' }, vers: 'route-ombre',
+      note: 'J’ai choisi l’herbe noire, pour ma mère, pour mon père, pour le village. Lisa est partie chercher Clem sans moi. On ne s’était jamais quittées comme ça.' },
+    { texte: 'Suivre les bottes, pour sauver Clem', retient: { route: 'bottes' }, vers: 'route-bottes',
       note: 'J’ai choisi Clem. Dans notre dos, l’herbe noire continue d’avancer. Je n’ai pas dit à Lisa à quelle vitesse.' }
   ]
 });
@@ -859,7 +863,7 @@ Lisa ne répond pas tout de suite. Elle a déjà compris.
 
 [[geste: e-baisse-g]]
 
-**Elodie :** Presque chez moi.
+**Elodie :** Presque chez moi. Elle ne vient pas de chez nous, Lisa. Elle y va.
 
 [[geste: carr-maison]]
 
@@ -867,7 +871,7 @@ Elle voit la maison. Son père près du feu, sa mère avec ses bêtes. Et la ter
 
 [[geste: carr-maison-fin, e-inquiete, l-debout-g]]
 
-**Elodie :** Papa marche avec une canne, Lisa. Si ça s’ouvre là-bas, il ne courra pas. Et maman ne partira jamais sans ses bêtes.
+**Elodie :** Papa marche avec une canne, Lisa. Si ça s’ouvre là-bas, il ne courra pas. Et ma mère ne partira jamais sans ses bêtes.
 
 [[si: depart=dit]]
 **Elodie :** Il est resté debout devant la porte jusqu’à ce qu’on disparaisse. Je ne veux pas que ce soit la dernière image que j’ai de lui.
@@ -1052,7 +1056,7 @@ Lisa avait déjà préparé ses arguments. On les voit tous lui rester dans la g
 
 [[geste: l-debout-g]]
 
-**Lisa :** Tu es sûre ? Et l’herbe ? Et tes parents ?
+**Lisa :** Tu es sûre ? Et l’herbe ? Elle va droit chez tes parents.
 
 **Elodie :** Papa a tenu trois hivers face à une armée. Il tiendra bien face à de l’herbe.
 

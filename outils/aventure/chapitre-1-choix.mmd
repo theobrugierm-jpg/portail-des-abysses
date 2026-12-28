@@ -37,9 +37,10 @@ flowchart TB
   C6 -->|"Avec Lisa"| B6["6B · Les racines de l'arc aident,<br/>une veine noire y reste"]:::suite
   A6 --> S6(["Une silhouette derrière la faille,<br/>puis l'aube et le carrefour"]):::scene
   B6 --> S6
-  S6 --> C7{"CHOIX 7<br/>Quelle route ?"}:::choix
-  C7 -->|"Remonter l'herbe noire"| A7["7A · Dispute : Elodie et Lisa<br/>se séparent"]:::suite
-  C7 -->|"Suivre les bottes"| B7["7B · Elles restent ensemble"]:::suite
+  S6 --> E6["L'herbe noire file droit<br/>vers Combe-aux-Hêtres"]:::effet
+  E6 --> C7{"CHOIX 7<br/>Quelle route ?"}:::choix
+  C7 -->|"Remonter l'herbe noire,<br/>pour protéger ses parents"| A7["7A · Dispute : Elodie et Lisa<br/>se séparent"]:::suite
+  C7 -->|"Suivre les bottes,<br/>pour sauver Clem"| B7["7B · Elles restent ensemble"]:::suite
   A7 --> E7["Ce que Lisa dit dépend du baume, de la peur avouée,<br/>de la faille et des coins fouillés au camp"]:::effet
   E7 --> F1(["Fin : Elodie suit l'ombre"]):::scene
   B7 --> F2(["Fin : Elodie suit les soldats"]):::scene
