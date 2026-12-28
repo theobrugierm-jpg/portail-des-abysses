@@ -148,26 +148,8 @@ def derriere(n, u=1.):
 
 
 # ---------- le carrefour ----------
-LETTRES = {'C': '.## #.. #.. #.. .##', 'O': '.#. #.# #.# #.# .#.', 'M': '#...# ##.## #.#.# #...# #...#', 'B': '##. #.# ##. #.# ##.', 'E': '### #.. ##. #.. ###'}
-def panneau(a, x, y):
-    """Vieux panneau de bois, pied en (x, y) : une flèche vers la gauche, « COMBE » gravé."""
-    def bloc(x0, y0, x1, y1, c): a[Y0 + y0:Y0 + y1, X0 + x0:X0 + x1] = hx(c)
-    bloc(x - 3, y - 36, x + 3, y + 1, '2c1a16'); bloc(x - 2, y - 35, x + 2, y, '7a5236'); bloc(x - 2, y - 35, x - 1, y, 'a87a50'); bloc(x + 1, y - 35, x + 2, y, '54362a')
-    g, h, d = x - 17, y - 33, x + 17                        # la planche : pointe à gauche
-    for j in range(13):
-        r = abs(j - 6); bloc(g - 7 + r, h + j, d + 1, h + j + 1, '2c1a16')
-        if 0 < j < 12: bloc(g - 6 + r, h + j, d, h + j + 1, 'dcb27c' if j == 1 else '94683f' if j == 11 else 'c0925c')
-    u = g + 3
-    for l in 'COMBE':
-        q = LETTRES[l].split()
-        for j, r in enumerate(q):
-            for i, v in enumerate(r):
-                if v == '#': a[Y0 + h + 4 + j, X0 + u + i] = hx('3a2018')
-        u += len(q[0]) + 2
-
-
 def carrefour():
-    """Le vieux hêtre au milieu. À gauche l'herbe noire descend des hauts, quitte le chemin et file vers le village, là où montre le panneau ;
+    """Le vieux hêtre au milieu. À gauche l'herbe noire descend des hauts, quitte le chemin et file vers le village (hors du cadre, à gauche) ;
     à droite les bottes descendent vers le sud."""
     t, k = bois((190, 150), (250, 30), ((-104, 84, 18, 64), (66, 72, 12, 62), (236, 72, 11, 65), (290, 76, 14, 63), (414, 98, 24, 67)), rai=((40, 22, 140), (230, 40, 158), (330, 26, 150)))
     gauche = (SY > 70) & (SY < 160) & (np.abs(SX - np.interp(SY, (70, 88, 112, 158), (10, -36, 20, 150))) < np.interp(SY, (70, 158), (5, 30)) + 2 * D.bruit(28, 9, 3))
@@ -176,7 +158,7 @@ def carrefour():
     K.pas_de_bottes(t, [(196 + 26 * i, float(np.interp(196 + 26 * i, (150, 220, 320, 440), (152, 152, 166, 206))) + (i % 3 - 1) * 5) for i in range(9)], (1, 4, 7))
     B.herber(t, k, ((60, 118, 130, 40), (290, 170, 150, 28), (160, 120, 46, 24)))
     B.planter(t, hetres=((160, 128, 44, 61), (322, 132, 22, 66)), rochers=((-74, 116, 20, 18, 5), (-50, 122, 10, 8, 6), (366, 226, 15, 12, 8), (-20, 218, 13, 10, 9)), fougeres=((226, 122, 3, 12), (-96, 134, 4, 14), (-88, 190, 7, 17), (40, 256, 9, 18), (300, 268, 10, 18), (-50, 272, 11, 18)))
-    a = np.uint8(np.clip(t.px.astype(float) * np.array([1.05, 1.03, .98]) + 5, 0, 255)); panneau(a, 30, 143); return a
+    a = np.uint8(np.clip(t.px.astype(float) * np.array([1.05, 1.03, .98]) + 5, 0, 255)); return a
 
 
 def montee():
