@@ -357,7 +357,7 @@ const Aventure = (() => {
     montrer(n) {
       const q = lire(n);
       if (q === 'illisible') { location.replace('#/aventure'); return; }
-      boite.hidden = false; decorActuel = ''; numero = n; vuA = Date.now(); boite.querySelectorAll('[data-sur]').forEach(oublier);
+      boite.hidden = false; document.body.classList.add('en-jeu'); decorActuel = ''; numero = n; vuA = Date.now(); boite.querySelectorAll('[data-sur]').forEach(oublier);
       p = q || neuve(); if (q) reprendre(); else entrer(p.etape);
     },
     // de quoi remplir l'écran des parties
@@ -373,6 +373,6 @@ const Aventure = (() => {
     },
     supprimer(n) { try { localStorage.removeItem(CLE(n)); } catch (e) { /* rien à supprimer */ } },
     peutGarder,
-    cacher() { if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); Sons.silence(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
+    cacher() { document.body.classList.remove('en-jeu'); if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); Sons.silence(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
   };
 })();

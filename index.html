@@ -14,12 +14,14 @@
 <section class="menu" id="menu" aria-label="Menu" hidden>
   <picture class="menu-fond" id="menuFond"></picture>
   <div class="menu-corps" id="menuCorps"></div>
+  <button class="menu-plein" data-plein title="Passer en plein écran ou en sortir (touche F)" hidden>Plein écran</button>
 </section>
 
 <header class="barre">
   <a class="marque" href="#/" title="Menu principal">☰ Menu</a>
   <nav class="fil" id="fil" aria-label="Où suis-je"></nav>
   <a class="jouer" href="#/aventure" title="L'aventure d'Elodie, prologue">▶ <span>L’aventure d’Elodie</span></a>
+  <button class="plein" data-plein title="Passer en plein écran ou en sortir (touche F)" hidden>Plein écran</button>
   <a class="archive" href="jeu/index.html" title="L'ancien jeu gacha, gardé en archive">Jeu (archive)</a>
 </header>
 
@@ -51,6 +53,7 @@
     <a href="#/aventure" title="Revenir aux parties sauvegardées">Parties</a>
     <button id="avRetour" data-av="revenir" title="Revenir au dernier choix">↶ Dernier choix</button>
     <button id="avSon" data-av="son" title="Couper ou remettre le son (touche M)">Son : oui</button>
+    <button data-plein title="Passer en plein écran ou en sortir (touche F)" hidden>Plein écran</button>
     <button id="avCahierOuvrir" data-av="cahier">Cahier</button>
     <button id="avSacOuvrir" data-av="sac" title="Ouvrir l’inventaire (touche I)">Inventaire</button>
   </div>
@@ -132,6 +135,7 @@
 <script src="plateforme/aventures/chapitre-1-suite.js"></script>
 <script src="plateforme/aventures/sons.js"></script>
 <script src="plateforme/js/menu.js"></script>
+<script src="plateforme/js/plein-ecran.js"></script>
 <script src="plateforme/js/app.js"></script>
 </body>
 </html>
