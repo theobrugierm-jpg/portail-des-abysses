@@ -85,7 +85,7 @@ PERSOS = [
 ]
 for perso, _, formes in PERSOS:
     for f, titre in formes:
-        ajouter(ouvrir(S + f + '.png'), f'{perso}, {titre[:1].lower() + titre[1:]}', 'persos', perso, 'personnage', S + f + '.png', reduire=False, court=titre)
+        ajouter(ouvrir(S + f + '.png'), f'{perso}, {titre[:1].lower() + titre[1:]}' if f != 'robin-golem-1' else 'Crouti', 'persos', perso, 'personnage', S + f + '.png', reduire=False, court=titre)
 
 EN_COURS = {'persos': [], 'anims': []}       # sprites pas encore publiés : leur liste reste hors du dépôt
 if PRIVE and os.path.exists(os.path.join(PRIVE, 'labo/en-cours.json')): EN_COURS = json.load(open(os.path.join(PRIVE, 'labo/en-cours.json'), encoding='utf-8'))
