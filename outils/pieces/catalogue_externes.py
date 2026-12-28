@@ -1,7 +1,7 @@
 """Écriture commune des pièces externes : catalogue.json (clé « externes ») et pieces/CREDITS.md.
 
 Utilisé par importer_externes.py (personnages, armes) et importer_decors.py (décors, objets, créatures, effets)
-et importer_opengameart.py (bateaux, antique, désert, animaux).
+importer_opengameart.py (bateaux, antique, désert, animaux) et importer_animes.py (animations de profil, effets).
 Un import ne remplace que les pièces de ses propres sources : celles des autres sources sont conservées.
 """
 import json, os, shutil
@@ -38,7 +38,7 @@ def enregistrer(pieces, sources):
                  'fichier': f"externes/{p['source']}/{p['famille']}/{p['nom']}.png",
                  'largeur': p['image'].width, 'hauteur': p['image'].height,
                  'licence': p['licence'], 'auteurs': p['auteurs'], 'liens': p['liens']}
-        for option in ('type', 'planche'):
+        for option in ('type', 'planche', 'images', 'case', 'durees', 'ancre', 'boucle'):
             if p.get(option):
                 fiche[option] = p[option]
         nouvelles.append(fiche)
@@ -53,7 +53,7 @@ def enregistrer(pieces, sources):
 
 def ecrire_credits(cat):
     lignes = ['# Crédits des pièces externes', '',
-              'Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py` et `importer_opengameart.py`.',
+              'Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py`, `importer_opengameart.py` et `importer_animes.py`.',
               'Seules des licences qui autorisent la redistribution et la modification sont acceptées :',
               'CC0 (aucune obligation), CC-BY et OGA-BY (citer les auteurs). Rien en CC-BY-SA ni GPL.',
               'Modifications faites à l\'import : recadrage, découpe des planches en objets, noms en français. Couleurs d\'origine.',

@@ -286,6 +286,7 @@ Règles communes à tous nos dessins, décisions et limites de la veille : `../G
 Ici, seulement ce qui manquait aux sections 1 à 13.
 
 **Bras à la bonne longueur (retour de Théo, 27/12/2026, scène du dîner).** Ne jamais étirer un bras pour atteindre un objet : on rapproche le personnage. Sur un sprite 64×64, compter 7 à 8 px de l'épaule au coude, puis 7 à 9 px du coude à la main ; à table, le coude est plié et la main repose près du corps.
+Retour du 28/12/2026 sur Lisa, « ballants et trop longs pour son corps » : bras de 12 px en tout sur un corps de 50 px, main au plus à hauteur de hanche. **Le coude pointe toujours vers le bas ou l'arrière**, jamais vers le haut ni vers l'avant. Au repos, le bras longe le corps ; quand elle parle, seul l'avant-bras se lève. Pour toucher quelqu'un, passer l'arc dans l'autre main et s'approcher.
 
 ### Clarté : guider l'œil vers le visage
 - **Du clair en haut vers le sombre en bas.** Tête et buste portent le contraste et la couleur vive ; jambes et pieds s'effacent. [P1]
@@ -364,3 +365,28 @@ En gris, l'œil va-t-il au visage ? Cou dans l'ombre ? Coudes et poignets au bon
 - P8. Créature crédible, Clip Studio : https://tips.clip-studio.com/en-us/articles/2081
 - P9. Dessiner de meilleures créatures : https://creativebloq.com/how-to/16-ways-to-draw-better-creatures
 - P10. Slynyrd 57 : https://www.slynyrd.com/blog/2025/7/28/pixelblog-57-knights-monsters-amp-castles
+
+## 15. Différencier les personnages et leur donner une vie (veille du 28/12/2026)
+Pour répondre à la demande de Théo : des personnages variés dans un style cohérent.
+
+### Une forme par personnage, une logique par peuple
+- **Choisir une forme dominante avant tout détail** : rond = accueillant, carré = solide, triangle = vif ou dangereux. Deux formes qui se battent brouillent le personnage. [Q1]
+- **Un peuple partage une logique, un personnage s'en écarte sur un point voulu.** Soldats d'Ardance : angles et symétrie ; gens d'Erigne : tissus souples, asymétrie, objets de métier. [Q1, M]
+- La couleur confirme la forme, elle ne la remplace pas : en gris et en silhouette, on doit déjà distinguer deux personnages côte à côte. [Q1]
+- Pour deux personnages qui voyagent ensemble, **trois écarts au moins** : hauteur, largeur, ligne dominante (Lisa haute et verticale, Elodie plus basse et plus large). [M]
+
+### La pose de repos raconte le caractère
+- Bras qui pend tout droit = personnage sans caractère. La main tient, touche ou protège quelque chose. [Q2 et retour de Théo]
+- Écrire en une phrase ce que ses mains font quand on ne le regarde pas, puis dessiner cela. Lisa vérifie sa corde ; le père cherche le manche de sa hache. [M]
+- Visage plus éclairé que le reste, cou dans l'ombre. [Q2]
+
+### Garder les proportions en mouvement
+- **Longueur et épaisseur des membres identiques sur toutes les images** : à cette taille, un pixel de plus se voit. [Q3]
+- Compter les pixels épaule-coude et coude-main sur chaque pose, et refuser toute pose qui dépasse la pose de repos. [M, retour de Théo]
+- Références de poses de profil à notre échelle : `pieces/externes/luizmelo` (attente, marche, course, coup, chute). S'en servir pour l'équilibre du corps,
+  **ne pas copier le personnage** : notre visage, nos contours et nos rampes restent.
+
+### Sources
+- Q1. Langage des formes, RocketBrush : https://rocketbrush.com/blog/shape-language-in-game-character-design-how-to-make-characters-readable-and-consistent
+- Q2. Huit conseils pour les personnages, Innkeep : https://www.moddb.com/games/innkeep/tutorials/eight-ways-to-improve-your-pixel-art-characters
+- Q3. Slynyrd 55 : https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation

@@ -317,9 +317,84 @@ Constaté en montant `outils/sacrifice/` (76 s, puis 2 min 11 dans la version lo
 - **Évanouissement** : deux paupières sombres se ferment sur la scène ; le changement de lumière au réveil dit que du temps a passé.
 - **Bête couchée** : elle occupe 180 px de long, garder 30 px libres entre son museau et le personnage.
 
+## 12. Faire jouer un dialogue (veille du 28/12/2026)
+
+Pour l'aventure d'Elodie : deux personnages se parlent, le joueur lit. Pas encore essayé, sauf mention contraire.
+
+### Montrer qui parle
+- **Le lecteur regarde le texte** : un changement de bouche passe inaperçu, un bras qui change de place se voit. [S42]
+- **Un hochement de tête sec désigne celui qui parle.** Une version « réaliste » ne se distinguait plus de l'attente. [S43]
+- Pas d'épaules qui montent et descendent à chaque mot : le personnage paraît essoufflé ou semble hausser les épaules. [S44]
+- **Deux ou trois petits gestes de parole enchaînés dans un ordre variable**, plutôt qu'une boucle unique. [S43]
+- **Celui qui écoute joue aussi** : il détourne les yeux, serre son arc, change d'appui. [S43]
+- Quand une réplique commence, le geste part **avant** le texte, puis la pose est tenue pendant la lecture. [M]
+
+### Doser l'émotion
+| Force | Ce qui bouge | Exemple |
+|---|---|---|
+| Légère | tête de 1 px, regard | un doute |
+| Moyenne | un bras, l'appui du corps | main sur la sacoche, poids sur la jambe arrière |
+| Forte | tout le corps, silhouette différente | Lisa se recroqueville, le père tape sur la table |
+
+- Tristesse : main molle posée sur soi, poids qui s'enfonce dans le sol. Colère : prise serrée. Peur : corps ramassé, appuis rentrés.
+  Joie : paumes ouvertes, bras vers le haut, talon levé. Calme : l'objet est tenu sans serrer. [S45]
+- **Le geste vient de l'intention, pas du mot** : ne pas mimer chaque phrase. [S46]
+- Le poignet part, la main suit. Les deux mains ne font jamais la même chose au même moment. Trajet en courbe. [S46]
+- Lisa, sérieuse et anxieuse : gestes courts et près du corps, regard vers la forêt, corde de l'arc vérifiée. Jamais les bras ballants. [Théo, M]
+- **Construire par couches** (corps, bras, tête) : quelques bras et quelques têtes donnent beaucoup de poses. [S42]
+
+### Deux personnages qui se touchent
+**Une seule planche pour les deux**, avec une image intermédiaire où ils s'approchent ; pas deux sprites posés l'un sur l'autre. [S47]
+
+### Cadrer une conversation
+- Plan large : échange froid, ou malaise. Plan serré sur les deux : confidence. Gros plan sur une seule : aveu, décision. [S48]
+- Coupe franche : tension ou silence lourd. Passage lent : calme. [S48] Rester fidèle aux fondus choisis par Théo.
+- Un seul effet de caméra par conversation, au moment qui compte. [M]
+
+## 13. Mesures sur 303 animations libres et 101 effets (28/12/2026)
+
+Mesuré image par image sur les packs CC0 de LuizMelo (17 héros, 9 créatures, 6 chats, 6 chiens, 14 à 86 px de haut) et sur PVFX Foundry.
+Tout est dans `pieces/externes/luizmelo` et `pieces/externes/pvfx` : la page `pieces/index.html` les joue en mouvement.
+« Change » = part de la silhouette qui bouge entre deux images.
+
+| Animation | Images | Ce qui se passe |
+|---|---|---|
+| Attente, personnage | 6 à 11 (4 pour les créatures simples) | la tête descend de **2 ou 3 px** pour un corps de 40 à 55 px, puis remonte ; la pose haute et la pose basse sont **tenues 2 ou 3 images** |
+| Attente, chien ou chat | 10 | **1 px seulement**, en deux petits mouvements séparés par 3 à 5 images immobiles |
+| Marche | 8 | la tête baisse de **1 px, aux images 2 et 6** |
+| Course | 8 (6 pour un soldat) | deux rebonds de 1 ou 2 px, 3 ou 4 px pour l'archère |
+| Attaque d'un héros | 4 à 8 | préparation : 20 à 60 % de change ; **puis une image qui change de 200 à 500 %** (la traînée), puis retour |
+| Touché | 3 ou 4 | recul immédiat ; sur 7 personnages sur 26, une image toute blanche en 2e position. Chez nous, à garder pour un grand coup (partie 7) |
+| Mort | 6 à 11 | grosse chute au milieu, puis **2 ou 3 images presque immobiles** |
+| Aboiement | 3 | 10 % de change : la tête suffit |
+| Étirement du chien | 10 | l'avant du corps descend de 7 px sur 29, tenu 2 images |
+
+**À retenir.** Nos attentes de 4 images (0,2 s) sont plus sèches que ces références : pour un personnage qu'on regarde longtemps dans un dialogue,
+passer à 8 images avec les extrêmes tenus. Une bête au repos bouge à peine : 1 px et de longs arrêts. [M]
+
+**Le tir à l'arc, vu sur l'archère** (6 images) : main derrière la tête vers le carquois ; flèche sortie ; flèche posée, bras tendu ;
+corde ramenée à la joue, coude en arrière ; lâcher, main qui part derrière l'oreille ; corde droite. L'arc reste vertical et ne quitte jamais la main avant.
+
+### Rythme des effets (PVFX, 60 à 80 ms par image)
+| Effet | Images | Pleine taille atteinte après | Durée totale |
+|---|---|---|---|
+| Étincelle d'impact | 8 | 80 ms | 0,6 s |
+| Sang, roche brisée | 16 à 18 | 120 à 140 ms | 1,1 s |
+| Coup critique, onde de choc, coup au sol | 11 à 19 | 210 ms | 0,8 à 1,3 s |
+| Impact de flèche | 17 | 180 ms | 1 s |
+| Poussière | 13 ou 14 | 280 à 300 ms | 0,8 à 1 s |
+| Éclaboussure | 22 | 280 ms | 1,5 s |
+| Ombre qui jaillit, soin, portail | 16 à 22 | 350 à 800 ms | 1,3 à 1,8 s |
+
+- **Un choc est à son maximum presque tout de suite, puis meurt lentement** : 10 à 25 % du temps pour grandir, le reste pour disparaître.
+- **Une magie douce ou inquiétante monte lentement** : 25 à 45 % du temps pour grandir. C'est la différence entre un coup et un sort.
+- **5 à 8 couleurs par effet**, pas plus, sans transparence partielle.
+- Une boucle de feu de camp tient en 12 images et 0,9 s.
+
 ## Limites de cette étude
 
-- Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés.
+- Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés
+  (sauf partie 13 : planches mesurées et regardées image par image).
 - Les sources n'ont pas toutes le même poids : créateurs reconnus (Sakurai, Motomura, Slynyrd) et blogs plus modestes.
 - L'essai a été contrôlé sur images fixes et par mesures. Le rythme à vitesse réelle reste à juger par Théo.
 - Un seul type de scène testé : duel à l'épée, vu de côté. Magie, foule, bêtes et vue de dessus restent à éprouver.
@@ -368,3 +443,11 @@ Constaté en montant `outils/sacrifice/` (76 s, puis 2 min 11 dans la version lo
 - S39. Graveyard Keeper, vent : https://www.gamedeveloper.com/programming/graveyard-keeper-how-the-graphics-effects-are-made
 - S40. A. Lindqvist : https://www.androidarts.com/pixtut/pixelart.htm
 - S41. Traînées d'armes, Wesnoth : https://wiki.wesnoth.org/How_to_create_motion_blurs
+- S42. Montrer l'émotion d'un sprite, Lemma Soft : https://lemmasoft.renai.us/forums/viewtopic.php?p=324944
+- S43. Animer des sprites qui parlent (E. Duke-Cox) : https://www.indiedb.com/tutorials/talking-sprite-animations
+- S44. Split Decision, sprites qui parlent : https://quarcgames.itch.io/splitdecision/devlog/1385333/animating-talking-sprites
+- S45. Émotions par les mains et les pieds, Clip Studio : https://tips.clip-studio.com/en-us/articles/11092
+- S46. Gestes des mains, Animation Mentor : https://www.animationmentor.com/blog/tutorial-how-to-animate-hand-gestures/
+- S47. Couples de sprites, RPG Maker : https://rpgmakerweb.com/blog/couples-behaviors-how-to-sprite-them
+- S48. Mise en scène d'un roman visuel, Of Sense and Soul : https://forsythiaproductions.itch.io/of-sense-and-soul/devlog/480454/sprites-camera-action-vn-cinematography-in-of-sense-and-soul
+- S49. Animations mesurées : LuizMelo https://luizmelo.itch.io/ ; PVFX Foundry https://github.com/wsk-builds/pvfx-foundry

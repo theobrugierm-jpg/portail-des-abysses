@@ -1,6 +1,6 @@
 # Crédits des pièces externes
 
-Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py` et `importer_opengameart.py`.
+Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py`, `importer_opengameart.py` et `importer_animes.py`.
 Seules des licences qui autorisent la redistribution et la modification sont acceptées :
 CC0 (aucune obligation), CC-BY et OGA-BY (citer les auteurs). Rien en CC-BY-SA ni GPL.
 Modifications faites à l'import : recadrage, découpe des planches en objets, noms en français. Couleurs d'origine.
@@ -1113,5 +1113,37 @@ Source : https://opengameart.org/ (version fichiers du 22/12/2026)
 | hyptosis_b | CC-BY 3.0 | Hyptosis (déposé par Zabin) | https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis |
 
 Les objets découpés portent le nom de leur planche suivi d'un numéro : mêmes auteurs, même licence.
+
+## LuizMelo, héros, créatures et animaux animés
+
+Source : https://luizmelo.itch.io/ (version packs relevés le 24/11/2026)
+
+335 pièces, toutes en **CC0** (domaine public). Auteurs : LuizMelo.
+
+Pages d'origine : https://luizmelo.itch.io/evil-wizard · https://luizmelo.itch.io/evil-wizard-2 · https://luizmelo.itch.io/evil-wizard-3 · https://luizmelo.itch.io/fantasy-warrior · https://luizmelo.itch.io/fire-worm · https://luizmelo.itch.io/hero-knight · https://luizmelo.itch.io/hero-knight-2 · https://luizmelo.itch.io/huntress · https://luizmelo.itch.io/huntress-2 · https://luizmelo.itch.io/martial-hero · https://luizmelo.itch.io/martial-hero-2 · https://luizmelo.itch.io/martial-hero-3 · https://luizmelo.itch.io/medieval-king-pack · https://luizmelo.itch.io/medieval-king-pack-2 · https://luizmelo.itch.io/medieval-warrior-pack · https://luizmelo.itch.io/medieval-warrior-pack-2 · https://luizmelo.itch.io/medieval-warrior-pack-3 · https://luizmelo.itch.io/monsters-creatures-fantasy · https://luizmelo.itch.io/monsters-creatures-fantasy-2 · https://luizmelo.itch.io/pet-cat-pack · https://luizmelo.itch.io/pet-dogs-pack · https://luizmelo.itch.io/wizard-pack
+
+## PVFX Foundry, 101 effets animés
+
+Source : https://github.com/wsk-builds/pvfx-foundry (version 1.0.0)
+
+101 pièces, toutes en **CC0** (domaine public). Auteurs : Pixel VFX Studio (PVFX Foundry).
+
+Pages d'origine : https://github.com/wsk-builds/pvfx-foundry
+
+## Grotte, rails de mine, glyphes et étincelles
+
+Source : https://github.com/sigco3111/assets-2d-pixel (version cc6fdb0)
+
+246 pièces, toutes en **CC0** (domaine public). Auteurs : Chasersgaming ; Emcee Flesher ; cs5475 ; tbbk.
+
+Pages d'origine : https://opengameart.org/content/opp2017-cave-and-mine-cart · https://opengameart.org/content/pixel-art-sword-slash-effect · https://opengameart.org/content/tiny-magic-glyphs · https://store.godotengine.org/asset/cs5475/free-pixel-effects/
+
+## Kenney, cadres d'interface et symboles de carte
+
+Source : https://kenney.nl (version copie de github.com/tiddybub/2d-assets)
+
+223 pièces, toutes en **CC0** (domaine public). Auteurs : Kenney.
+
+Pages d'origine : https://kenney.nl/assets/cartography-pack · https://kenney.nl/assets/fantasy-ui-borders
 
 Licences : CC0 https://creativecommons.org/publicdomain/zero/1.0/ · CC-BY 3.0 https://creativecommons.org/licenses/by/3.0/ · CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/ · OGA-BY https://static.opengameart.org/OGA-BY-3.0.txt
