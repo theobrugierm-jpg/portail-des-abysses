@@ -94,7 +94,7 @@ def _trier():
             elif y <= 40 and x >= 32 or 25 <= y < 32: B[x, y] = c
             elif 41 <= y <= 50 and 32 <= x and k in _v: J[x, y] = c
     return T, B, J, C
-TETE_L, BUSTE_L, JUPE_L, CAPE_L = _trier()
+TETE_L, BUSTE_L, JUPE_L, CAPE_L = _trier(); TETE_L.pop((51, 24), None)          # un pixel de son arc, resté devant le visage
 
 
 def arc(im, cx, cy, incl, corde, fleche):
@@ -133,6 +133,11 @@ POSES_L.update({
 
 
 _L = {}
+def a_portee(ep, m, portee):
+    """La main visée, ramenée vers l'épaule si le bras est trop court : on ne l'étire jamais."""
+    d = math.hypot(m[0] - ep[0], m[1] - ep[1]); k = min(1, portee / max(d, .1)); return ep[0] + (m[0] - ep[0]) * k, ep[1] + (m[1] - ep[1]) * k
+
+
 def lisa(nom, expr=None):
     if (nom, expr) in _L: return _L[nom, expr]
     if nom.startswith('vise'):                                    # la pose finale exacte, que seul le vent anime
@@ -151,18 +156,22 @@ def lisa(nom, expr=None):
     for (x, y), c in sorted(CAPE_L.items()): p[x + bx + round(pen * (43 - y) / 15 if y < 43 else 0), min(LL - 1, y + by + round(flotte(x, 28) * min(1, (y - 30) / 14)))] = c
     main = lambda m, r: E.points(im, round(m[0]), round(m[1]), [(i, j, r[4 if j < 0 and i < 1 else 3 if j < 1 else 1]) for i in (-1, 0, 1) for j in (-1, 0, 1)])
     ma, mt = (q['arc'][0] + bx, q['arc'][1] + by), (q['tire'][0] + bx, q['tire'][1] + by)
-    ep = b(41, 32); c = E.pli(ep, ma, 8, 8.6, -1); V.membre(im, [(*ep, 2.2), (*c, 1.9)], PEAUF); V.membre(im, [(*c, 2.2), (*ma, 1.7)], CUIR)
+    ep, e, nat = b(41, 32), b(33, 31), q.get('naturel', 0 if q['corde'] or nom == 'lache' else 11.8); l1, l2 = (6., 6.4) if nat else (8, 8.6)
+    if nat: ma, mt = a_portee(ep, ma, nat), a_portee(e, mt, nat)          # bras courts, main ramenée à portée, coude en bas et vers l'arrière
+    c = E.pli(ep, ma, l1, l2, 1 if nat else -1); V.membre(im, [(*ep, 2.2), (*c, 1.9)], PEAUF); V.membre(im, [(*c, 2.2), (*ma, 1.7)], CUIR)
     pied = lambda f: (OX + f[0], SOL_L - f[1] - 1, f[2])
     EC.jambe(im, (39 + bx, 46 + by), pied(q['pieds'][0]), True); EC.jambe(im, (34 + bx, 46 + by), pied(q['pieds'][1]), False)
     for (x, y), k in JUPE_L.items(): p[x + bx, y + by] = k
     for (x, y), k in BUSTE_L.items(): p[b(x, y)] = k
-    if not q['nue']: arc(im, *ma, q['incl'], mt if q['corde'] else None, q['fleche'])
+    if not q['nue'] and not q.get('autre'): arc(im, *ma, q['incl'], mt if q['corde'] else None, q['fleche'])
     main(ma, PEAUF)
     for (x, y), k in sorted(TETE_L.items()): p[x + tx, y + ty + (flotte(x, 29) if x < 29 else 0)] = k
-    e = b(33, 31); c = E.pli(e, mt, 8, 8.6, 1 if not q['corde'] else 1); V.membre(im, [(*e, 2.4), (*c, 2.1)], PEAU); V.membre(im, [(*c, 2.3), (*mt, 1.7)], CUIR); main(mt, PEAU)
+    c = E.pli(e, mt, l1, l2, 1); V.membre(im, [(*e, 2.4), (*c, 2.1)], PEAU); V.membre(im, [(*c, 2.3), (*mt, 1.7)], CUIR)
+    if q.get('autre'): arc(im, *mt, q['incl'], None, False)          # l'arc passé dans l'autre main : le bras avant est libre
+    main(mt, PEAU)
     for i, j, k in ((-2, -1, 2), (-1, -2, 3), (0, -2, 4), (1, -2, 3), (-2, 0, 1), (-1, -1, 3), (0, -1, 3), (1, -1, 3), (2, -1, 2), (-1, 0, 2), (0, 0, 3), (1, 0, 2), (-1, 1, 1), (0, 1, 1), (1, 1, 1)): p[round(e[0]) + i, round(e[1]) + j] = tuple(VERT[k]) + (255,)
     if q.get('sol'): im.paste((0, 0, 0, 0), (0, SOL_L + 1, LL, LL))        # à genoux : la cape s'arrête au sol
-    _L[nom, expr] = fini(im.crop((0, 0, LL, HL))), dict(main=ma); return _L[nom, expr]
+    _L[nom, expr] = fini(im.crop((0, 0, LL, HL))), dict(main=ma, tire=mt); return _L[nom, expr]
 
 
 if __name__ == '__main__':

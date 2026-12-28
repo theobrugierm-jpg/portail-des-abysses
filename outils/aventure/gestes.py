@@ -27,9 +27,11 @@ def E_(nue=True, **q):
 def marche_e(k, **q): return E_(**{**A.POSES_E[f'marche{k}'], **q})
 
 
+MAINS_L = {}
 def L_(**q):
-    A.POSES_L['_g'] = dict(dict(pieds=((42, 0, 0), (28, 0, 0)), arc=(47, 42), incl=0, tire=(27, 43), vent=.1, nue=True), **q); A._L.clear()
-    c = Image.new('RGBA', (LC, HC)); c.paste(Image.fromarray(A.lisa('_g')[0]).crop((10, 10, 106, 90))); return c
+    A.POSES_L['_g'] = dict(dict(pieds=((42, 0, 0), (28, 0, 0)), arc=(47, 42), incl=0, tire=(27, 43), vent=.1, nue=True, naturel=11.8), **q); A._L.clear()
+    a, r = A.lisa('_g'); MAINS_L.update({k: (round(v[0]) - 10, round(v[1]) - 10) for k, v in r.items()})          # où sont vraiment ses mains dans la case
+    c = Image.new('RGBA', (LC, HC)); c.paste(Image.fromarray(a).crop((10, 10, 106, 90))); return c
 
 
 def marche_l(k):
