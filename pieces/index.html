@@ -134,9 +134,34 @@ function correspond(p) {
   const texte = sansAccents([p.nom, p.famille, p.usage || '', p.auteurs || ''].join(' '));
   return mots.every(m => texte.includes(m) || (m.length > 3 && /[sx]$/.test(m) && texte.includes(m.slice(0, -1))));
 }
+// Animation découpée en cases : la carte la joue en boucle (sauf « animations réduites »), un clic ouvre la planche.
+const CALME = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function carteAnimee(p, zmax) {
+  const c = document.createElement('div'); c.className = 'carte';
+  const [w, h] = p.case, cols = Math.floor(p.largeur / w), cv = document.createElement('canvas');
+  const zoom = Math.max(1, Math.min(zmax, Math.floor(168 / Math.max(w, h))));
+  cv.width = w; cv.height = h; cv.style.cssText = `width:${w * zoom}px;height:${h * zoom}px;image-rendering:pixelated;cursor:zoom-in`;
+  cv.title = 'Ouvrir la planche'; cv.onclick = () => window.open(p.fichier);
+  const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom; c.append(cv, t);
+  c.insertAdjacentHTML('beforeend', `<div class="info">${w} × ${h} px · ${p.images} images</div><div class="lic">${p.licence} · ${p.auteurs}</div>`);
+  c.dessiner = () => { const im = new Image(); im.onload = () => {
+    const ctx = cv.getContext('2d'); let i = CALME ? Math.floor(p.images / 2) : 0;
+    const image = () => {
+      ctx.clearRect(0, 0, w, h);
+      if (FLIP) { ctx.setTransform(-1, 0, 0, 1, w, 0); } else ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(im, (i % cols) * w, Math.floor(i / cols) * h, w, h, 0, 0, w, h);
+      if (CALME || !cv.isConnected) return;
+      const d = Array.isArray(p.durees) ? p.durees[i] : p.durees || 100;
+      i = (i + 1) % p.images; setTimeout(image, d);
+    }; image(); }; im.src = p.fichier; };
+  VEILLE.observe(c);
+  return c;
+}
 function carteImage(p, zmax, mat) {
+  if (p.images && p.case) return carteAnimee(p, zmax);
   const c = document.createElement('div'); c.className = 'carte';
   const big = document.createElement('canvas'), small = document.createElement('canvas');
+  if (p.famille === 'symboles_de_carte') big.style.background = small.style.background = '#d9c79c';   // dessins à l'encre : illisibles sur fond sombre
   c.append(big);
   const t = document.createElement('div'); t.className = 'nom'; t.textContent = p.nom.replace(/^(lpc|dcss)_/, ''); small.className = 'reel'; t.append(small); c.append(t);
   const bas = p.licence ? `<div class="lic">${p.licence} · ${p.auteurs}</div>` : `<div class="info">${p.forme} · ${p.usage}</div>`;
