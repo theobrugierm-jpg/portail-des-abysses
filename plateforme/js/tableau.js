@@ -97,7 +97,9 @@ const Tableau = (() => {
   }
 
   // Hauteur prise par les boutons en haut, et place gardée en bas pour une réplique et ses choix.
-  const BOUTONS = 68, REPLIQUE = 200;
+  // Sur un grand écran, textes et boutons grossissent (--u dans style.css) : ces deux mesures suivent la barre.
+  const barre = boite.querySelector('.av-barre');
+  let BOUTONS = 68, REPLIQUE = 200;
 
   // Colonnes à ne jamais couper : toute la scène animée, ou les personnages posés et un peu d'air autour.
   function zone() {
@@ -112,6 +114,7 @@ const Tableau = (() => {
   function caler() {
     if (!d || !boite.clientWidth) return;
     const w = boite.clientWidth, h = boite.clientHeight, L = f.largeur, H = f.hauteur, S = f.sous, borner = (v, a, b) => Math.max(a, Math.min(b, v));
+    if (barre.offsetHeight) { BOUTONS = barre.offsetHeight; REPLIQUE = 200 * Math.max(1, BOUTONS / 68); }
     if (!dialogue.hidden) hautBulle = h - dialogue.offsetTop;
     const libre = d.film && !d.fixe, bulle = dialogue.hidden && !d.fixe ? 0 : hautBulle;   // scène fixe : le cadre ne bouge pas quand la bulle s'efface
     const [a, b] = zone().map(x => x + ox), bas = d.bas ? d.bas + oy : H;  // bas : dernière rangée de l'image à garder visible
@@ -149,7 +152,9 @@ const Tableau = (() => {
   }
   function finirEntree() { f = { ...entree, sous: f.sous }; entree = null; n = 0; }
   function finir() { const suivant = apres; joue = false; apres = null; if (suivant) suivant(); }
-  new ResizeObserver(caler).observe(boite); new ResizeObserver(caler).observe(dialogue);
+  // la fenêtre change de taille (plein écran) : l'image se recale d'un coup, sans glisser
+  function recaler() { const la = toile.classList.contains('arrive'); toile.classList.add('arrive'); caler(); toile.getBoundingClientRect(); if (!la) toile.classList.remove('arrive'); }
+  new ResizeObserver(recaler).observe(boite); new ResizeObserver(caler).observe(dialogue);
 
   return {
     // vrai si cette scène peut se jouer dans le décor affiché (sinon : lecteur habituel, avec ses boutons)
