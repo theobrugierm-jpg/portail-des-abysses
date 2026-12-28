@@ -66,6 +66,7 @@
 | Dossier | Contenu |
 |---|---|
 | `outils/GUIDE-CREATION.md` | **Point d'entrée des guides** : quel guide lire selon ce qu'on crée, dix règles communes, conseils écartés. Armes : `outils/armes/GUIDE-ARMES.md` ; lieux : `outils/village/GUIDE-LIEUX.md`. Contrôle : `outils/controle_lisibilite.py` (arme sur trois décors, lieu en gris) |
+| `outils/labo/` | **Labo des sprites** (Théo, 29/12/2026) : page privée, jamais sur le site public, pour regarder, comparer, retoucher et coller des sprites. `construire.py` rassemble les images, `page/` = le code. Mode d'emploi et reprise des retouches : `outils/labo/LISEZMOI.md` |
 | `outils/plateforme/` | `generer_atlas.py` : atlas et zones de la carte → `plateforme/donnees/atlas.js` |
 | `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py`, `planche_controle.py` (lisibilité et ressemblance entre personnages) |

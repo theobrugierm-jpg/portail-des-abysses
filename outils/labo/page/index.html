@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labo des sprites</title>
+<meta name="claude:search" content="Atelier de pixel art pour regarder, comparer et retoucher une collection de sprites : vitrine des personnages, bibliothèque avec recherche, éditeur de pixels avec calques, couleurs par matière, avant/après, et collage de nouvelles images à découper. Éditeur de sprites dans l'esprit d'Aseprite ou Piskel, relié à une bibliothèque.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="tete">
+  <a class="marque" href="#vitrine">Labo des sprites</a>
+  <nav aria-label="Pages du labo">
+    <a href="#vitrine">Vitrine</a><a href="#bibliotheque">Bibliothèque</a><a href="#retouches">Mes retouches <b id="nb-retouches"></b></a><a href="#colles">Collés <b id="nb-colles"></b></a>
+  </nav>
+  <span id="memoire" role="status">Connexion à la mémoire…</span>
+  <button id="coller" class="fort">Coller un sprite</button>
+</header>
+<main id="page"><p class="attente">Chargement des sprites…</p></main>
+
+<section id="atelier" hidden aria-label="Atelier de retouche">
+  <div id="barre">
+    <button id="at-retour" title="Revenir à la page précédente">Retour</button>
+    <input id="at-nom" aria-label="Nom du sprite" spellcheck="false">
+    <span id="at-etat" role="status"></span>
+    <button id="at-annuler" title="Annuler (Ctrl ou Cmd + Z)">Annuler</button>
+    <button id="at-refaire" title="Refaire (Ctrl ou Cmd + Maj + Z)">Refaire</button>
+    <button id="at-avant" title="Garder appuyé pour voir l'original (touche A)">Voir l'original</button>
+    <button id="at-png" title="Télécharger l'image">Télécharger</button>
+    <button id="at-coeur" aria-pressed="false" title="Coup de cœur : je sais ce que tu aimes">Coup de cœur</button>
+    <button id="at-pret" class="fort">Prêt pour Claude</button>
+  </div>
+  <div id="outils" role="toolbar" aria-label="Outils"></div>
+  <div id="scene"><canvas id="toile" tabindex="0" aria-label="Sprite à retoucher"></canvas>
+    <div id="zoom"><button id="z-moins" aria-label="Dézoomer">−</button><output id="z-val">×8</output><button id="z-plus" aria-label="Zoomer">+</button><button id="z-ajuster">Ajuster</button><span id="position"></span></div>
+    <p id="aide-outil"></p>
+  </div>
+  <aside id="cote">
+    <div class="onglets" role="tablist"><button data-o="couleurs" role="tab">Couleurs</button><button data-o="calques" role="tab">Calques</button><button data-o="etude" role="tab">Étude</button></div>
+    <div id="o-couleurs"></div><div id="o-calques" hidden></div><div id="o-etude" hidden></div>
+  </aside>
+</section>
+
+<div id="plateau" hidden><span id="plateau-liste"></span><button id="comparer" class="fort">Comparer</button><button id="plateau-vider">Vider</button></div>
+<div id="fenetre" hidden role="dialog" aria-modal="true" aria-labelledby="fen-titre"><div id="fen-corps"></div></div>
+<div id="message" role="status" aria-live="polite"></div>
+<input type="file" id="fichier" accept="image/*" multiple hidden>
+<script src="js/outils.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/galerie.js"></script>
+<script src="js/atelier.js"></script>
+<script src="js/panneaux.js"></script>
+<script src="js/coller.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
