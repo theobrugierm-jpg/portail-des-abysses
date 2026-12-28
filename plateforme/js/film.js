@@ -14,7 +14,7 @@ const Film = (() => {
   const suite = document.getElementById('filmSuite');
   const auRalenti = () => ralenti.getAttribute('aria-pressed') === 'true';
   function dessiner() {
-    if (planche) toile.getContext('2d').drawImage(planche, n % f.colonnes * f.largeur, Math.floor(n / f.colonnes) * f.hauteur, f.largeur, f.hauteur, 0, 0, f.largeur, f.hauteur);
+    if (planche) toile.getContext('2d').drawImage(planche, n % f.colonnes * f.largeur, Math.floor(n / f.colonnes) * (f.hauteur + (f.sol ? f.sous || 56 : 0)), f.largeur, f.hauteur, 0, 0, f.largeur, f.hauteur);
     barre.value = n;
     jouer.textContent = joue ? 'Pause' : n >= f.images - 1 ? 'Revoir' : 'Lire';
     suite.textContent = n >= f.images - 1 ? 'Continuer' : 'Passer';

@@ -52,11 +52,11 @@ AVENTURE({
     'diner-coffre': { planche: 'plateforme/films/diner-coffre.webp', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 64, ips: 12 }
   },
   decors: {
-    'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
-    'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png', cadre: [50, 60, 1] },
-    'buche-seule': { image: 'plateforme/img/aventure/buche-seule.png', taille: [288, 162], zone: [40, 260], bas: 158, places: { Elodie: [110, 131], Christine: [198, 143] }, cadre: [50, 60, 1] },
-    'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    'loup-face':   { film: 'attaque-loup', ensuite: ['loup-combat', 'loup-poids'], boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
+    'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png?v=2', cadre: [50, 60, 1] },
+    'buche-apres': { film: 'elodie-bois', boucle: [385, 405], bas: 158, dedans: ['Elodie'], places: { Christine: [252, 142] }, image: 'plateforme/img/aventure/clairiere.png?v=2', cadre: [50, 60, 1] },
+    'buche-seule': { image: 'plateforme/img/aventure/buche-seule.png?v=2', sol: true, sous: 89, taille: [288, 162], zone: [40, 260], bas: 158, places: { Elodie: [110, 131], Christine: [198, 143] }, cadre: [50, 60, 1] },
+    'loup-avant':  { film: 'attaque-loup', boucle: [0, 0], bas: 170, dedans: ['Elodie'], image: 'plateforme/img/aventure/foret.png?v=2', cadre: [50, 50, 1] },
+    'loup-face':   { film: 'attaque-loup', ensuite: ['loup-combat', 'loup-poids'], boucle: [420, 428], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png?v=2', cadre: [50, 50, 1] },
     // poses = un personnage dans une autre attitude (images = nombre d'images côte à côte) ; lieu = même endroit : on passe de l'un à l'autre en fondu léger, sans noir
     maison:       { lieu: 'maison', image: 'plateforme/img/aventure/salle.png', planche: 'plateforme/img/aventure/salle-animee.webp', cadre: [50, 50, 1], bas: 172,
                     zone: [58, 320], places: { Elodie: [76, 158], 'Son père': [260, 159], Christine: [299, 162] },
@@ -77,20 +77,20 @@ AVENTURE({
     'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', entree: { planche: 'plateforme/films/diner-baume.webp', colonnes: 8, images: 17, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'aube-pierre':  { image: 'plateforme/img/aventure/aube-pierre.png', planche: 'plateforme/img/aventure/aube-pierre-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'aube-baume':   { image: 'plateforme/img/aventure/aube-baume.png', planche: 'plateforme/img/aventure/aube-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
-    'clairiere-soir': { zone: [2, 264], image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [130, 143], Lisa: [206, 138] } },
-    charrette:    { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 170, lumiere: 'soir', zone: [6, 314], places: { Elodie: [26, 162], Christine: [66, 166] } },
-    'clairiere-aube': { zone: [4, 270], image: 'plateforme/img/aventure/clairiere.png', taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'aube', places: { Elodie: [172, 145], Lisa: [214, 142] } },
+    'clairiere-soir': { zone: [2, 264], image: 'plateforme/img/aventure/clairiere.png?v=2', sol: true, sous: 89, taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [130, 143], Lisa: [206, 138] } },
+    charrette:    { image: 'plateforme/img/aventure/foret.png?v=2', sol: true, sous: 99, cadre: [50, 50, 1], bas: 170, lumiere: 'soir', zone: [6, 314], places: { Elodie: [26, 162], Christine: [66, 166] } },
+    'clairiere-aube': { zone: [4, 270], image: 'plateforme/img/aventure/clairiere.png?v=2', sol: true, sous: 89, taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'aube', places: { Elodie: [172, 145], Lisa: [214, 142] } },
     village:      { image: 'plateforme/img/lieux/combe-aux-hetres.png', animee: 'plateforme/img/lieux/combe-aux-hetres-animee.webp', cadre: [50, 50, 1] },
     auberge:      { image: 'plateforme/img/aventure/auberge.png', planche: 'plateforme/img/aventure/auberge-animee.webp', cadre: [50, 50, 1], bas: 164, places: { Elodie: [98, 152], 'L’aubergiste': [214, 152] } },
     scierie:      { image: 'plateforme/img/aventure/scierie.png', planche: 'plateforme/img/aventure/scierie-animee.webp', cadre: [50, 50, 1], bas: 172, places: { Elodie: [84, 156], 'Le scieur': [240, 156] } },
     halle:        { image: 'plateforme/img/aventure/halle.png', planche: 'plateforme/img/aventure/halle-animee.webp', cadre: [50, 50, 1], bas: 166, places: { Elodie: [100, 158], 'Le marchand': [218, 156] } },
     lavoir:       { image: 'plateforme/img/aventure/lavoir.png', planche: 'plateforme/img/aventure/lavoir-animee.webp', cadre: [50, 50, 1], bas: 168, places: { Elodie: [96, 158], 'La lavandière': [228, 158] } },
-    'foret-aube': { image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1], bas: 166, lumiere: 'aube', zone: [40, 320], places: { Elodie: [142, 153], Lisa: [96, 146] } },
+    'foret-aube': { image: 'plateforme/img/aventure/foret.png?v=2', sol: true, sous: 99, cadre: [50, 50, 1], bas: 166, lumiere: 'aube', zone: [40, 320], places: { Elodie: [142, 153], Lisa: [96, 146] } },
     // les deux suites : suite = part de la dernière image de la scène d'avant, sans fondu
-    'combat-avant': { film: 'loup-combat', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    'combat-apres': { film: 'loup-combat', boucle: [262, 290], bas: 172, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    'poids-avant':  { film: 'loup-poids', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] },
-    'poids-apres':  { film: 'loup-poids', boucle: [388, 434], bas: 178, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png', cadre: [50, 50, 1] }
+    'combat-avant': { film: 'loup-combat', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png?v=2', cadre: [50, 50, 1] },
+    'combat-apres': { film: 'loup-combat', boucle: [262, 290], bas: 172, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png?v=2', cadre: [50, 50, 1] },
+    'poids-avant':  { film: 'loup-poids', suite: true, boucle: [0, 0], bas: 176, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png?v=2', cadre: [50, 50, 1] },
+    'poids-apres':  { film: 'loup-poids', boucle: [388, 434], bas: 178, dedans: ['Elodie', 'Lisa'], image: 'plateforme/img/aventure/foret.png?v=2', cadre: [50, 50, 1] }
   }
 });
 

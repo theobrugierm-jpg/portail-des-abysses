@@ -164,7 +164,7 @@ const Tableau = (() => {
         toile.classList.toggle('arrive', !d || !nouveau.film || d.film !== nouveau.film);   // nouvelle image : elle se cale d'un coup, sans glisser
         const [largeur, hauteur] = nouveau.taille || [320, 180];
         d = nouveau; [ox, oy] = d.origine || [0, 0]; f = d.film ? filmDe(d.film) : { largeur, hauteur, planche: d.planche, colonnes: 4, images: d.images || 16, ips: d.ips, sol: d.sol === undefined ? !!d.planche : d.sol };
-        f = { ...f, sous: f.sol ? d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
+        f = { ...f, sous: f.sol ? f.sous || d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
         if (toile.width !== f.largeur || toile.height !== f.hauteur + f.sous) { toile.width = f.largeur; toile.height = f.hauteur + f.sous; }
         for (const id of d.ensuite || []) image(filmDe(id).planche);     // scènes possibles juste après : chargées d'avance
         entree = null;

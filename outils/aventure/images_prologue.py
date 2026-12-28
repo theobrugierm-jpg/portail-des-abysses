@@ -1,5 +1,6 @@
 """Images du prologue « La lisière » : décors vides, à partir des scènes animées déjà validées. Demande scipy.
 Usage : python3 outils/aventure/images_prologue.py -> plateforme/img/aventure/*.png (taille réelle, agrandie par la page)
+Puis relancer sol_films.py fixes, qui remet le sol sous la clairière et la forêt.
 et portraits x3 des formes 2 d'Elodie et de Lisa, celles des films."""
 import os, sys
 import numpy as np
