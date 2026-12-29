@@ -41,6 +41,8 @@
     'c2-g-lisa': [[200, 'sanglier', .35], [700, 'gouttes', .7], [1700, 'poing', .5], [2000, 'fleche', .6], [2070, 'fleche-touche', .5], [2100, 'sanglier', .35], [2600, 'gouttes', .5], [4500, 'gouttes', .5]],
     // la clairière, avant le duel
     'c2-c-guet': [[4000, 'page', .2]], 'c2-c-depart': [...pas(1360, 2600, 246), [600, 'page', .15]],
+    // elle se redresse dans les fougères, puis avance : un pied tous les 380 ms
+    'c2-c-approche-vides': [[350, 'feuillage', .25], ...pas(1250, 2400, 380), [3420, 'pose', .3]], 'c2-c-approche-levee': [[350, 'feuillage', .25], ...pas(1250, 2400, 380)],
     'c2-c-ferme': [[350, 'page', .25], [1000, 'cahier-ferme', .35]],
     'c2-c-ramasse': [[350, 'pose', .3], [700, 'degaine', .5], ...pas(900, 2300, 280), [2750, 'cuir', .4]],
     'c2-c-tire': [[350, 'page', .25], [1000, 'cahier-ferme', .35], [1720, 'pose', .3], [2050, 'degaine', .55], ...pas(2250, 3650, 280)],

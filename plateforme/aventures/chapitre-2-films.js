@@ -22,6 +22,8 @@ const SCENES_2 = {
   'a-yeux': [54, 22, 53, 15],
   'arrivee-blesse': [206, 205, 205, 30, 64],
   'arrivee-valide': [172, 171, 171, 30, 64],
+  'c-approche-levee': [56, 55, 55, 15],
+  'c-approche-vides': [72, 71, 71, 15],
   'c-baisse-blesse-gardee': [85, 37, 84, 15],
   'c-baisse-blesse-posee': [85, 37, 84, 15],
   'c-baisse-valide-gardee': [85, 37, 84, 15],
