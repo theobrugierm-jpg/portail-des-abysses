@@ -180,7 +180,9 @@ def lire_son(chemin): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'erro
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True); E = {}
     for nom, f in AMBIANCES.items():
-        a = f(); open(os.path.join(SORTIE, nom + '.js'), 'w').write(f"SONS.recu({json.dumps({nom: mp3(niveau(a, GAINS.get(nom)), '80k')})}, {len(a) / F:g});\n")
+        a = f()
+        if nom == 'feuilles': continue                        # remplacées par un vrai enregistrement (ambiances.py) ; calculées quand même, pour que les sons suivants gardent le même hasard
+        open(os.path.join(SORTIE, nom + '.js'), 'w').write(f"SONS.recu({json.dumps({nom: mp3(niveau(a, GAINS.get(nom)), '80k')})}, {len(a) / F:g});\n")
     for nom, f in FABRIQUES.items(): E[nom] = mp3(f(), '64k', .8)
     for nom, k in KENNEY.items(): E[nom] = mp3(lire_son(os.path.join(sys.argv[1], k + '.ogg')), '64k', .8)
     open(os.path.join(SORTIE, 'effets.js'), 'w').write('SONS.recu(' + json.dumps(E, indent=0) + ');\n')

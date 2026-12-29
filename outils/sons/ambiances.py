@@ -1,5 +1,5 @@
-"""Moteur d'ambiances, deuxième génération (veille du 29/12/2026) : ruisseau, pluie, feuillage au vent, et petits événements (oiseaux, gouttes, tonnerre…).
-Complète sons.py, qui reste la source de tout ce qui est en ligne. Rien n'est branché dans l'aventure : ce sont des essais, à juger à l'oreille par Théo.
+"""Moteur d'ambiances, deuxième génération (veille du 29/12/2026) : ruisseau, pluie, vraies feuilles, et petits événements (oiseaux, gouttes, tonnerre…).
+Complète sons.py. Sons gardés par Théo le 29/12/2026, sauf les feuilles fabriquées, remplacées par un enregistrement. Pluie et tonnerre attendent une scène.
 
 Deux idées, tirées de la recherche sur les textures sonores (GUIDE-SONS.md, « Ce qui rend une ambiance naturelle ») :
 1. chaque son a sa façon de varier. Le vent respire d'un bloc : grave, médium et aigu montent ensemble. L'eau vive est stable, ce sont ses glouglous qui vivent.
@@ -13,6 +13,7 @@ import numpy as np
 from scipy.signal import butter, fftconvolve, hilbert, sosfiltfilt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sons as S
+ICI = os.path.dirname(os.path.abspath(__file__))
 from sons import F, bruit, chants, grain, melange, niveau, mp3, note, passe, poser, temps
 
 S.rd = rd = np.random.default_rng(2912)
@@ -69,21 +70,16 @@ def pluie(d=34):
     return a + b
 
 
-def feuillage_vent(d=36):
-    """Le vent dans les feuilles, par rafales séparées de vrais silences : quand il forcit, il devient plus fort ET plus clair ; le tronc grave suit en retard."""
-    n = int(d * F); t = np.arange(n) / F; r = np.zeros(n)
-    for c, p, l in ((4.5, .8, 1.7), (13, 1., 2.3), (21.5, .55, 1.5), (28.5, .9, 2.1)): q = np.mod(t - c + d / 2, d) - d / 2; r += p * np.where(q < 0, np.exp(-(q / l) ** 2), np.exp(-(q / (l * 1.7)) ** 2))
-    retard = np.roll(r, int(.5 * F)); a = np.zeros((n, 2)); B = np.geomspace(150, 9000, 11)
-    for k, (b, h) in enumerate(zip(B, B[1:])):
-        x = k / 9; g = (.7 * np.exp(-((x - .12) / .16) ** 2) * retard ** 1.3 + np.exp(-((x - .68) / .23) ** 2) * r ** (1.2 + 1.5 * x)) * np.exp(.16 * lent(n, 3.)); m = bruit(n, b, h)
-        for c in (0, 1): a[:, c] += g * (.6 * m + .8 * np.roll(bruit(n, b, h), int(.02 * F) * c))
-    for _ in range(int(d * 90)):                               # froissements : une feuille en touche une autre, seulement pendant la rafale
-        t0 = rd.uniform(0, d); p = r[int(t0 * F) % n]
-        if rd.random() < p ** 2: poser(a, grain(rd.uniform(.004, .02), 2200, 8500, .0005, 6) * rd.uniform(.3, 1.6) * p, t0, rd.uniform(.05, .95))
-    return a * .05
+def feuilles():
+    """Un vrai enregistrement (sources/LISEZMOI.md) : Théo ne reconnaissait pas les feuilles fabriquées (29/12/2026). Le grondement grave des cimes est coupé, il ferait un souffle continu."""
+    a = list(lire(os.path.join(ICI, 'sources', 'feuilles.m4a')).values())[0]; return fermer(passe(a.T, 450).T, 40)
 
 
-# ---------- les événements ----------
+def fermer(a, d, f=3.):
+    """Coupe d secondes d'un enregistrement et fond la suite dans le début, pour que la boucle se referme."""
+    n, k = int(d * F), int(f * F); b = a[:n].copy(); u = np.linspace(0, np.pi / 2, k)[:, None]; b[:k] = a[:k] * np.sin(u) + a[n:n + k] * np.cos(u); return b
+
+
 def lointain(s, loin=.5, duree=1.4):
     """Éloigne un son : moins d'aigu, moins fort, plus d'écho de sous-bois (et pas seulement moins fort)."""
     s = np.concatenate([s, np.zeros(int(duree * F))]); t = np.arange(int(duree * F)) / F; e = rd.normal(size=len(t)) * np.exp(-t / duree * 6.9); e[:int(.025 * F)] = 0; e = passe(e, 300, 5200 - 2600 * loin); e /= np.sqrt((e ** 2).sum())
@@ -121,7 +117,8 @@ def clapot():
     return s
 
 
-LITS = dict(ruisseau=ruisseau, pluie=pluie, **{'feuillage-vent': feuillage_vent})
+LITS = dict(ruisseau=ruisseau, pluie=pluie, feuilles=feuilles)
+ATTENTE = ('tonnerre',)                                    # gardés par Théo, sans scène pour l'instant (la pluie aussi)
 EVENEMENTS = {'mesange': (4, lambda i: oiseau(0, .2 + .15 * i)), 'pinson': (3, lambda i: oiseau(1, .3 + .2 * i)), 'merle': (4, lambda i: oiseau(2, .25 + .15 * i)), 'pic': (2, lambda i: pic), 'chouette': (2, lambda i: chouette),
               'goutte': (4, lambda i: goutte_seule), 'clapot': (4, lambda i: clapot), 'tonnerre': (3, lambda i: lambda: tonnerre(.45 + .25 * i)), 'branchette': (3, lambda i: lambda: lointain(S.branche() * .8, .5))}
 
@@ -153,5 +150,5 @@ if __name__ == '__main__':
     for nom, f in LITS.items():
         S.rd = rd = np.random.default_rng(len(nom)); a = niveau(f()); afficher(nom, a); open(os.path.join(D, nom + '.js'), 'w').write(f'SONS.recu({json.dumps({nom: mp3(a, "96k")})}, {len(a) / F:g});\n')
     S.rd = rd = np.random.default_rng(29)
-    E = {f'{nom}-{i + 1}': mp3(g(i)(), '64k', .8) for nom, (n, g) in EVENEMENTS.items() for i in range(n)}
+    E = {f'{nom}-{i + 1}': mp3(g(i)(), '64k', .8) for nom, (n, g) in EVENEMENTS.items() for i in range(n)}; E = {k: v for k, v in E.items() if k.rsplit('-', 1)[0] not in ATTENTE}
     open(os.path.join(D, 'evenements.js'), 'w').write('SONS.recu(' + json.dumps(E, indent=0) + ');\n'); print(len(E), 'événements,', os.path.getsize(os.path.join(D, 'evenements.js')) // 1024, 'Ko')

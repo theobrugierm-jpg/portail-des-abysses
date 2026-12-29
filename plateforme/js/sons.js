@@ -77,11 +77,11 @@ const Sons = (() => {
     if (b) minuteur = setInterval(() => jouer(b[1], b[2]), b[0]);
   }
 
-  // ---------- petits événements au hasard : un oiseau, une goutte, un tonnerre lointain (SONS.evenements, vide tant que rien n'y est réglé) ----------
+  // ---------- petits événements au hasard : un oiseau, une goutte, un tonnerre lointain (SONS.evenements) ----------
   // Un seul à la fois : on attend la fin du premier avant de tirer le suivant. Place et hauteur changent un peu à chaque fois.
-  let attente = 0, precedent = '';
+  let attente = 0, precedent = '', encours = null;                 // encours : celui qu'on entend, à faire taire si le décor change
   function guetter() {
-    clearTimeout(attente); attente = 0;
+    clearTimeout(attente); attente = 0; if (encours) { glisser(encours, 0, .6); encours = null; }
     const l = SONS.evenements[decor]; if (!l || !l.sons.length || !audio) return;
     const ici = decor, [court, long] = l.toutes;
     attente = setTimeout(() => {
@@ -93,8 +93,8 @@ const Sons = (() => {
         if (decor !== ici) return;
         if (!vif()) { guetter(); return; }
         const place = audio.createStereoPanner ? audio.createStereoPanner() : audio.createGain(); if (place.pan) place.pan.value = (Math.random() * 2 - 1) * .7; place.connect(lits);
-        const [s] = brancher(tampon, x[1] * (.7 + Math.random() * .3) * (SONS.volumes[x[0]] ?? 1), place); s.playbackRate.value = .96 + Math.random() * .08;
-        enJeu.add(s); s.onended = () => { enJeu.delete(s); if (decor === ici) guetter(); }; s.start();
+        const [s, g] = brancher(tampon, x[1] * (.7 + Math.random() * .3) * (SONS.volumes[x[0]] ?? 1), place); s.playbackRate.value = .96 + Math.random() * .08;
+        enJeu.add(s); encours = g; s.onended = () => { enJeu.delete(s); if (encours === g) { encours = null; guetter(); } }; s.start();
       }).catch(() => { if (decor === ici) guetter(); });
     }, (court + Math.random() * (long - court)) * 1000);
   }

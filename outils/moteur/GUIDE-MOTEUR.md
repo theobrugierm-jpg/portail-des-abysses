@@ -15,7 +15,7 @@ Les décors en ligne gardent leurs propres scripts : rien n'est converti sans sa
 | `nature.py` | arbres, fougères, touffes, fleurs, buissons, pierres, semis, sentier, eau qui suit son lit |
 | `controle.py` | mesurer une boucle : part vivante, raccord, clignotement, pixels isolés, couleurs |
 | `essai_ruisseau.py` | l'exemple complet, à copier pour commencer un décor |
-| `../sons/ambiances.py` | ruisseau, pluie, vent dans le feuillage, 29 petits sons (GUIDE-SONS.md) |
+| `../sons/ambiances.py` | ruisseau, pluie, feuilles enregistrées, 29 petits sons (GUIDE-SONS.md) |
 
 ```
 pip install numpy scipy pillow
