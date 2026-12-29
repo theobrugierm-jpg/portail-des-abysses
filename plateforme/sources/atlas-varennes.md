@@ -15,7 +15,7 @@ Les lieux marqués ◇ sont nouveaux : leur nom et leur texte sont des propositi
 | **Salvène** | Ouest, côte | Eau | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Eris, Gérard |
 | **Empire d’Ardance** | Sud, rive sud de la Mer Close | Feu | Volcans, terres arides, académies, fermé depuis la guerre | Tobie, son frère |
 | **Lumen** | Est, rive nord de la Mer Close | Lumière | Cité-sanctuaire du savoir, Ordre des Invocateurs | Elise (Robin y a étudié) |
-| **Morne** | Nord, derrière un isthme | Ténèbres | Englouti par le Portail des Abysses, voilé | Léna, l’étranger « X » |
+| **Morne** | Nord, derrière un isthme | Ténèbres | Englouti par le Portail des Abysses, voilé | Léna |
 | **Cités Franches** ◇ | Rive ouest de la Mer Close | Tous | Pays neutre de marchands, sans roi ni armée | |
 
 **Les mers** : la **Mer des Brumes** à l’ouest (Salvène), la **Mer de l’Aube** à l’est (Lumen), la **Mer Ardente** au sud (Ardance). Au centre du continent s’ouvre la **Mer Close** ◇, entre Lumen et Ardance. La **Mer du Silence** ◇ borde Morne à l’est. Au nord-ouest, des marins jurent avoir vu une terre, l’**Outre-Brume** ◇.
@@ -226,7 +226,7 @@ Tout le reste du royaume, noyé dans une ombre que personne ne traverse.
 
 - **Les Tours éteintes** ◇ : trois tours de guet où plus personne n’allume de feu.
 - **Le Portail des Abysses** : la source des failles, au cœur de Morne.
-- **La cité engloutie** : l’ancienne capitale, dont on tait le nom ; c’est peut-être de là que vient l’étranger. *L’étranger « X ».*
+- **La cité engloutie** : l’ancienne capitale, dont on tait le nom.
 
 ---
 

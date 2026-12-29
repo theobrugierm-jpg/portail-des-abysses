@@ -1083,10 +1083,8 @@ const ATLAS = {
        "type": "inconnu",
        "x": 58.13,
        "y": 14.8,
-       "texte": "L'ancienne capitale, dont on tait le nom ; c'est peut-être de là que vient l'étranger.",
-       "persos": [
-        "L'étranger « X »"
-       ]
+       "texte": "L'ancienne capitale, dont on tait le nom.",
+       "persos": []
       }
      ]
     }
