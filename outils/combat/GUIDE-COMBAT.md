@@ -459,6 +459,18 @@ Mesuré sur les planches de Pixel-boy (`pieces/externes/pixelboy_combat`) : 35 a
 - **Deux rythmes dans une même image** : combattants irréguliers et nerveux, témoins réguliers et calmes. Chacun rend l'autre plus fort. [S60]
 - Un raccord fonctionne quand le mouvement continue dans la même direction d'un plan à l'autre (poussière qui monte, puis caméra qui monte). [S60]
 
+## 16. Leçons de « L'entraînement » (29/12/2026, avis de Théo attendu)
+
+Scène complète : `outils/entrainement/` (hors histoire). Ce qu'elle essaie de nouveau, à garder ou à écarter selon son avis :
+
+- **Deux tailles de plan, une coupe franche.** Plan large 400×225 (agrandi 4 fois) et plan rapproché 320×180 (agrandi 5 fois) : même image finale, pixels toujours entiers, donc jamais de zoom. Large pour présenter le lieu et pour le grand coup, rapproché pour les échanges et les dialogues (`PRES`, `cadre`).
+- **Une salve se lit par ses hauteurs.** Cinq chocs en 1,2 s : haut, bas, croisé, riposte, blocage. Chaque choc change de hauteur, de côté et de son. L'arrêt sur impact y reste court (34 à 67 ms).
+- **Le même geste deux fois.** La première attaque est refaite à l'identique au troisième assaut, puis devient une feinte : le spectateur croit savoir, l'adversaire aussi.
+- **Le décor répond au grand coup** : bannières, brasier soufflé qui repart plus tard, flaques, soldats qui s'arrêtent, chat, dalles fendues qui restent.
+- **Lumière** : le décor est peint en plein jour, puis éclairé à chaque image, une teinte du soir partout et un halo par feu, en marches tramées (`cour_armes.py`, `paliers`).
+- **Un arc de lame ne cache pas un visage** : le faire passer juste devant, pas dessus.
+- **Contacts** : `acteurs_cour.croiser` cherche l'écart entre les corps pour que les deux lames se touchent vraiment, à la distance voulue de la garde.
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés
