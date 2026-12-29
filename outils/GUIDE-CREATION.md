@@ -48,7 +48,7 @@ Ajouts du 29/12/2026 : 31 paysages découpés en couches, 17 combattants avec le
 | Peindre en mode « incrustation » ou « produit », flous, halos doux | **écarté** | crée des centaines de tons presque identiques |
 | Packs « pixel art » lissés ou produits par IA | **écarté** | contours flous ou origine incertaine ; quelques packs douteux repérés le 28/12/2026 dans des collections annoncées CC0 |
 | Attente en 8 images avec extrêmes tenus | **adopté pour les dialogues**, à essayer | mesuré sur 17 héros libres (GUIDE-COMBAT, partie 13) |
-| Suite de trois impact frames (sombre, clair, couleur) | **à l'essai** | essai fait sur un coup du duel, avis de Théo attendu (GUIDE-COMBAT, partie 14) |
+| Suite de trois impact frames (sombre, clair, couleur) | **adopté** (Théo, 29/12/2026) | pour le plus grand coup d'une scène, une seule fois (GUIDE-COMBAT, partie 14) |
 | Clignotement noir et blanc de 12 images | **écarté** | dépasse trois éclairs par seconde, dangereux en plein écran |
 | Arrêt de 150 ms sur les coups légers, comme dans les jeux de combat | **écarté** | dans une scène regardée, il casse le rythme ; nous restons à 50 ms au plus |
 | « Le fond est toujours plus clair » | **adapté** | vrai le jour seulement ; la règle sûre est le contraste qui monte vers l'avant (GUIDE-LIEUX, section 11) |

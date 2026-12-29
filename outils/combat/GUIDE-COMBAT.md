@@ -167,7 +167,7 @@ Bulle déchirée qui sort du bord de l'écran, du côté où se trouve celui qui
 ## 7. Confort et sécurité
 
 - Jamais plus de **3 éclairs par seconde**, ni de rouge vif clignotant en grand. [S27]
-- Une seule image contrastée par grand coup, pendant 2 images au plus. [M] Suite de trois dessins : partie 14, à l'essai.
+- Une seule image contrastée par grand coup, pendant 2 images au plus. [M] Exception choisie par Théo : la suite de trois dessins, une fois par scène (partie 14).
 - Sur la plateforme, respecter `prefers-reduced-motion` : démarrer en pause, avec un bouton de lecture. [M]
 - Contrôle fait sur l'essai : une seule impulsion lumineuse, 11 % de l'image au plus.
 
@@ -395,7 +395,7 @@ corde ramenée à la joue, coude en arrière ; lâcher, main qui part derrière 
 
 Une impact frame est **un dessin à part, très contrasté, glissé au moment exact d'un choc**. Elle ne montre pas le coup : elle montre sa force.
 Trois qualités à chercher : le contraste, la direction, l'expression. [S50]
-**État : nouvelles règles, essayées sur un seul coup (`essai_impact.py`, trois versions A, B, C), pas encore jugées par Théo.** Nos scènes en ligne ne changent pas.
+**Décidé par Théo le 29/12/2026 : la suite de trois dessins (niveau C) pour les plus grands coups de l'histoire, une seule fois par scène.** Choix fait sur `essai_impact.py` (versions A, B, C). Les scènes déjà en ligne ne changent pas ; les autres règles de cette partie restent à éprouver sur une vraie scène.
 
 ### Choisir le bon niveau
 | Niveau | Ce qu'on voit | Durée à 30 images/s | Pour |
@@ -403,7 +403,7 @@ Trois qualités à chercher : le contraste, la direction, l'expression. [S50]
 | 0. Rien | éclat et arrêt (partie 3) | | coup léger, parade, ambiance de jeu |
 | B. Dans le sprite | le décor reste ; **le personnage touché perd son contour foncé** et devient un aplat clair, puis un aplat de la couleur de l'élément | 2 images + 2 images | coup fort, coup répété |
 | A. Une image contrastée | fond sombre, silhouettes claires (nos scènes actuelles) | 1 ou 2 images | grand coup |
-| C. Suite de trois dessins | sombre, puis clair, puis couleur | 2 + 2 + 2 images, soit 200 ms : la durée de l'arrêt « décisif » | **le** coup de la scène, une seule fois |
+| C. Suite de trois dessins | sombre, puis clair, puis couleur | 2 + 2 + 2 images, soit 200 ms : la durée de l'arrêt « décisif » | **le** coup de la scène, une seule fois **[Théo]** |
 
 ### Composer une suite (niveau C)
 1. **Contenu.** Fond presque noir, peu de blanc, tout l'éclat au point de contact. [S51]
