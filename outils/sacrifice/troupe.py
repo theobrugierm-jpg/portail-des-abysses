@@ -19,7 +19,8 @@ V.N = 96
 import acteurs as A
 K, EC, Toile, hx, cerner, en_toile = A.K, A.EC, A.Toile, A.hx, A.cerner, A.en_toile
 SPR = K.SPR; rgba = lambda c: tuple(int(v) for v in c[:3]) + (255,)
-VIVE = [hx(c) for c in ('0a2a18', '156034', '2aa044', '6ade50', 'b4f878', 'e6ffb8', 'fbffee')]          # magie de Terre, comme dans les autres scènes
+VIVE = [hx(c) for c in ('1e1416', '5a4c4a', '948a86', 'c0b8b0', 'e0d8ce', 'f6eee2', 'fffdf8')]          # la cendre de Lisa, du charbon au blanc : grise et pâle, pour ne jamais se confondre avec le feu de Samson
+BRAISE = [hx(c) for c in ('4a140c', 'a8341a', 'e8641c', 'ffa03c', 'ffe8b0')]                          # ce qui couve dedans
 fini = A.fini
 
 
@@ -80,7 +81,7 @@ POSES_S = {
     # trois flèches : trois grands revers
     'd1': P(bassin=(4, 3), penche=3, av=(54, 0, 0), ar=(26, 0, 22), garde=(55, 25), angle=-52, vent=(140, 36, 2, 3)), 'd2': P(bassin=(5, 5), penche=3, av=(55, 0, 0), ar=(26, 0, 24), garde=(56, 41), angle=34, vent=(130, 36, 3, 3)), 'd3': P(bassin=(3, 4), penche=1, av=(54, 0, 0), ar=(25, 0, 16), garde=(57, 32), angle=-14, libre=(24, 40), vent=(152, 37, 4, 3)),
     'd1a': P(bassin=(1, 4), penche=0, av=(50, 0, 0), ar=(25, 0, 0), garde=(37, 44), angle=120, vent=(110, 34, 1, 2)), 'd2a': P(bassin=(2, 3), penche=-1, av=(50, 0, 0), ar=(26, 0, 10), garde=(41, 16), angle=-118, vent=(118, 35, 2.5, 2)), 'd3a': P(bassin=(2, 5), penche=0, av=(52, 0, 0), ar=(25, 0, 10), garde=(29, 40), angle=165, vent=(112, 34, 3.5, 2)),
-    # course, blocage de la flèche verte, glissade
+    # course, blocage de la grande flèche, glissade
     'court0': P(bassin=(2, 2), penche=7, av=(60, 5, -16), ar=(22, 7, 50), garde=(27, 42), angle=160, vent=(172, 37, 0, 3)), 'court1': P(bassin=(2, 4), penche=7, av=(48, 0, 0), ar=(26, 12, 65), garde=(27, 43), angle=163, vent=(168, 37, 1.6, 3)),
     'court2': P(bassin=(2, 2), penche=7, av=(20, 7, 50), ar=(60, 5, -16), garde=(27, 42), angle=160, vent=(172, 37, 3.2, 3)), 'court3': P(bassin=(2, 4), penche=7, av=(26, 12, 65), ar=(48, 0, 0), garde=(27, 43), angle=163, vent=(168, 37, 4.8, 3)),
     'plat': P(bassin=(-2, 5), penche=0, av=(52, 0, 0), ar=(20, 0, 0), garde=(53, 45), angle=-82, vent=(112, 34, 1, 2)), 'plat1': P(bassin=(-5, 8), penche=-3, tete=(0, 2), av=(56, 0, -10), ar=(15, 0, 0), garde=(50, 45), angle=-92, vent=(20, 35, 2, 3)), 'plat2': P(bassin=(-5, 9), penche=-2, tete=(0, 2), av=(56, 0, -6), ar=(14, 0, 0), garde=(50, 44), angle=-88, vent=(32, 35, 4, 3)),
@@ -192,7 +193,8 @@ OX, OY, LL, HL = 50, 60, 170, 146; SOL_L, CX_L = OY + 59, OX + 35
 _verts = {'%02x%02x%02x' % c for c in K.VERT}
 CORDES = {'e4dcc0', 'c0b090'}
 def _trier(f):
-    p = Image.open(f'{SPR}/lisa-f{f}.png').convert('RGBA').load(); pc = lambda n: Image.open(f'{SPR}/lisa-pieces/f{f}-{n}.png').convert('RGBA').load(); ca, ep, ju = pc('cape'), pc('epaulieres'), pc('jupe'); T, B, J, C_, Q = {}, {}, {}, {}, {}
+    """L'ancien dessin (lisa/modele) dit ce qu'est chaque pixel, le sprite validé donne sa couleur."""
+    vieux = Image.open(f'{K.MODELE}/lisa-f{f}.png').convert('RGBA').load(); p = Image.open(f'{SPR}/lisa-f{f}.png').convert('RGBA').load(); pc = lambda n: Image.open(f'{SPR}/lisa-pieces/f{f}-{n}.png').convert('RGBA').load(); ca, ep, ju = pc('cape'), pc('epaulieres'), pc('jupe'); T, B, J, C_, Q = {}, {}, {}, {}, {}
     lab, n = K.nd.label(np.array(Image.open(f'{SPR}/lisa-f{f}.png').convert('RGBA'))[..., 3] > 0, np.ones((3, 3))); gros = lab == 1 + np.argmax([(lab == i).sum() for i in range(1, n + 1)])      # sans les feuilles qui volent
     for y in range(64):
         for x in range(64):
@@ -201,7 +203,7 @@ def _trier(f):
             if ju[x, y][3]: J[x, y] = ju[x, y]
             if ep[x, y][3]: (Q if x < 36 else B)[x, y] = ep[x, y]; continue
             if not c[3] or ju[x, y][3] or not gros[y, x]: continue
-            k = '%02x%02x%02x' % c[:3]; dans_cape = ca[x, y][3] and ca[x, y] == c
+            k = '%02x%02x%02x' % (vieux[x, y] if vieux[x, y][3] else c)[:3]; dans_cape = ca[x, y][3] and ca[x, y] == c
             if y <= 24 and x < 46 and not (y >= 19 and x >= 45): T[x, y] = c
             elif x < 32 and y <= 38 and k not in _verts and not dans_cape and not (28 <= x and y >= 31): T[x, y] = c
             elif x >= 45 or x >= 40 and 32 <= y <= 40 or x >= 43 or k in CORDES or dans_cape: continue
@@ -213,24 +215,26 @@ BOIS, OR = K.BOIS, [hx(c) for c in ('7a4408', 'b87414', 'e0a028', 'fcd45c', 'fff
 
 
 def arc(im, cx, cy, incl, corde, fleche, forme, charge=0, moitie=None):
-    """Arc « Branche vivante » tenu en (cx, cy). corde : main qui tire, ou None. charge 0 à 3 : le vert gagne le bois et la flèche. moitie='bas' : il ne reste que la branche du bas."""
+    """Arc brûlé tenu en (cx, cy). corde : main qui tire, ou None. charge 0 à 3 : la braise gagne le bois, la cendre la flèche. moitie='bas' : il ne reste que la branche du bas."""
     p = im.load(); a = math.radians(incl); W = lambda x, y: (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)); f = 1 if corde else .72
     pts = [(-11, -23), (-9, -22), (-5, -19), (-2, -14), (0, -8), (.6, -2), (.6, 4), (0, 10), (-2, 16), (-5, 21), (-9, 24), (-11, 25)]
     if moitie == 'bas': pts = [(0, -5)] + pts[5:]
     if moitie == 'haut': pts = pts[:6]
-    b = Toile(im.width, im.height); pts = [W(x * f + (0 if corde else -1), y * (1 if corde else 1.05)) for x, y in pts]; b.trait(pts, BOIS[2], 2); m = b.op.copy(); b.px[m & ~np.roll(m, 1, 0) | m & ~np.roll(m, -1, 1)] = BOIS[3]; b.px[m & ~np.roll(m, 1, 1)] = BOIS[1]
-    if charge: b.px[m] = np.array(VIVE)[np.clip((np.indices(m.shape).sum(0) // 2) % 3 + charge, 0, 6)][m]
-    b.trait([W(-1, -5), W(0, 5)], K.VERT[3], 2)
+    b = Toile(im.width, im.height); pts = [W(x * f + (0 if corde else -1), y * (1 if corde else 1.05)) for x, y in pts]; b.trait(pts, K.CHARBON[2], 2); m = b.op.copy(); b.px[m & ~np.roll(m, 1, 0) | m & ~np.roll(m, -1, 1)] = K.CHARBON[3]; b.px[m & ~np.roll(m, 1, 1)] = K.CHARBON[1]
+    v = m & np.roll(m, 1, 1) & ((np.indices(m.shape)[0] % 7 < 4) if forme == 3 else m)                 # la veine de braise au cœur du bois
+    b.px[v] = BRAISE[2]; b.px[v & (np.indices(m.shape).sum(0) % 5 == 0)] = BRAISE[3]
+    if charge: b.px[m] = np.array(BRAISE)[np.clip((np.indices(m.shape).sum(0) // 2) % 3 + charge - 1, 0, 4)][m]
+    b.trait([W(-1, 0 if moitie == 'bas' else -5), W(0, -3 if moitie == 'haut' else 5)], K.VERT[3], 2)
     for y in (-6, 6):
         if moitie != 'bas' or y > 0: u, v = W(0, y); [b.pt(round(u) + i, round(v), OR[2 + (i == 1)]) for i in (0, 1, 2)]
-    b.contour(BOIS[0] if not charge else VIVE[0])
+    b.contour(K.CHARBON[0] if not charge else BRAISE[0])
     if forme == 4:
         for y in [v for v in (-17, -12, 12, 17) if not (moitie == 'bas' and v < 0 or moitie == 'haut' and v > 0)]:
-            u, v = W(-1.6 * abs(y) / 17 if corde else -1.4 * abs(y) / 17, y); b.pt(round(u) + 1, round(v), VIVE[4]); b.pt(round(u) + 1, round(v) + 1, VIVE[3])
+            u, v = W(-1.6 * abs(y) / 17 if corde else -1.4 * abs(y) / 17, y); b.pt(round(u) + 1, round(v), BRAISE[4]); b.pt(round(u) + 1, round(v) + 1, BRAISE[3])
     for x, y in ((0, -15), (1, 11), (-3, 19), (1, -9)):
         if moitie == 'bas' and y < 0 or moitie == 'haut' and y > 0: continue
         u, v = W(x, y)
-        for i, j, c in ((0, 0, 2), (1, -1, 3), (2, -1, 3), (2, -2, 4), (3, -2, 2), (1, 0, 1), (3, -1, 1)): b.pt(round(u) + i, round(v) + j, K.VERT[c])
+        for i, j, c in ((0, 0, 1), (1, 0, 2), (1, -1, 3), (2, -1, 7), (2, -2, 8)) if forme == 4 else ((0, 0, 2), (1, -1, 3), (2, -1, 4), (2, -2, 7), (3, -2, 6), (1, 0, 1), (3, -1, 2)): b.pt(round(u) + i, round(v) + j, (K.CHARBON + BRAISE[1:])[c])      # éclats de bois brûlé, braise au bout
     for y, x in zip(*np.nonzero(b.op)): p[int(x), int(y)] = rgba(b.px[y, x])
     if moitie: return
     def ligne(q0, q1, c, c2=None):
@@ -238,26 +242,26 @@ def arc(im, cx, cy, incl, corde, fleche, forme, charge=0, moitie=None):
         for i in range(n + 1):
             x, y = round(q0[0] + (q1[0] - q0[0]) * i / n), round(q0[1] + (q1[1] - q0[1]) * i / n)
             if 0 <= x < im.width and 0 <= y < im.height: p[x, y] = rgba(c2 if c2 and i % 5 == 4 else c)
-    c1, c2 = (VIVE[4], VIVE[3]) if charge or forme == 4 else (K.CORDE, K.CORDE2)
+    c1, c2 = (BRAISE[4], BRAISE[3]) if charge or forme == 4 else (K.CORDE, K.CORDE2)
     if corde: ligne(pts[0], corde, c1, c2); ligne(pts[-1], corde, c1, c2)
     else: ligne(pts[0], pts[-1], c1, c2)
     if fleche and corde:
-        ux, uy = cx - corde[0], cy - 1 - corde[1]; n = math.hypot(ux, uy) or 1; ux, uy = ux / n, uy / n; n = max(26, n + 7); t = [VIVE[3], VIVE[5]] if charge else [BOIS[0], hx('dcb074')]
+        ux, uy = cx - corde[0], cy - 1 - corde[1]; n = math.hypot(ux, uy) or 1; ux, uy = ux / n, uy / n; n = max(26, n + 7); t = [BRAISE[2], VIVE[5]] if charge else [BOIS[0], hx('dcb074')]
         ligne((corde[0], corde[1] + 1), (corde[0] + ux * n, corde[1] + 1 + uy * n), t[0]); ligne(corde, (corde[0] + ux * n, corde[1] + uy * n), t[1])
         for i in range(-1, 7):
             for j in range(-3, 4):
                 if abs(j) <= (6 - i) * .55: x, y = round(corde[0] + ux * (n + i) - uy * j), round(corde[1] + uy * (n + i) + ux * j); 0 <= x < im.width and 0 <= y < im.height and p.__setitem__((x, y), rgba(VIVE[6 - abs(j)] if charge else K.ENCRE if abs(j) > (6 - i) * .55 - 1 else hx('eef4f8')))
 
 
-def lame_verte(a, x, y, angle, lon, t, large=3.2):
-    """La lame d'énergie qui prolonge l'arc brisé : cœur blanc, tranchants verts, nervures de feuille. a : tableau RGBA ou RGB."""
+def lame_cendre(a, x, y, angle, lon, t, large=3.2):
+    """La lame de cendre qui prolonge l'arc brisé : cœur blanc, corps gris pâle, braise qui court au tranchant. a : tableau RGBA ou RGB."""
     r = math.radians(angle); ca, sa = math.cos(r), math.sin(r); n = int(lon) + 6; al = a.shape[2] == 4
     for i in np.arange(0, lon, .5):
         u = i / lon; w = large * (.75 + .5 * math.sin(math.pi * min(1, u * 1.2))) * (1 - u ** 3.2) * (1 + .10 * math.sin(i * .9 - t * 1.7)) + .2; dents = 1.6 * ((i + 2.3 * t) % 7 < 1.2) * (u < .85)
         for j in np.arange(-w - dents - 1, w + dents + 1.01, .5):
             q = abs(j) / (w + dents + .01); X, Y = round(x + i * ca - j * sa), round(y + i * sa + j * ca)
             if q > 1.35 or not (0 <= X < a.shape[1] and 0 <= Y < a.shape[0]): continue
-            c = VIVE[6 if q < .34 else 5 if q < .55 else 4 if q < .78 else 3 if q < 1 else 1]
+            c = VIVE[6 if q < .28 else 4 if q < .5 else 3 if (i * 1.3 + 3 * j) % 5 < 3.4 else 2] if q < .76 else (BRAISE[3] if (i - 2.6 * t) % 13 < 5 else VIVE[1]) if q < 1 else VIVE[0]
             if q >= 1 and (a[Y, X, 3] if al else 0): continue
             a[Y, X] = (*c[:3], 255) if al else c[:3]
 
@@ -343,7 +347,7 @@ def lisa(nom, forme=3, expr=None, charge=0, lame=0, t=0, blesse=0):
     pied = lambda f: (OX + f[0], SOL_L - f[1] - 1, f[2])
     for h, f_, fond in ((39, q['pieds'][0], True), (34, q['pieds'][1], False)):
         ha, pi = (h + bx, 46 + by), pied(f_); EC.jambe(im, ha, pi, fond); r_ = math.radians(pi[2]); chev = (pi[0] - 4 * math.sin(r_), pi[1] - 3.4 * math.cos(r_)); g = A.E.pli(ha, chev, 5.7, 6.2, -1)         # revers dorés sous le genou
-        A.E.points(im, round(g[0] + .1 * (chev[0] - g[0])), round(g[1] + .1 * (chev[1] - g[1])), [(i, 0, OR[(2, 3, 4, 3, 2)[i + 2] - (1 if fond else 0)]) for i in range(-2, 3)] + [(i, 1, rgba(K.VERT[3 if i < 1 else 2])) for i in (-1, 0, 1)])
+        A.E.points(im, round(g[0] + .1 * (chev[0] - g[0])), round(g[1] + .1 * (chev[1] - g[1])), [(i, 0, OR[(2, 3, 4, 3, 2)[i + 2] - (1 if fond else 0)]) for i in range(-2, 3)] + [(i, 1, rgba(VIVE[3 if i < 1 else 2] if forme == 4 else K.VERT[3 if i < 1 else 2])) for i in (-1, 0, 1)])
     for (x, y), c in J.items(): met(x + bx, y + by, c)
     for (x, y), c in B.items(): met(*b(x, y), c)
     if q['arme'] == 'arc': arc(im, *ma, q['incl'], mt if q['corde'] else None, q['fleche'], forme, charge)
@@ -363,7 +367,7 @@ def lisa(nom, forme=3, expr=None, charge=0, lame=0, t=0, blesse=0):
         ma = tn(ma); dl += q['roule']; pt = lambda d: (ma[0] + d * math.cos(math.radians(dl)), ma[1] + d * math.sin(math.radians(dl))); rep.update(main=ma, tire=tn(mt), torse=tn(rep['torse']), tete=tn(rep['tete']), pointe=pt(lame or 40), lame=dl)
     a = fini(Image.fromarray(a, 'RGBA'))
     if nom == 'gisante': ys = np.nonzero(a[..., 3])[0].max(); a = np.roll(a, SOL_L - ys, 0)
-    if lame and q['arme'] == 'lame': lame_verte(a, *pt(4), dl, lame, t); m = a.copy(); [m.__setitem__((round(ma[1]) + j, round(ma[0]) + i), rgba(PF[3 if j < 1 else 1])) for i in (-1, 0, 1) for j in (-1, 0, 1)]; a = m
+    if lame and q['arme'] == 'lame': lame_cendre(a, *pt(4), dl, lame, t); m = a.copy(); [m.__setitem__((round(ma[1]) + j, round(ma[0]) + i), rgba(PF[3 if j < 1 else 1])) for i in (-1, 0, 1) for j in (-1, 0, 1)]; a = m
     _L[k] = a, rep; return _L[k]
 
 

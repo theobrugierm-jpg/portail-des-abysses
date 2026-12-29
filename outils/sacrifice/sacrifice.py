@@ -10,7 +10,7 @@ from partition import *
 import decor as D
 import duel_crepuscule as DU                                  # flammes, auras, gerbes d'étincelles : mêmes recettes que le duel au crépuscule
 P = D.P; LV, HV, MARGE = 320, 180, D.MARGE; yy, xx = D.yy, D.xx; hx = T.hx
-VERT = [tuple(c[:3]) for c in T.VIVE]; FEU = C.FEU; C.TERRE = [hx('2e2a28'), hx('564c44'), hx('80746a'), hx('ada397')]
+GRIS = [tuple(c[:3]) for c in T.VIVE]; BRAISE = [tuple(c[:3]) for c in T.BRAISE]; FEU = C.FEU; C.TERRE = [hx('2e2a28'), hx('564c44'), hx('80746a'), hx('ada397')]
 MIEL = [(90, 48, 32), (168, 84, 44), (224, 138, 58), (248, 196, 104), (255, 240, 184), (255, 251, 232), (255, 255, 255)]
 SEC = False
 
@@ -41,19 +41,20 @@ def souffle(t, r):
 
 
 # --- Petites choses.
-def fleche(a, x, y, ang, long=17, plantee=False, verte=False):
+def fleche(a, x, y, ang, long=17, plantee=False):
     """Pointe en (x, y), empennage vers `ang` (degrés)."""
     c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang)); w = [(x + c * i, y + s * i) for i in range(long)]
     for u, v in w: C._pt(a, u, v + 1, hx('241812'))
-    for i, (u, v) in enumerate(w): C._pt(a, u, v, VERT[5] if verte else hx('f2d8a0') if i % 7 else hx('b88450'))
+    for i, (u, v) in enumerate(w): C._pt(a, u, v, hx('f2d8a0') if i % 7 else hx('b88450'))
     for u, v in w[-5:]: C._pt(a, u - s, v + c, hx('8ae070')); C._pt(a, u + s, v - c, hx('4cb05a'))
     if not plantee:
         for i, j in ((0, 0), (1, 0), (2, 0), (1, 1), (1, -1)): C._pt(a, x + c * i - s * j, y + s * i + c * j, hx('eef4f8'))
 
 
-def feuilles(a, x, y, age, n, g, force=1., teintes=None, vie=1500, haut=1.):
+def flocons(a, x, y, age, n, g, force=1., teintes=None, vie=1500, haut=1.):
+    """Des flocons de cendre, une braise de temps en temps."""
     if age < 0: return
-    r = random.Random(g); te = teintes or VERT[2:6]
+    r = random.Random(g); te = teintes or [GRIS[3], GRIS[5], BRAISE[3], GRIS[4], GRIS[2], GRIS[5], BRAISE[2]]
     for i in range(n):
         an = r.uniform(-3.0, -.2); v = r.uniform(.05, .22) * force; q = age - r.uniform(0, 90); d = r.uniform(.5, 1) * vie; X0, Y0 = x + r.uniform(-9, 9), y + r.uniform(-12, 12) * haut
         if not 0 < q < d: continue
@@ -61,14 +62,14 @@ def feuilles(a, x, y, age, n, g, force=1., teintes=None, vie=1500, haut=1.):
         C._pt(a, X, Y, c); C._pt(a, X + 1, Y - (int(q / 100 + i) % 2), c)
 
 
-def trait_vert(a, x0, x1, y, r, f):
-    """La flèche chargée : un trait d'énergie, cœur blanc, deux filets qui s'enroulent."""
+def trait_cendre(a, x0, x1, y, r, f):
+    """La flèche chargée : un trait de cendre, cœur blanc, deux filets de braise qui s'enroulent."""
     for x in range(int(min(x0, x1)), int(max(x0, x1)) + 1):
         w = (4.6 + 1.2 * math.sin(x / 5 - r / 28)) * f * min(1, (x - min(x0, x1) + 3) / 26)
         for j in range(-int(w) - 1, int(w) + 2):
             e = abs(j) / max(w, .5)
-            if e <= 1: C._pt(a, x, y + j, VERT[6 if e < .35 else 5 if e < .6 else 4 if e < .82 else 3])
-        for k in (0, math.pi): C._pt(a, x, y + (w + 4) * math.sin(x / 7 - r / 45 + k), VERT[4 if math.cos(x / 7 - r / 45 + k) > 0 else 2])
+            if e <= 1: C._pt(a, x, y + j, GRIS[6 if e < .35 else 5 if e < .6 else 4 if e < .82 else 3])
+        for k in (0, math.pi): C._pt(a, x, y + (w + 4) * math.sin(x / 7 - r / 45 + k), BRAISE[3 if math.cos(x / 7 - r / 45 + k) > 0 else 2])
 
 
 def halo(a, x, y, r, teinte, f, corps=None): C.lumiere(a, x, y, r, teinte, f, 4, corps) if f > 0 else None
@@ -153,8 +154,8 @@ def point_s(q, nom):
 def point(q, nom): return q[1] + q[3][nom][0], q[2] + q[3][nom][1]
 
 
-# --- Le gros plan du choc : nouveau dessin, trois fois plus grand, quatre tons ; vert pour elle, feu pour lui.
-TV = np.array([(6, 26, 22), (16, 78, 50), (74, 190, 92), (236, 255, 206)], np.uint8); TF = np.array([(36, 6, 18), (126, 24, 28), (232, 98, 40), (255, 236, 178)], np.uint8)
+# --- Le gros plan du choc : nouveau dessin, trois fois plus grand, quatre tons ; cendre pour elle, feu pour lui.
+TV = np.array([(22, 15, 18), (82, 72, 70), (182, 172, 164), (255, 250, 240)], np.uint8); TF = np.array([(36, 6, 18), (126, 24, 28), (232, 98, 40), (255, 236, 178)], np.uint8)
 def _bout():
     s, l = T.samson('choc', 3, None, False, 3), T.lisa('choc', 4, 'plisse', 0, 40, 1); a = math.radians(-10); lx, ly = l[1]['main'][0] - T.CX_L, l[1]['main'][1] - T.SOL_L; return XLC + lx + 24, SOL + ly - 5
 CXC, CYC = _bout(); CXC = XC
@@ -187,18 +188,18 @@ def gros_plan(k):
 
 # --- Les regards : mêmes yeux dessinés que dans le duel, aux couleurs de Lisa et de Samson.
 import regards as RG
-LISA_R = dict(peau=('fde4cc', 'f4b896', 'd98a70', 'a85a50'), iris=('3a2210', '7a4c22', 'b8863e', 'f0cc78'), poil=('2a1410', '4a2418', '7a4426', 'c08a4c'), cil='140a0c', soleil=1); SAMSON_R = dict(peau=('f6cba6', 'dc9068', 'b86044', '80382e'), iris=('6a2408', 'c05a0c', 'ffa028', 'fff09a'), poil=('5a140a', '96280c', 'd8521a', 'ff9a3a'), cil='1a080a', soleil=-1)
+LISA_R = dict(peau=('fde4cc', 'f4b896', 'd98a70', 'a85a50'), iris=('3a2210', '7a4c22', 'b8863e', 'f0cc78'), poil=('2a1410', '4a2418', '7a4426', 'b4aaa4'), cil='140a0c', soleil=1); SAMSON_R = dict(peau=('f6cba6', 'dc9068', 'b86044', '80382e'), iris=('6a2408', 'c05a0c', 'ffa028', 'fff09a'), poil=('5a140a', '96280c', 'd8521a', 'ff9a3a'), cil='1a080a', soleil=-1)
 _R = {}
 def regards(v, age):
     if not _R: _R.update(e=RG.bande(LISA_R, True, 8), t=RG.bande(SAMSON_R, False, 4))
-    RG._B.update(_R); RG.poser(v, age, DREG)
+    RG._B.update(_R); RG.poser(v, age, DREG, GRIS[4])
 
 
 # --- L'explosion et la poussière.
 def explosion(a, q):
-    """Deux dômes qui n'en font qu'un : la forêt à gauche, le feu à droite. Une seule montée de lumière, puis la poussière."""
+    """Deux dômes qui n'en font qu'un : la cendre à gauche, le feu à droite. Une seule montée de lumière, puis la poussière."""
     if not 0 <= q < 1500: return
-    R = 26 + 330 * (1 - math.exp(-q / 420)); d = np.hypot(xx - XC, (yy - SOL + 6) * 1.12); th = np.arctan2(yy - SOL, xx - XC); n = D.bruit(xx / 13. - q / 60 * np.sign(xx - XC), yy / 9. + q / 45, 3) * .6 + D.bruit(xx / 5., yy / 5. + q / 30, 4) * .4; bord = R * (1 + .10 * np.sin(9 * th + q / 90) + .22 * (n - .5)); k = d / bord; g = xx - XC + 40 * (n - .5) < 0; F_, V_ = np.array(FEU, float), np.array(VERT, float); fin = max(0, (q - 420) / 700)
+    R = 26 + 330 * (1 - math.exp(-q / 420)); d = np.hypot(xx - XC, (yy - SOL + 6) * 1.12); th = np.arctan2(yy - SOL, xx - XC); n = D.bruit(xx / 13. - q / 60 * np.sign(xx - XC), yy / 9. + q / 45, 3) * .6 + D.bruit(xx / 5., yy / 5. + q / 30, 4) * .4; bord = R * (1 + .10 * np.sin(9 * th + q / 90) + .22 * (n - .5)); k = d / bord; g = xx - XC + 40 * (n - .5) < 0; F_, V_ = np.array(FEU, float), np.array(GRIS, float); fin = max(0, (q - 420) / 700)
     niv = np.digitize(k + .34 * (n - .5) + .9 * fin, [.30, .50, .66, .80, .92]); niv = 6 - niv; m = k < 1; a[m] = np.where(g[..., None], V_[np.clip(niv, 1, 6)], F_[np.clip(niv, 1, 6)])[m]
     b = (k >= 1) & (k < 1.05 + 4 / R); a[b] = (252, 252, 232)
     for i in range(3): anneau(a, XC, SOL + 4, q - 130 * i, 300, 760, [(200, 214, 190)] * 7, .16, 1, i)
@@ -284,7 +285,7 @@ def effets(a, t, r, l, corps):
     if LUIT < t < LUIT + 330 and s: x, y = point_s(s, 'pointe'); etoile(a, x, y, q(LUIT), 14, C.ACIER, duree=260)
     # la flèche qui dévie l'épée
     u = (DEVIE - t) / 120
-    if 0 < u <= 1: x, y = P5[0] - 250 * u, P5[1] - 14 * u; fleche(a, x, y, 183); [C._pt(a, x - 19 - j, y - .06 * j, (240, 250, 226)) for j in range(60) if j % 9 != 8]
+    if 0 < u <= 1: x, y = P5[0] - 250 * u, P5[1] - 14 * u; fleche(a, x, y, 183); [C._pt(a, x - 19 - j, y - .06 * j, (244, 238, 228)) for j in range(60) if j % 9 != 8]
     z = q(DEVIE)
     if 0 <= z < 900: u = z / 900; fleche(a, P5[0] + 70 * u, P5[1] - 4 * 46 * u * (1 - u) + (SOL + 4 - P5[1]) * u, 40 * int(z / 45), 15, True)
     if z >= 0: pouss(a, XS5 - 34, SOL + 2, z - 130, -1, 1.5, 620, 33); pouss(a, XS5 - 30, SOL + 2, z - 130, 1, 1.2, 620, 34); etinc(a, XS5 - 34, SOL, z - 110, -1.6, 16, 1.2, .26, 460, [*C.TERRE, *C.TERRE[-1:] * 3], 35, SOL + 4)
@@ -303,7 +304,7 @@ def effets(a, t, r, l, corps):
     # trois flèches
     for i, (f, nom, k) in enumerate(((F1, 'd1', 17), (F2, 'd2', 14), (F3, 'd3', 17))):
         xs = (XS6 - 14, XS6 - 22, XS6 - 30)[i]; dx, dy = lame_s(nom, k); X, Y = xs + dx, SOL + dy; x0, y0 = XL + 26, SOL - 29; u = (f + VOL - t) / VOL
-        if 0 < u <= 1: x = X + (x0 - X) * u; y = Y + (y0 - Y) * u; an = math.degrees(math.atan2(y0 - Y, x0 - X)); fleche(a, x, y, an, 19); [C._pt(a, x + (21 + j) * math.cos(math.radians(an)), y + (21 + j) * math.sin(math.radians(an)), (236, 246, 222)) for j in range(28)]
+        if 0 < u <= 1: x = X + (x0 - X) * u; y = Y + (y0 - Y) * u; an = math.degrees(math.atan2(y0 - Y, x0 - X)); fleche(a, x, y, an, 19); [C._pt(a, x + (21 + j) * math.cos(math.radians(an)), y + (21 + j) * math.sin(math.radians(an)), (244, 238, 228)) for j in range(28)]
         z = q(f + VOL)
         if 0 <= z < 900:
             etoile(a, X, Y, z, 12, C.ACIER if z < 40 else FEU, axe=(-.9, .7, -.2)[i], duree=130); gerbe(a, X, Y, z, (-.9, .3, -1.5)[i], 30, .42, 80 + i); halo(a, X, Y, 44, (140, 116, 84), .7 * max(0, 1 - z / 160), corps)
@@ -311,37 +312,37 @@ def effets(a, t, r, l, corps):
             if u < 1: fleche(a, X + vx * u, Y - 4 * h * u * (1 - u) + (SOL + 2 - Y) * u, 180 + 50 * int(z / 40), 15, True)
     for i, (x, an) in enumerate(((XS6 + 26, -70), (XS6 + 4, -118), (XS6 - 78, -58))):
         if (F1, F2, F3)[i] + VOL + 760 < t < CHOC: fleche(a, x, SOL + 3 + 2 * i, an, 13, True)
-    # la flèche verte
+    # la flèche de cendre
     pouss(a, XL, SOL, q(BOND + 110), 1, 1, 460, 90); pouss(a, XLB - 6, SOL, q(BOND + 410), -1, 1.1, 480, 91)
     if CHARGE < t < DECO and li:
-        f = lisse((t - CHARGE) / 1500); mx, my = point(li, 'main'); tx, ty = point(li, 'tire'); px, py = mx + 9, my - 1; lueur(a, li[4], SOL + 2, 60 + 80 * f, (44, 128, 54), .7 * f); DU.pierres(a, li[4], r, f, 9)
-        for i in range(26): u = (r / 560 + i * .377) % 1; an = i * 2.4 + 1.6 * u; rr = (20 + 46 * f) * (1 - u) ** 1.4; C._pt(a, px + rr * math.cos(an), py + rr * .8 * math.sin(an), VERT[2 + int(4 * u)]); C._pt(a, px + rr * math.cos(an) - math.cos(an + .3) * 2, py + rr * .8 * math.sin(an) - math.sin(an + .3) * 2, VERT[1 + int(3 * u)])
-        R = (2 + 6 * f) * (1 + .12 * math.sin(r / 40)); m = np.hypot(xx - px, yy - py); w = m < R * (1 + .3 * np.sin(5 * np.arctan2(yy - py, xx - px) + r / 60)); a[w] = np.array(VERT, float)[np.clip(6 - (m / max(R, 1) * 3.4).astype(int), 3, 6)][w]; halo(a, px, py, 34 + 34 * f, (40, 110, 48), .6 * f)
+        f = lisse((t - CHARGE) / 1500); mx, my = point(li, 'main'); tx, ty = point(li, 'tire'); px, py = mx + 9, my - 1; lueur(a, li[4], SOL + 2, 60 + 80 * f, (118, 84, 60), .7 * f); DU.pierres(a, li[4], r, f, 9)
+        for i in range(26): u = (r / 560 + i * .377) % 1; an = i * 2.4 + 1.6 * u; rr = (20 + 46 * f) * (1 - u) ** 1.4; C._pt(a, px + rr * math.cos(an), py + rr * .8 * math.sin(an), GRIS[2 + int(4 * u)]); C._pt(a, px + rr * math.cos(an) - math.cos(an + .3) * 2, py + rr * .8 * math.sin(an) - math.sin(an + .3) * 2, BRAISE[int(3.9 * u)])
+        R = (2 + 6 * f) * (1 + .12 * math.sin(r / 40)); m = np.hypot(xx - px, yy - py); w = m < R * (1 + .3 * np.sin(5 * np.arctan2(yy - py, xx - px) + r / 60)); a[w] = np.array(GRIS, float)[np.clip(6 - (m / max(R, 1) * 3.4).astype(int), 3, 6)][w]; halo(a, px, py, 34 + 34 * f, (104, 70, 46), .6 * f)
     ybe = SOL - 31
     if DECO <= t < STOP + 60 and s:
         xs = s[4] - 20; f = 1 if t < STOP - 260 else max(0, 1 - (t - STOP + 260) / 320); x0 = XLB + 24 if t < DECO + 150 else XLB + 24 + (xs - XLB - 24) * lisse((t - DECO - 150) / (STOP - DECO)) ** 1.2; xs = xs if t >= BLOC else x0 + (xs - x0) * (t - DECO + 20) / (BLOC - DECO + 20)
-        trait_vert(a, x0, xs, ybe, r, f); lueur(a, (x0 + xs) / 2, SOL + 1, 150, (54, 140, 60), .6 * f)
+        trait_cendre(a, x0, xs, ybe, r, f); lueur(a, (x0 + xs) / 2, SOL + 1, 150, (120, 90, 70), .6 * f)
         if t >= BLOC:                                         # la flèche s'écrase sur le plat de la lame et se fend en gerbes
-            for k in range(5): z = (r + 37 * k) % 185; gerbe(a, xs, ybe, z + 6, (-2.3, 2.5, -1.8, 2.0, -1.2)[k], 8, .5, int((r + 37 * k) / 185) * 5 + k, 330, .8); etinc(a, xs, ybe, z, (-2.2, 2.4, -1.6, 1.9, -1)[k], 9, .9, .5, 340, VERT, int((r + 37 * k) / 185) * 7 + k, SOL + 5)
-            etoile(a, xs - 1, ybe, r % 70, round(15 * f) + 2, VERT, duree=90); halo(a, xs, ybe, 60, (60, 140, 66), .6 * f, corps); pouss(a, s[4] + 24, SOL + 1, (r - RC['bloc']) % 150, 1, 1.2, 330, int(r / 150))
+            for k in range(5): z = (r + 37 * k) % 185; gerbe(a, xs, ybe, z + 6, (-2.3, 2.5, -1.8, 2.0, -1.2)[k], 8, .5, int((r + 37 * k) / 185) * 5 + k, 330, .8); etinc(a, xs, ybe, z, (-2.2, 2.4, -1.6, 1.9, -1)[k], 9, .9, .5, 340, GRIS, int((r + 37 * k) / 185) * 7 + k, SOL + 5)
+            etoile(a, xs - 1, ybe, r % 70, round(15 * f) + 2, GRIS, duree=90); halo(a, xs, ybe, 60, (120, 88, 66), .6 * f, corps); pouss(a, s[4] + 24, SOL + 1, (r - RC['bloc']) % 150, 1, 1.2, 330, int(r / 150))
             for k in range(6): pouss(a, XSB + 26 + 26 * k, SOL + 1, q(BLOC + 100 + 80 * k), -1, 1.3, 620, 100 + k)
     z = r - RC['bloc']
-    if 0 <= z < 700: sol_choc(a, XSB - 18, RC['bloc'], r, 1.2, VERT); anneau(a, XSB - 20, ybe, z, 46, 300, VERT, 1.1, .6, 3)
+    if 0 <= z < 700: sol_choc(a, XSB - 18, RC['bloc'], r, 1.2, GRIS); anneau(a, XSB - 20, ybe, z, 46, 300, GRIS, 1.1, .6, 3)
     z = r - RC['stop']
     if 0 <= z < 1500:
-        x = XSTOP - 18; etoile(a, x, ybe, z, 26, VERT, duree=170); sol_choc(a, x, RC['stop'], r, 1., VERT); etinc(a, x, ybe, z, -1.57, 40, 3, .4, 760, VERT, 9, SOL + 6); feuilles(a, x, ybe, z, 40, 3, 1.6)
+        x = XSTOP - 18; etoile(a, x, ybe, z, 26, GRIS, duree=170); sol_choc(a, x, RC['stop'], r, 1., GRIS); etinc(a, x, ybe, z, -1.57, 40, 3, .4, 760, GRIS, 9, SOL + 6); flocons(a, x, ybe, z, 40, 3, 1.6)
         for k in range(9): pouss(a, x - 30 + 9 * k, SOL + 2, z - 35 * k, (1, -1)[k % 2], 2.2, 1100, 110 + k)
     # corps à corps
     for k in range(5): pouss(a, XSTOP - 26 - 16 * k, SOL, q(ASSAUT + 130 + 110 * k), 1, 1.1, 460, 120 + k)
     for k in range(5): pouss(a, XLB + 30 + 34 * k, SOL, q(STOP + 330 + 200 * k), -1, .7, 360, 126 + k)
     for i in range(3): pouss(a, XL1 - 6 + 8 * i, SOL + 1, q(H1 + 30 * i), 1, 1.2, 520, 131 + i)
-    if 0 <= q(H1) < 500: feuilles(a, XL1 + 10, SOL - 34, q(H1), 12, 5, .9)
+    if 0 <= q(H1) < 500: flocons(a, XL1 + 10, SOL - 34, q(H1), 12, 5, .9)
     z = r - RC['h2']; x = XS_2 - 53
     if 0 <= z < 1200:
         etoile(a, x, SOL - 2, z, 20, FEU, axe=-1.57, duree=160); sol_choc(a, x, RC['h2'], r, .9, C.ACIER); gerbe(a, x, SOL - 2, z, -1.9, 44, .46, 132); etinc(a, x, SOL - 1, z, -1.7, 30, 1.2, .5, 900, [*C.TERRE, *C.TERRE[-1:] * 3], 133, SOL + 6)
         for k in range(6): pouss(a, x - 9 * k, SOL + 1, z - 34 * k, -1, 1.9, 760, 134 + k)
     u = (TVOL2 + 110 - t) / 110; x0, y0 = XL2 + 24, SOL - 48
-    if -1.4 < u <= 1: x = x0 + 150 * (1 - u); y = y0 + 4 * (1 - u); fleche(a, x + 20, y, 181, 19); [C._pt(a, x - 1 - j, y, (236, 246, 222)) for j in range(26)]
+    if -1.4 < u <= 1: x = x0 + 150 * (1 - u); y = y0 + 4 * (1 - u); fleche(a, x + 20, y, 181, 19); [C._pt(a, x - 1 - j, y, (244, 238, 228)) for j in range(26)]
     for i in range(3): pouss(a, XS_3 - 20 + 8 * i, SOL, q(H3 + 20 * i), -1, 1., 460, 141 + i)
     pouss(a, XL2 - 6, SOL, q(H3 - 50), 1, 1, 420, 145); pouss(a, XL3, SOL, q(PIQUE + 360), -1, 1.1, 480, 146)
     if s:
@@ -356,13 +357,13 @@ def effets(a, t, r, l, corps):
     z = t - H4
     if 0 <= z < 1300 or 1300 <= z and t < CHOC:
         u = min(1, z / 900); x, y = P7[0] - 4 + 64 * u, P7[1] - 6 - 4 * 62 * u * (1 - u) + (SOL + 3 - P7[1]) * u; an = 45 * int(u * 15) if u < 1 else 80; C.poser(a, T.demi_arc(an) if (an, 0) not in _DA else _DA[an, 0], round(x) - 35, round(y) - 35)
-    if r >= RC['h4']: feuilles(a, *P7, r - RC['h4'], 46, 7, 1.5, vie=2200); etinc(a, *P7, r - RC['h4'], -2, 26, 2, .4, 700, VERT, 151, SOL + 4)
+    if r >= RC['h4']: flocons(a, *P7, r - RC['h4'], 46, 7, 1.5, vie=2200); etinc(a, *P7, r - RC['h4'], -2, 26, 2, .4, 700, GRIS, 151, SOL + 4)
     for k in range(5): pouss(a, XLF + 14 - 6 * k, SOL + 1, r - RC['soll'] - 40 * k, (1, -1)[k % 2], 1.3, 620, 152 + k)
     for i in range(5): pouss(a, XS_4 - 10 - i * 10, SOL + 1, q(APPROCHE + 390 + 190 * i), -1, .5, 380, 160 + i)
     for k in range(3): pouss(a, XSF + 4, SOL + 1, q(RECUL + 420) - 40 * k, (1, -1)[k % 2], 1.2, 560, 166 + k); pouss(a, XSP, SOL + 1, q(RECUL + 20) - 40 * k, 1, 1.1, 480, 170 + k)
     # la charge finale
     if RUE <= t < CHOC:
-        for q_, te, sg in ((li, VERT, -1), (s, FEU, 1)):
+        for q_, te, sg in ((li, GRIS, -1), (s, FEU, 1)):
             for i in range(22): rd = random.Random(i * 7 + int(r / 34)); y = SOL - 6 - rd.uniform(0, 46); x = q_[4] + sg * rd.uniform(8, 30); [C._pt(a, x + sg * j, y, te[4 if j < 9 else 3 if j < 26 else 2]) for j in range(rd.randrange(18, 78))]
     for k in range(4): pouss(a, XLF - 14, SOL + 1, q(RUE) - 30 * k, -1, 2., 700, 180 + k); pouss(a, XSF + 18, SOL + 1, q(RUE) - 30 * k, 1, 2., 700, 184 + k)
 
@@ -385,7 +386,7 @@ def effets_duel(a, t, r, l, corps):
         if not -2 < age < 150 or qui not in l: continue
         # dessin de base : Samson vers la gauche, Lisa vers la droite
         if m: dx, a0, a1 = -dx, math.pi - a0, math.pi - a1
-        te = (FEU if t > DL.D3A else C.ACIER) if qui == 'S' else VERT; C.croissant(a, l[qui][4] + dx, SOL - z + dy, R, a0, a1, ep, te, u=max(0, min(.95, age / 160)))
+        te = (FEU if t > DL.D3A else C.ACIER) if qui == 'S' else GRIS; C.croissant(a, l[qui][4] + dx, SOL - z + dy, R, a0, a1, ep, te, u=max(0, min(.95, age / 160)))
     for i, (t0, x, y, f, ax, te) in enumerate(DL.COUPS):
         z = q(t0)
         if not 0 <= z < 1100: continue
@@ -396,19 +397,19 @@ def effets_duel(a, t, r, l, corps):
             etoile(a, x, y, z, round(14 * f), FEU, axe=-1.57, duree=150); gerbe(a, x, y, z, ax, round(30 * f), .42, g); etinc(a, x, y + 1, z, -1.7, round(22 * f), 1.2, .42, 800, [*C.TERRE, *C.TERRE[-1:] * 3], g, SOL + 6); [pouss(a, x - 8 * k + 12, SOL + 1, z - 34 * k, (-1, 1)[k % 2], 1.2 * f, 680, g + k) for k in range(5)]; continue
         if te == 'F':                                                          # la vague de feu fendue
             etoile(a, x, y, z, 22, FEU, duree=170); gerbe(a, x, y, z, -2.6, 40, .5, g); gerbe(a, x, y, z, -.9, 22, .4, g + 60); etinc(a, x, y, z, -2., 26, 1.6, .4, 560, FEU, g, SOL + 5); anneau(a, x, y, z, 40, 280, FEU, 1, .7, g); halo(a, x, y, 60, (130, 66, 22), .7 * v, corps); [pouss(a, x - 10 * k, SOL + 1, z - 30 * k, -1, 1.3, 620, g + k) for k in range(3)]; continue
-        if te == 'V':                                                          # le croissant vert coupé en deux
-            etoile(a, x, y, z, 20, VERT, duree=170); etinc(a, x, y, z, -2.4, 34, 1.8, .42, 620, VERT, g, SOL + 5); gerbe(a, x, y, z, 2.6, 18, .4, g); feuilles(a, x, y, z, 40, g, 1.4); anneau(a, x, y, z, 38, 280, VERT, 1, .7, g); halo(a, x, y, 60, (60, 140, 66), .8 * v, corps); continue
+        if te == 'V':                                                          # le croissant de cendre coupé en deux
+            etoile(a, x, y, z, 20, GRIS, duree=170); etinc(a, x, y, z, -2.4, 34, 1.8, .42, 620, GRIS, g, SOL + 5); gerbe(a, x, y, z, 2.6, 18, .4, g); flocons(a, x, y, z, 40, g, 1.4); anneau(a, x, y, z, 38, 280, GRIS, 1, .7, g); halo(a, x, y, 60, (120, 88, 66), .8 * v, corps); continue
         mixte = te == 'M'; halo(a, x, y, 50 * f, (150, 120, 90) if not mixte else (150, 130, 70), .5 * v, corps); lueur(a, x, SOL, 80 * f, (120, 86, 44), .55 * v); etoile(a, x, y, z, round(12 * f), C.ACIER if z < 40 else FEU, axe=ax, duree=150)
-        if mixte:                                                              # moitié forêt, moitié braise
-            sg = 1 if t0 < DL.D3A + 5600 or t0 > DL.D3A + 7000 else -1; gerbe(a, x, y, z, -.7 if sg > 0 else -2.4, round(30 * f), .42 * f, g); etinc(a, x, y, z, -2.5 if sg > 0 else -.6, round(24 * f), 1.6, .36 * f, 520, VERT, g, SOL + 5); feuilles(a, x, y, z, round(9 * f), g, f); anneau(a, x, y, z, round(30 * f), 260, VERT if i % 2 else FEU, 1, .7, g)
-            if f >= 1.4: anneau(a, x, y, z - 60, round(44 * f), 340, FEU if i % 2 else VERT, 1, .7, g + 1); sol_choc(a, x, reel(t0), r, .55 * f, VERT if i % 2 else FEU) if y > SOL - 60 else None
+        if mixte:                                                              # moitié cendre, moitié feu
+            sg = 1 if t0 < DL.D3A + 5600 or t0 > DL.D3A + 7000 else -1; gerbe(a, x, y, z, -.7 if sg > 0 else -2.4, round(30 * f), .42 * f, g); etinc(a, x, y, z, -2.5 if sg > 0 else -.6, round(24 * f), 1.6, .36 * f, 520, GRIS, g, SOL + 5); flocons(a, x, y, z, round(9 * f), g, f); anneau(a, x, y, z, round(30 * f), 260, GRIS if i % 2 else FEU, 1, .7, g)
+            if f >= 1.4: anneau(a, x, y, z - 60, round(44 * f), 340, FEU if i % 2 else GRIS, 1, .7, g + 1); sol_choc(a, x, reel(t0), r, .55 * f, GRIS if i % 2 else FEU) if y > SOL - 60 else None
         else:
             gerbe(a, x, y, z, ax, round(30 * f), .4 * min(1.2, f), g); gerbe(a, x, y, z, ax + 2.4, round(10 * f), .3, g + 50, 420)
             if f > 1.1: anneau(a, x, y, z, round(28 * f), 240, C.ACIER, 1, .7, g)
-            if f >= .9: feuilles(a, x, y, z, 7, g, .8)                         # l'arc est une branche vivante : il perd des feuilles
+            if f >= .9: flocons(a, x, y, z, 7, g, .8)                         # le bois brûlé s'effrite
     for i, (t0, t1, x0, y0, x1, y1, fin) in enumerate(DL.FLECHES):
         u = (t - t0) / (t1 - t0); an = math.degrees(math.atan2(y0 - y1, x0 - x1)); ca, sa = math.cos(math.radians(an)), math.sin(math.radians(an))
-        if 0 <= u < 1: x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u; [C._pt(a, x + (19 + j) * ca, y + (19 + j) * sa, (236, 246, 222)) for j in range(26) if (j + 8) < math.hypot(x - x0, y - y0)]; fleche(a, x, y, an, 18)
+        if 0 <= u < 1: x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u; [C._pt(a, x + (19 + j) * ca, y + (19 + j) * sa, (244, 238, 228)) for j in range(26) if (j + 8) < math.hypot(x - x0, y - y0)]; fleche(a, x, y, an, 18)
         z = q(t1)
         if fin == 'ricoche' and 0 <= z < 700: w = z / 700; vx, h = ((58, 66), (-40, 50), (44, 34), (-52, 72))[i % 4]; vx *= 1 if x1 > x0 else -1; fleche(a, x1 + vx * w, y1 - 4 * h * w * (1 - w) + (SOL + 2 - y1) * w, an + 50 * int(z / 40), 14, True)
         if fin == 'plante' and t >= t1 and t < CHOC: fleche(a, x1, y1, an + 5 * math.exp(-z / 90) * math.cos(z / 11), 13, True)
@@ -418,20 +419,20 @@ def effets_duel(a, t, r, l, corps):
     for t0, t1, x0, x1, y0, y1, te in DL.VAGUES:
         u = (t - t0) / (t1 - t0)
         if 0 <= u < 1:
-            x = x0 + (x1 - x0) * u; sg = 1 if x1 > x0 else -1; feu = te == 'F'; y = SOL - 14 if feu else SOL - y0 + (y0 - y1) * u; fendre(a, x, y, sg, r, FEU if feu else VERT, 24 if feu else 17, feu); lueur(a, x, SOL, 100, (170, 72, 20) if feu else (60, 150, 70), .8); halo(a, x, y, 46, (120, 60, 20) if feu else (50, 120, 54), .6, corps)
+            x = x0 + (x1 - x0) * u; sg = 1 if x1 > x0 else -1; feu = te == 'F'; y = SOL - 14 if feu else SOL - y0 + (y0 - y1) * u; fendre(a, x, y, sg, r, FEU if feu else GRIS, 24 if feu else 17, feu); lueur(a, x, SOL, 100, (170, 72, 20) if feu else (120, 92, 72), .8); halo(a, x, y, 46, (120, 60, 20) if feu else (100, 76, 58), .6, corps)
             if feu: DU.braises(a, x - sg * 20, r, .8, 24)
-            else: feuilles(a, x - sg * 10, y, r % 260, 8, int(r / 260), .5)
+            else: flocons(a, x - sg * 10, y, r % 260, 8, int(r / 260), .5)
         if te == 'F':
             for k in range(9): xk = x0 + (x1 - x0) * k / 9; z = q(t0 + (t1 - t0) * k / 9); pouss(a, xk, SOL + 1, z, 1, 1.2, 620, 400 + k); etinc(a, xk, SOL, z, -1.5, 7, 1., .2, 520, FEU, 410 + k, SOL + 4)
     t0, t1, x, y = Q.VERROU
     if t0 < t < t1:                                                            # lames engagées : le métal et la lumière crissent
         w = (t - t0) / (t1 - t0); z = r % 150; k = int(r / 150)
-        gerbe(a, x, y, z + 4, -.8, 9, .38, 500 + k, 300, .9); etinc(a, x, y, z + 4, -2.3, 9, 1., .36, 300, VERT, 520 + k, SOL + 5); etoile(a, x, y, 40 + r % 60, round(8 + 6 * w), MIEL, duree=140); halo(a, x, y, 52 + 14 * w, (130, 110, 60), .65, corps); lueur(a, x, SOL + 1, 110, (120, 100, 44), .7); DU.pierres(a, x, r, .5 + .5 * w, 13); [pouss(a, x + sg * (22 + 8 * w), SOL + 1, (r + 60 * i) % 220, sg, 1., 380, k + i) for i, sg in enumerate((-1, 1))]
+        gerbe(a, x, y, z + 4, -.8, 9, .38, 500 + k, 300, .9); etinc(a, x, y, z + 4, -2.3, 9, 1., .36, 300, GRIS, 520 + k, SOL + 5); etoile(a, x, y, 40 + r % 60, round(8 + 6 * w), MIEL, duree=140); halo(a, x, y, 52 + 14 * w, (130, 110, 60), .65, corps); lueur(a, x, SOL + 1, 110, (120, 100, 44), .7); DU.pierres(a, x, r, .5 + .5 * w, 13); [pouss(a, x + sg * (22 + 8 * w), SOL + 1, (r + 60 * i) % 220, sg, 1., 380, k + i) for i, sg in enumerate((-1, 1))]
     z = q(Q.CROISE)
     if 0 <= z < 420:                                                           # le croisement : deux traits qui se dépassent
         w = z / 420; h = max(0, 5 * (1 - w))
         for x in range(214, 387):
-            for j in range(-int(h), int(h) + 1): C._pt(a, x, SOL - 30 + j - (x - 300) * .02, VERT[6 - min(4, abs(j))] if x > 300 else FEU[6 - min(4, abs(j))]) if abs(x - 300) < 90 * (1 - .3 * w) else None
+            for j in range(-int(h), int(h) + 1): C._pt(a, x, SOL - 30 + j - (x - 300) * .02, GRIS[6 - min(4, abs(j))] if x > 300 else FEU[6 - min(4, abs(j))]) if abs(x - 300) < 90 * (1 - .3 * w) else None
     z = q(Q.GRAND)
     if 0 <= z < 700: sol_choc(a, XC, reel(Q.GRAND), r, 1.3, C.ACIER)
     for i, (t0, x, sg, f) in enumerate(DL.POUSSIERE): pouss(a, x, SOL + 1, q(t0), sg, f, 540, 430 + i)
@@ -445,14 +446,26 @@ def silhouettes(a, n, l):
     for k in (4, 2):
         if n < k: continue
         av = poses(TABLE[n - k][0], (n - k) * C.IMAGE)
-        for qui, te in (('S', (118, 40, 36) if not fort else FEU[3]), ('L', (44, 118, 66) if not fort else VERT[3])):
+        for qui, te in (('S', (118, 40, 36) if not fort else FEU[3]), ('L', (120, 112, 106) if not fort else GRIS[3])):
             if qui not in l or qui not in av or math.hypot(l[qui][4] - av[qui][4], l[qui][5] - av[qui][5]) < 5 * k: continue
             im, x, y = av[qui][:3]; j, i = np.nonzero(im[..., 3] > 0); X, Y = i + x, j + y; m = (X >= 0) & (X < D.LARGE) & (Y >= 0) & (Y < D.HAUT) & ((X + Y) % 2 == 0) & ((Y % 2 == 0) | (k == 2)); a[Y[m], X[m]] = a[Y[m], X[m]] * .25 + np.array(te, float) * .75
 
 
 _DA = {}
+def aura_cendre(a, corps, x, r, f):
+    """Un liseré de braise contre le corps, la cendre qui respire autour, et des volutes grises qui montent du sol."""
+    if f <= 0: return
+    b1 = corps.copy(); R_ = 2 + round(1.5 * f + .6 * math.sin(r / 130)); Y, X = np.mgrid[0:a.shape[0], 0:a.shape[1]]; n = D.bruit(X / 6., (Y + r * .03) / 6., 5)
+    for k in range(1, R_ + 1):
+        b2 = b1 | DU.decale(b1, 1, 0) | DU.decale(b1, -1, 0) | DU.decale(b1, 0, -1); an = b2 & ~b1 & (Y < SOL + 2); a[an & (n > .30 + .11 * k - .28 * f)] = BRAISE[2 + int(r / 160) % 2] if k == 1 else GRIS[max(2, 6 - k)]; b1 = b2
+    for i in range(9):
+        u = (r / 1500 + i * .377) % 1; px = x - 30 + 7.4 * i; h = int((10 + 26 * f) * math.sin(math.pi * u)); y0 = SOL + 2 - int(12 * u)
+        for k in range(h):
+            if (k + i) % 2 == 0 or k < h * .4: C._pt(a, px + 2.4 * math.sin(k / 5 + r / 240 + i), y0 - k, BRAISE[3] if k < 2 else GRIS[4 if k < h * .35 else 3 if k < h * .7 else 2])
+
+
 def auras(a, t, r, l, corps_de):
-    """Derrière les corps : feu de Samson, lumière de Lisa."""
+    """Derrière les corps : feu de Samson, cendre de Lisa."""
     s, li = l.get('S'), l.get('L'); f = lisse((t - EVS2) / 1500) if EVS2 <= t < CHOC + 40 else 0; g = lisse((t - EVL) / 1500) if EVL <= t < CHOC + 40 else 0; serre = max(lisse((t - ELAN) / 400), .9 * lisse((t - DL.D3A) / 500) * (t < ELAN)); vive = DL.D3A < t < REG; z = r - RC['evs']
     if f and s:
         xs = s[4]; h = (6 + 46 * f ** .8) * (1 - .45 * serre); lueur(a, xs, SOL + 2, 90 + 80 * f, (170, 72, 20), .85 * f * (.92 + .08 * math.sin(r / 37))); x0 = int(max(0, xs - 90)); v = a[:, x0:x0 + 180]; DU.flammes(v, corps_de['S'][:, x0:x0 + 180], r, h, graine=2, bord=2 + round(3 * f)); DU.braises(a, xs, r, f, 46)
@@ -461,11 +474,11 @@ def auras(a, t, r, l, corps_de):
         sol_choc(a, xs, RC['evs'], r, 1.3, FEU); DU.pierres(a, xs, r, .8 * f, 11) if not vive else None
         for k in range(8): pouss(a, xs - 34 + 10 * k, SOL + 2, z - 40 * k, (1, -1)[k % 2], 1.8, 800, 190 + k)
     if g and li:
-        xl = li[4]; lueur(a, xl, SOL + 2, 80 + 60 * g, (60, 156, 70), .85 * g); x0 = int(max(0, xl - 90)); v = a[:, x0:x0 + 180]; DU.aura_terre(v, corps_de['L'][:, x0:x0 + 180], xl - x0, r, g * (1 - .3 * serre)); halo(a, xl, SOL - 26, 46 + 26 * g, (30, 74, 38), .5 * g, None)
-        for i in range(int((10 if vive else 30) * g)):                          # des feuilles de lumière montent en spirale, sans hâte
-            u = (r / 2600 + i * .377) % 1; an = i * 2.4 + 5 * u; X, Y = xl + (14 + 20 * math.sin(math.pi * u)) * math.cos(an), SOL + 4 - 78 * u; c = VERT[3 + i % 3]; C._pt(a, X, Y, c); C._pt(a, X + 1, Y - (i % 2), c)
-        z = r - RC['evl']; sol_choc(a, xl, RC['evl'], r, 1., VERT); feuilles(a, xl, SOL - 30, z, 40, 12, 1.3)
-        if 0 <= z < 380: m = D.nd.binary_dilation(corps_de['L'], iterations=int(1 + 5 * math.sin(math.pi * z / 380))); a[m] = VERT[5]
+        xl = li[4]; lueur(a, xl, SOL + 2, 80 + 60 * g, (118, 88, 64), .85 * g); x0 = int(max(0, xl - 90)); v = a[:, x0:x0 + 180]; aura_cendre(v, corps_de['L'][:, x0:x0 + 180], xl - x0, r, g * (1 - .3 * serre)); halo(a, xl, SOL - 26, 46 + 26 * g, (66, 48, 36), .5 * g, None)
+        for i in range(int((10 if vive else 30) * g)):                          # des flocons montent en spirale, sans hâte
+            u = (r / 2600 + i * .377) % 1; an = i * 2.4 + 5 * u; X, Y = xl + (14 + 20 * math.sin(math.pi * u)) * math.cos(an), SOL + 4 - 78 * u; c = BRAISE[3] if i % 5 == 0 else GRIS[3 + i % 3]; C._pt(a, X, Y, c); C._pt(a, X + 1, Y - (i % 2), c)
+        z = r - RC['evl']; sol_choc(a, xl, RC['evl'], r, 1., GRIS); flocons(a, xl, SOL - 30, z, 40, 12, 1.3)
+        if 0 <= z < 380: m = D.nd.binary_dilation(corps_de['L'], iterations=int(1 + 5 * math.sin(math.pi * z / 380))); a[m] = GRIS[5]
 
 
 def titre(v, age):
@@ -475,7 +488,7 @@ def titre(v, age):
     if k > .25:
         l = 'Et si…'; e = 4; x, y = round(LV / 2 - largeur(l, e) / 2), 68
         for dx, dy, c in ((2, 2, (18, 16, 24)), (0, 0, (250, 244, 224))): ecrire(v, l, x + dx, y + dy, c, e)
-        w = int(56 * lisse((age - 300) / 500)); v[106:107, LV // 2 - w:LV // 2 + w] = VERT[4]; v[106:107, LV // 2:LV // 2 + w] = FEU[3]
+        w = int(56 * lisse((age - 300) / 500)); v[106:107, LV // 2 - w:LV // 2 + w] = GRIS[4]; v[106:107, LV // 2:LV // 2 + w] = FEU[3]
 
 
 def image(n):
@@ -531,21 +544,21 @@ def image(n):
             if g < .34 and Y < SOL + 5: C._pt(a, x1 - 15 + 5 * i, Y, hx(T.SANG[2])); C._pt(a, x1 - 15 + 5 * i, Y - 1, hx(T.SANG[1]))
     if not SEC and not epi: effets(a, t, r, l, corps); effets_duel(a, t, r, l, corps)
     if apres and not SEC:
-        if DISSOUT < t < DISSOUT + 3200 and 'L' in l:             # la lame verte se défait en feuilles
+        if DISSOUT < t < DISSOUT + 3200 and 'L' in l:             # la lame se défait en cendre
             mx, my = XLP + 24, SOL - 36
-            for i in range(6): feuilles(a, mx + 5 * i, my - 3 * i, r - reel(DISSOUT) - 90 * i, 9, 200 + i, .5, vie=2600, haut=.3)
+            for i in range(6): flocons(a, mx + 5 * i, my - 3 * i, r - reel(DISSOUT) - 90 * i, 9, 200 + i, .5, vie=2600, haut=.3)
         for k in range(3): pouss(a, XLP - 8 - 6 * k, SOL + 2, r - reel(GENOUX + 60) - 40 * k, (1, -1)[k % 2], .8, 560, 210 + k); pouss(a, XLP - 16 - 8 * k, SOL + 2, r - reel(CHUTE + 200) - 40 * k, (1, -1)[k % 2], 1.1, 760, 214 + k)
         for i in range(5): pouss(a, XSPP + 34 + i * 13, SOL + 1, r - reel(PART + 100 + 200 * i), -1, .4, 360, 220 + i)
         rayon(a, XLP - 8, lisse((t - NET + 200) / 1800), r)
-        if t > GIT + 200:                                     # la rune de l'arc bat encore, puis s'éteint
+        if t > GIT + 200:                                     # la braise de l'arc bat encore, puis s'éteint
             f = 1 - lisse((t - PART) / 1500); x, y = XLP + 4, SOL + 3; b = .55 + .45 * math.sin(r / (260 + 240 * (1 - f)))
-            if f * b > .12: [C._pt(a, x + i, y + j, VERT[c]) for i, j, c in ((0, 0, 6), (1, 0, 5), (0, -1, 5), (-1, 0, 4), (0, 1, 4))]; halo(a, x, y, 20, (30, 90, 40), .8 * f * b)
+            if f * b > .12: [C._pt(a, x + i, y + j, BRAISE[c]) for i, j, c in ((0, 0, 4), (1, 0, 3), (0, -1, 3), (-1, 0, 2), (0, 1, 2))]; halo(a, x, y, 20, (120, 56, 20), .8 * f * b)
         for i in range(34):                                   # cendres qui retombent
-            u = (r / (5200 + 170 * i) + i * .37) % 1; x = cam + (i * 53 + 40 * u + 9 * math.sin(r / 700 + i)) % 330; C._pt(a, x, 16 + 178 * u, hx('d8d2c6') if i % 3 else VERT[4])
+            u = (r / (5200 + 170 * i) + i * .37) % 1; x = cam + (i * 53 + 40 * u + 9 * math.sin(r / 700 + i)) % 330; C._pt(a, x, 16 + 178 * u, hx('d8d2c6') if i % 3 else BRAISE[2])
     if epi: epilogue(a, t, r, l)
     if not apres or t > CLAIR: D.devant(a, reel(SILENCE) if fige else r, cam, vent, apres)
-    if fige and not SEC:                                      # une seule feuille tombe
-        u = (t - SILENCE) / (RUE - SILENCE); x, y = XC + 7 * math.sin(u * 7), SOL - 92 + 70 * u; [C._pt(a, x + i, y + j, hx('a8c878')) for i, j in ((0, 0), (1, 0), (2, -1 if int(r / 200) % 2 else 1))]
+    if fige and not SEC:                                      # un seul flocon tombe
+        u = (t - SILENCE) / (RUE - SILENCE); x, y = XC + 7 * math.sin(u * 7), SOL - 92 + 70 * u; [C._pt(a, x + i, y + j, hx('e4dcd2')) for i, j in ((0, 0), (1, 0), (2, -1 if int(r / 200) % 2 else 1))]
     if not SEC: explosion(a, r - REXP)
     if CHOC < t < NET + 1200 and not SEC:
         z = r - REXP; dens = 1.05 * lisse((z - 380) / 520) if t < CLAIR else 1.05 * (1 - lisse((t - CLAIR) / (NET - CLAIR + 900)) ** .8); poussiere_ciel(a, dens, r)
@@ -570,20 +583,20 @@ def _HA(an):
 
 
 def epilogue(a, t, r, l):
-    """Une feuille verte descend, se pose dans la main d'Elodie et s'éteint."""
+    """Un flocon de cendre, encore rouge, descend, se pose dans la main d'Elodie et s'éteint."""
     if 'E' not in l: return
     e = l['E']; mx, my = e[1] + T.E3.OX + 50 + 0, e[2] + T.E3.OY + 36 + 6; u = entre(t, FEUILLE, PAUME); f = 1 - lisse((t - ETEINT + 600) / 900)
     if t < FEUILLE: return
     x, y = (mx + 74 * (1 - u) + 13 * math.sin(u * 11) * (1 - u), my - 84 * (1 - u)) if u < 1 else (mx, my); p = int(r / 170) % 2 if u < 1 else 0
-    if f > 0: halo(a, x, y, 26, (40, 110, 50), .75 * f * (.85 + .15 * math.sin(r / 190)))
-    c = VERT if f > .3 else [hx('3c4a30')] * 4 + [hx('6a7a4c')] * 3
+    if f > 0: halo(a, x, y, 26, (116, 64, 30), .75 * f * (.85 + .15 * math.sin(r / 190)))
+    c = [*GRIS[:4], GRIS[4], BRAISE[3], BRAISE[4]] if f > .3 else [hx('4c4446')] * 4 + [hx('8a807c')] * 3
     for i, j, k in ((-1, 0, 4), (0, 0, 6), (1, 0, 5), (2, -1 + p, 4), (0, -1 + 2 * p, 4), (1, -1, 5)): C._pt(a, x + i, y + j, c[k])
     if u < 1:
-        for i in range(5): w = r - 90 * i; C._pt(a, x + 5 * i * .8, y - 5 * i, VERT[3]) if (i + int(r / 90)) % 2 else None
+        for i in range(5): w = r - 90 * i; C._pt(a, x + 5 * i * .8, y - 5 * i, GRIS[3]) if (i + int(r / 90)) % 2 else None
     if ETEINT - 200 < t < ETEINT + 1500:
         for i in range(8):
             q = (t - ETEINT + 200 - 90 * i) / 900
-            if 0 < q < 1: C._pt(a, x + 5 * math.sin(4 * q + i) + i - 4, y - 24 * q, VERT[max(1, 5 - int(5 * q))])
+            if 0 < q < 1: C._pt(a, x + 5 * math.sin(4 * q + i) + i - 4, y - 24 * q, GRIS[max(1, 5 - int(5 * q))])
     if t > PAUME + 300:                                        # les yeux mouillés : deux pixels bleus au bord des paupières, qui tremblent un peu
         for i, (x, y) in enumerate(((41, 35), (45, 35))): C._pt(a, e[1] + T.E3.OX + x, e[2] + T.E3.OY + y, hx('a8defa' if int(r / 260 + i) % 3 == 0 else '4aa8e6'))
 

@@ -617,8 +617,8 @@ const FILMS = {
   },
   'sacrifice-lisa': {
     titre: 'Et si… Lisa contre Samson', sousTitre: 'Une histoire qui n’a pas encore eu lieu · 2 min 10', lieu: 'clairiere-grise',
-    video: 'plateforme/films/sacrifice-lisa.mp4', affiche: 'plateforme/films/sacrifice-lisa-affiche.png',
+    video: 'plateforme/films/sacrifice-lisa.mp4?v=2', affiche: 'plateforme/films/sacrifice-lisa-affiche.png?v=2',
     largeur: 640, hauteur: 360, images: 3897,
-    description: 'Et si… Samson domine Elodie dans une clairière grise. Lisa détourne son épée d’une flèche, confie Elodie à l’ours Mâchefer et reste seule face à lui. Le duel passe de l’arc au corps à corps, puis à la lame verte contre la lame de feu, jusqu’à une explosion. Lisa est vaincue, mais Elodie est sauvée ; Samson salue Lisa et renonce à la poursuite.'
+    description: 'Et si… Samson domine Elodie dans une clairière grise. Lisa détourne son épée d’une flèche, confie Elodie à l’ours Mâchefer et reste seule face à lui. Le duel passe de l’arc au corps à corps, puis à la lame de cendre contre la lame de feu, jusqu’à une explosion. Lisa est vaincue, mais Elodie est sauvée ; Samson salue Lisa et renonce à la poursuite.'
   }
 };
