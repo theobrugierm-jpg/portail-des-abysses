@@ -61,6 +61,26 @@ Zones et durées d'après [S5, S6], à ajuster. Couper tout ce qui est sous 25 H
 - **Loin** = moins fort, moins d'aigus, un peu d'écho. Pas seulement moins fort. [S4]
 - Passer d'un lieu bruyant à un lieu muet se remarque beaucoup : c'est un effet, à réserver. Silent Hill 2 le fait en entrant dans un bâtiment. [S10]
 
+### Ce qui rend une ambiance naturelle (veille du 29/12/2026, à confirmer à l'oreille)
+Outil : `ambiances.py`. Sons fabriqués, pas encore branchés dans l'aventure.
+- **Le vent respire d'un bloc** : grave, médium et aigu montent ensemble. C'est ce lien, plus que le timbre, qui fait reconnaître du vent. [S12]
+- **L'eau vive est stable** ; ce sont ses bulles qui vivent. Une bulle a une note, d'autant plus grave qu'elle est grosse, et cette note monte un peu. [S13]
+- **La pluie** : beaucoup de petites gouttes, peu de grosses, sur un fond doux. [S14]
+- **Gauche et droite se ressemblent un peu** : 0,33 sur la seule vraie rivière mesurée. Nos `eau`, `vent` et `feuilles` sont à 0, deux bruits sans rapport ; les nouveaux sons, entre 0,36 et 0,67. [M]
+- Les oiseaux sortent de la boucle : ils viennent au hasard, sinon l'oreille retient leur ordre. [S7, S15]
+- **Dans un dessin animé, chocs, gouttes, vagues et liquides de synthèse convainquent moins** que des enregistrements : prendre un vrai son quand on en a un. [S16]
+- Contrôle : `python3 outils/sons/ambiances.py --mesurer fichier`. Le raccord doit rester au-dessous de 1.
+
+### Régler les événements et le calme
+Dans `plateforme/aventures/sons.js`. Les deux tables sont **vides** : tant qu'on n'y écrit rien, l'aventure sonne comme avant.
+```js
+// décor : toutes les 4 à 11 secondes, un son tiré au hasard [nom, force, poids]. Fichier plateforme/sons/evenements.js, produit par ambiances.py
+SONS.evenements['nom-du-decor'] = { toutes: [4, 11], sons: [['merle', .2, 3], ['clapot', .14, 1]] };
+// son d'une scène animée : [avance en ms, force qui reste]. Ambiance et musique se retirent avant lui, puis reviennent
+SONS.creux.explosion = [500, .08];
+```
+Déclarer aussi le nombre de versions (`SONS.variantes.merle = 4`). Le calme ne marche que dans une scène animée : elle seule sait d'avance quand vient le coup.
+
 ## Placer la musique
 - Relire le chapitre et **noter les points** où la musique compte : là où un personnage change, ou là où le monde se révèle. Ailleurs, l'ambiance suffit. [S11]
 - **Un motif par personnage ou par lien**, repris autrement quand la relation change. « Farewell Waltz » pour la séparation d'Elodie et Lisa pourrait devenir ce motif. [S11, M]
@@ -70,13 +90,13 @@ Zones et durées d'après [S5, S6], à ajuster. Couper tout ce qui est sous 25 H
 ## Ce que fait notre moteur, et ce qui lui manque
 | Aujourd'hui | Idée, si Théo le souhaite |
 |---|---|
-| Une ambiance par décor, fondu de 1,4 s, départ au hasard dans la boucle | petits événements au hasard par-dessus le lit |
+| Une ambiance par décor, fondu de 1,4 s, départ au hasard dans la boucle | événements au hasard par-dessus le lit : **prêt**, `SONS.evenements`, à brancher |
 | `variantes` : jamais deux fois la même version, mais seulement pour les pas | 3 ou 4 versions des coups et des portes, hauteur changée de quelques % |
-| Tous les volumes fixes | musique et ambiance qui baissent 200 ms avant un son de `SONS.pleins`, puis remontent en 1 s |
+| Tous les volumes fixes | musique et ambiance qui baissent avant un grand coup, puis remontent : **prêt**, `SONS.creux`, à brancher |
 | 14 sons à la fois au plus | suffisant |
 | Un son en retard de plus de 0,3 s est abandonné | à garder : un son en retard est pire que pas de son |
 
-**Premier essai conseillé : la baisse automatique avant un grand coup.** Un seul réglage, et c'est la règle n° 1. Rien n'a été changé dans le moteur.
+**Premier essai conseillé : la baisse avant un grand coup.** Un seul réglage, et c'est la règle n° 1.
 
 ## Où trouver des sons
 - Licence : CC0 de préférence, CC BY avec une ligne dans l'écran Crédits. Jamais NC, ND ni « tous droits réservés ».
@@ -108,3 +128,8 @@ Lecture de textes seulement : aucun son écouté, aucune vidéo vue. Deux longs 
 - S9. Fabriquer des sons de magie : https://www.gamedeveloper.com/audio/making-of-rpg-magic-2-sound-pack
 - S10. Silent Hill 2, exemple cité dans S2.
 - S11. Musique d'un roman visuel (D. Reconose) : https://8bitdigi.com/5-advice-composing-visual-novel-soundtrack/
+- S12. Ce qui distingue une texture sonore, McDermott et Simoncelli : https://pmc.ncbi.nlm.nih.gov/articles/PMC4143345 ; vent, A. Farnell : https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/8375/designing_sound.zip/practical18.html
+- S13. Bulles et liquides : https://gamma.cs.unc.edu/SoundingLiquids/soundingliquids.pdf ; https://research.cs.cornell.edu/Sound/bubbles/bubbles.pdf
+- S14. Pluie de synthèse, Audiokinetic : https://www.audiokinetic.com/en/blog/generating-rain-with-pure-synthesis/
+- S15. Systèmes d'ambiance, Audiokinetic : https://blog.audiokinetic.com/en/designing-ambience-systems-in-wwise/ ; Splice : https://splice.com/blog/audio-soundscape-for-video-games
+- S16. Sons de synthèse ou enregistrés dans l'animation : https://arxiv.org/html/2605.31082

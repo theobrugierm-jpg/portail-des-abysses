@@ -272,7 +272,7 @@ Ailes d'abord : positions extrêmes, puis intermédiaires, 8 images au plus. Mar
 - **Feu** : une texture de flammes qui monte de 1 ou 2 px par image derrière un masque fixe qui s'efface vers le haut. Retoucher ensuite les pointes, courbées et jamais droites. [S35, S36]
 - **Cascade** : bord brillant, bandes qui s'assombrissent en tombant, éclaboussure calée sur la même boucle. [S37]
 - **Trop vite, l'eau devient du bruit ; trop lentement, elle saccade.** Deux images bien rythmées peuvent suffire. [S38]
-- **Vent** : le sommet bouge plus que le pied, et chaque plante a son propre décalage. [S39]
+- **Vent** : le sommet bouge plus que le pied, et chaque plante a son propre décalage. [S39] Décalage dû à **une rafale qui traverse l'image**, pas tiré au hasard : `Vent` et `ressort_boucle` dans `outils/moteur/mouvement.py`.
 
 ### Méthode
 - Finir l'image de base avant d'animer. Peu d'images d'abord ; en ajouter seulement si le mouvement saccade. [S29]

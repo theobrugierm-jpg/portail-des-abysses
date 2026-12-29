@@ -1,13 +1,13 @@
 // Sons de l'aventure : une ambiance par décor (en boucle), des petits sons calés sur les gestes et les scènes animées, des pas pendant les marches.
 // Ce qui s'entend et quand : plateforme/aventures/sons.js. Les sons eux-mêmes : plateforme/sons/ (outils/sons/sons.py).
 // Le site s'ouvre aussi en double-cliquant le fichier : les sons sont donc rangés dans des scripts, chargés seulement quand on en a besoin.
-const SONS = { ambiances: {}, sols: {}, battements: {}, gestes: {}, films: {}, variantes: {}, ecrans: {}, volumes: {}, pleins: {}, musiques: {}, airs: {}, chapitres: {} };
+const SONS = { ambiances: {}, sols: {}, battements: {}, gestes: {}, films: {}, variantes: {}, ecrans: {}, volumes: {}, pleins: {}, musiques: {}, airs: {}, chapitres: {}, evenements: {}, creux: {} };
 
 const Sons = (() => {
   const DOSSIER = 'plateforme/sons/', CLE = 'varennes.son', MARGE = .1;      // MARGE : secondes ajoutées de chaque côté d'une boucle
   const bouton = document.getElementById('avSon');
   const donnees = {}, durees = {}, prets = {}, demandes = {}, couches = {}, dernier = {}, enJeu = new Set();
-  let actif = true, audio = null, sortie = null, plein = null, maitre = null, minuteur = 0, decor = '', air = '', chant = null;      // air : la musique voulue ; chant : celle qui joue
+  let actif = true, audio = null, sortie = null, plein = null, lits = null, chants = null, maitre = null, minuteur = 0, decor = '', air = '', chant = null;      // air : la musique voulue ; chant : celle qui joue
   try { actif = localStorage.getItem(CLE) !== 'non'; } catch (e) { /* réglage non gardé */ }
 
   // ---------- chargement ----------
@@ -29,8 +29,8 @@ const Sons = (() => {
     if (!decor || !actif) return;
     if (!audio) {
       const Contexte = window.AudioContext || window.webkitAudioContext; if (!Contexte) return;
-      audio = new Contexte(); sortie = audio.createGain(); plein = audio.createGain(); maitre = audio.createGain(); plein.connect(maitre); maitre.connect(audio.destination); const garde = audio.createDynamicsCompressor(); sortie.connect(garde); garde.connect(maitre);   // garde : évite la saturation quand tout sonne ensemble
-      demander('effets').catch(() => { /* sans effets */ }); accorder(); chanter();
+      audio = new Contexte(); sortie = audio.createGain(); plein = audio.createGain(); maitre = audio.createGain(); lits = audio.createGain(); chants = audio.createGain(); lits.connect(sortie); chants.connect(plein); plein.connect(maitre); maitre.connect(audio.destination); const garde = audio.createDynamicsCompressor(); sortie.connect(garde); garde.connect(maitre);   // garde : évite la saturation quand tout sonne ensemble
+      demander('effets').catch(() => { /* sans effets */ }); accorder(); chanter(); guetter();
     }
     if (audio.state !== 'running' && !document.hidden) audio.resume();
   }
@@ -70,11 +70,42 @@ const Sons = (() => {
       const neuve = couches[nom] = { force };
       preparer(nom, nom).then(tampon => {
         if (couches[nom] !== neuve || !neuve.force) return;
-        const [s, g] = brancher(tampon, 0, sortie); s.loop = true; s.loopStart = MARGE; s.loopEnd = MARGE + durees[nom]; s.start(0, MARGE + Math.random() * durees[nom]);
+        const [s, g] = brancher(tampon, 0, lits); s.loop = true; s.loopStart = MARGE; s.loopEnd = MARGE + durees[nom]; s.start(0, MARGE + Math.random() * durees[nom]);
         Object.assign(neuve, { s, g }); glisser(g, neuve.force, 1.4);
       }).catch(() => { if (couches[nom] === neuve) delete couches[nom]; });
     }
     if (b) minuteur = setInterval(() => jouer(b[1], b[2]), b[0]);
+  }
+
+  // ---------- petits événements au hasard : un oiseau, une goutte, un tonnerre lointain (SONS.evenements, vide tant que rien n'y est réglé) ----------
+  // Un seul à la fois : on attend la fin du premier avant de tirer le suivant. Place et hauteur changent un peu à chaque fois.
+  let attente = 0, precedent = '';
+  function guetter() {
+    clearTimeout(attente); attente = 0;
+    const l = SONS.evenements[decor]; if (!l || !l.sons.length || !audio) return;
+    const ici = decor, [court, long] = l.toutes;
+    attente = setTimeout(() => {
+      if (decor !== ici) return;
+      if (!vif()) { guetter(); return; }
+      let choix = l.sons.filter(x => x[0] !== precedent); if (!choix.length) choix = l.sons;                 // jamais deux fois le même de suite
+      let tir = Math.random() * choix.reduce((n, x) => n + (x[2] ?? 1), 0); const x = choix.find(c => (tir -= c[2] ?? 1) < 0) || choix[0]; precedent = x[0];
+      preparer(varier(x[0]), 'evenements').then(tampon => {
+        if (decor !== ici) return;
+        if (!vif()) { guetter(); return; }
+        const place = audio.createStereoPanner ? audio.createStereoPanner() : audio.createGain(); if (place.pan) place.pan.value = (Math.random() * 2 - 1) * .7; place.connect(lits);
+        const [s] = brancher(tampon, x[1] * (.7 + Math.random() * .3) * (SONS.volumes[x[0]] ?? 1), place); s.playbackRate.value = .96 + Math.random() * .08;
+        enJeu.add(s); s.onended = () => { enJeu.delete(s); if (decor === ici) guetter(); }; s.start();
+      }).catch(() => { if (decor === ici) guetter(); });
+    }, (court + Math.random() * (long - court)) * 1000);
+  }
+
+  // ---------- le calme avant un grand coup (SONS.creux, vide tant que rien n'y est réglé) ----------
+  // { son: [avance en ms, force restante] } : ambiance et musique se retirent avant le choc, puis reviennent en une seconde environ
+  let retour = 0;
+  function creuser(avance, reste) {
+    if (!vif()) return;
+    clearTimeout(retour); for (const g of [lits, chants]) glisser(g, reste, avance / 1000);
+    retour = setTimeout(() => { for (const g of [lits, chants]) glisser(g, 1, 1.2); }, avance + 350);
   }
 
   // ---------- musique ----------
@@ -92,7 +123,7 @@ const Sons = (() => {
     const neuf = chant = { nom: voulue };
     preparer(voulue, fichierMusique(voulue)).then(tampon => {
       if (chant !== neuf) return;
-      const [s, g] = brancher(tampon, 0, plein); s.loop = true; s.loopStart = MARGE; s.loopEnd = MARGE + durees[voulue]; s.start(0, MARGE);
+      const [s, g] = brancher(tampon, 0, chants); s.loop = true; s.loopStart = MARGE; s.loopEnd = MARGE + durees[voulue]; s.start(0, MARGE);
       Object.assign(neuf, { s, g }); glisser(g, SONS.airs[voulue] ?? .5, 1.5);
     }).catch(() => { if (chant === neuf) chant = null; });
   }
@@ -103,7 +134,7 @@ const Sons = (() => {
   return {
     chapitre(id) { chapitre = id; },
     jouer,
-    lieu(id) { if (id !== decor) { decor = id; accorder(); chanter(); } },
+    lieu(id) { if (id !== decor) { decor = id; accorder(); chanter(); guetter(); } },
     // musique demandée par le texte ([[musique: nom]], ou [[musique]] pour le silence), sinon celle du décor
     musique(demandee, id) { const m = demandee ?? SONS.musiques[id] ?? ''; if (m !== air) { air = m; chanter(); } },
     prevoirMusique(x) { const m = x.ordre === 'decor' ? SONS.musiques[x.valeur] : x.valeur; if (m && vif()) preparer(m, fichierMusique(m)).catch(() => {}); },
@@ -122,7 +153,7 @@ const Sons = (() => {
       const premier = g.pose === undefined; g.pose = n; if (premier && n > 0) return;
       if (qui === 'cerf') jouer('pas-lourd', .3); else jouer(SONS.sols[decor] || 'pas-herbe', qui === 'Elodie' || qui === 'Lisa' ? .3 : .24);
     },
-    film(id, de, a, ips) { for (const [quand, nom, force] of SONS.films[id] || []) { const n = quand * ips / 1000; if (n > de && n <= a) { if (nom === 'musique') { air = force; chanter(); } else jouer(nom, force); } } },
+    film(id, de, a, ips) { for (const [quand, nom, force] of SONS.films[id] || []) { const c = SONS.creux[nom], m = c && (quand - c[0]) * ips / 1000; if (c && m > de && m <= a) creuser(...c); const n = quand * ips / 1000; if (n > de && n <= a) { if (nom === 'musique') { air = force; chanter(); } else jouer(nom, force); } } },
     // sons des écrans qui viennent, décodés d'avance
     prevoir(gestes, films) {
       if (!vif()) return;
@@ -132,6 +163,6 @@ const Sons = (() => {
       actif = !actif; try { localStorage.setItem(CLE, actif ? 'oui' : 'non'); } catch (e) { /* tant pis */ }
       montrer(); if (actif) reveiller(); if (maitre) glisser(maitre, actif ? 1 : 0, .15);
     },
-    silence() { decor = ''; for (const s of enJeu) s.stop(); accorder(); chanter(); air = ''; }
+    silence() { decor = ''; clearTimeout(attente); for (const s of enJeu) s.stop(); accorder(); chanter(); air = ''; }
   };
 })();
