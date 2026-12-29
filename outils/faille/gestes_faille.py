@@ -198,8 +198,8 @@ def veine():
     """La veine noire remonte dans le bois de l'arc."""
     def f(i):
         t = T(100, 68); t.peindre(t.X >= 0, O.tons(O.rampe('10201c 18302a 224238 305a48'), np.clip(.7 - t.Y / 100 + (O.alea(t.X // 5, t.Y // 4, 2) - .5) * .2, 0, .95))); y0 = 60 - .62 * t.X + 9 * np.sin(t.X / 26.); W = O.rampe('3a2016 6e4428 a06c3c cc9858 f0cc88'); d = t.Y - y0
-        t.peindre(np.abs(d) < 10, O.tons(W, np.clip(.62 - d * .05 + .10 * np.sin(t.X / 3 + d), 0, .95))); t.peindre((np.abs(d) >= 10) & (np.abs(d) < 11.5), h1('1c0e0a'))
-        for x, s_ in ((30, -1), (66, 1)): y = 60 - .62 * x + 9 * math.sin(x / 26); t.ligne(x, round(y + s_ * 9), x + 8, round(y + s_ * 18), W[1], 2); t.peindre(O.ell(t, x + 11, y + s_ * 20, 6, 3.4), h1('5a983e')); t.ligne(x + 7, round(y + s_ * 20), x + 15, round(y + s_ * 20), h1('b8dc6a'))
+        t.peindre(np.abs(d) < 10, O.tons(W, np.clip(.62 - d * .05 + .10 * np.sin(t.X / 3 + d), 0, .95))); brule = t.X + 5 * np.sin(t.Y / 4.) + 6 * O.alea(t.X // 2, t.Y // 2, 3) < 34; t.peindre((np.abs(d) < 10) & brule, O.tons(O.rampe('160e12 2c2226 463a3c 6a5a58 9c8a84'), np.clip(.66 - d * .05 + .10 * np.sin(t.X / 3 + d), 0, .95))); t.peindre((np.abs(d) >= 10) & (np.abs(d) < 11.5), h1('1c0e0a'))      # le bout brûlé de l'arc
+        for x, s_ in ((44, -1), (72, 1)): y = 60 - .62 * x + 9 * math.sin(x / 26); t.ligne(x, round(y + s_ * 9), x + 8, round(y + s_ * 18), W[1], 2); t.peindre(O.ell(t, x + 11, y + s_ * 20, 6, 3.4), h1('4e6a50')); t.ligne(x + 7, round(y + s_ * 20), x + 15, round(y + s_ * 20), h1('b4bc98'))
         n = min(94, 14 + 14 * i)
         for x in range(0, n): y = round(60 - .62 * x + 9 * math.sin(x / 26) + 2.6 * math.sin(x / 5.) + 1.4 * math.sin(x / 2.1)); t.rect(x, y, x, y + 1, h1('0c0814')); x % 5 == 0 and t.pt(x, y - 1, h1('6a34b0')); x % 17 == 9 and t.ligne(x, y, x + 5, y - 5, h1('0c0814'))
         return t

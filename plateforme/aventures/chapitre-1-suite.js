@@ -661,7 +661,7 @@ Personne ne lui a dit quoi faire. Personne ne pouvait savoir qu’il fallait le 
 
 [[geste: l-arc]]
 
-**Lisa :** Alors laisse-moi t’aider. Mes racines peuvent tenir les bords.
+**Lisa :** Alors laisse-moi t’aider. Ma cendre peut tenir les bords.
 `,
   choix: [
     { texte: 'La refermer seule', retient: { faille: 'seule' }, vers: 'faille-seule',
@@ -722,7 +722,7 @@ ETAPE({
 
 [[decor: deux-2-apres]]
 
-Les racines tirent. Elodie appuie. Pendant quelques secondes, elles n’ont pas besoin de se parler. C’est comme fendre du bois à deux, quand elles avaient dix ans.
+La cendre tire. Elodie appuie. Pendant quelques secondes, elles n’ont pas besoin de se parler. C’est comme fendre du bois à deux, quand elles avaient dix ans.
 `,
   vers: 'derriere-la-faille'
 });

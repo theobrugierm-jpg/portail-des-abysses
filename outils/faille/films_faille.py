@@ -1,7 +1,7 @@
 """Scènes animées de la faille (chapitre 1, scène 5), en planches WebP de 560 x 308 à 15 images par seconde :
 ouvre    : Elodie se réveille, la terre s'ouvre ;
 seule    : elle repousse Lisa (seule-1), alourdit les bords (seule-2), tombe quand la faille se ferme (seule-3) ;
-deux     : l'arc planté et ses racines (deux-1), les bords se rapprochent (deux-2), la faille se ferme et la veine noire remonte (deux-3) ;
+deux     : l'arc planté, la cendre court et coud les deux bords (deux-1), la couture se tend (deux-2), la faille se ferme et la veine noire remonte (deux-3) ;
 derriere : la silhouette, puis la fente se referme.
 Usage : python3 films_faille.py nom dossier [instants à contrôler…]   (sans instants : planches WebP dans le dossier)"""
 import math, os, random, sys
@@ -64,18 +64,85 @@ def magie(a, t, x, y, f):
     C.lumiere(v, x + 26, y - 34, 22, (40, 110, 50), .7 * f)
 
 
-def racines(a, u, noir=0., fin=0.):
-    """Les racines de l'arc : elles courent au sol et agrippent les deux bords. noir : la veine gagne depuis le bout. fin : elles se resserrent."""
-    if u <= 0: return
-    W = [hx(c) for c in ('2a160e', '6e4428', 'a87440', 'd8a868')]; x0, y0 = LX + 14, LY - 1
-    for k, (tx, ty, s) in enumerate(((CX - 48, CY - 9, -14), (CX - 14, CY - 17, -20), (CX + 26, CY - 15, -26), (CX - 40, CY + 10, 10), (CX - 6, CY + 16, 13), (CX + 30, CY + 13, 16))):
-        ty = CY + (ty - CY) * (1 - .8 * fin); n = 150; v = min(1, u * 1.15 - .03 * k)
-        for i in range(int(n * max(0, v))):
-            q = i / n; x = x0 + (tx - x0) * q; y = y0 + (ty - y0) * q + s * math.sin(q * math.pi) * .6 + 1.5 * math.sin(q * 26 + k); w = 2 if q < .6 else 1; X, Y = round(x) + X0, round(y) + Y0; z = noir and k == 1 and q > 1 - noir
-            a[Y - w:Y + w + 1, X] = W[0]; a[Y - w + 1:Y + w, X] = hx('0c0814') if z else W[2]; a[Y - w + 1, X] = VIOLET[2] if z and i % 6 == 0 else hx('0c0814') if z else W[3]
-            if i % 34 == 20 and not z: a[Y - 3:Y - 1, X:X + 3] = hx('5a983e')
-        if v >= 1:                                         # la griffe, plantée dans le bord
-            for j in range(7): X, Y = round(tx + j * .8) + X0, round(ty + (j * .8 if ty < CY else -j * .8)) + Y0; a[Y - 1:Y + 1, X] = W[1 + j % 2]
+CENDRE = [np.array(hx(c)) for c in ('2e282c', '575054', '827b7a', 'b0aaa4', 'e4dfd6')]; BRAISE = [np.array(hx(c)) for c in ('4a140c', 'a8341a', 'e8641c', 'ffa03c', 'ffe8b0')]
+PIED = (LX + 21, LY - 1)                                   # le pied de l'arc, planté
+POINTS = (-50, -34, -18, -2, 14, 30, 46)                   # la couture : un point en haut, un point en bas
+def alea(*k): return random.Random(hash(k)).random()
+def phase(t):
+    """Un tour = un pas de braise le long du fil. Les boucles jouées en attendant le lecteur font 7 images (deux-1), puis 8 (deux-2) : elles se referment sans saut."""
+    i = t / PAS; return i / 7 if i <= 45 else 45 / 7 + (i - 45) / 8
+def bords(u):
+    """Les deux bords de la fente, colonne par colonne, pour une ouverture u."""
+    k = max(u, .02); _, h, b, _ = N.forme(k); return h, b
+def chemins(u, tendu):
+    """Deux traînées partent de l'arc et longent les bords ; un fil va d'un bord à l'autre, comme un lacet."""
+    h, b = bords(u); R = RX * min(1., .35 + max(u, .02)); xg = CX - R + 2; r = []
+    for c, s in ((h, -1), (b, 1)):
+        q = np.linspace(0, 1, int(xg - PIED[0])); x = PIED[0] + (xg - PIED[0]) * q; y = PIED[1] + (CY - PIED[1]) * q ** .8 + s * (3 + 5 * u) * np.sin(q * math.pi) + 1.6 * np.sin(q * 15 + s) * (1 - .6 * tendu)
+        X = np.arange(xg, CX + R - 6); Y = np.array([c[min(H - 1, CY + Y0), int(v) + X0] for v in X]); Y = np.array([c[int(np.clip(w, 0, H - Y0 - 1)) + Y0, int(v) + X0] for v, w in zip(X, Y)]) + s * 2
+        r.append((np.concatenate([x, X]), np.concatenate([y, Y])))
+    f = .35 + .65 * min(1, R / RX); g = []
+    for i, d in enumerate(POINTS):
+        x = CX + d * f; g.append((x, float(np.interp(x, *r[i % 2]))))
+    return r, g
+def fil(a, x, y, i, ph, w, chaud, reste=1., noir=False, k=0):
+    """Une pincée de cendre à la place i du fil : sombre dessous, claire dessus, et la braise qui passe."""
+    if reste < 1:
+        d = alea(k, i // 2, 5)
+        if d > reste: return
+        y -= (1 - reste) * 10 * d; x += (1 - reste) * 14 * alea(k, i, 6)
+    X, Y = round(x) + X0, round(y) + Y0; q = (i - ph * 24) % 24; g = alea(k, int(q), 1)
+    if not (2 <= X < L - 2 and 3 <= Y < H - 3): return
+    if noir: a[Y - 1:Y + 2, X] = hx('0c0814'); (int(q) % 6 == 0) and a.__setitem__((Y - 1, X), VIOLET[3]); return
+    a[Y + 1, X] = CENDRE[0]; a[Y, X] = CENDRE[2 if g > .35 else 1]; w > 1 and a.__setitem__((Y - 1, X), CENDRE[4 if g > .72 else 3])
+    if w > 1 and g > .8: a[Y - 2, X] = CENDRE[2]
+    if w > 1 and alea(k, int(q), 2) > .86: a[Y + 2, X] = CENDRE[1]
+    n = 3 + 13 * chaud                                     # longueur de la braise qui passe
+    if q < n: a[Y, X] = BRAISE[4 if chaud > .6 and .3 * n < q < .7 * n else 3 if .15 * n < q < .85 * n else 2]; w > 1 and q > n * .25 and a.__setitem__((Y + 1, X), BRAISE[1])
+
+
+def cendre(a, t, u, v, tendu=0., noir=0., reste=1.):
+    """La cendre de Lisa. v : 0 à .55 elle court au sol, puis elle coud les bords. tendu : le fil se raidit et rougit. noir : la veine revient vers l'arc. reste : le vent l'emporte."""
+    if v <= 0 or reste <= 0 and noir <= 0: return
+    ph = phase(t); r, g = chemins(u, tendu); vA = vue(a)
+    for k, (x, y) in enumerate(r):                         # la poudre tombée au sol, de part et d'autre de la traînée
+        for i in range(0, int(len(x) * lisse(min(1, v / .62)))):
+            for j in range(2):
+                d = alea(k, i, j, 41); X, Y = round(x[i] + 3 * d) + X0, round(y[i] + (-1, 1)[(i + j) % 2] * (2 + 5 * d ** 1.6) + 1) + Y0
+                if alea(i, j, k, 42) < .8 * (1 - .7 * d) * (.35 + .65 * reste) * (1 - .5 * noir) and Y < H and X < L: a[Y, X] = a[Y, X] * .4 + CENDRE[2 + (d < .3)] * .5
+    for k, (x, y) in enumerate(r):
+        n = len(x); m = int(n * lisse(min(1, v / .62)))
+        for i in range(m):
+            z = k == 1 and noir and i > n * (1 - noir); fil(a, x[i], y[i], i, ph, 2, .15 + .55 * tendu, 1. if z else reste, z, k)
+        if 0 < m < n:                                      # la tête : un petit nuage gris, des grains vifs devant
+            for j in range(16): d = alea(int(t / 60), k, j); e = alea(j, k, int(t / 60), 9); C._pt(vA, x[m - 1] + 7 - 20 * d, y[m - 1] - 7 * e * (1 - d) - 1, CENDRE[2 + int(2.9 * e)] if j > 4 else BRAISE[2 + j % 3])
+    w = np.clip((v - .5) / .5, 0, 1) * (len(g) - 1); pas_ = 0
+    for i in range(len(g) - 1):
+        (x0, y0), (x1, y1) = g[i], g[i + 1]; n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1; p = min(1, w - i); mou = 3.5 * (1 - tendu) * min(1, abs(y1 - y0) / 14)
+        if p <= 0: break
+        for j in range(int(n * p) + 1): q = j / n; fil(a, x0 + (x1 - x0) * q, y0 + (y1 - y0) * q + mou * math.sin(q * math.pi), pas_ + j, ph, 2, .3 + .7 * tendu, reste, False, 3)
+        pas_ += n
+    for i, (x, y) in enumerate(g):                         # les points d'attache : une braise plantée dans la terre
+        if w >= i - .02 and w > 0 and alea(i, 8) < reste: X, Y = round(x) + X0, round(y) + Y0; a[Y - 1:Y + 2, X - 1:X + 2] = BRAISE[1]; a[Y, X - 1:X + 2] = BRAISE[3]; a[Y - 1, X] = BRAISE[3 + (tendu > .5)]
+    if v >= 1 and reste >= 1:                              # quelques flocons montent du fil ; trois générations, un tour chacune : la boucle se referme
+        for j in range(18):
+            q = ((ph + alea(j, 3)) % 1 + j % 3) / 3; x, y = (r[j % 2][0][-1 - int(alea(j, 4) * 110)], r[j % 2][1][-1 - int(alea(j, 4) * 110)]); C._pt(vA, x + 5 * math.sin(q * 5 + j) + 4 * q, y - 3 - 26 * q, CENDRE[4 if q < .5 else 3 if q < .8 else 2] if j % 4 else BRAISE[3 if q < .5 else 2])
+
+
+def neige(v, q):
+    """La cendre retombe sur la terre refermée, comme une neige lente. q : temps depuis la fermeture."""
+    for j in range(46):
+        d = 120 + 500 * alea(j, 21); p = (q - d) / (1100 + 700 * alea(j, 22)); x = CX - 74 + 150 * alea(j, 23); sol = CY - 8 + 20 * alea(j, 24); haut = 18 + 44 * alea(j, 25)
+        if 0 < p < 1.12:
+            m = min(1, p); y = sol - haut * (math.sin(math.pi * m / .5 / 2) if m < .25 else 1 - ((m - .25) / .75) ** 1.3 if m > .25 else .7) if m >= .25 else sol - haut * math.sin(math.pi * m / .5); C._pt(v, x + 5 * math.sin(p * 7 + j) * m, y, BRAISE[3] if j % 6 == 0 and p < .6 else CENDRE[3 + (j % 3 == 0)] if p < 1 else CENDRE[2])
+
+
+def arc_braise(v, t, f, noir=0.):
+    """Le bois brûlé de l'arc se rallume par points, du pied vers le haut."""
+    if f <= 0: return
+    C.lumiere(v, PIED[0], PIED[1] - 8, 24, (120, 48, 14), .55 * f)
+    for j in range(int(24 * f)):
+        if alea(j, 31) > .5 and j > 26 * noir: b = math.sin(2 * math.pi * (phase(t) + alea(j, 32))); C._pt(v, PIED[0] + round(.5 * math.sin(j)), PIED[1] - 1 - j, BRAISE[4 if b > .7 else 3 if b > -.2 else 2])
 
 
 def terrain(t, u, noir, calme=0., feu=0.):
@@ -135,25 +202,27 @@ def fermer(a, v, q):
 
 
 class Deux:
-    """1 : l'arc planté, les racines agrippent les bords. 2 : les racines tirent, Elodie appuie. 3 : la faille se ferme, la veine remonte."""
+    """1 : l'arc planté, la cendre court et coud les bords. 2 : le fil se tend et rougit, Elodie appuie. 3 : la faille se ferme, la cendre retombe, la veine remonte."""
     PLANTE, FIN1, FIN2, FERME, FIN = 700, 3000, 6800, 7500, 10200
     noms = [('faille-deux-1', 0, FIN1), ('faille-deux-2', FIN1, FIN2), ('faille-deux-3', FIN2, FIN)]
     def image(s, t):
         e = entre; u = ouverture(t, s.FIN1 + 500, s.FIN2) if t < s.FIN2 else .14 * (1 - e(t, s.FERME - 500, s.FERME)); a = terrain(t, u, 1.)
         if t >= s.FERME: N_ = N.vent_nuit(int(t / 130) % 16); N.cicatrice(N_); a = N.nuit(N_, 0, violet=.9 * (1 - e(t, s.FERME, s.FERME + 700))).astype(float)
         f = e(t, s.PLANTE + 1300, s.PLANTE + 1900) * (1 - e(t, s.FERME, s.FERME + 200)); magie(a, t, EX, EY, f)
-        b = np.uint8(np.clip(a, 0, 255)); racines(b, e(t, s.PLANTE + 150, s.PLANTE + 1700) - e(t, s.FERME + 1900, s.FERME + 2600), e(t, s.FERME + 200, s.FERME + 1800), 1 - u if t < s.FERME else 1); z = (b != np.uint8(np.clip(a, 0, 255))).any(2); a[z] = b[z] * np.array([.8, .8, .95])
+        tendu = lisse(e(t, s.FIN1 + 200, s.FIN1 + 1100)); noir = e(t, s.FERME + 250, s.FERME + 1650); feu = e(t, s.PLANTE, s.PLANTE + 250) * (1 - e(t, s.FERME + 1300, s.FERME + 2200))
+        reste = 1 - e(t, s.FERME + 150, s.FERME + 1300); fin = e(t, s.FERME + 1650, s.FERME + 2300)
+        if fin < 1: cendre(a, t, u if t < s.FERME else 0, e(t, s.PLANTE + 100, s.PLANTE + 1700), tendu, noir * (1 - fin) if reste > 0 else noir, reste)
         k = int(t / 90) % 2; w = int(t / 160) % 3
         l = ('arc-main', 0) if t < s.PLANTE - 200 else ('plante-arc', 0) if t < s.PLANTE else ('plante-arc', 1) if t < s.PLANTE + 300 else ('tient-arc', w) if t < s.FERME + 2300 else ('assise', 0)
         vib = (k * 2 - 1) if s.FIN1 < t < s.FERME and int(t / 600) % 2 else 0
         ombre(a, LX, LY); poser(a, sprite('L', *l), LX + (vib if l[0] == 'tient-arc' else 0), LY, NUIT * (1 + .12 * f)); v = vue(a)
-        n = e(t, s.FERME + 1500, s.FERME + 2300)
+        n = e(t, s.FERME + 1500, s.FERME + 2300); arc_braise(v, t, feu, n)
         if n and l[0] != 'assise':                         # la veine noire gagne le bois de l'arc, de bas en haut
             for j in range(int(26 * n)): X, Y = LX + 21 + round(.5 * math.sin(j)), LY - 2 - j; C._pt(v, X, Y, hx('0c0814')); j % 5 == 0 and C._pt(v, X + 1, Y, VIOLET[3])
         p, i = ('nue', 0) if t < s.PLANTE + 600 else ('plante', int(t / 400) % 2) if t < s.PLANTE + 1300 else ('leve', k) if t < s.FIN1 + 500 else ('appuie', k) if t < s.FERME + 250 else ('agenou', 0) if t < s.FERME + 1500 else ('assise', 0)
-        ombre(a, EX, EY); poser(a, sprite('E', p, i), EX, EY, lueur(EX) * (1 + .15 * f)); C.etincelles(v, LX + 14, LY - 2, t - s.PLANTE, -1.57, 14, 2.4, .2, 460, [*C.TERRE, *C.TERRE[-1:] * 3], 40, LY + 2)
+        ombre(a, EX, EY); poser(a, sprite('E', p, i), EX, EY, lueur(EX) * (1 + .15 * f)); C.etincelles(v, *PIED, t - s.PLANTE, -1.57, 16, 2.4, .2, 520, [*BRAISE[::-1], *BRAISE[1:0:-1], BRAISE[1]][::-1], 40, LY + 2); C.poussiere(v, *PIED, t - s.PLANTE, 1, .8, 520, 41); t > s.FERME and neige(v, t - s.FERME)
         for j in range(10): C.poussiere(v, CX - 60 + 13 * j, CY + 5 * (j % 3) - 4, t - s.FIN1 - 500 - 260 * j, (-1, 1)[j % 2], .8, 620, 30 + j)
-        fermer(a, v, t - s.FERME); return tremble(a, t, [(s.PLANTE, .4, (0, 1)), (s.FIN1 + 600, .35, (0, 1)), (s.FIN1 + 2200, .35, (0, 1)), (s.FERME, 1., (0, 1))])
+        T_ = C.TERRE; C.TERRE = [CENDRE[min(4, k)] for k in range(len(T_))]; fermer(a, v, t - s.FERME); C.TERRE = T_; return tremble(a, t, [(s.PLANTE, .4, (0, 1)), (s.FIN1 + 600, .35, (0, 1)), (s.FIN1 + 2200, .35, (0, 1)), (s.FERME, 1., (0, 1))])
 
 
 class Derriere:

@@ -14,6 +14,7 @@
   Object.assign(SONS.volumes, { 'pas': .4, 'pas-herbe': .4, 'pas-lourd': .6, 'vent': .7 });
   // le Bosquet est silencieux, les pas y ressortent bien plus : encore baissés dans ce chapitre (Théo, 28/12/2026)
   SONS.chapitres['chapitre-1'] = pour('pas pas-herbe pas-lourd', .4);
+  for (const nom of ['cendre-court', 'cendre-tend', 'cendre-retombe']) SONS.fichiers[nom] = 'cendre';      // la cendre de Lisa : outils/sons/cendre.py
   Object.assign(SONS.pleins, { 'explosion': true });               // joués à pleine force, sans être adoucis avec le reste
   Object.assign(SONS.variantes, { 'pas': 4, 'pas-herbe': 4, mesange: 4, pinson: 3, merle: 4, pic: 2, chouette: 2, goutte: 4, clapot: 4, branchette: 3 });
   Object.assign(SONS.ambiances, {
@@ -108,9 +109,9 @@
     'faille-seule-1': [[450, 'onde', .7], [960, 'corps', .7]],
     'faille-seule-2': [[200, 'magie', .7], [900, 'craquement', .4], [2500, 'magie', .6]],
     'faille-seule-3': [[700, 'choc-terre', 1], [760, 'craquement', .7], [1650, 'corps', .55], ...pas(2200, 3050, 170)],
-    'faille-deux-1': [[700, 'poing', .6], [900, 'feuillage', .4], [1000, 'craquement', .4], [2000, 'magie', .5]],
-    'faille-deux-2': [[200, 'magie', .6], [500, 'craquement', .4]],
-    'faille-deux-3': [[700, 'choc-terre', 1], [760, 'craquement', .7]],
+    'faille-deux-1': [[700, 'poing', .6], [820, 'cendre-court', .5], [2000, 'magie', .5]],
+    'faille-deux-2': [[200, 'magie', .6], [300, 'cendre-tend', .5], [2100, 'cendre-tend', .4]],
+    'faille-deux-3': [[700, 'choc-terre', 1], [760, 'craquement', .7], [1150, 'cendre-retombe', .45]],
     'faille-derriere': [[2400, 'magie', .35], [3500, 'choc-terre', .45]]
   });
 })();
