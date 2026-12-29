@@ -24,7 +24,9 @@ def To(nom, x, y=SOL, expr=None, page=0., fourreau=False, tenu=None, dos=False):
     f = (lambda: Q.tobie(nom, page, expr)) if nom[:3] in ('lit', 'tou', 'lev', 'fer') and nom[:4] != 'lit_' or nom == 'pose_livre0' else (lambda: Q.debout(nom, expr, fourreau, tenu)); return _p(_im(('t', nom, expr, round(page, 1), fourreau, tenu), f), V.AT, T.SOL, x, y, 17, dos)
 def Li(nom, x, y=SOL, dos=False): return _p(_im(('l', nom), lambda: Q.lisa(nom)), AC.CENTRE_L, AC.SOL_L, x, y, 13, dos)
 def Cl(nom, x, y=SOL, dos=False): return _p(_im(('c', nom), lambda: np.array(K.clem(0, nom))), 32, 62, x, y, 13, dos)
-bat = lambda t, d=520: int(t / d) % 2                          # respiration : 0 ou 1
+def bat(t, d=520):
+    if D.BOUCLE: d = D.BOUCLE / 2 / round(D.BOUCLE / 2 / d)
+    return int(t / d + 1e-6) % 2                         # respiration : 0 ou 1
 clin = lambda t, *l: 'clos' if any(v <= t < v + 130 for v in l) else None
 def hache(a, x, y=SOL + 5, dos=False):
     im = np.array(AC.hache_seule(6)); im = im[:, ::-1] if dos else im; C.ombre(a, round(x), round(y) + 3, 16); C.poser(a, im if D.LUNE is not None else D.au_couchant(im, 1), round(x) - 36, round(y) - 36)
@@ -38,7 +40,7 @@ def soir(t, persos, avant=(), soleil=.04, livre=False, brule=None, dessous=None,
     if dessous: dessous(a)
     for im, ax, ay, x, y, o in persos: C.poser(a, D.au_couchant(im, 1 if x < D.SOLEIL else -1), x - ax, y - ay)
     if dessus: dessus(a)
-    for x, y, l, g in avant: q = _im(('f', l, g), lambda: D.D.Plante(D.fougere(g, l, 1), 0, 0, 6, k=1.3)); q.x, q.y = x, y; q.dessiner(a, 0, w(x), t // 100 * 100)
+    for x, y, l, g in avant: q = _im(('f', l, g), lambda: D.D.Plante(D.fougere(g, l, 1), 0, 0, 6, k=1.3)); q.x, q.y = x, round(y); q.dessiner(a, 0, w(x), D.tour(t // 100 * 100, 840 * math.pi) * 420)
     D.devant(a, t, 0, w, brule); D.vie(a, t, 1); return np.uint8(np.clip(a[:HV], 0, 255))
 
 
@@ -54,7 +56,26 @@ def guet(t): return soir(t, [lecteur(t), Li(f'guette{bat(t, 640)}', 144, 191), E
 def depart(t):
     q = t - 1100; l = Li(f'guette{bat(t, 640)}', 144, 191) if q < 0 else Li('main0', 144, 190, dos=True) if q < 180 else Li(f'court{int(q / 82) % 6}', 144 - .13 * (q - 180), 190, dos=True)
     return soir(t, [lecteur(t + 3300 + 1100), El(f'guette{bat(t + 300, 640)}', 194, 192, clin(t % 6400, 2400))] + ([l] if l[3] > -60 else []), CACHE)
-def vides(t): return soir(t, [lecteur(t, True), El(f'vides{bat(t, 640)}', XE, SOL, clin(t % 4300, 900))], dessous=lambda a: hache(a, XE + 26))
+# Elle sort des fougères et s'avance doucement (Théo, 29/12/2026 : pas de coupure). Petites foulées de 7 pixels, un pied tous les 380 ms.
+_PIEDS = (((41, 0, 0), (29, 0, 12)), ((37, 0, 0), (32, 3, 16)), ((30, 0, 12), (40, 0, 0)), ((33, 3, 16), (36, 0, 0)))
+for _n, _b, _a in (('bas', (44, 39), 12), ('haut', (43, 33), -70)):
+    M.POSES.update({f'lent_{_n}{k}': dict(bassin=(0, (1, 0, 1, 0)[k]), penche=1, pieds=_PIEDS[k], bout=(_b[0], _b[1] + (0, 1, 0, 1)[k]), angle=_a, glisse=9, cheveux=(116 + 3 * (k % 2), 22, k * .8)) for k in range(4)})
+    M.POSES[f'leve_{_n}'] = dict(bassin=(-1, 8), penche=6, tete=(0, 1), pieds=((44, 0, 0), (20, 0, 35)), bout=(46, 42), angle=6 if _n == 'bas' else -20, glisse=9, cheveux=(118, 20, .6))
+DEB, PAS_E, MARCHE = 1250, 380, 4 * 380
+def approche(t, haut):
+    """Elle se redresse, attend un instant, avance de quatre petits pas. Mains vides : elle pose sa hache dans l'herbe ; Tobie lève les yeux."""
+    n = 'haut' if haut else 'bas'; u = max(0, min(1, (t - DEB) / MARCHE)); x, y = 194 + (XE - 194) * u, 192 + (SOL - 192) * u; q = t - DEB - MARCHE; sol = False
+    if t < 350: e = El(f'guette{bat(t + 300, 640)}', x, y)
+    elif t < 700: e = El(f'leve_{n}', x, y)
+    elif q < 0: e = El(f'lent_{n}{int((t - DEB) / (PAS_E / 2)) % 4 if t >= DEB else 3}', x, y)
+    elif haut: e = El(f'avance{bat(t + DECALE[1], 560)}', XE)
+    elif q < 300: e = El('lent_bas3', XE)
+    elif q < 560: e = El('souleve', XE)
+    elif q < 1000: e = El('ramasse', XE)
+    else: e = El(f'vides{bat(t + DECALE[0], 640)}', XE); sol = True
+    return soir(t + DECALE[int(haut)], [lecteur(t + DECALE[1] if haut else t, not haut and q > 1150), e], CACHE, dessous=(lambda a: hache(a, XE + 26)) if sol else None)
+DECALE = 1666.7, 2733.4                                       # l'herbe finit la scène là où la suivante la reprend
+def vides(t): return soir(t, [lecteur(t, True), El(f'vides{bat(t, 640)}', XE, SOL, clin(t % 4300, 900))], CACHE, dessous=lambda a: hache(a, XE + 26))
 def fil(t, xe, e, **k):
     """Le fil rouge entre deux pages, le livre qui se ferme."""
     q = To(f'leve_yeux{bat(t, 800)}', XT, YT) if t < 300 else To('tourne0', XT, YT, None, 0) if t < 620 else To('tourne1', XT, YT, None, .01) if t < 1000 else To(f'ferme{bat(t, 800)}', XT, YT, clin(t, 2500))
@@ -62,7 +83,7 @@ def fil(t, xe, e, **k):
         if 300 <= t < 1000:
             n = round(9 * min(1, (t - 300) / 500))
             for i in range(n): C._pt(a, XT - 17 + round(math.sin(i * .7 + t / 90)), 137 + i, (226, 44, 52))
-    return soir(t, [q, e], dessus=rouge, **k)
+    return soir(t, [q, e], CACHE, dessus=rouge, **k)
 def ferme(t): return fil(t, XE, El(f'vides{bat(t, 640)}', XE, SOL, clin(t, 1900)), dessous=lambda a: hache(a, XE + 26))
 def tobie_vient(q, sol=SOL):
     """Il se lève, l'épée en main, et vient se placer. q : temps depuis qu'il se lève. Renvoie (personnage, le livre est posé, arrivé)."""
@@ -71,15 +92,15 @@ def tobie_vient(q, sol=SOL):
     m = 1700; u = min(1, (q - 420) / m) if q > 420 else 0; x = XT - 10 + (XD - XT + 10) * u; y = YT + (sol - YT) * min(1, u * 3)
     if u <= 0: return To('debout1', x, y), True, False
     if u < 1: return To(f'pas{int((q - 420) / 140) % 4}', x, y), True, False
-    return To(f'garde{int(q / 190) % 4}' if q > 420 + m + 900 else f'debout{1 + bat(q, 480)}', XD, sol), True, q > 420 + m
+    return To(f'garde{int(q / 200) % 4}' if q > 420 + m + 900 else f'debout{1 + bat(q, 480)}', XD, sol), True, q > 420 + m
 def ramasse(t):
     p, livre, la = tobie_vient(t - 350); q = t - 2700        # il attend qu'elle l'ait bien en main
     e, au_sol = (El(f'vides{bat(t, 640)}', XE), True) if q < 0 else (El('ramasse', XE), False) if q < 420 else (El('souleve', XE), False) if q < 760 else (El(f'combat{bat(t, 420)}', XE), False)
-    return soir(t, [p, e], livre=livre, dessous=(lambda a: hache(a, XE + 26)) if au_sol else None)
-def levee(t): return soir(t, [lecteur(t, t % 6400 > 1500), El(f'avance{bat(t, 560)}', XE, SOL, clin(t % 4300, 900))])
+    return soir(t, [p, e], CACHE, livre=livre, dessous=(lambda a: hache(a, XE + 26)) if au_sol else None)
+def levee(t): return soir(t, [lecteur(t, t % 6400 > 1500), El(f'avance{bat(t, 560)}', XE, SOL, clin(t % 4300, 900))], CACHE)
 def tire(t):
     if t < 1500: return fil(t, XE, El(f'avance{bat(t, 560)}', XE))
-    p, livre, la = tobie_vient(t - 1700); return soir(t, [p, El(f'avance{bat(t, 560)}' if t < 3900 else f'combat{bat(t, 420)}', XE)], livre=livre)
+    p, livre, la = tobie_vient(t - 1700); return soir(t, [p, El(f'avance{bat(t, 560)}' if t < 3900 else f'combat{bat(t, 420)}', XE)], CACHE, livre=livre)
 
 
 # ---------- après le duel : bl = bras blessé, pose = la hache reste dans l'herbe ----------
@@ -87,19 +108,23 @@ def apres(t, bl, persos, au_sol, epee_plantee):
     A.XC = 330 if bl else 429; brule = (B.X5 + 24, 46, 0) if bl else (V.FINT, 62, 0)
     def dessous(a):
         A.panier(a, 1e6); A.fleurs(a, 1e6, False)
-        if au_sol: hache(a, 158 if bl else 271, SOL + 5, bl)
+        if au_sol: B.hache_vol(a, 1e6) if bl else hache(a, 271)                   # là où le duel l'a laissée
         if epee_plantee: epee(a)
     return soir(t, persos, soleil=.985 if bl else 1., livre=True, brule=brule, dessous=dessous, dessus=lambda a: A.fleurs(a, 1e6, True))
 def deux(t, bl, pose):
     """Elodie et Tobie pendant que les cousins se retrouvent."""
     if bl: return [El(f'vides{bat(t, 640)}' if pose else f'avance{bat(t, 640)}', 198, SOL, clin(t % 4200, 1300), 3)], To(f'baisse{1 + bat(t, 560)}', 247, SOL, clin(t % 4200, 2300))
     return [El(f'vides{bat(t, 640)}' if pose else f'avance{bat(t, 640)}', 245, SOL, clin(t % 4200, 1300))], To(f'nu{bat(t, 560)}', 392, SOL, clin(t % 4200, 2300))
-def choix(t, bl, pose):
-    """Choix 3 : elle pose la hache la première, ou la reprend, ou la garde."""
+def choix(t, bl, pose, attend=False):
+    """Choix 3 : elle pose la hache la première, ou la reprend, ou la garde. attend : l'instant d'avant, en boucle, pendant que Clem et Lisa reprennent leur souffle."""
+    q = 0 if attend else t
     c = Cl(f'baisse{bat(t, 420)}', 330 if bl else 429, A.SC, True); l = Li(f'attend{bat(t, 430)}', 109 if bl else 177, A.SL)
-    if bl: e = El(f'b_genou{1 + bat(t, 560)}', 198, SOL, None, 3) if t < 500 else (El('ramasse', 194, SOL, None, 3, True) if t < 950 else El('souleve', 196, SOL, None, 3, True) if t < 1300 else El(f'avance{bat(t, 640)}', 198, SOL, None, 3)) if not pose else El('b_genou1', 198, SOL, None, 3) if t < 900 else El(f'vides{bat(t, 640)}', 198, SOL, None, 3); return apres(t, bl, [c, l, e, To(f'baisse{1 + bat(t, 560)}', 247)], pose or t < 500, False)
-    e = El(f'combat{bat(t, 420)}', 245) if t < 500 else El(f'avance{bat(t, 640)}', 245) if not pose else El('souleve', 245) if t < 760 else El('ramasse', 245) if t < 1200 else El(f'vides{bat(t, 640)}', 245)
-    return apres(t, bl, [c, l, e, To(f'nu{bat(t, 560)}', 392) if t > 700 else To('fige2', 392)], pose and t >= 1200, True)
+    if bl: e = El(f'b_genou{1 + bat(t, 560)}', 198, SOL, None, 3) if q < 500 else (El('ramasse', 194, SOL, None, 3, True) if q < 950 else El('souleve', 196, SOL, None, 3, True) if q < 1300 else El(f'avance{bat(t, 640)}', 198, SOL, None, 3)) if not pose else El('b_genou1', 198, SOL, None, 3) if q < 900 else El(f'vides{bat(t, 640)}', 198, SOL, None, 3); return apres(t, bl, [c, l, e, To(f'baisse{1 + bat(t, 560)}', 247)], pose or q < 500, False)
+    e = El(f'combat{bat(t, 420)}', 245) if q < 500 else El(f'avance{bat(t, 640)}', 245) if not pose else El('souleve', 245) if q < 760 else El('ramasse', 245) if q < 1200 else El(f'vides{bat(t, 640)}', 245)
+    return apres(t, bl, [c, l, e, To(f'nu{bat(t, 560)}', 392) if q > 700 else To('fige2', 392)], pose and q >= 1200, True)
+def repit(t, bl, pose):
+    """Bras blessé, juste après la voix : Elodie à genoux, l'épée baissée ; Clem n'est pas encore là."""
+    return soir(t, [El(f'b_genou{1 + bat(t, 560)}', 198, SOL, clin(t, 1500), 3), To(f'baisse{1 + bat(t, 560)}', 247, SOL, clin(t, 2300))], soleil=.985, livre=True, brule=(B.X5 + 24, 46, 0), dessous=lambda a: B.hache_vol(a, 1e6))
 def mains(t, bl, pose, phase):
     """0 : Lisa court et s'arrête à un pas. 1 : il ouvre ses mains, elle les retourne. 2 : il baisse les yeux, Tobie range son épée (ou pas)."""
     e, to = deux(t, bl, pose); x0, xl, xc = (109, 301, 331) if bl else (177, 309, 339); plantee = not bl; four = False
@@ -201,14 +226,15 @@ def feu(t, bl, pose, quoi):
 
 
 # ---------- la liste : nom -> (fonction, durée totale, début de la boucle finale), en ms ----------
-S = {'guet': (guet, 6400, 0), 'depart': (depart, 9600, 3200), 'vides': (vides, 4300, 0), 'ferme': (ferme, 4600, 1000), 'ramasse': (ramasse, 5400, 3900), 'levee': (levee, 6400, 0), 'tire': (tire, 6400, 5200)}
+S = {'approche-vides': (approche, 4800, 4733, dict(haut=False)), 'approche-levee': (approche, 3733, 3667, dict(haut=True)), 'guet': (guet, 6400, 0), 'depart': (depart, 9600, 3200), 'vides': (vides, 6400, 0), 'ferme': (ferme, 4200, 1000), 'ramasse': (ramasse, 7100, 3900), 'levee': (levee, 6400, 0), 'tire': (tire, 8400, 5200)}
 for bl in (0, 1):
     for po in (0, 1):
         n = ('valide', 'blesse')[bl] + ('-gardee', '-posee')[po]; k = dict(bl=bl, pose=po)
-        S[f'choix-{n}'] = (choix, 3400, 1400, k)
-        for i, (nom, d, b) in enumerate((('course', 4400, 2200), ('mains', 4600, 2240), ('baisse', 4700, 2460))): S[f'{nom}-{n}'] = (mains, d, b, dict(k, phase=i))
+        S[f'choix-{n}'] = (choix, 4600, 1400, k)
+        for i, (nom, d, b) in enumerate((('course', 5400, 2200), ('mains', 5440, 2240), ('baisse', 5660, 2460))): S[f'{nom}-{n}'] = (mains, d, b, dict(k, phase=i))
         for q, d, b in (('trie', 4267, 0), ('frappe', 5200, 1000), ('main', 4267, 0), ('lune', 8000, 3733), ('livre', 4267, 0), ('lever', 7000, 2733), *([('soin', 4267, 0)] if bl else [])): S[f'feu-{q}-{n}'] = (feu, d, b, dict(k, quoi=q))
-def une(v): n, i = v; f, *_ = S[n]; k = S[n][3] if len(S[n]) > 3 else {}; return f(i * PAS, **k)
+S['fin-valide'], S['fin-blesse'], S['repit'] = [(f, 3200, 0, dict(bl=bl, pose=0, **k)) for f, bl, k in ((choix, 0, dict(attend=True)), (choix, 1, dict(attend=True)), (repit, 1, {}))]
+def une(v): n, i = v; D.BOUCLE = None if n.startswith('feu') else 3200.; f, *_ = S[n]; k = S[n][3] if len(S[n]) > 3 else {}; return f(i * PAS, **k)
 def rendre(v):
     n, out = v; N = round(S[n][1] / PAS); im = [une((n, i)) for i in range(N)]
     p = np.concatenate([i[::2, ::2] for i in im[::6]]); p = Image.fromarray(p).quantize(256, Image.Quantize.MEDIANCUT, kmeans=2, dither=0); V.planche([np.asarray(Image.fromarray(i).quantize(palette=p, dither=0).convert('RGB')) for i in im], os.path.join(out, n + '.webp')); return n, N, round(S[n][2] / PAS)

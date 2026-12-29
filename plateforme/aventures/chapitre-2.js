@@ -8,27 +8,25 @@ const FILMS_2 = {}, DECORS_2 = {};
 // Où se passe chaque scène, et les colonnes à ne jamais couper. La première ligne qui correspond au nom l'emporte.
 const LIEUX_2 = [
   [/^gros-main/, 'gue', 'main', [0, 320]], [/^gros-carte/, 'infirmerie', 'carte', [0, 320]], [/^gros-carnet/, 'infirmerie', 'carnet', [0, 320]],
-  [/^duel/, 'clairiere', 'clairiere', [40, 420]], [/^c-feu/, 'nuit', 'nuit', [70, 365]], [/^(c|arrivee)-.*blesse/, 'clairiere', 'clairiere', [-44, 372]], [/^(c|arrivee)-/, 'clairiere', 'clairiere', [5, 395]],
+  [/^duel/, 'clairiere', 'clairiere', [40, 420]], [/^c-feu/, 'nuit', 'nuit', [70, 365]], [/^(c|arrivee)-.*blesse|^c-repit/, 'clairiere', 'clairiere', [-44, 372]], [/^(c|arrivee)-/, 'clairiere', 'clairiere', [5, 395]],
   [/^g-/, 'gue', 'gue', [100, 410]],
   [/^f-sortie/, 'porte', 'porte', [130, 310]], [/^f-(borne|drapeau|pied)/, 'porte', 'porte', [85, 275]], [/^f-fuite/, 'couloir', 'couloir', [0, 320]],
   [/^f-betes/, 'cages', 'cages', [-56, 415]], [/^f-(appel|libere|gland)/, 'cages', 'cages', [-90, 345]], [/^f-carnet-cherche/, 'infirmerie', 'infirmerie', [20, 350]], [/^f-/, 'infirmerie', 'infirmerie', [50, 350]],
-  [/^a-(poignet|deux-mains)/, 'soir', 'poignet', [-60, 360]], [/^a-combe/, 'combe', 'combe', [0, 320]], [/^a-vue/, 'soir', 'crete-soir', [20, 330]],
+  [/^a-(poignet|deux-mains)/, 'soir', 'poignet', [-60, 360]], [/^a-combe/, 'combe', 'combe', [-60, 400]], [/^a-vue/, 'soir', 'crete-soir', [20, 330]],
   [/^a-(repos|montre|cloche)/, 'soir', 'crete-soir', [90, 350]], [/^a-noue/, 'rive', 'rive', [-64, 400]], [/^a-/, 'rive', 'rive', [-48, 400]]
 ];
+const REFAITES_2 = /^(c-(?!feu)|g-|a-combe)/, FOUGERES_2 = /^c-(vides|ferme|ramasse|levee|tire)$/;      // planches redessinées le 29/12/2026 : adresse neuve, pour que le navigateur ne ressorte pas l'ancienne
 // Trois décors par scène : « nom » la joue pendant qu'on lit ; « nom-la » reprend directement sa boucle ; « nom-film » attend que [[film: c2-nom]] la joue sans texte.
 for (const [nom, [images, a, b, ips, tranche]] of Object.entries(SCENES_2)) {
   const [, lieu, image, zone] = LIEUX_2.find(([motif]) => motif.test(nom)), film = 'c2-' + nom;
-  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
+  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp${FOUGERES_2.test(nom) ? '?v=3' : REFAITES_2.test(nom) ? '?v=2' : ''}`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
   const base = { ...LIEU_, sol: true, lieu: 'c2-' + lieu, fixe: true, film, image: `plateforme/img/aventure/c2-${image}.png`, zone, places: {}, ralenti: nom.startsWith('gros') ? 8 : 0 };
   DECORS_2[nom] = { ...base, tourne: true, boucle: [a, b] };
   DECORS_2[nom + '-la'] = { ...base, tourne: true, debut: a, boucle: [a, b] };
   DECORS_2[nom + '-film'] = { ...base, boucle: [0, 0], jusque: a };
 }
-// Les fins de scènes très longues bougent encore un peu ; le bras blessé commence par quelques images où Elodie reprend son souffle.
-DECORS_2['arrivee-valide-fin'] = { ...DECORS_2['arrivee-valide-film'], boucle: [166, 171] };
-DECORS_2['arrivee-blesse-fin'] = { ...DECORS_2['arrivee-blesse-film'], boucle: [200, 205] };
-DECORS_2['arrivee-blesse-film'].boucle = [0, 14];
 
+for (const n of ['a-combe', 'a-combe-la', 'a-combe-film']) DECORS_2[n].etroit = [-60, 260];      // fenêtre presque carrée : la place et la halle suffisent
 // Le bon dessin selon le bras (valide, blessé) et la hache (posée, gardée). « condition » s'ajoute aux autres : un [[si]] ne peut pas en contenir un autre.
 const selon_ = (faire, condition) => [['blesse', 'cerf=doux'], ['valide', 'non cerf=doux']].flatMap(([bras, si1]) => [['posee', 'hache=posee'], ['gardee', 'non hache=posee']].map(([hache, si2]) =>
   `[[si: ${[si1, si2, condition].filter(Boolean).join(' et ')}]]\n\n${faire(bras + '-' + hache)}\n\n[[fin]]`)).join('\n\n');
@@ -109,23 +107,27 @@ ETAPE({
 
 [[si: faille=ensemble]]
 Lisa marche devant et se retourne tous les vingt pas. Elle ne vérifie pas le chemin. Elle vérifie Elodie.
+
+*À la faille, elle a tenu les bords avec moi. Depuis, elle me regarde comme un pont dont elle aurait entendu craquer une planche.*
 [[sinon]]
 Lisa marche devant depuis le carrefour. Elle n’a rien dit. Elle a juste ralenti, deux fois, quand Elodie ne suivait plus.
+
+*À la faille, je l’ai repoussée pour finir sans elle. Je croyais la protéger. Elle ne m’en reparle pas, et c’est pire que si elle criait.*
 [[fin]]
 
 [[geste: cr-lisa-la, cr-elodie-la]]
 
-**Lisa :** Ils portent quelqu’un.
+**Lisa :** Regarde comme c’est profond. Ils portent quelqu’un.
 
 [[geste: l-genou, cr-bottes]]
 
-**Lisa :** Deux devant, deux derrière, et ils s’arrêtent souvent. On peut les rattraper avant la nuit.
+**Lisa :** Deux devant, deux derrière, et ils posent souvent leur charge. À ce rythme, on peut les rattraper avant la nuit.
 
-**Elodie :** Ce n’est pas Clem. Tu as vu sa semelle, il marche.
+**Elodie :** Ce n’est pas Clem. On a vu sa semelle au camp, il marchait tout seul.
 
 [[geste: cr-bottes-fin]]
 
-**Lisa :** Je sais. Je me le répète depuis ce matin.
+**Lisa :** Je sais. Je me le répète depuis ce matin, et puis je regarde ces empreintes, et je recommence à avoir peur.
 
 [[geste: l-debout-g]]
 
@@ -141,15 +143,13 @@ D’ici, on ne voit pas des brins d’herbe. On voit une ombre, sans rien au-des
 
 [[geste: l-debout-g]]
 
-**Lisa :** C’est l’endroit où on était ce matin.
-
-**Elodie :** Oui.
-
-**Lisa :** Il était vert, ce matin.
+**Lisa :** C’est là qu’on était ce matin. C’était encore vert, Elo. Dis-moi que c’était encore vert.
 
 [[geste: e-baisse]]
 
-Elle a dit ça doucement. Elle attend qu’Elodie lui réponde qu’elle se trompe.
+Elle parle doucement, comme quelqu’un qui voudrait se tromper.
+
+*Je l’ai vue avancer, moi. Je l’ai vue, et je suis partie vers le sud sans rien dire. Si je parle maintenant, Lisa voudra me renvoyer chez mes parents. Si je me tais, c’est moi qui décide pour eux.*
 `,
   choix: [
     { texte: 'Avouer à quelle vitesse l’herbe avance', retient: { crete: 'dit' }, vers: 'crete-dit',
@@ -169,15 +169,15 @@ ETAPE({
 **Elodie :** L’herbe était verte quand on est arrivées. Quand je me suis retournée, elle ne l’était plus. Ça a pris le temps de se décider.
 [[fin]]
 
-**Lisa :** Tu l’as vue. Et tu es venue quand même.
+**Lisa :** Tu le savais au carrefour. Tu le savais, et tu m’as suivie sans me le dire.
 
 [[geste: e-baisse]]
 
-**Elodie :** Tu m’aurais dit de rentrer.
+**Elodie :** Tu m’aurais renvoyée à la maison, et tu serais partie chercher Clem toute seule.
 
 [[geste: l-colere-g]]
 
-**Lisa :** Bien sûr que je t’aurais dit de rentrer !
+**Lisa :** Évidemment que je t’aurais renvoyée ! Tes parents dorment là-bas, Elo !
 
 [[geste: l-bras-g]]
 
@@ -185,7 +185,7 @@ Sa voix résonne sur la roche. Elle ferme les yeux et recompte tout, depuis le d
 
 [[geste: l-debout-g, e-debout, cr-scieur-entre, cr-ane-entre]]
 
-**Lisa :** Bon. On ne peut pas être aux deux endroits. Mais un message, si.
+**Lisa :** On ne peut pas être aux deux endroits. Mais un message peut rentrer sans nous.
 
 [[geste: l-debout]]
 
@@ -228,16 +228,18 @@ ETAPE({
 
 Lisa lève la tête. Le ciel est bleu d’un bord à l’autre.
 
-**Lisa :** Un nuage.
+**Lisa :** Je ne vois pas de nuage, Elo.
 
 [[geste: e-baisse]]
 
-**Elodie :** Oui.
+**Elodie :** Il est passé. Viens, on va perdre la piste.
+
+*C’est sorti tout seul, et c’est ça qui me fait peur. Elle a déjà Clem à porter. Je me dis que je lui rends service.*
 
 [[si: aveu=peur]]
 [[geste: l-bras-g]]
 
-**Lisa :** Hier soir, tu m’as dit la vérité. Ça t’a coûté, et tu l’as fait. Alors je te laisse encore une chance.
+**Lisa :** Hier soir, tu m’as dit la vérité, et je sais ce que ça t’a coûté. Alors je te le demande encore une fois : est-ce qu’il y a quelque chose que je dois savoir ?
 
 [[geste: e-debout]]
 
@@ -261,6 +263,8 @@ C’est exactement ce qu’elle a répondu la veille. Elodie aurait préféré q
 [[geste: cr-scieur-salue, cr-scieur-s-eloigne, cr-ane-s-eloigne, e-baisse-g]]
 
 Le scieur lève son chapeau. Elodie le regarde s’éloigner vers le nord, et elle se tait.
+
+*Il suffirait que je l’appelle. Il rentre chez nous, il verra mon père avant moi. J’attends qu’il soit trop loin pour m’entendre, et je peux enfin me dire que c’est trop tard.*
 `,
   vers: 'gue'
 });
@@ -275,7 +279,7 @@ ETAPE({
 
 [[geste: gue-lisa-la, gue-elodie-la, l-debout-g]]
 
-**Lisa :** Parce que tu avais peur.
+**Lisa :** Tu avais peur. Tu restais plantée au bord, à regarder l’eau, et je me disais que si je passais, tu finirais par me suivre.
 
 **Elodie :** Je n’avais pas peur. Je vérifiais juste la solidité des prises.
 
@@ -285,11 +289,13 @@ Lisa sourit presque. Puis elle regarde l’autre rive, et le sourire s’en va.
 
 [[geste: gue-lisa-0, gue-lisa-1, gue-lisa-2]]
 
-**Lisa :** Reste derrière moi. Pose tes pieds où je pose les miens.
+**Lisa :** Reste derrière moi. Pose tes pieds où je pose les miens, et ne regarde pas le courant.
 
 [[geste: gue-lisa-3, gue-lisa-4, gue-lisa-5, gue-lisa-6, gue-lisa-7, gue-elodie-0, gue-elodie-1, gue-elodie-2, gue-elodie-3, gue-elodie-4, gue-elodie-milieu]]
 
-Elodie s’arrête. Sous ses semelles, il n’y a pas de terre. Il n’y a que de l’eau, et des cailloux qui roulent. Pour la première fois depuis des jours, rien ne lui répond.
+Elodie s’arrête. Sous ses semelles, il n’y a que de l’eau, et des cailloux qui roulent.
+
+*D’habitude, la terre est là, même quand je ne lui demande rien. C’est comme un bruit qu’on n’entend plus. Et là, il vient de s’arrêter.*
 
 [[persos: ]]
 
@@ -312,11 +318,13 @@ ETAPE({
 
 Le cerf reste au milieu de la rivière, l’eau jusqu’au poitrail. À son cou, là où était la plaie, le poil a repoussé tout blanc.
 
-**Lisa :** C’est lui. Elo, c’est lui !
+**Lisa :** Regarde son cou. Elo, c’est le cerf du Bosquet !
 
 [[decor: g-approche]]
 
-Il baisse la tête vers Elodie, assez près pour qu’elle sente son souffle. Il est chaud, cette fois.
+Il baisse la tête vers Elodie, assez près pour qu’elle sente son souffle.
+
+*La dernière fois, son souffle était froid. Je lui ai donné le baume de maman sans savoir si ça servirait à quelque chose. Il est chaud, maintenant.*
 
 **Elodie :** Merci, mon grand.
 
@@ -341,25 +349,25 @@ Lisa sort Elodie de l’eau par le col. Elle la secoue, elle la serre, elle ne s
 
 [[geste: gue-lisa-col, gue-elodie-col, gue-arc]]
 
-**Lisa :** Respire. Regarde-moi. Respire.
+**Lisa :** Respire. Regarde-moi, et respire.
 
-**Elodie :** Ça va. Je vais bien.
+**Elodie :** Ça va, Lisa. Je n’ai rien.
 
 [[geste: l-nue-poings]]
 
-**Lisa :** Ne me dis pas ça. Ne me dis plus jamais ça.
+**Lisa :** Tu ne bougeais plus. Je t’ai attrapée par le col, et tu ne bougeais plus. Alors ne me dis pas que ça va.
 
 [[geste: l-nue, e-inquiete-g]]
 
 Elle cache sa main derrière son dos. Pas assez vite.
 
-**Elodie :** Montre.
+**Elodie :** Qu’est-ce que tu as à la main ? Montre-moi.
 
 [[persos: ]]
 
 [[decor: gros-main]]
 
-**Lisa :** Je l’ai touché, c’est tout. C’est froid. Ça ne fait pas mal.
+**Lisa :** Je l’ai touché en le repoussant. C’est froid, mais ça ne fait pas mal.
 
 [[decor: c2-gue-apres]]
 
@@ -379,11 +387,9 @@ Elle cache sa main derrière son dos. Pas assez vite.
 
 [[geste: l-nue-poings]]
 
-**Lisa :** Arrête. Je recommencerais tout de suite.
+**Lisa :** Arrête.
 
 [[geste: l-nue]]
-
-Elodie le sait. C’est bien ce qui lui fait le plus peur.
 
 [[si: a-baume]]
 [[geste: gue-pot]]
@@ -392,7 +398,9 @@ Elodie sort le petit pot. Lisa referme les doigts dessus, de sa main valide.
 
 [[geste: l-nue-parle]]
 
-**Lisa :** Non. On ne sait pas dans quel état est Clem. Il n’y en a que pour une fois.
+**Lisa :** Non. On ne sait pas dans quel état est Clem, et il n’y en a que pour une fois. Garde-le.
+
+*Dans le Bosquet, j’ai laissé un cerf souffrir pour garder ce pot. Je pensais que quelqu’un en aurait plus besoin que lui. Je ne pensais pas à Lisa.*
 [[fin]]
 
 [[geste: gue-lisa-arc, gue-arc-repris, e-inquiete]]
@@ -408,11 +416,11 @@ ETAPE({
   corps: `
 Les deux amies se couchent dans les fougères. Il n’y a qu’un soldat. Il tourne une page.
 
-**Elodie :** Il lit.
+**Elodie :** Il est tout seul, et il lit.
 
-**Lisa :** Il garde. Il lit parce qu’il est sûr de lui. C’est pire.
+**Lisa :** Il monte la garde. S’il se permet de lire, c’est qu’il est sûr de lui, et ça ne me rassure pas du tout.
 
-**Lisa :** Je fais le tour par la rivière. Si Clem est derrière, je le trouve. Occupe-le. Occupe-le, Elo, c’est tout. Promets-moi.
+**Lisa :** Je fais le tour par la rivière. Si Clem est derrière, je le trouve. Toi, tu lui parles, tu gagnes du temps, et tu ne te bats pas. Promets-le-moi.
 
 **Elodie :** Je te promets.
 
@@ -420,8 +428,12 @@ Les deux amies se couchent dans les fougères. Il n’y a qu’un soldat. Il tou
 
 [[si: matin=pere]]
 *Un soldat d’Ardance, ça ne se rate pas deux fois.* Son père le disait en regardant sa canne.
+
+*Papa n’a jamais parlé d’un soldat qui lit. Celui-là ne ressemble pas au monstre de ses histoires, et ça me gêne plus que s’il lui ressemblait.*
 [[sinon]]
-*Une bête qui garde a toujours quelque chose à garder.* Sa mère le disait des chiens. Elodie se demande si ça marche aussi pour les soldats.
+*Une bête qui garde a toujours quelque chose à garder.* Sa mère le disait des chiens.
+
+*Celui-là garde un chemin, avec un livre sur les genoux. Je me demande ce qu’on lui a confié, et s’il sait pourquoi.*
 [[fin]]
 `,
   choix: [
@@ -432,40 +444,52 @@ Les deux amies se couchent dans les fougères. Il n’y a qu’un soldat. Il tou
   ]
 });
 ETAPE({
-  id: 'duel-vides', titre: 'La clairière', decor: 'c-vides', persos: [],
+  id: 'duel-vides', titre: 'La clairière', decor: 'c-approche-vides-film', persos: [],
   corps: `
-**Elodie :** Je ne viens pas me battre.
+${jouer_('c-approche-vides')}
 
-**Tobie :** Tant mieux. J’étais au milieu d’un chapitre.
+[[decor: c-vides]]
+
+**Elodie :** Je ne viens pas me battre. Je voudrais vous parler.
+
+**Tobie :** Tant mieux. J’étais au milieu d’un chapitre, ça me peinerait de ne pas pouvoir le finir.
 
 [[decor: c-ferme]]
 
 Il glisse un fil rouge entre deux pages et ferme le livre.
 
-**Elodie :** Vous avez pris quelqu’un. Un chasseur. Je viens le chercher.
+**Elodie :** Vous avez emmené un chasseur. Il s’appelle Clem. Je viens le chercher.
 
-**Tobie :** Alors je suis désolé. J’ai donné ma parole que personne ne passerait.
+**Tobie :** Alors je suis désolé, et je le pense vraiment. J’ai donné ma parole que personne ne passerait.
 
-**Elodie :** Et moi, j’ai donné la mienne que je le ramènerais.
+**Elodie :** Et moi, j’ai donné la mienne qu’on le ramènerait.
 
 ${jouer_('c-ramasse')}
 
 [[decor: c-ramasse-la]]
 
 Elle ramasse sa hache. Il attend qu’elle l’ait bien en main.
+
+*Il attend que je sois prête. Dans les histoires de papa, les soldats d’Ardance n’attendent jamais.*
 `,
   vers: [['cerf=doux', 'duel-blesse'], 'duel-valide']
 });
 ETAPE({
-  id: 'duel-levee', titre: 'La clairière', decor: 'c-levee', persos: [],
+  id: 'duel-levee', titre: 'La clairière', decor: 'c-approche-levee-film', persos: [],
   corps: `
-**Tobie :** Vous pourriez dire bonsoir.
+${jouer_('c-approche-levee')}
+
+[[decor: c-levee]]
+
+**Tobie :** Vous pourriez au moins dire bonsoir, avant de lever ça sur quelqu’un.
 
 **Elodie :** Où est-il ?
 
 **Tobie :** De qui parlez-vous ?
 
-**Elodie :** Où est-il !
+**Elodie :** De Clem ! Vous le savez très bien. Dites-moi où il est !
+
+*J’avais promis à Lisa de lui parler. Mais c’est la colère de mon père qui est sortie, et je ne sais pas comment la faire rentrer.*
 
 ${jouer_('c-tire')}
 
@@ -473,7 +497,7 @@ ${jouer_('c-tire')}
 
 Il glisse un fil rouge entre deux pages, pose le livre à l’abri, et tire son épée. Dans cet ordre.
 
-**Tobie :** J’ai donné ma parole que personne ne passerait. Je n’en ai qu’une.
+**Tobie :** J’ai donné ma parole que personne ne passerait.
 `,
   vers: [['cerf=doux', 'duel-blesse'], 'duel-valide']
 });
@@ -482,7 +506,9 @@ const CRI_ = `[[si: calme]]
 **La voix :** Arrêtez ça !
 [[fin]]`, PANIER_ = `Le panier tombe. Des fleurs blanches roulent dans l’herbe brûlée.
 
-Elodie et Tobie se regardent encore. Chacun attend que l’autre bouge le premier.`;
+Elodie et Tobie se regardent encore. Chacun attend que l’autre bouge le premier.
+
+*Il a peur, lui aussi. Je ne l’avais pas vu, tant qu’on se battait.*`;
 const HACHE_ = (poser, garder) => [
   { texte: poser, retient: { hache: 'posee' }, vers: 'retrouvailles', note: 'J’ai posé ma hache dans l’herbe, devant un soldat. Il a rangé son épée aussitôt. Il n’attendait que ça.' },
   { texte: garder, retient: { hache: 'gardee' }, vers: 'retrouvailles', note: 'J’ai gardé ma hache. Il a gardé son épée. On s’est assis au même feu comme ça.' }
@@ -496,7 +522,7 @@ ${CRI_}
 
 ${jouer_('arrivee-valide')}
 
-[[decor: arrivee-valide-fin]]
+[[decor: c-fin-valide]]
 
 ${PANIER_}
 `,
@@ -509,17 +535,17 @@ ETAPE({
 
 ${CRI_}
 
-[[decor: arrivee-blesse-film]]
+[[decor: c-repit]]
 
-**Tobie :** Vous êtes blessée. Pourquoi est-ce que vous ne l’avez pas dit ?
+**Tobie :** Vous êtes blessée. Vous vous battez depuis le début avec un bras ouvert, et vous ne l’avez pas dit ?
 
 **Elodie :** Vous auriez arrêté ?
 
 **Tobie :** …
 
-[[film: c2-arrivee-blesse]]
+${jouer_('arrivee-blesse')}
 
-[[decor: arrivee-blesse-fin]]
+[[decor: c-fin-blesse]]
 
 ${PANIER_}
 `,
@@ -536,36 +562,36 @@ Lisa court. Elle s’arrête à un pas de lui, comme s’il pouvait encore dispa
 
 **Lisa :** Montre tes mains.
 
-**Clem :** Lisa…
+**Clem :** Je vais bien, Lisa. Regarde, je tiens debout.
 
-**Lisa :** Tes mains, Clem.
+**Lisa :** Je ne t’ai pas demandé comment tu allais.
 
 ${quatre_('c-mains')}
 
-Il les ouvre. Pas de corde, pas de marque. Elle les retourne quand même, l’une après l’autre.
+Il les ouvre. Elle les retourne l’une après l’autre et cherche la trace d’une corde. Il n’y en a pas.
 
-**Lisa :** Tu n’es pas attaché.
+*Cette corde, elle l’imagine depuis deux jours. Et maintenant qu’il n’y en a pas, elle a l’air encore plus perdue.*
 
-**Clem :** Non.
+**Lisa :** Tu pouvais partir. Depuis le début, tu pouvais partir.
 
-**Lisa :** J’ai compté tes encoches. J’ai compté leurs pas. Je n’ai pas dormi, parce que je comptais. Et tu n’étais pas attaché.
+**Clem :** Il y a un garçon, plus loin, que l’herbe est en train de prendre. Chaque fois que je me lève, il me demande si je reviens.
 
-**Clem :** Il y a un garçon qui va mourir, plus loin. Si je pars, il est tout seul.
-
-**Lisa :** Moi aussi, j’étais toute seule.
+**Lisa :** Et moi, je me demandais si tu étais mort. Tu aurais pu laisser une encoche de plus, Clem. Une seule, pour me dire que tu restais.
 
 ${quatre_('c-baisse')}
 
 Clem baisse les yeux.
 
+*Je connais Lisa en colère. Là, ce n’est pas de la colère. Elle a eu peur pendant deux jours, et elle ne sait plus quoi en faire.*
+
 [[si: hache=posee]]
 Derrière eux, Tobie ramasse son épée et la range sans bruit.
 
-**Tobie :** Il aurait pu partir tout à l’heure. Je n’aurais pas couru très vite.
+**Tobie :** Il aurait pu partir tout à l’heure, pendant que je lisais. Je n’aurais pas couru très vite.
 [[sinon]]
 Derrière eux, Tobie n’a pas rangé son épée.
 
-**Tobie :** Il a donné sa parole de rester. Je l’ai cru. Vous, je ne vous connais pas.
+**Tobie :** Il a donné sa parole de rester, et je l’ai cru. Vous, je ne vous connais pas, et vous avez encore une hache à la main.
 [[fin]]
 `,
   vers: 'feu-partage'

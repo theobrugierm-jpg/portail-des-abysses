@@ -87,8 +87,9 @@ const Aventure = (() => {
     decorActuel = id;
     const d = RECIT.decors[id], [x, y, k] = d.cadre;
     decor.dataset.lumiere = d.lumiere || '';
-    decor.innerHTML = '<picture>' + (d.animee ? `<source srcset="${echapper(d.animee)}" type="image/webp" media="(prefers-reduced-motion: no-preference)">` : '') +
-      `<img src="${echapper(d.fond || d.image)}" alt="" draggable="false" style="transform-origin:${x}% ${y}%;transform:scale(${k})"></picture>`;
+    decor.querySelectorAll('picture, .trace').forEach(x => x.remove());      // la toile des scènes reste en place : son cadrage peut glisser
+    decor.insertAdjacentHTML('afterbegin', '<picture>' + (d.animee ? `<source srcset="${echapper(d.animee)}" type="image/webp" media="(prefers-reduced-motion: no-preference)">` : '') +
+      `<img src="${echapper(d.fond || d.image)}" alt="" draggable="false" style="transform-origin:${x}% ${y}%;transform:scale(${k})"></picture>`);
     const pose = d.film || d.places || d.dedans; // les personnages font partie de l'image
     decor.classList.toggle('en-scene', !!pose);
     if (pose) Tableau.montrer(d); else Tableau.cacher();
@@ -161,18 +162,25 @@ const Aventure = (() => {
     }, decorActuel ? 360 : 0);
   }
   function enDouceur(id) {
-    const trace = id !== decorActuel && (!RECIT.decors[id].film || RECIT.decors[id].tourne) && !calme.matches && Tableau.copie();
+    // une scène animée part de l'image qu'on regarde : pas de fondu, juste de quoi cacher un brin d'herbe qui n'est pas au même endroit (« vite »)
+    const x = RECIT.decors[decorActuel], y = RECIT.decors[id], scene = q => q && q.film && !q.tourne, suit = x && x.film && x.film === y.film || y.suite;
+    const vite = scene(y) || scene(x), trace = id !== decorActuel && !(vite && suit) && !calme.matches && Tableau.copie();
     poserDecor(id);
     if (!trace) return;
-    decor.append(trace);
+    trace.classList.toggle('vite', !!vite); decor.append(trace); Tableau.accompagner(trace);
     const limite = performance.now() + 1500, guetter = () => { if (Tableau.pret() || performance.now() > limite) { trace.classList.add('part'); setTimeout(() => trace.remove(), 520); } else setTimeout(guetter, 40); };
     requestAnimationFrame(guetter);
   }
   // images des décors qui peuvent venir ensuite, chargées d'avance pour que le fondu ne tombe jamais sur du vide
   let prevues = null;
+  // toutes : même celles dont la condition n'est pas remplie pour l'instant
+  const etapesSuivantes = (e, toutes) => [...(toutes ? [e.vers].flat(2) : [suivante(e.vers)]), ...(e.choix || []).map(c => c.vers)].map(v => RECIT.etapes[v]).filter(Boolean);
+  function premierDecor(x) { const l = decouper(x.corps), i = l.findIndex(y => !y.ordre || y.ordre === 'film'), d = l.slice(0, i < 0 ? l.length : i).filter(y => y.ordre === 'decor').pop(); return d ? d.valeur : x.decor; }
   function prevoir(e) {
+    const suite = ecrans.slice(p.pas + 1).find(x => x.ordre === 'decor');      // le décor suivant, ou ceux des étapes suivantes
+    Tableau.preparer((suite ? [suite.valeur] : etapesSuivantes(e).map(premierDecor)).filter((id, i, l) => id !== decorActuel && l.indexOf(id) === i).map(id => RECIT.decors[id]));
     if (prevues === ecrans) return; prevues = ecrans;
-    const suivantes = [...[e.vers].flat(2), ...(e.choix || []).map(c => c.vers)].map(v => RECIT.etapes[v]).filter(Boolean).map(x => (decouper(x.corps).find(y => y.ordre === 'decor') || {}).valeur || x.decor);
+    const suivantes = etapesSuivantes(e, true).map(premierDecor);
     for (const id of [...ecrans.filter(x => x.ordre === 'decor').map(x => x.valeur), ...suivantes]) if (RECIT.decors[id]) Tableau.charger(RECIT.decors[id]);
     for (const x of ecrans) if (x.ordre === 'geste') for (const id of x.valeur.split(',')) Tableau.chargerGeste({ img: dessin(RECIT.gestes[id.trim()]) });
     for (const x of ecrans) if (x.ordre === 'musique' || x.ordre === 'decor') Sons.prevoirMusique(x);

@@ -15,6 +15,10 @@ ROUSSI = P.rampe('1c141c 2e1e20 4a3024 6c482a 8f6430 b2843c cfa250 e8c470')     
 LUNE = None                                                   # la nuit : 0 = la lune derrière les arbres, 1 = au-dessus ; None = le couchant
 DERIVE = .0025                                                # vitesse des nuages (0 dans une boucle)
 NUIT_CIEL = P.rampe('0e1230 121a3e 18244c 22345c 2e4668 3c5a74'); PALE = [(214, 224, 238), (250, 250, 244), (196, 208, 230)]
+BOUCLE = None                                                 # durée d'une boucle en ms : vent, étoiles et lucioles y font un nombre entier de tours, le retour ne se voit pas
+def tour(t, periode):
+    """Angle à l'instant t d'un mouvement d'environ `periode` ms."""
+    return 2 * math.pi * t / (periode if BOUCLE is None else BOUCLE / max(1, round(BOUCLE / periode)))
 FEU_SOL = np.array([255, 176, 92])
 
 
@@ -150,7 +154,7 @@ def touffes(a, t, souffle, feu, choix):
     td = t // 100 * 100
     for x, y, h, c, g in _F['brins']:
         if not choix(y): continue
-        p = 0 if not feu or g > .8 and abs(x - feu[0]) > 14 else (feu[1] - float(rayon(x, y, feu[0]))) / 26 - .5 * g; plie = souffle(x) * (1.5 + h * .28) + .7 * math.sin(td / 330 + 9 * g)
+        p = 0 if not feu or g > .8 and abs(x - feu[0]) > 14 else (feu[1] - float(rayon(x, y, feu[0]))) / 26 - .5 * g; plie = souffle(x) * (1.5 + h * .28) + .7 * math.sin(tour(td, 660 * math.pi) + 9 * g)
         if p <= 0: brin(a, x, y, h, c, plie); continue
         q = min(1, p); h2 = max(2, round(h * (1 - .5 * q))); plie = plie * (1 - .6 * q) + (1 if x > feu[0] else -1) * 2.2 * q       # le brin raccourcit et se recroqueville
         brin(a, x, y, h2, max(0, min(5, c + 1.6 - 3.2 * q)), plie, ROUSSI)
@@ -165,7 +169,7 @@ def brin(a, x, y, h, c, plie, teintes=HERBE):
 def fond(t, cam, souffle, soir=0., feu=None):
     """Tout ce qui est derrière les combattants. souffle(x) : force du vent signée ; soir (0 à 1) : le soleil descend et la nuit gagne ; feu : voir roussir."""
     global _F
-    _F = _F or _monter(); F = _F; a = F['ciel'].astype(float); d = lambda k: round((cam - MILIEU) * (1 - k)); td = t // 100 * 100
+    _F = _F or _monter(); F = _F; a = F['ciel'].astype(float); d = lambda k: round((cam - MILIEU) * (1 - k)); td = tour(t // 100 * 100, 840 * math.pi) * 420
     yy, xx = np.ogrid[:HAUT, :LARGE]; ys = HORIZON - 14 + round(20 * soir); s = np.hypot(xx - SOLEIL, yy - ys)
     if LUNE is None:
         for r, c in ((23, 'ffd878'), (20, 'fff0b0'), (15, 'fffbe0')): a[s < r] = P.hexa(c)
@@ -175,7 +179,7 @@ def fond(t, cam, souffle, soir=0., feu=None):
         d_ = e < 11.5; a[d_] = PALE[0]; a[np.hypot(xx - lx + 1.4, yy - ly + 1.4) < 9.4] = PALE[1]; a[d_ & (g > 0)] = PALE[2]
     if d(.02): a = a[:, np.clip(np.arange(LARGE) - d(.02), 0, LARGE - 1)]
     for x, y, g in F['etoiles']:
-        if (t / 700 + 9 * g) % 5 > .5: C._pt(a, x + d(.02), y, (250, 226, 240) if g > .6 else (170, 130, 190))
+        if (tour(t, 3500) / (2 * math.pi) * 5 + 9 * g) % 5 > .5: C._pt(a, x + d(.02), y, (250, 226, 240) if g > .6 else (170, 130, 190))
     for x, y, l, g in F['nuages'] if LUNE is None else ():
         x0 = (x + t * DERIVE) % (LARGE + 90) - 60 + d(.06); q = max(0, min(1, (y - 24) / 72)); dessus, dessous = np.array((110, 52, 116)) * (1 - q) + np.array((214, 100, 110)) * q, np.array((190, 78, 116)) * (1 - q) + np.array((255, 190, 110)) * q
         for j, (u, w) in enumerate(((.3, .4), (.1, .75), (0, 1), (.2, .55))):
@@ -195,7 +199,7 @@ def fond(t, cam, souffle, soir=0., feu=None):
 
 
 def devant(a, t, cam, souffle, feu=None):
-    F = _F; td = t // 100 * 100
+    F = _F; td = tour(t // 100 * 100, 840 * math.pi) * 420
     touffes(a, t, souffle, feu, lambda y: y > SOL)
     for l, k in ((F['voute'], .15), (F['avant'], .35)):
         for q in l: q.dessiner(a, -round((cam - MILIEU) * k), souffle(q.x + 60), td)
@@ -204,9 +208,9 @@ def devant(a, t, cam, souffle, feu=None):
 def vie(a, t, calme=1.):
     """Lucioles : elles s'allument et s'éteignent, et se font discrètes pendant les coups."""
     for i, (x, y, p, v) in enumerate(_F['lucioles']):
-        f = math.sin(t / 520 * v + p) * calme
+        f = math.sin(tour(t, 1040 * math.pi / v) + p) * calme
         if f > .1:
-            u, w = x + 9 * math.sin(t / 1300 * v + p), y + 5 * math.sin(t / 900 + 2 * p); C._pt(a, u, w, (255, 246, 160) if f > .5 else (196, 190, 90))
+            u, w = x + 9 * math.sin(tour(t, 2600 * math.pi / v) + p), y + 5 * math.sin(tour(t, 1800 * math.pi) + 2 * p); C._pt(a, u, w, (255, 246, 160) if f > .5 else (196, 190, 90))
             if f > .75:
                 for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)): C._pt(a, u + i, w + j, (150, 150, 74))
 

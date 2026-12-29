@@ -240,13 +240,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-decor img { object-fit: cover; image-rendering: pixelated; user-select: none; }
 /* scène animée jouée dans le décor (tableau.js) */
 .av-decor canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
-@media (prefers-reduced-motion: no-preference) { .av-decor canvas { transition: transform .45s ease-out; } .av-decor canvas.arrive { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { .av-decor canvas { transition: transform .45s ease-out, width .45s ease-out, height .45s ease-out; } .av-decor canvas.arrive { transition: none; } }
 /* passages d'une scène à l'autre : voile noir entre deux lieux, fondu léger dans le même lieu */
 .av-voile { position: absolute; inset: 0; z-index: 20; background: #0b0a0c; opacity: 0; pointer-events: none; transition: opacity .55s ease-out; }
 .av-voile.ferme { opacity: 1; pointer-events: auto; transition: opacity .34s ease-in; }
 .av-voile.direct { transition: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .av-decor canvas.trace { transition: opacity .5s ease; } .av-decor canvas.trace.part { opacity: 0; }
+  .av-decor canvas.trace { transition: opacity .5s ease, transform .45s ease-out, width .45s ease-out, height .45s ease-out; } .av-decor canvas.trace.vite { transition-duration: .2s, .45s, .45s, .45s; } .av-decor canvas.trace.part { opacity: 0; }
   .av-dialogue, .av-fin { animation: av-parait .35s ease-out; }
 }
 @keyframes av-parait { from { opacity: 0; } }

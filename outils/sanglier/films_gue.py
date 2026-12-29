@@ -173,7 +173,7 @@ class Film:
         if s.grand is not None:
             k = round((r - s.R(s.grand)) / IMAGE)
             if 0 <= k < 5: return s.gros(k)
-        n = int(r / 120) % 16; f = _f[n]; a = f[0].astype(float); vib = 0 if arret is None else (1 if i % 2 else -1) * round(2.4 * (1 - arret))
+        n = i // 4 % 16; f = _f[n]; a = f[0].astype(float); vib = 0 if arret is None else (1 if i % 2 else -1) * round(2.4 * (1 - arret))
         s.scene(a, t, r, n, f, vib); dx, dy = C.secousse(r, s.secousses())
         if dx or dy: i_, j_ = np.abs(np.arange(HF) - dy), np.abs(np.arange(L) - dx); a = a[np.minimum(i_, 2 * HF - 2 - i_)][:, np.minimum(j_, 2 * L - 2 - j_)]      # au bord, le décor se replie au lieu de s étirer
         return np.uint8(np.clip(a, 0, 255))
@@ -188,8 +188,8 @@ def tache(a, t, r, x, y, f):
 
 
 class Sort(Film):
-    FREMIT, PERCE, SORTI, CRI, FIN = 260, 950, 1500, 1850, 4300
-    noms = [('gue-sort', 0, 4300)]; boucle = 3000
+    FREMIT, PERCE, SORTI, CRI, FIN = 260, 950, 1500, 1850, 5150
+    noms = [('gue-sort', 0, 5150)]; boucle = 3000
     def secousses(s): return [(s.PERCE, .3, (-1, 0)), (s.CRI, .5, (-.6, .4))]
     def scene(s, a, t, r, n, f, vib):
         dedans = t < s.PERCE; u = entre(t, s.PERCE, s.SORTI); x = BX + 26 * (1 - (1 - (1 - u) ** 2) ** 1.) if t > s.PERCE else BX + 26; y = BY + 3 - 3 * u
@@ -215,9 +215,9 @@ class Sort(Film):
 
 # ---------- version 1 : le grand cerf ----------
 class Cerf(Film):
-    BOND, EAU_, ENTRE, SAUTE, PLONGE, CHOC, TOMBE, DEBOUT, FUIT, CALME, TOURNE, FIN = 420, 760, 880, 1040, 1270, 1700, 2250, 3150, 3650, 3300, 4600, 7000
+    BOND, EAU_, ENTRE, SAUTE, PLONGE, CHOC, TOMBE, DEBOUT, FUIT, CALME, TOURNE, FIN = 420, 760, 880, 1040, 1270, 1700, 2250, 3150, 3650, 3300, 4600, 7550
     temps = C.Temps(arrets=[(CHOC, 230)], ralentis=[(CHOC - 90, CHOC, .5), (CHOC, CHOC + 130, .45)]); grand = CHOC
-    noms = [('gue-cerf', 0, 7000)]; boucle = 5400
+    noms = [('gue-cerf', 0, 7550)]; boucle = 5400
     XB, XC = 252, 92; YB, YC = 151, 150
     def secousses(s): R = s.R; return [(R(s.EAU_), .5, (0, 1)), (R(s.PLONGE), .4, (0, 1)), (R(s.CHOC) + 5 * IMAGE, 1., (1, -.2)), (R(s.TOMBE), .8, (0, 1))]
     def sanglier(s, t):
@@ -297,8 +297,8 @@ class Cerf(Film):
 
 class Approche(Film):
     """Il baisse la tête vers Elodie ; elle lui touche le museau."""
-    PAS_, BAISSE, TOUCHE, FIN = 500, 1300, 2100, 4200
-    noms = [('gue-approche', 0, 4200)]; boucle = 2600
+    PAS_, BAISSE, TOUCHE, FIN = 500, 1300, 2100, 4750
+    noms = [('gue-approche', 0, 4750)]; boucle = 2600
     def scene(s, a, t, r, n, f, vib):
         hauts(a, n, 0, True); e = entre; p = ('dresse' if t < s.PAS_ else f'part{int((t - s.PAS_) / 130) % 8}' if t < s.BAISSE else 'remonte1' if t < s.BAISSE + 200 else 'remonte0' if t < s.BAISSE + 420 else f'front{int(t / 640) % 2}')
         x = 222 + (s.XF - 222) * lisse(e(t, s.PAS_, s.BAISSE + 200)); dans_eau(a, cerf(p)[0], K.CX, K.SOL, x, 150, (32 - 4 * e(t, s.PAS_, s.BAISSE)) * FC, n)
@@ -317,9 +317,9 @@ _c = cerf('front0')[1]['front']; _m = A.elodie('c_tient0')[1]['main2']; Approche
 
 # ---------- version 2 : Lisa ----------
 class Lisa(Film):
-    BOND, EAU_, GLISSE, CHUTE, PART, POSE_, CHOC, CHASSE, ENCOCHE, TIR, RECULE, FUIT, MAIN, FIN = 420, 760, 640, 1010, 560, 1420, 1900, 2750, 2860, 3230, 3450, 3950, 4900, 7000
+    BOND, EAU_, GLISSE, CHUTE, PART, POSE_, CHOC, CHASSE, ENCOCHE, TIR, RECULE, FUIT, MAIN, FIN = 420, 760, 640, 1010, 560, 1420, 1900, 2750, 2860, 3230, 3450, 3950, 4900, 7750
     temps = C.Temps(arrets=[(CHOC, 230), (TIR, 100)], ralentis=[(CHOC - 90, CHOC, .5), (CHOC, CHOC + 100, .5)]); grand = CHOC
-    noms = [('gue-lisa', 0, 7000)]; boucle = 5600; YB = 152; EWX, EWY = 80, 152
+    noms = [('gue-lisa', 0, 7750)]; boucle = 5600; YB = 152; EWX, EWY = 80, 152
     def secousses(s): R = s.R; return [(R(s.EAU_), .5, (0, 1)), (R(s.CHUTE), .3, (0, 1)), (R(s.CHOC) + 5 * IMAGE, .95, (-1, 0)), (R(s.CHASSE), .45, (1, 0)), (R(s.TIR), .55, (1, 0)), (R(s.RECULE) + 200, .5, (0, 1))]
     def sanglier(s, t):
         e = entre
@@ -390,7 +390,7 @@ class Lisa(Film):
         for j in range(5): C.poussiere(a, 350 + 34 * j + X0, s.YB - 4 + Y0, q(s.FUIT + 560 + 90 * j), -1, 1.2, 520, 90 + j)
         if t >= s.MAIN:                                       # trois fils noirs s'échappent de sa main
             for j in range(3):
-                u = (t / 1100 + j / 3) % 1; X, Y = s.mainx + X0 + 2 * math.sin(u * 7 + j), s.mainy + Y0 - 15 * u; [C._pt(a, X + .6 * math.sin(i), Y - i, MAL[1 if u < .6 else 2]) for i in range(int(4 * (1 - u)) + 1)]
+                u = (t / 1066.7 + j / 3) % 1; X, Y = s.mainx + X0 + 2 * math.sin(u * 7 + j), s.mainy + Y0 - 15 * u; [C._pt(a, X + .6 * math.sin(i), Y - i, MAL[1 if u < .6 else 2]) for i in range(int(4 * (1 - u)) + 1)]
     def gros(s, k):
         c = np.zeros((HF, L, 3)); m = s.poser_sanglier(c, s.CHOC + 30, 3); d, _ = s.poser_lisa(c, s.CHOC + 30, 3); m[Y0 + s.YB:] = False
         return gros(k, c, m | d, d, s.contact, [(18, 8, 40), (74, 38, 132), (176, 128, 236), (252, 244, 255)], .1)
