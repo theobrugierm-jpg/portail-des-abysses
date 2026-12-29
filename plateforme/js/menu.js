@@ -9,7 +9,7 @@ const Menu = (() => {
     return '<h1 class="menu-titre">Varennes</h1><div class="menu-choix">' +
       `<a class="menu-carte" href="#/aventure"><span class="menu-image"><canvas data-decor="clairiere-aube" data-qui="Elodie,Lisa" width="160" height="90"></canvas></span>` +
       '<b>L’Aventure d’Elodie</b><small>Une histoire où tes choix comptent</small></a>' +
-      '<a class="menu-carte" href="#/monde"><span class="menu-image"><img src="plateforme/img/carte-varennes.png" alt=""></span>' +
+      '<a class="menu-carte" href="#/monde"><span class="menu-image"><img src="plateforme/img/carte-varennes-v6.png" alt=""></span>' +
       '<b>Exploration du monde</b><small>La carte du continent, ses lieux et ses récits</small></a></div>' +
       '<p class="menu-bas"><a class="menu-archive" href="#/credits">Crédits</a><a class="menu-archive" href="jeu/index.html">Ancien jeu gacha (archive)</a></p>';
   }

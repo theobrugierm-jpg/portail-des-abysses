@@ -56,20 +56,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .etq-region:hover { background: rgba(60, 40, 20, .85); border-color: var(--or-clair); }
 
-.etq-lieu {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  transform: translate(-50%, -9px) scale(var(--inv)); transform-origin: 50% 9px;
-}
+.etq-lieu { width: 18px; height: 18px; transform: translate(-50%, -50%) scale(var(--inv)); }
 .etq-lieu .pastille {
-  width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff8e4; background: rgba(58, 36, 24, .55);
+  display: block; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff8e4; background: rgba(58, 36, 24, .55);
   box-shadow: 0 0 0 2px #3a2418;
 }
-.etq-lieu span {
+.etq-lieu > span {      /* sous le point ; carte.js choisit un autre côté si deux noms se gênent */
+  position: absolute; left: 50%; top: 20px; transform: translateX(-50%);
   font-family: var(--titre); font-size: 14px; color: var(--encre); background: var(--parchemin);
   border: 2px solid #3a2418; padding: 1px 7px;
 }
+.etq-lieu.haut > span { top: auto; bottom: 20px; }
+.etq-lieu.droite > span { left: 23px; top: 50%; transform: translateY(-50%); }
+.etq-lieu.gauche > span { left: auto; right: 23px; top: 50%; transform: translateY(-50%); }
 .etq-lieu span em { font-style: normal; color: #9b3d14; font-weight: 700; }
 .etq-lieu:hover span, .etq-lieu.choisi span { background: var(--or-clair); }
+.etq-lieu:hover { z-index: 2; }
 .etq-lieu.choisi .pastille { background: var(--or); }
 .etq-lieu.a-scene .pastille { background: var(--or); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 2px #3a2418, 0 0 14px 6px rgba(255, 220, 120, .8); } }

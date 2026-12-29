@@ -1,0 +1,551 @@
+[
+ {
+  "id": "combe",
+  "nom": "Combe-aux-Hêtres",
+  "royaume": "erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "village",
+  "x_pct": 36.81,
+  "y_pct": 56.57
+ },
+ {
+  "id": "ranch",
+  "nom": "Le Ranch",
+  "royaume": "erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "ranch",
+  "x_pct": 36.04,
+  "y_pct": 55.59
+ },
+ {
+  "id": "bosquet",
+  "nom": "Le Bosquet",
+  "royaume": "erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "faille",
+  "x_pct": 39.38,
+  "y_pct": 57.84
+ },
+ {
+  "id": "clairiere-couchant",
+  "nom": "Clairière du Couchant",
+  "royaume": "erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "clairiere",
+  "x_pct": 37.43,
+  "y_pct": 61.18
+ },
+ {
+  "id": "roc-aux-cerfs",
+  "nom": "Roc-aux-Cerfs",
+  "royaume": "erigne",
+  "region": "Les Monts du Levant",
+  "type": "village",
+  "x_pct": 41.32,
+  "y_pct": 58.73
+ },
+ {
+  "id": "col-levant",
+  "nom": "Col du Levant",
+  "royaume": "erigne",
+  "region": "Les Monts du Levant",
+  "type": "memorial",
+  "x_pct": 43.54,
+  "y_pct": 61.47
+ },
+ {
+  "id": "clairiere-grise",
+  "nom": "Clairière Grise",
+  "royaume": "erigne",
+  "region": "Les Monts du Levant",
+  "type": "clairiere",
+  "x_pct": 40.49,
+  "y_pct": 65.2
+ },
+ {
+  "id": "hauts",
+  "nom": "Hauts de Vervaille",
+  "royaume": "erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "zone",
+  "x_pct": 39.93,
+  "y_pct": 54.8
+ },
+ {
+  "id": "garde-des-cimes",
+  "nom": "Garde des Cimes",
+  "royaume": "erigne",
+  "region": "Les Cimes-Grises",
+  "type": "forteresse",
+  "x_pct": 49.86,
+  "y_pct": 31.37
+ },
+ {
+  "id": "mines-orage",
+  "nom": "Mines d'Orage",
+  "royaume": "erigne",
+  "region": "Les Cimes-Grises",
+  "type": "mine",
+  "x_pct": 39.38,
+  "y_pct": 33.43
+ },
+ {
+  "id": "col-des-orages",
+  "nom": "Col des Orages",
+  "royaume": "erigne",
+  "region": "Les Cimes-Grises",
+  "type": "col",
+  "x_pct": 46.88,
+  "y_pct": 31.27
+ },
+ {
+  "id": "haute-roche",
+  "nom": "Haute-Roche",
+  "royaume": "erigne",
+  "region": "L'Échine",
+  "type": "citadelle",
+  "x_pct": 56.53,
+  "y_pct": 48.73
+ },
+ {
+  "id": "lac-miroir",
+  "nom": "Lac Miroir",
+  "royaume": "erigne",
+  "region": "L'Échine",
+  "type": "lac",
+  "x_pct": 53.26,
+  "y_pct": 49.22
+ },
+ {
+  "id": "col-couronne",
+  "nom": "Col de la Couronne",
+  "royaume": "erigne",
+  "region": "L'Échine",
+  "type": "col",
+  "x_pct": 57.71,
+  "y_pct": 42.06
+ },
+ {
+  "id": "sylvemont",
+  "nom": "Sylvemont",
+  "royaume": "erigne",
+  "region": "Le Val de l'Orbe",
+  "type": "capitale",
+  "x_pct": 47.85,
+  "y_pct": 43.04
+ },
+ {
+  "id": "gue-orbe",
+  "nom": "Gué-l'Orbe",
+  "royaume": "erigne",
+  "region": "Le Val de l'Orbe",
+  "type": "village",
+  "x_pct": 34.65,
+  "y_pct": 40.49
+ },
+ {
+  "id": "chene-premier",
+  "nom": "Chêne-Premier",
+  "royaume": "erigne",
+  "region": "La Vieille Vervaille",
+  "type": "arbre",
+  "x_pct": 26.39,
+  "y_pct": 50.98
+ },
+ {
+  "id": "croix-rouliers",
+  "nom": "Croix-des-Rouliers",
+  "royaume": "erigne",
+  "region": "La Forêt de Vervaille",
+  "type": "village",
+  "x_pct": 42.43,
+  "y_pct": 50.0
+ },
+ {
+  "id": "vieille-ecluse",
+  "nom": "Vieille-Écluse",
+  "royaume": "erigne",
+  "region": "La Vieille Vervaille",
+  "type": "village",
+  "x_pct": 24.72,
+  "y_pct": 64.02
+ },
+ {
+  "id": "port-salvene",
+  "nom": "Port-Salvène",
+  "royaume": "salvene",
+  "region": "La Côte Dorée",
+  "type": "capitale",
+  "x_pct": 8.82,
+  "y_pct": 60.88
+ },
+ {
+  "id": "bouche-orbe",
+  "nom": "Bouche-d'Orbe",
+  "royaume": "salvene",
+  "region": "Le Pays des Brumes",
+  "type": "ville",
+  "x_pct": 9.03,
+  "y_pct": 42.55
+ },
+ {
+  "id": "salines",
+  "nom": "Les Salines",
+  "royaume": "salvene",
+  "region": "Le Pays des Brumes",
+  "type": "salines",
+  "x_pct": 11.53,
+  "y_pct": 36.47
+ },
+ {
+  "id": "pierres-levees",
+  "nom": "Pierres-Levées",
+  "royaume": "salvene",
+  "region": "Le Pays des Brumes",
+  "type": "menhirs",
+  "x_pct": 15.56,
+  "y_pct": 33.14
+ },
+ {
+  "id": "anse-mouettes",
+  "nom": "Anse-aux-Mouettes",
+  "royaume": "salvene",
+  "region": "La Côte Dorée",
+  "type": "village",
+  "x_pct": 12.36,
+  "y_pct": 71.18
+ },
+ {
+  "id": "atelier-marees",
+  "nom": "L'Atelier des Marées",
+  "royaume": "salvene",
+  "region": "La Côte Dorée",
+  "type": "atelier",
+  "x_pct": 9.72,
+  "y_pct": 67.65
+ },
+ {
+  "id": "haute-treille",
+  "nom": "Haute-Treille",
+  "royaume": "salvene",
+  "region": "La Côte Dorée",
+  "type": "village",
+  "x_pct": 16.6,
+  "y_pct": 52.75
+ },
+ {
+  "id": "rougecol",
+  "nom": "Rougecol",
+  "royaume": "ardance",
+  "region": "Les Marches du Nord",
+  "type": "forteresse",
+  "x_pct": 42.43,
+  "y_pct": 69.9
+ },
+ {
+  "id": "hautbrasier",
+  "nom": "Hautbrasier",
+  "royaume": "ardance",
+  "region": "Le Cœur impérial",
+  "type": "capitale",
+  "x_pct": 48.06,
+  "y_pct": 80.78
+ },
+ {
+  "id": "academie",
+  "nom": "L'Académie des Cadets",
+  "royaume": "ardance",
+  "region": "Le Cœur impérial",
+  "type": "academie",
+  "x_pct": 51.81,
+  "y_pct": 83.14
+ },
+ {
+  "id": "mont-ardent",
+  "nom": "Mont Ardent",
+  "royaume": "ardance",
+  "region": "Le Mont Ardent",
+  "type": "volcan",
+  "x_pct": 33.4,
+  "y_pct": 83.82
+ },
+ {
+  "id": "terres-cendrees",
+  "nom": "Terres Cendrées",
+  "royaume": "ardance",
+  "region": "Le Mont Ardent",
+  "type": "zone",
+  "x_pct": 30.0,
+  "y_pct": 82.06
+ },
+ {
+  "id": "fosse-fer",
+  "nom": "La Fosse-aux-Fers",
+  "royaume": "ardance",
+  "region": "Les Marches du Nord",
+  "type": "mine",
+  "x_pct": 53.47,
+  "y_pct": 73.63
+ },
+ {
+  "id": "camp-exiles",
+  "nom": "Camp des Exilés",
+  "royaume": "morne",
+  "region": "Les Marches de Morne",
+  "type": "camp",
+  "x_pct": 44.58,
+  "y_pct": 25.78
+ },
+ {
+  "id": "noirval",
+  "nom": "Noirval",
+  "royaume": "morne",
+  "region": "Les Marches de Morne",
+  "type": "ruine",
+  "x_pct": 50.9,
+  "y_pct": 23.24
+ },
+ {
+  "id": "val-caille",
+  "nom": "Val-Caillé",
+  "royaume": "erigne",
+  "region": "Les Alpages",
+  "type": "village",
+  "x_pct": 62.5,
+  "y_pct": 40.49
+ },
+ {
+  "id": "pre-foudres",
+  "nom": "Pré des Foudres",
+  "royaume": "erigne",
+  "region": "Les Alpages",
+  "type": "remarquable",
+  "x_pct": 62.01,
+  "y_pct": 36.08
+ },
+ {
+  "id": "champirault",
+  "nom": "Champirault",
+  "royaume": "erigne",
+  "region": "Les Alpages",
+  "type": "village",
+  "x_pct": 61.18,
+  "y_pct": 47.16
+ },
+ {
+  "id": "pont-aube",
+  "nom": "Pont-de-l'Aube",
+  "royaume": "erigne",
+  "region": "Les Alpages",
+  "type": "pont",
+  "x_pct": 65.35,
+  "y_pct": 40.78
+ },
+ {
+  "id": "cercle",
+  "nom": "Le Cercle des Druides",
+  "royaume": "erigne",
+  "region": "Les Monts du Levant",
+  "type": "menhirs",
+  "x_pct": 52.71,
+  "y_pct": 63.43
+ },
+ {
+  "id": "port-franc",
+  "nom": "Port-Franc",
+  "royaume": "cites",
+  "region": "La Rive Franche",
+  "type": "capitale",
+  "x_pct": 61.94,
+  "y_pct": 60.98
+ },
+ {
+  "id": "trois-quais",
+  "nom": "Trois-Quais",
+  "royaume": "cites",
+  "region": "La Rive Franche",
+  "type": "port",
+  "x_pct": 68.96,
+  "y_pct": 52.06
+ },
+ {
+  "id": "comptoir-rouge",
+  "nom": "Le Comptoir Rouge",
+  "royaume": "cites",
+  "region": "La Rive Franche",
+  "type": "port",
+  "x_pct": 63.68,
+  "y_pct": 65.78
+ },
+ {
+  "id": "ile-serment",
+  "nom": "L'Île du Serment",
+  "royaume": "cites",
+  "region": "Les Îles de la Mer Close",
+  "type": "memorial",
+  "x_pct": 75.42,
+  "y_pct": 60.98
+ },
+ {
+  "id": "phare-brumes",
+  "nom": "Phare des Brumes",
+  "royaume": "salvene",
+  "region": "Les Archipels",
+  "type": "phare",
+  "x_pct": 3.54,
+  "y_pct": 35.0
+ },
+ {
+  "id": "iles-blanches",
+  "nom": "Îles Blanches",
+  "royaume": "salvene",
+  "region": "Les Archipels",
+  "type": "zone",
+  "x_pct": 5.9,
+  "y_pct": 71.27
+ },
+ {
+  "id": "ile-contrebandiers",
+  "nom": "Île aux Contrebandiers",
+  "royaume": "salvene",
+  "region": "Les Archipels",
+  "type": "repaire",
+  "x_pct": 3.06,
+  "y_pct": 74.22
+ },
+ {
+  "id": "grande-ile",
+  "nom": "Cap-au-Large",
+  "royaume": "salvene",
+  "region": "La Côte Dorée",
+  "type": "village",
+  "x_pct": 5.21,
+  "y_pct": 57.55
+ },
+ {
+  "id": "fondebraise",
+  "nom": "Fondebraise",
+  "royaume": "ardance",
+  "region": "Les Monts Solaires",
+  "type": "ville",
+  "x_pct": 64.31,
+  "y_pct": 79.51
+ },
+ {
+  "id": "reliquaire",
+  "nom": "Reliquaire des Cinq",
+  "royaume": "ardance",
+  "region": "Les Monts Solaires",
+  "type": "dans-ville",
+  "x_pct": 64.31,
+  "y_pct": 79.51
+ },
+ {
+  "id": "port-braise",
+  "nom": "Port-Braise",
+  "royaume": "ardance",
+  "region": "La Rive de Fer",
+  "type": "port",
+  "x_pct": 71.53,
+  "y_pct": 74.22
+ },
+ {
+  "id": "verrou",
+  "nom": "Le Verrou",
+  "royaume": "ardance",
+  "region": "La Rive de Fer",
+  "type": "forteresse",
+  "x_pct": 87.01,
+  "y_pct": 71.76
+ },
+ {
+  "id": "lumen",
+  "nom": "Lumen",
+  "royaume": "lumen",
+  "region": "La Cité de Lumen",
+  "type": "capitale",
+  "x_pct": 81.6,
+  "y_pct": 41.76
+ },
+ {
+  "id": "clairval",
+  "nom": "Clairval",
+  "royaume": "lumen",
+  "region": "Les Plaines de Craie",
+  "type": "village",
+  "x_pct": 74.38,
+  "y_pct": 44.9
+ },
+ {
+  "id": "observatoire",
+  "nom": "L'Observatoire de l'Aube",
+  "royaume": "lumen",
+  "region": "La Côte de l'Aube",
+  "type": "tour",
+  "x_pct": 95.0,
+  "y_pct": 48.24
+ },
+ {
+  "id": "copistes",
+  "nom": "Abbaye des Copistes",
+  "royaume": "lumen",
+  "region": "Les Plaines de Craie",
+  "type": "abbaye",
+  "x_pct": 75.14,
+  "y_pct": 35.2
+ },
+ {
+  "id": "portail",
+  "nom": "Portail des Abysses",
+  "royaume": "morne",
+  "region": "Le Voile",
+  "type": "portail",
+  "x_pct": 49.1,
+  "y_pct": 13.24
+ },
+ {
+  "id": "cite-engloutie",
+  "nom": "?",
+  "royaume": "morne",
+  "region": "Le Voile",
+  "type": "inconnu",
+  "x_pct": 58.13,
+  "y_pct": 14.8
+ },
+ {
+  "id": "tours",
+  "nom": "Les Tours éteintes",
+  "royaume": "morne",
+  "region": "Le Voile",
+  "type": "ruine",
+  "x_pct": 37.92,
+  "y_pct": 15.29
+ },
+ {
+  "id": "loge-ordre",
+  "nom": "Loge de l'Ordre",
+  "royaume": "erigne",
+  "region": "Le Val de l'Orbe",
+  "type": "dans-ville",
+  "x_pct": 47.85,
+  "y_pct": 43.04
+ },
+ {
+  "id": "tour-sceaux",
+  "nom": "Tour des Sceaux",
+  "royaume": "lumen",
+  "region": "La Cité de Lumen",
+  "type": "dans-ville",
+  "x_pct": 81.6,
+  "y_pct": 41.76
+ },
+ {
+  "id": "bibliotheque",
+  "nom": "Grande Bibliothèque",
+  "royaume": "lumen",
+  "region": "La Cité de Lumen",
+  "type": "dans-ville",
+  "x_pct": 81.6,
+  "y_pct": 41.76
+ }
+]

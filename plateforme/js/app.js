@@ -45,7 +45,7 @@ const App = (() => {
     return `<h1>${CONTINENT.nom}</h1><div class="sous">le continent</div>` +
       CONTINENT.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
       '<h3>Jouer</h3>' + bouton('aventure', '<span><b>▶ L’aventure d’Elodie</b><small>Prologue et chapitre 1 · tes choix changent l’histoire</small></span>', 'entrer') +
-      '<h3>Les royaumes</h3>' + ATLAS.royaumes.map(R => {
+      '<h3>Les royaumes et les cités</h3>' + ATLAS.royaumes.map(R => {
         const plus = ROYAUME_PLUS[R.id];
         return bouton(R.id, `<i class="puce" style="background:${plus.couleur}"></i><span><b>${echapper(titreRoyaume(R))}</b>` +
           `<small>${echapper(plus.element)} · ${R.regions.length} régions</small></span>`);
@@ -53,7 +53,7 @@ const App = (() => {
   }
   function pRoyaume(R) {
     const plus = ROYAUME_PLUS[R.id];
-    return `<div class="sur-titre">Royaume · ${echapper(plus.element)}</div><h1>${echapper(titreRoyaume(R))}</h1>` +
+    return `<div class="sur-titre">${plus.genre || 'Royaume'} · ${echapper(plus.element)}</div><h1>${echapper(titreRoyaume(R))}</h1>` +
       R.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
       (R.reliefs ? `<p class="discret">${enLigne(R.reliefs)}</p>` : '') +
       '<h3>Les régions</h3>' + R.regions.map(rg =>
@@ -140,6 +140,10 @@ const App = (() => {
     const R = ATLAS.royaumes.find(r => r.id === parts[0]) || null;
     const rg = R && R.regions.find(r => r.id === parts[1]) || null;
     const l = rg && rg.lieux.find(x => x.id === parts[2]) || null;
+    if (rg && parts[2] && !l) {                   // lieu passé dans une autre région : l'ancien lien marche encore
+      const g = R.regions.find(r => r.lieux.some(x => x.id === parts[2]));
+      if (g) { location.replace(location.href.replace('/' + rg.id + '/', '/' + g.id + '/')); return; }
+    }
     const sc = l && SCENES[l.id];
     // images emboîtées : le village, puis l'intérieur d'un bâtiment, puis une pièce… b = la zone choisie dans la dernière
     const vues = sc ? [{ sc, nom: l.nom, cle: l.id, base: `${R.id}/${rg.id}/${l.id}` }] : [];
