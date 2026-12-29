@@ -8,14 +8,26 @@ const Tableau = (() => {
   const IPS = 30;                            // images par seconde
   const images = {};
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  let d = null, f = null, ox = 0, oy = 0, n = 0, sens = 1, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0, bouge = 0, hautBulle = 0, hautVu = 0, coteVu = [0, 320];
+  let d = null, f = null, ox = 0, oy = 0, n = 0, sens = 1, neuf = true, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0, bouge = 0, hautBulle = 0, hautVu = 0, coteVu = [0, 320];
   let entree = null;                         // « entree » d'un décor : quelques images jouées une fois, pendant qu'on lit, avant sa boucle habituelle
   const FONDU = 450;                         // durée des fondus légers, en millièmes de seconde
 
   const filmDe = id => FILMS[id] || RECIT.films[id];        // scène du site, ou courte scène propre à l'aventure
   function image(src) {
-    if (!images[src]) { const i = images[src] = new Image(); i.onload = dessiner; i.onerror = () => { delete images[src]; if (joue && f && f.planche === src) finir(); }; i.src = src; }
+    if (!images[src]) { const i = images[src] = new Image(); i.onload = dessiner; i.onerror = () => { delete images[src]; if (joue && f && feuille(f, n) === src) finir(); }; i.src = src; }
     return images[src];
+  }
+  // Une scène longue est coupée en plusieurs planches (« tranche » images chacune, « # » dans l'adresse = numéro de la planche) : une seule en mémoire suffit pour jouer.
+  const feuille = (q, i = 0) => q.tranche ? q.planche.replace('#', Math.floor(i / q.tranche) + 1) : q.planche;
+  function toutes(q) { for (let i = 0; i < q.images; i += q.tranche || q.images) image(feuille(q, i)); }
+  // La planche suivante d'une scène longue est décodée un peu d'avance : sans cela, l'image se fige un instant en changeant de planche.
+  let avance = {};
+  function devancer() {
+    if (!f.tranche || !window.createImageBitmap || !d.tourne && !joue) return;
+    const ici = feuille(f, n), suivante = feuille(f, Math.min(f.images - 1, n + f.tranche / 2)), i = image(suivante);
+    for (const src of Object.keys(avance)) if (src !== ici && src !== suivante) { if (avance[src].close) avance[src].close(); delete avance[src]; }
+    if (suivante === ici || avance[suivante] || !prete(i)) return;
+    avance[suivante] = {}; createImageBitmap(i).then(b => { if (avance[suivante]) avance[suivante] = b; else b.close(); }).catch(() => {});
   }
   const prete = i => i.complete && i.naturalWidth > 0;
   // « teinte » d'un décor (nuit, aube) : la même image, multipliée par cette couleur. Une copie par image et par teinte.
@@ -33,14 +45,15 @@ const Tableau = (() => {
 
   function dessiner() {
     if (!d) return;
-    const L = f.largeur, H = f.hauteur, vide = image(d.image), planche = f.planche && image(f.planche), S = f.sous, grand = f.sol ? H + S : H;
-    if (d.suite && !prete(planche)) return;   // suite d'une autre scène : on garde sa dernière image le temps du chargement
+    const L = f.largeur, H = f.hauteur, vide = image(d.image), planche = f.planche && image(feuille(f, n)), S = f.sous, grand = f.sol ? H + S : H;
+    if ((d.suite || d.tourne || f.tranche && n) && !prete(planche)) return;   // suite d'une autre scène : on garde sa dernière image le temps du chargement
     c.imageSmoothingEnabled = false; c.clearRect(0, 0, L, H + S);
     if (prete(vide)) {
       c.drawImage(vide, 0, 0, L, grand);
       if (!f.sol) { c.save(); c.translate(0, 2 * H); c.scale(1, -1); c.drawImage(vide, 0, 0, L, H); c.restore(); }   // pas de sol dessiné dessous : on le prolonge en miroir
     }
-    if (planche && prete(planche)) c.drawImage(planche, n % f.colonnes * L, Math.floor(n / f.colonnes) * grand, L, grand, 0, 0, L, grand);
+    const m = f.tranche ? n % f.tranche : n;
+    if (planche && prete(planche)) c.drawImage(f.tranche && (avance[feuille(f, n)] || {}).close ? avance[feuille(f, n)] : planche, m % f.colonnes * L, Math.floor(m / f.colonnes) * grand, L, grand, 0, 0, L, grand);
     if (joue) return;
     const t = performance.now();
     c.save(); c.translate(ox, oy);              // « origine » d'un décor plus grand que la scène : places et gestes gardent leurs repères
@@ -119,7 +132,7 @@ const Tableau = (() => {
     const libre = d.film && !d.fixe, bulle = dialogue.hidden && !d.fixe ? 0 : hautBulle;   // scène fixe : le cadre ne bouge pas quand la bulle s'efface
     const [a, b] = zone().map(x => x + ox), bas = d.bas ? d.bas + oy : H;  // bas : dernière rangée de l'image à garder visible
     let k = Math.min(Math.max(w / L, h / H), w / (b - a));
-    if (d.haut !== undefined) k = Math.max(w / L, h / (H + S), Math.min(k, (h - BOUTONS - REPLIQUE) / (d.bas - d.haut)));   // haut : première rangée à garder sous les boutons, on recule s'il le faut
+    if (d.haut !== undefined) k = Math.max(w / L, Math.min(h / (H + S), w / (b - a)), Math.min(k, (h - BOUTONS - REPLIQUE) / (d.bas - d.haut)));   // haut : première rangée à garder sous les boutons, on recule s'il le faut
     const haut = (H + S) * k < h;            // téléphone tenu droit : l'image ne remplit plus la hauteur, on la pose au-dessus du dialogue
     const x = borner(w / 2 - (a + b) / 2 * k, w - L * k, 0);
     const manque = h - (H + S) * k, bande = haut && libre && manque > h * .2;   // vraiment étroit : la scène seule, entre deux bandes sombres
@@ -138,19 +151,26 @@ const Tableau = (() => {
     tour = requestAnimationFrame(pas);
     if (t < bouge) dessiner(); else if (ajouts.some(a => a.sort)) { ajouts = ajouts.filter(a => !a.sort); dessiner(); }
     if (ajouts.length && (t - depuis < 900 || ajouts.some(a => a.images || a.g))) dessiner();
-    if (!f.planche || !prete(image(f.planche))) { avant = t; return; }
-    reste += Math.min(100, t - avant) * (joue || entree ? f.ips || IPS : d.film ? IPS / 2 : f.ips || 7) / 1000; avant = t;
+    if (!f.planche || !prete(image(feuille(f, n)))) { avant = t; return; }
+    reste += Math.min(100, t - avant) * (joue || entree ? f.ips || IPS : d.tourne ? n >= d.boucle[0] && d.ralenti || f.ips || IPS : d.film ? IPS / 2 : f.ips || 7) / 1000; avant = t;
     let k = Math.floor(reste); if (!k) return;
     reste -= k;
     if (entree) { n = Math.min(f.images - 1, n + k); if (n === f.images - 1) finirEntree(); dessiner(); return; }
-    if (joue) { const de = n; n = Math.min(f.images - 1, n + k); Sons.film(d.film, de, n, f.ips || IPS); dessiner(); if (n === f.images - 1) finir(); return; }
+    if (joue) { const de = n; n = Math.min(bout(), n + k); Sons.film(d.film, de, n, f.ips || IPS); devancer(); dessiner(); if (n === bout()) finir(); return; }
     if (!d.film) { if (!calme.matches) { n = (n + k) % f.images; dessiner(); } return; }   // eau, feu, roue : la boucle repart du début
+    if (d.tourne) {                          // un moment : son début se joue une fois pendant qu'on lit, puis sa boucle reprend du début (a, …, b, a, …)
+      const [a, b] = d.boucle; if (calme.matches || a === b && n >= b) return;
+      if (neuf) Sons.film(d.film, n || -1, Math.min(b, n + k), f.ips || IPS);
+      n += k; if (n > b) { neuf = false; n = a + (n - b - 1) % (b - a + 1); }
+      devancer(); dessiner(); return;
+    }
     const [a, b] = d.boucle;                 // en attente : quelques images calmes, en aller-retour
     if (a === b || calme.matches) return;
     while (k--) { if (n >= b) sens = -1; else if (n <= a) sens = 1; n += sens; }
     dessiner();
   }
   function finirEntree() { f = { ...entree, sous: f.sous }; entree = null; n = 0; }
+  const bout = () => d.jusque ?? f.images - 1;             // « jusque » d'un décor : la scène s'arrête là, la boucle qui suit prend le relais
   function finir() { const suivant = apres; joue = false; apres = null; if (suivant) suivant(); }
   // la fenêtre change de taille (plein écran) : l'image se recale d'un coup, sans glisser
   function recaler() { const la = toile.classList.contains('arrive'); toile.classList.add('arrive'); caler(); toile.getBoundingClientRect(); if (!la) toile.classList.remove('arrive'); }
@@ -166,10 +186,10 @@ const Tableau = (() => {
         d = nouveau; [ox, oy] = d.origine || [0, 0]; f = d.film ? filmDe(d.film) : { largeur, hauteur, planche: d.planche, colonnes: 4, images: d.images || 16, ips: d.ips, sol: d.sol === undefined ? !!d.planche : d.sol };
         f = { ...f, sous: f.sol ? f.sous || d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
         if (toile.width !== f.largeur || toile.height !== f.hauteur + f.sous) { toile.width = f.largeur; toile.height = f.hauteur + f.sous; }
-        for (const id of d.ensuite || []) image(filmDe(id).planche);     // scènes possibles juste après : chargées d'avance
+        for (const id of d.ensuite || []) toutes(filmDe(id));     // scènes possibles juste après : chargées d'avance
         entree = null;
         if (d.entree && !calme.matches) { image(f.planche); entree = f; f = { ...f, ...d.entree }; }
-        n = d.film ? Math.max(d.boucle[0], Math.min(d.boucle[1], n)) : 0; sens = 1; ajouts = [];
+        neuf = true; n = d.tourne ? calme.matches ? d.boucle[0] : d.debut || 0 : d.film ? Math.max(d.boucle[0], Math.min(d.boucle[1], n)) : 0; sens = 1; ajouts = [];
       }
       decor.append(toile); caler(); dessiner();
       if (!tour) { avant = performance.now(); tour = requestAnimationFrame(pas); }
@@ -193,18 +213,18 @@ const Tableau = (() => {
       } else ajouts = liste;
       dessiner(); caler();
     },
-    charger(x) { image(x.image); if (x.planche) image(x.planche); if (x.entree) image(x.entree.planche); if (x.film) image(filmDe(x.film).planche); for (const q of Object.values(x.poses || {})) image(q.img); },
+    charger(x) { image(x.image); if (x.planche) image(x.planche); if (x.entree) image(x.entree.planche); if (x.film) toutes(filmDe(x.film)); for (const q of Object.values(x.poses || {})) image(q.img); },
     chargerGeste(g) { image(g.img); },
     caler,
-    pret() { return !d || (prete(image(d.image)) && (!f.planche || prete(image(f.planche))) && ajouts.every(a => !(a.g || a).img || prete(image((a.g || a).img)))); },
+    pret() { return !d || (prete(image(d.image)) && (!f.planche || prete(image(feuille(f, n)))) && ajouts.every(a => !(a.g || a).img || prete(image((a.g || a).img)))); },
     // copie de l'image affichée, à poser par-dessus la suivante puis à effacer doucement
     copie() {
-      if (!d || d.film) return null;
+      if (!d || d.film && !d.tourne) return null;
       const k = document.createElement('canvas'); k.width = toile.width; k.height = toile.height; k.getContext('2d').drawImage(toile, 0, 0);
       k.className = 'trace'; k.style.cssText = toile.style.cssText; return k;
     },
     jouer(ensuite) { joue = true; apres = ensuite; n = d.boucle[0]; reste = 0; ajouts = []; caler(); dessiner(); },
-    passer() { if (joue) { n = f.images - 1; dessiner(); finir(); } },
+    passer() { if (joue) { n = bout(); dessiner(); finir(); } },
     arreter() { joue = false; apres = null; if (d && d.film) { n = d.boucle[0]; dessiner(); } },
     cacher() { joue = false; apres = null; d = null; n = 0; toile.remove(); },
     enCours() { return joue; }

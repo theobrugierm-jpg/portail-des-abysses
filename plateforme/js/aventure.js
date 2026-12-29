@@ -52,7 +52,11 @@ const Aventure = (() => {
 
   // ---------- lecture du texte ----------
   // « loup=sauve » : ce choix a été fait ; « vu-halle » : cette étape a été vue ; « a-baume » : Elodie possède cet objet
+  // « cerf=doux et hache=posee » : les deux à la fois ; « non baume=donne » : le contraire
   function vrai(condition) {
+    if (condition.includes(' et ')) return condition.split(' et ').every(vrai);
+    if (condition.startsWith('non ')) return !vrai(condition.slice(4).trim());
+    if (condition === 'calme') return calme.matches;          // animations réduites : les scènes animées ne se jouent pas
     if (condition.startsWith('a-')) return p.objets.includes(condition.slice(2).trim());
     const [cle, valeur] = condition.split('=').map(s => s.trim());
     return valeur === undefined ? !!p.retient[cle] : p.retient[cle] === valeur;
@@ -91,7 +95,7 @@ const Aventure = (() => {
   }
   const sprite = (n, place, d) => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place });
   const duree = g => (g.t || 0) + (g.suite || []).length / (g.ips || 8) * 1000 + (g.tenir || 0);
-  // le bras bandé d'Elodie se voit jusqu'à la fin du chapitre 1
+  // le bras bandé d'Elodie se voit à partir de sa blessure
   const dessin = g => `plateforme/img/aventure/gestes/${g.img}${g.img === 'elodie-suite' && p.retient.cerf === 'doux' ? '-bande' : ''}.png`;
   // Enchaîne les gestes de chacun : chaque geste part de là où le précédent s'est arrêté. Ceux de l'écran en cours se jouent, les autres sont déjà
   // finis, sauf s'ils se jouent encore : si on lit vite, une marche se termine au lieu de sauter à l'arrivée.
@@ -157,7 +161,7 @@ const Aventure = (() => {
     }, decorActuel ? 360 : 0);
   }
   function enDouceur(id) {
-    const trace = id !== decorActuel && !RECIT.decors[id].film && !calme.matches && Tableau.copie();
+    const trace = id !== decorActuel && (!RECIT.decors[id].film || RECIT.decors[id].tourne) && !calme.matches && Tableau.copie();
     poserDecor(id);
     if (!trace) return;
     decor.append(trace);
@@ -168,11 +172,11 @@ const Aventure = (() => {
   let prevues = null;
   function prevoir(e) {
     if (prevues === ecrans) return; prevues = ecrans;
-    const suivantes = [...[e.vers].flat(2), ...(e.choix || []).map(c => c.vers)].map(v => (RECIT.etapes[v] || {}).decor);
+    const suivantes = [...[e.vers].flat(2), ...(e.choix || []).map(c => c.vers)].map(v => RECIT.etapes[v]).filter(Boolean).map(x => (decouper(x.corps).find(y => y.ordre === 'decor') || {}).valeur || x.decor);
     for (const id of [...ecrans.filter(x => x.ordre === 'decor').map(x => x.valeur), ...suivantes]) if (RECIT.decors[id]) Tableau.charger(RECIT.decors[id]);
     for (const x of ecrans) if (x.ordre === 'geste') for (const id of x.valeur.split(',')) Tableau.chargerGeste({ img: dessin(RECIT.gestes[id.trim()]) });
     for (const x of ecrans) if (x.ordre === 'musique' || x.ordre === 'decor') Sons.prevoirMusique(x);
-    Sons.prevoir(ecrans.filter(x => x.ordre === 'geste').flatMap(x => x.valeur.split(',').map(s => s.trim())), ecrans.filter(x => x.ordre === 'film').map(x => x.valeur));
+    Sons.prevoir(ecrans.filter(x => x.ordre === 'geste').flatMap(x => x.valeur.split(',').map(s => s.trim())), ecrans.flatMap(x => x.ordre === 'film' ? [x.valeur] : x.ordre === 'decor' ? [(RECIT.decors[x.valeur] || {}).film] : []), ecrans.filter(x => x.ordre === 'son').map(x => x.valeur));
   }
 
   // Rejoue décor et personnages jusqu'au pas courant, puis affiche ce pas.
@@ -281,7 +285,7 @@ const Aventure = (() => {
     const scene = !!RECIT.decors[decorActuel].places;      // dans un décor en scène, les zones sont en % de la scène (320 x 180)
     carte.classList.toggle('en-scene', scene); if (!scene) carte.style.cssText = '';
     const actions = restants.map(l => ({ texte: l.nom, faire: () => { marquer(); entrer(l.vers); } }));
-    carte.innerHTML = restants.map((l, i) => `<button class="bat" data-i="${i}" style="left:${l.zone[0]}%;top:${l.zone[1]}%;width:${l.zone[2]}%;height:${l.zone[3]}%"><span class="bat-nom">${echapper(l.nom)}</span></button>`).join('');
+    carte.innerHTML = restants.map((l, i) => `<button class="bat" data-i="${i}" style="left:${l.zone[0]}%;top:${l.zone[1]}%;width:${l.zone[2]}%;height:${l.zone[3]}%"><span class="bat-nom">${echapper(l.court || l.nom)}</span></button>`).join('');
     carte.hidden = false;
     montrerTexte({ texte: vus(c).length ? c.encore : c.invite }); montrerChoix(actions); Tableau.caler();
   }

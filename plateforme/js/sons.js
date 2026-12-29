@@ -1,7 +1,7 @@
 // Sons de l'aventure : une ambiance par décor (en boucle), des petits sons calés sur les gestes et les scènes animées, des pas pendant les marches.
 // Ce qui s'entend et quand : plateforme/aventures/sons.js. Les sons eux-mêmes : plateforme/sons/ (outils/sons/sons.py).
 // Le site s'ouvre aussi en double-cliquant le fichier : les sons sont donc rangés dans des scripts, chargés seulement quand on en a besoin.
-const SONS = { ambiances: {}, sols: {}, battements: {}, gestes: {}, films: {}, variantes: {}, ecrans: {}, volumes: {}, pleins: {}, musiques: {}, airs: {}, chapitres: {}, evenements: {}, creux: {} };
+const SONS = { ambiances: {}, sols: {}, battements: {}, gestes: {}, films: {}, variantes: {}, ecrans: {}, volumes: {}, pleins: {}, musiques: {}, airs: {}, chapitres: {}, evenements: {}, creux: {}, fichiers: {} };
 
 const Sons = (() => {
   const DOSSIER = 'plateforme/sons/', CLE = 'varennes.son', MARGE = .1;      // MARGE : secondes ajoutées de chaque côté d'une boucle
@@ -52,7 +52,7 @@ const Sons = (() => {
   function jouer(nom, force = .5) {
     if (!vif() || enJeu.size > 14) return;
     const t = audio.currentTime; force *= (SONS.volumes[nom] ?? 1) * ((SONS.chapitres[chapitre] || {})[nom] ?? 1);
-    preparer(varier(nom), 'effets').then(tampon => {
+    preparer(varier(nom), SONS.fichiers[nom] || 'effets').then(tampon => {
       if (!vif() || audio.currentTime - t > .3) return;            // arrivé trop tard pour l'image : on se tait
       const [s] = brancher(tampon, force, SONS.pleins[nom] ? plein : sortie); enJeu.add(s); s.onended = () => enJeu.delete(s); s.start();
     }).catch(() => { /* son absent : l'histoire continue */ });
@@ -155,9 +155,9 @@ const Sons = (() => {
     },
     film(id, de, a, ips) { for (const [quand, nom, force] of SONS.films[id] || []) { const c = SONS.creux[nom], m = c && (quand - c[0]) * ips / 1000; if (c && m > de && m <= a) creuser(...c); const n = quand * ips / 1000; if (n > de && n <= a) { if (nom === 'musique') { air = force; chanter(); } else jouer(nom, force); } } },
     // sons des écrans qui viennent, décodés d'avance
-    prevoir(gestes, films) {
+    prevoir(gestes, films, seuls = []) {
       if (!vif()) return;
-      for (const l of [...gestes.map(id => SONS.gestes[id]), ...films.map(id => SONS.films[id])]) for (const [, nom] of l || []) if (nom !== 'musique' && !SONS.variantes[nom]) preparer(nom, 'effets').catch(() => {});
+      for (const l of [...gestes.map(id => SONS.gestes[id]), ...films.map(id => SONS.films[id]), seuls.map(nom => [0, nom])]) for (const [, nom] of l || []) if (nom !== 'musique' && !SONS.variantes[nom]) preparer(nom, SONS.fichiers[nom] || 'effets').catch(() => {});
     },
     basculer() {
       actif = !actif; try { localStorage.setItem(CLE, actif ? 'oui' : 'non'); } catch (e) { /* tant pis */ }
