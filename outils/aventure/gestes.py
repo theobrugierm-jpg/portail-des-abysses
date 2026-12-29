@@ -34,14 +34,32 @@ def L_(**q):
     c = Image.new('RGBA', (LC, HC)); c.paste(Image.fromarray(a).crop((10, 10, 106, 90))); return c
 
 
-def marche_l(k):
-    a, b, c = A._cycle(k); s = math.sin(k * math.pi / 4)
+def marche_l(k, p=None):
+    a, b, c = A._cycle(k) if p is None else (*p['pieds'], p['bassin']); s = math.sin(k * math.pi / 4)
     return L_(bassin=c, pieds=(a, b), arc=(48, 40), incl=24, tire=(28 - 3 * s, 42), vent=.4, phase=k * .8, nue=False)
 
 
 EPAULE = dict(nue=False, bout=(44, 36), angle=-150, glisse=6, devant=False)          # la hache sur l'épaule
-def elodie_marche(): return [marche_e(k, nue=False) for k in range(8)]
-def elodie_marche_nue(): return [marche_e(k, bout=(28 - round(3 * math.sin(k * math.pi / 4)), 43)) for k in range(8)]
+# Marche en 16 images (veille du 29/12/2026, GUIDE-COMBAT.md, partie 17). Le pied posé recule de 17 pixels, toujours du même pas : un cycle avance de FOULEE pixels,
+# et le jeu choisit l'image d'après la distance parcourue (`FOULEES` dans gestes.js). Images 0 à 7 = les huit d'avant ; 8 à 15 = celles qui tombent entre deux.
+FOULEE = 34; SEIZE = [k / 2 for k in range(0, 16, 2)] + [k / 2 for k in range(1, 16, 2)]
+VOL = ((4, 26, 1, 38), (4.5, 26, 3, 42), (5, 28, 5, 40), (5.5, 31, 6, 26), (6, 35, 5, 10), (6.5, 39, 4, 0), (7, 41, 3, -8), (7.5, 43, 1, -11))
+
+
+def pied(k):
+    """Le pied au temps k (0 à 8) : posé et régulier jusqu'à 4, puis en l'air."""
+    k %= 8
+    if k < 4: return round(43 - FOULEE / 8 * k), 0, round(float(np.interp(k, (0, .5, 2, 3, 3.5), (-12, -4, 0, 12, 24))))
+    return next(v[1:] for v in VOL if v[0] == k)
+
+
+def pas16(k): return dict(bassin=(0, 1 if k % 4 < 1.5 else 0), pieds=(pied(k), pied(k + 4)))
+def marche16(k, **q):
+    s = math.sin(k * math.pi / 4); return E_(**{**dict(pas16(k), bout=(44, 36), angle=-150, glisse=6, libre=(40 + round(4 * s), 43), cheveux=(112 + 8 * s, 22, k * .8), devant=False), **q})
+
+
+def elodie_marche(): return [marche16(k, nue=False) for k in SEIZE]
+def elodie_marche_nue(): return [marche16(k, bout=(28 - round(3 * math.sin(k * math.pi / 4)), 43)) for k in SEIZE]
 
 
 def elodie_bottes():
@@ -50,8 +68,8 @@ def elodie_bottes():
     def chaussettes(*q):
         cuir, fond = EC.CUIR, EC.FOND; EC.CUIR, EC.FOND = laine, ombre; jambe(*q); EC.CUIR, EC.FOND = cuir, fond
     EC.jambe = chaussettes
-    for k in range(8):
-        im = marche_e(k, bout=(30, 43)); p = Image.new('RGBA', (64, 64)); ME.bottes(p); b = p.crop((22, 50, 36, 62)); y = 58 + (k % 4 < 2)
+    for k in SEIZE:
+        im = marche16(k, bout=(30, 43)); p = Image.new('RGBA', (64, 64)); ME.bottes(p); b = p.crop((22, 50, 36, 62)); y = 58 + (k % 4 < 2)
         im.alpha_composite(b, (38, y)); im.alpha_composite(b, (42, y + 1)); out.append(im)
     EC.jambe = jambe; return out
 
@@ -87,7 +105,7 @@ def elodie_arret():
             E_(**n, bassin=(1, 12), penche=6, tete=(1, 1), pieds=((49, 0, 0), (20, 0, 55)), libre=(55, 44)), E_(**n, bassin=(1, 12), penche=6, tete=(1, 1), pieds=((49, 0, 0), (20, 0, 55)), libre=(55, 43), cheveux=(103, 20, .6))]
 
 
-def lisa_marche(): return [marche_l(k) for k in range(8)]
+def lisa_marche(): return [marche_l(k, pas16(k)) for k in SEIZE]
 
 
 def lisa_assise():
@@ -98,12 +116,16 @@ def lisa_assise():
 
 
 # ---------------- Christine ----------------
-def christine(bras=None, levraut=False, seau=False, pas=0, dy=0, genou=False, tremble=0, tete=0, fond=None):
+X_COUPE = 14                                                   # colonne où commence la botte proche
+def christine(bras=None, levraut=False, seau=False, pas=0, pieds=None, dy=0, genou=False, tremble=0, tete=0, fond=None):
     """bras = (coude, main) du bras proche, None = le long du corps ; pas = décalage des bottes ; genou = accroupie ; tete = 1 : elle baisse la tête."""
     N = 64; im = Image.new('RGBA', (N, N)); bot = Image.new('RGBA', (N, N)); ME.bottes(bot); ar, av = bot.crop((0, 48, 32, 64)), bot.crop((32, 48, 64, 64))
     if genou:
         ME.membre(im, [(32, 50, 4.4), (24, 57, 3.6), (18, 60, 2.6)], ME.TOILE); ME.membre(im, [(19, 60, 2.4), (14, 59, 2.2)], ME.BOTTE)
         ME.membre(im, [(38, 50, 4.4), (47, 50, 3.9), (46, 56, 2.6)], ME.TOILE); im.alpha_composite(av, (37, 48)); dy = 13
+    elif pieds:                                                 # marche : (avancée depuis le milieu du corps, hauteur) du pied du fond, puis du pied proche
+        for (x, h), b, x0, e in ((pieds[0], av, 42, 2.6), (pieds[1], ar, 28, 3)):
+            X = 35 + x; ME.membre(im, [(34 + (x0 - 28) / 7, 38, 4.4), (35 + x * .62 + (h > 0) * 2, 46 - h * .5, 3.9), (X, 50 - h, e)], ME.TOILE); q = b.crop((X_COUPE, 0, 32, 16)) if b is ar else b; im.alpha_composite(q, (X - x0 + (X_COUPE if b is ar else 32), 48 - h))
     else:
         ME.membre(im, [(38, 38, 4.4), (42 + pas * .6, 46, 3.9), (42 + pas, 50, 2.6)], ME.TOILE); ME.membre(im, [(30, 38, 4.4), (28 - pas * .6, 46, 3.9), (28 - pas, 50, 3)], ME.TOILE)
         im.alpha_composite(av, (32 + pas, 48)) if pas >= 0 else im.paste(av, (32 + pas, 48), av); x = -pas; im.paste(ar, (x, 48), ar)
@@ -129,8 +151,15 @@ def poing(im, x, y): ME.membre(im, [(x, y, 2.4), (x + 1.4, y, 2.2)], AF.CHAIR)
 
 
 PAS = (0, 2, 3, 2, 0, -2, -3, -2)
-def christine_marche(): return [case(christine(pas=p, dy=-(abs(p) == 3))) for p in PAS]
-def christine_marche_levraut(): return [case(christine(pas=p, dy=-(abs(p) == 3), levraut=True, tremble=i % 2)) for i, p in enumerate(PAS)]
+FOULEE_C = 28                                                  # elle marche plus court : bottes hautes et tablier
+def pied_c(k):
+    k %= 8
+    return (round(7 - FOULEE_C / 8 * k), 0) if k < 4 else (round(-7 + 14 * (lambda u: u * u * (3 - 2 * u))((k - 4) / 4)), round(3.4 * math.sin(math.pi * (k - 4) / 4)))
+
+
+def pas_c(**q): return [case(christine(pieds=(pied_c(k), pied_c(k + 4)), dy=-(1 <= k % 4 < 3), **{n: v(k) if callable(v) else v for n, v in q.items()})) for k in (i / 2 for i in range(16))]
+def christine_marche(): return [case(christine())] + pas_c()                          # 0 : debout ; 1 à 16 : la marche
+def christine_marche_levraut(): return [case(christine(levraut=True))] + pas_c(levraut=True, tremble=lambda k: int(k * 2) // 2 % 2)
 def christine_levraut():
     """0-1 : le levraut tremble ; 2-3 : il se calme ; 4-6 : elle noue le bandage ; 7 : la main posée sur celle d'Elodie."""
     n = dict(levraut=True)

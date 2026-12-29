@@ -5,6 +5,7 @@
 Règles et sources : outils/moteur/GUIDE-MOTEUR.md. Demande numpy, et scipy pour `propre`."""
 import numpy as np
 
+INDICE = np.uint16                                             # plus de 42 matières (lointains compris) ne tiennent pas dans 8 bits
 TONS = 6                                                       # tons par matière, du plus sombre (contour) au reflet
 _M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
 _M2 = np.array([[.2104542553, .793617785, -.0040720468], [1.9779984951, -2.428592205, .4505937099], [.0259040371, .7827717662, -.808675766]])
@@ -37,7 +38,7 @@ class Palette:
         assert s.base.shape[1] == TONS, f'{TONS} tons par matière'
 
     def i(s, nom, ton): return 1 + s.rang[nom] * TONS + int(np.clip(ton, 0, TONS - 1))
-    def tons(s, nom, t): return (1 + s.rang[nom] * TONS + np.clip(np.asarray(t), 0, TONS - 1)).astype(np.uint8)
+    def tons(s, nom, t): return (1 + s.rang[nom] * TONS + np.clip(np.asarray(t), 0, TONS - 1)).astype(INDICE)
 
     def loin(s, nom, d, ciel):
         """Ajoute « nom~d » : la même matière vue de loin (d = 0 près, 1 fondue dans la couleur du ciel) : moins vive, moins contrastée, teintée."""
@@ -58,7 +59,7 @@ def eclairer(a, crans, bas=0, haut=TONS - 1):
     """Monte (ou descend) chaque pixel de `crans` tons dans SA matière. crans : nombre ou tableau d'entiers."""
     z = a.astype(int) - 1; r, t = z // TONS, z % TONS; crans = np.broadcast_to(crans, a.shape)
     n = np.where(crans == 0, t, np.clip(t + crans, np.minimum(t, bas), np.maximum(t, haut)))
-    return np.where(a == 0, 0, 1 + r * TONS + n).astype(np.uint8)
+    return np.where(a == 0, 0, 1 + r * TONS + n).astype(INDICE)
 
 
 def paliers(v, n=3, bord=0):

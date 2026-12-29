@@ -146,11 +146,11 @@ const Sons = (() => {
         while (g.entendus[i] < fois && t >= quand + g.entendus[i] * (tous || 0)) { const retard = t - quand - g.entendus[i] * (tous || 0); g.entendus[i]++; if (retard < 250) jouer(nom, force); }
       });
     },
-    // un pied se pose deux fois par cycle de marche
-    marche(qui, g, t) {
+    // un pied se pose deux fois par cycle de marche ; tours : cycles parcourus quand l'image suit la distance, le bruit tombe alors sur le pied dessiné
+    marche(qui, g, t, tours) {
       const pas = g.pas || []; if (pas.length < 4 || t < 0) return;
-      const n = Math.floor(t / 1000 * (g.cadence || 9) / (pas.length / 2)); if (n === g.pose) return;
-      const premier = g.pose === undefined; g.pose = n; if (premier && n > 0) return;
+      const n = Math.floor(tours === undefined ? t / 1000 * (g.cadence || 9) / (pas.length / 2) : tours * 2 + 1e-6); if (n === g.pose) return;
+      const premier = g.pose === undefined; g.pose = n; if (premier && (n > 0 || tours !== undefined)) return;
       if (qui === 'cerf') jouer('pas-lourd', .3); else jouer(SONS.sols[decor] || 'pas-herbe', qui === 'Elodie' || qui === 'Lisa' ? .3 : .24);
     },
     film(id, de, a, ips) { for (const [quand, nom, force] of SONS.films[id] || []) { const c = SONS.creux[nom], m = c && (quand - c[0]) * ips / 1000; if (c && m > de && m <= a) creuser(...c); const n = quand * ips / 1000; if (n > de && n <= a) { if (nom === 'musique') { air = force; chanter(); } else jouer(nom, force); } } },

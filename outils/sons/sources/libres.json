@@ -1,0 +1,1803 @@
+[
+ {
+  "numero": "L1",
+  "nom": "Vent dans les feuilles",
+  "famille": "Vent et feuillages",
+  "usage": "Sous les hêtres, en lit très bas",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Wind and leaves",
+    "auteur": "SamuelGremaud",
+    "page": "https://freesound.org/s/546527/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "leaves-wind"
+  ]
+ },
+ {
+  "numero": "L2",
+  "nom": "Vent dans une forêt",
+  "famille": "Vent et feuillages",
+  "usage": "Grande forêt, avant la pluie",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Wind in forest trees (loop)",
+    "auteur": "Nox_Sound",
+    "page": "https://freesound.org/s/530908/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "wind-trees"
+  ]
+ },
+ {
+  "numero": "L3",
+  "nom": "Forêt presque silencieuse",
+  "famille": "Vent et feuillages",
+  "usage": "Un sous-bois calme",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Silent forest",
+    "auteur": "ZHRØ",
+    "page": "https://freesound.org/s/753418/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "forest-quiet"
+  ]
+ },
+ {
+  "numero": "L4",
+  "nom": "Rafales dans l’herbe",
+  "famille": "Vent et feuillages",
+  "usage": "Les alpages, la montée",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Wind gusts in grass",
+    "auteur": "fran_marenco",
+    "page": "https://freesound.org/s/853991/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "grass-wind"
+  ]
+ },
+ {
+  "numero": "L5",
+  "nom": "Vent dans les hautes herbes sèches",
+  "famille": "Vent et feuillages",
+  "usage": "Une plaine à la fin de l’été",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Wind in dry tall grass",
+    "auteur": "felix.blume",
+    "page": "https://freesound.org/s/666175/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "wind-grass"
+  ]
+ },
+ {
+  "numero": "L6",
+  "nom": "Vent froid",
+  "famille": "Vent et feuillages",
+  "usage": "Champirault l’hiver, le col",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Cold wind blowing outside",
+    "auteur": "Lewisounds",
+    "page": "https://freesound.org/s/686064/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "wind-field"
+  ]
+ },
+ {
+  "numero": "L7",
+  "nom": "Rafales basses",
+  "famille": "Vent et feuillages",
+  "usage": "Un désert, un canyon",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Low wind gusts in a desert canyon",
+    "auteur": "fran_marenco",
+    "page": "https://freesound.org/s/852882/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "wind-low"
+  ]
+ },
+ {
+  "numero": "L8",
+  "nom": "Vent qui siffle dans une fenêtre",
+  "famille": "Vent et feuillages",
+  "usage": "Une tour, une maison abandonnée",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Wind whistling in a window frame",
+    "auteur": "pavelvon",
+    "page": "https://freesound.org/s/396533/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "wind-gap"
+  ]
+ },
+ {
+  "numero": "L9",
+  "nom": "Branches sèches dans le vent",
+  "famille": "Vent et feuillages",
+  "usage": "Un arbre mort, la lisière",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Dry branches in a mistral wind",
+    "auteur": "silencyo",
+    "page": "https://freesound.org/s/81794/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "wind-twigs"
+  ]
+ },
+ {
+  "numero": "L10",
+  "nom": "Tempête dehors",
+  "famille": "Vent et feuillages",
+  "usage": "Entendue depuis une maison",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Storm Arwen 2022",
+    "auteur": "Tsorthan Grove",
+    "page": "https://opengameart.org/content/storm-arwen-2022"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "storm-arwen-2022/storm_arwen_2022.flac"
+  ]
+ },
+ {
+  "numero": "L11",
+  "nom": "Feuilles mortes remuées",
+  "famille": "Vent et feuillages",
+  "usage": "Quelqu’un bouge dans un buisson",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "20 Rustles of dry leaves",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/20-rustles-dry-leaves"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "20-rustles-dry-leaves/qubodup-rustle/rustle/rustle01.flac",
+   "20-rustles-dry-leaves/qubodup-rustle/rustle/rustle02.flac",
+   "20-rustles-dry-leaves/qubodup-rustle/rustle/rustle05.flac",
+   "20-rustles-dry-leaves/qubodup-rustle/rustle/rustle06.flac"
+  ]
+ },
+ {
+  "numero": "L12",
+  "nom": "Arbre qui craque",
+  "famille": "Vent et feuillages",
+  "usage": "Un seul craquement, au loin",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Tree Creaking",
+    "auteur": "AntumDeluge",
+    "page": "https://opengameart.org/content/tree-creaking"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "tree-creaking/tree_creak_0.ogg"
+  ]
+ },
+ {
+  "numero": "L13",
+  "nom": "Ruisseau tout près",
+  "famille": "Eau douce",
+  "usage": "Le lavoir, le gué",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Close forest stream (loop)",
+    "auteur": "teadrinker",
+    "page": "https://freesound.org/s/403049/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "creek-close"
+  ]
+ },
+ {
+  "numero": "L14",
+  "nom": "Filet d’eau en forêt",
+  "famille": "Eau douce",
+  "usage": "Une source",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Tiny trickling forest creek (loopable)",
+    "auteur": "Mjeno",
+    "page": "https://freesound.org/s/405138/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "creek-trickle"
+  ]
+ },
+ {
+  "numero": "L15",
+  "nom": "Ruisseau au loin",
+  "famille": "Eau douce",
+  "usage": "Fond de vallée",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Babbling brook",
+    "auteur": "hoshisato",
+    "page": "https://freesound.org/s/853672/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "brook-far"
+  ]
+ },
+ {
+  "numero": "L16",
+  "nom": "Rivière",
+  "famille": "Eau douce",
+  "usage": "Une traversée",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Medium river flow (loop)",
+    "auteur": "Nox_Sound",
+    "page": "https://freesound.org/s/479322/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "river"
+  ]
+ },
+ {
+  "numero": "L17",
+  "nom": "Grande cascade",
+  "famille": "Eau douce",
+  "usage": "Vue de loin",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Haifoss waterfall",
+    "auteur": "tammarpokk",
+    "page": "https://freesound.org/s/416318/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "fall-roar"
+  ]
+ },
+ {
+  "numero": "L18",
+  "nom": "Petite cascade",
+  "famille": "Eau douce",
+  "usage": "Vue de près",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Small waterfall, close loop",
+    "auteur": "Nox_Sound",
+    "page": "https://freesound.org/s/698306/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "fall-sheet"
+  ]
+ },
+ {
+  "numero": "L19",
+  "nom": "Gouttes isolées",
+  "famille": "Eau douce",
+  "usage": "Une grotte, un puits",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Single water drops, first take",
+    "auteur": "16G_Panska_Sand_Nikolas",
+    "page": "https://freesound.org/s/498999/"
+   },
+   {
+    "titre": "Single water drops, second take",
+    "auteur": "16G_Panska_Sand_Nikolas",
+    "page": "https://freesound.org/s/498999/"
+   },
+   {
+    "titre": "Dripping water",
+    "auteur": "julietclarke",
+    "page": "https://freesound.org/s/444193/"
+   },
+   {
+    "titre": "Single water drop",
+    "auteur": "AardsReal",
+    "page": "https://freesound.org/s/842164/"
+   },
+   {
+    "titre": "Droplet hitting liquid",
+    "auteur": "MasterSuite",
+    "page": "https://freesound.org/s/667386/"
+   },
+   {
+    "titre": "Water drip",
+    "auteur": "erkanozan",
+    "page": "https://freesound.org/s/51754/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "dew-1",
+   "dew-2",
+   "dew-3",
+   "drip-1",
+   "drip-2",
+   "drip-4"
+  ]
+ },
+ {
+  "numero": "L20",
+  "nom": "Éclaboussures",
+  "famille": "Eau douce",
+  "usage": "Un pas dans l’eau, une pierre jetée",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "6 Short water splashes",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/6-short-water-splashes"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-01.flac",
+   "6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-02.flac",
+   "6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-03.flac",
+   "6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-04.flac",
+   "6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-05.flac",
+   "6-short-water-splashes/ezwa-water_splash/ezwa-water_splash/water_splash-06.flac"
+  ]
+ },
+ {
+  "numero": "L21",
+  "nom": "Marais",
+  "famille": "Eau douce",
+  "usage": "Un marécage vivant",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Swamp Environment Audio",
+    "auteur": "LokiF",
+    "page": "https://opengameart.org/content/swamp-environment-audio"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "swamp-environment-audio/swamp.ogg"
+  ]
+ },
+ {
+  "numero": "L22",
+  "nom": "Bulles de marais",
+  "famille": "Eau douce",
+  "usage": "Une vase qui bouillonne",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Swamp Environment Audio",
+    "auteur": "LokiF",
+    "page": "https://opengameart.org/content/swamp-environment-audio"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "swamp-environment-audio/swamp_sounds/bubbling_1.ogg",
+   "swamp-environment-audio/swamp_sounds/bubbling_2.ogg",
+   "swamp-environment-audio/swamp_sounds/bubbling_3.ogg",
+   "swamp-environment-audio/swamp_sounds/bubbling_4.ogg"
+  ]
+ },
+ {
+  "numero": "L23",
+  "nom": "Pluie sur les feuilles",
+  "famille": "Pluie et orage",
+  "usage": "Sous les arbres",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Rain close up on leaves",
+    "auteur": "gyzhor",
+    "page": "https://freesound.org/s/874301/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "rain-leaves"
+  ]
+ },
+ {
+  "numero": "L24",
+  "nom": "Averse",
+  "famille": "Pluie et orage",
+  "usage": "Dehors, sans abri",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Rainfall",
+    "auteur": "colorsCrimsonTears",
+    "page": "https://freesound.org/s/532681/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "rainfall"
+  ]
+ },
+ {
+  "numero": "L25",
+  "nom": "Vent mouillé",
+  "famille": "Pluie et orage",
+  "usage": "Pluie fine dans l’herbe",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Wind in dry grass with light rain",
+    "auteur": "felix.blume",
+    "page": "https://freesound.org/s/666178/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "night-wetwind"
+  ]
+ },
+ {
+  "numero": "L26",
+  "nom": "Tonnerre au loin",
+  "famille": "Pluie et orage",
+  "usage": "Trois roulements différents",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Extremely distant thunder",
+    "auteur": "supercell10",
+    "page": "https://freesound.org/s/393634/"
+   },
+   {
+    "titre": "Distant gentle thunder",
+    "auteur": "mikala_oidua",
+    "page": "https://freesound.org/s/347562/"
+   },
+   {
+    "titre": "Distant peal of thunder",
+    "auteur": "bastipictures",
+    "page": "https://freesound.org/s/243782/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "far-thunder-1",
+   "far-thunder-2",
+   "far-thunder-3"
+  ]
+ },
+ {
+  "numero": "L27",
+  "nom": "Tonnerre tout près",
+  "famille": "Pluie et orage",
+  "usage": "Quatre coups différents",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Close thunder strike",
+    "auteur": "loganzsound",
+    "page": "https://freesound.org/s/840628/"
+   },
+   {
+    "titre": "Pretty close thunder crack",
+    "auteur": "TRP",
+    "page": "https://freesound.org/s/567945/"
+   },
+   {
+    "titre": "Spectacular thunder clap",
+    "auteur": "Valerie-Vivegnis",
+    "page": "https://freesound.org/s/865693/"
+   },
+   {
+    "titre": "Very close lightning strike",
+    "auteur": "csengeri",
+    "page": "https://freesound.org/s/434359/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "near-thunder-1",
+   "near-thunder-2",
+   "near-thunder-3",
+   "near-thunder-4"
+  ]
+ },
+ {
+  "numero": "L28",
+  "nom": "Mer calme",
+  "famille": "Mer",
+  "usage": "Le Phare des Brumes",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Calm ocean waves",
+    "auteur": "SamsterBirdies",
+    "page": "https://freesound.org/s/578524/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "ocean-calm"
+  ]
+ },
+ {
+  "numero": "L29",
+  "nom": "Vaguelettes sur le rivage",
+  "famille": "Mer",
+  "usage": "Le port, une barque",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Waves lapping the shore",
+    "auteur": "Tom_Kaszuba",
+    "page": "https://freesound.org/s/659002/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "tide-lap"
+  ]
+ },
+ {
+  "numero": "L30",
+  "nom": "Vagues sur les galets",
+  "famille": "Mer",
+  "usage": "Une plage de Salvène",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Waves on a shingle beach",
+    "auteur": "Mr_Lamppost",
+    "page": "https://freesound.org/s/800900/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "shingle"
+  ]
+ },
+ {
+  "numero": "L31",
+  "nom": "Grondement de la mer au loin",
+  "famille": "Mer",
+  "usage": "Depuis la falaise",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Distant ocean roar",
+    "auteur": "Anya_Media",
+    "page": "https://freesound.org/s/872757/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "ocean-far"
+  ]
+ },
+ {
+  "numero": "L32",
+  "nom": "Mouettes",
+  "famille": "Mer",
+  "usage": "Cinq cris séparés",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Seagull single call",
+    "auteur": "steaq",
+    "page": "https://freesound.org/s/263786/"
+   },
+   {
+    "titre": "Ring-billed gull, single call",
+    "auteur": "TheKingOfGeeks360",
+    "page": "https://freesound.org/s/861350/"
+   },
+   {
+    "titre": "Seagull cry, first take",
+    "auteur": "mycompasstv",
+    "page": "https://freesound.org/s/738675/"
+   },
+   {
+    "titre": "Seagull cry, second take",
+    "auteur": "mycompasstv",
+    "page": "https://freesound.org/s/738675/"
+   },
+   {
+    "titre": "Seagull cry, third take",
+    "auteur": "mycompasstv",
+    "page": "https://freesound.org/s/738675/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "gull-single",
+   "gull-ring",
+   "gull-cry-a",
+   "gull-cry-b",
+   "gull-cry-c"
+  ]
+ },
+ {
+  "numero": "L33",
+  "nom": "Matin aux oiseaux",
+  "famille": "Jour et oiseaux",
+  "usage": "L’aube au village",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "AMB Morning Sounds (Perfect Loop)",
+    "auteur": "Kresiek The Furry",
+    "page": "https://opengameart.org/content/amb-morning-sounds-perfect-loop"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "amb-morning-sounds-perfect-loop/amb_morning_0.ogg"
+  ]
+ },
+ {
+  "numero": "L34",
+  "nom": "Forêt avec oiseaux",
+  "famille": "Jour et oiseaux",
+  "usage": "Combe-aux-Hêtres au printemps",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Forest",
+    "auteur": "Antonio_Lai",
+    "page": "https://freesound.org/s/546361/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "forest-bed"
+  ]
+ },
+ {
+  "numero": "L35",
+  "nom": "Oiseaux proches",
+  "famille": "Jour et oiseaux",
+  "usage": "Un verger, un jardin",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Ambient Bird Sounds",
+    "auteur": "isaiah658",
+    "page": "https://opengameart.org/content/ambient-bird-sounds"
+   }
+  ],
+  "depot": "oga10",
+  "fichiers": [
+   "ambient-bird-sounds/birds-isaiah658_0.ogg"
+  ]
+ },
+ {
+  "numero": "L36",
+  "nom": "Petits cris d’oiseaux",
+  "famille": "Jour et oiseaux",
+  "usage": "Un à la fois, au hasard",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Forest bird sounds",
+    "auteur": "pauliuw",
+    "page": "https://opengameart.org/content/forest-bird-sounds"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 1.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 2.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 3.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 4.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 5.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 6.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 7.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 8.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 9.wav",
+   "forest-bird-sounds/forest_birds/Forest Birds/Forest Birds 10.wav"
+  ]
+ },
+ {
+  "numero": "L37",
+  "nom": "Corbeaux",
+  "famille": "Jour et oiseaux",
+  "usage": "Un champ de bataille, un gibet",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Crows singing",
+    "auteur": "IgnasD",
+    "page": "https://opengameart.org/content/crows-singing"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "crows-singing/Crows.ogg"
+  ]
+ },
+ {
+  "numero": "L38",
+  "nom": "Grillons",
+  "famille": "Nuit",
+  "usage": "Une nuit d’été",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Crickets chirping at night",
+    "auteur": "Borgory",
+    "page": "https://freesound.org/s/751468/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "insects-crickets"
+  ]
+ },
+ {
+  "numero": "L39",
+  "nom": "Nuit calme",
+  "famille": "Nuit",
+  "usage": "Presque rien, très bas",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Quiet night in a park",
+    "auteur": "Federico_Casazza",
+    "page": "https://freesound.org/s/539817/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "insects-low"
+  ]
+ },
+ {
+  "numero": "L40",
+  "nom": "Chouette hulotte",
+  "famille": "Nuit",
+  "usage": "Trois appels séparés",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Tawny owl call",
+    "auteur": "Cinetony",
+    "page": "https://freesound.org/s/558214/"
+   },
+   {
+    "titre": "Owl hoot",
+    "auteur": "Breviceps",
+    "page": "https://freesound.org/s/465697/"
+   },
+   {
+    "titre": "Owl hooting at night",
+    "auteur": "Gerent",
+    "page": "https://freesound.org/s/558396/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "nightbird-1",
+   "nightbird-2",
+   "nightbird-4"
+  ]
+ },
+ {
+  "numero": "L41",
+  "nom": "Grenouilles",
+  "famille": "Nuit",
+  "usage": "Une mare au loin",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Boana pulchella night call, first take",
+    "auteur": "Oseledchik_Sergey",
+    "page": "https://freesound.org/s/833854/"
+   },
+   {
+    "titre": "Boana pulchella night call, second take",
+    "auteur": "Oseledchik_Sergey",
+    "page": "https://freesound.org/s/833854/"
+   },
+   {
+    "titre": "Boana pulchella night call, third take",
+    "auteur": "Oseledchik_Sergey",
+    "page": "https://freesound.org/s/833854/"
+   },
+   {
+    "titre": "Distant frogs at night",
+    "auteur": "Kamix0",
+    "page": "https://freesound.org/s/391520/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "frog-1",
+   "frog-2",
+   "frog-3",
+   "frog-6"
+  ]
+ },
+ {
+  "numero": "L42",
+  "nom": "Cigales",
+  "famille": "Nuit",
+  "usage": "Lumen ou Ardance, en plein été",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "cicada sounds",
+    "auteur": "syncopika",
+    "page": "https://opengameart.org/content/cicada-sounds"
+   }
+  ],
+  "depot": "oga1",
+  "fichiers": [
+   "cicada-sounds/082526-cicadasounds_0.ogg"
+  ]
+ },
+ {
+  "numero": "L43",
+  "nom": "Cheval au trot",
+  "famille": "Bêtes",
+  "usage": "Un messager, une patrouille",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Horse Trotting",
+    "auteur": "EZduzziteh",
+    "page": "https://opengameart.org/content/horse-trotting"
+   }
+  ],
+  "depot": "oga10",
+  "fichiers": [
+   "horse-trotting/Trot.ogg"
+  ]
+ },
+ {
+  "numero": "L44",
+  "nom": "Mouton",
+  "famille": "Bêtes",
+  "usage": "La bergerie de Roc-aux-Cerfs",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Sheep Baa",
+    "auteur": "AntumDeluge",
+    "page": "https://opengameart.org/content/sheep-baa"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "sheep-baa/sheep_baa_0.ogg"
+  ]
+ },
+ {
+  "numero": "L45",
+  "nom": "Âne",
+  "famille": "Bêtes",
+  "usage": "Un marchand sur la route",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Donkey Bray",
+    "auteur": "StarNinjas",
+    "page": "https://opengameart.org/content/donkey-bray"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "donkey-bray/donkey_bray_-_starninjas_0.ogg"
+  ]
+ },
+ {
+  "numero": "L46",
+  "nom": "Chien qui grogne",
+  "famille": "Bêtes",
+  "usage": "Trois humeurs",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Dog Snarl Grunt Grumble",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/dog-snarl-grunt-grumble"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "dog-snarl-grunt-grumble/dog_0/dog/dog-growl.flac",
+   "dog-snarl-grunt-grumble/dog_0/dog/dog-grumble.flac",
+   "dog-snarl-grunt-grumble/dog_0/dog/dog-snarl.flac"
+  ]
+ },
+ {
+  "numero": "L47",
+  "nom": "Ours qui gronde",
+  "famille": "Bêtes",
+  "usage": "Mâchefer",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Bear Growls",
+    "auteur": "AntumDeluge",
+    "page": "https://opengameart.org/content/bear-growls"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "bear-growls/bear/ogg/bear_01.ogg",
+   "bear-growls/bear/ogg/bear_02.ogg"
+  ]
+ },
+ {
+  "numero": "L48",
+  "nom": "Sanglier",
+  "famille": "Bêtes",
+  "usage": "Le gué",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Boar",
+    "auteur": "fvcalderan",
+    "page": "https://opengameart.org/content/boar-0"
+   }
+  ],
+  "depot": "oga1",
+  "fichiers": [
+   "boar-0/boar_0.ogg"
+  ]
+ },
+ {
+  "numero": "L49",
+  "nom": "Chauves-souris",
+  "famille": "Bêtes",
+  "usage": "Une grotte, la mine",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Bat Screeches",
+    "auteur": "AntumDeluge",
+    "page": "https://opengameart.org/content/bat-screeches"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "bat-screeches/bat/ogg/bat_01.ogg",
+   "bat-screeches/bat/ogg/bat_02.ogg",
+   "bat-screeches/bat/ogg/bat_03.ogg"
+  ]
+ },
+ {
+  "numero": "L50",
+  "nom": "Grandes ailes",
+  "famille": "Bêtes",
+  "usage": "Un hibou messager, une bête ailée",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Large Wings Flap",
+    "auteur": "AntumDeluge",
+    "page": "https://opengameart.org/content/large-wings-flap"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "large-wings-flap/wings_flap_large/wings_flap_large.ogg"
+  ]
+ },
+ {
+  "numero": "L51",
+  "nom": "Lapin qui mange",
+  "famille": "Bêtes",
+  "usage": "Le ranch de Christine",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Rabbit Eating",
+    "auteur": "Voltiment555",
+    "page": "https://opengameart.org/content/rabbit-eating"
+   }
+  ],
+  "depot": "oga10",
+  "fichiers": [
+   "rabbit-eating/RabbitEating.wav"
+  ]
+ },
+ {
+  "numero": "L52",
+  "nom": "Marteau sur l’enclume",
+  "famille": "Village et métiers",
+  "usage": "La Rue des Forges",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Hammer on Anvil",
+    "auteur": "themightyglider",
+    "page": "https://opengameart.org/content/hammer-on-anvil"
+   },
+   {
+    "titre": "Blacksmith's Hammer",
+    "auteur": "VishwaJai",
+    "page": "https://opengameart.org/content/blacksmiths-hammer"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "hammer-on-anvil/forger_0.ogg",
+   "blacksmiths-hammer/blacksmithhammer.wav"
+  ]
+ },
+ {
+  "numero": "L53",
+  "nom": "Marteau sur le métal, en rythme",
+  "famille": "Village et métiers",
+  "usage": "Un forgeron au travail",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "68 Workshop Sounds",
+    "auteur": "bart",
+    "page": "https://opengameart.org/content/68-workshop-sounds"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "68-workshop-sounds/workshop/workshop/workshop - metal hammering 4.wav"
+  ]
+ },
+ {
+  "numero": "L54",
+  "nom": "Marteau sur le bois",
+  "famille": "Village et métiers",
+  "usage": "Un charpentier, un échafaudage",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "68 Workshop Sounds",
+    "auteur": "bart",
+    "page": "https://opengameart.org/content/68-workshop-sounds"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "68-workshop-sounds/workshop/workshop/workshop - wood hammering.wav"
+  ]
+ },
+ {
+  "numero": "L55",
+  "nom": "Tailleur de pierre",
+  "famille": "Village et métiers",
+  "usage": "Un chantier",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Stonecutter SFX",
+    "auteur": "themightyglider",
+    "page": "https://opengameart.org/content/stonecutter-sfx"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "stonecutter-sfx/stonecutter_0.ogg"
+  ]
+ },
+ {
+  "numero": "L56",
+  "nom": "Arbre abattu",
+  "famille": "Village et métiers",
+  "usage": "La scierie, la forêt",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "tree chop fall thud",
+    "auteur": "kheetor",
+    "page": "https://opengameart.org/content/tree-chop-fall-thud"
+   }
+  ],
+  "depot": "oga3",
+  "fichiers": [
+   "tree-chop-fall-thud/chop-tree-fall.ogg"
+  ]
+ },
+ {
+  "numero": "L57",
+  "nom": "Coups de pioche",
+  "famille": "Village et métiers",
+  "usage": "La mine de Champirault",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Mining sample",
+    "auteur": "jordan4ibanez",
+    "page": "https://opengameart.org/content/mining-sample"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "mining-sample/mining_1.ogg"
+  ]
+ },
+ {
+  "numero": "L58",
+  "nom": "Pelle",
+  "famille": "Village et métiers",
+  "usage": "Un champ, une tombe",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Shovel Sound",
+    "auteur": "themightyglider",
+    "page": "https://opengameart.org/content/shovel-sound"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "shovel-sound/shovel_0.ogg"
+  ]
+ },
+ {
+  "numero": "L59",
+  "nom": "Rouet",
+  "famille": "Village et métiers",
+  "usage": "Une maison, le soir",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Spinning Wheel",
+    "auteur": "themightyglider",
+    "page": "https://opengameart.org/content/spinning-wheel-0"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "spinning-wheel-0/spinning_0.ogg"
+  ]
+ },
+ {
+  "numero": "L60",
+  "nom": "Treuil et chaîne",
+  "famille": "Village et métiers",
+  "usage": "Une herse, un puits, un monte-charge",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Chain winch sounds",
+    "auteur": "bart",
+    "page": "https://opengameart.org/content/chain-winch-sounds"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "chain-winch-sounds/winch/winch - Marker #2.wav",
+   "chain-winch-sounds/winch/winch - Marker #5.wav",
+   "chain-winch-sounds/winch/winch - Marker #8.wav"
+  ]
+ },
+ {
+  "numero": "L61",
+  "nom": "Foule qui parle",
+  "famille": "Village et métiers",
+  "usage": "Le marché, la Grande Place",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Crowd Shouting/Speaking Ambience",
+    "auteur": "StarNinjas",
+    "page": "https://opengameart.org/content/crowd-shoutingspeaking-ambience"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "crowd-shoutingspeaking-ambience/crowd_shouting_0.ogg"
+  ]
+ },
+ {
+  "numero": "L62",
+  "nom": "Portes de bois",
+  "famille": "Portes et objets",
+  "usage": "Six fermetures différentes",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Door Open, Door Close Set",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/door-open-door-close-set"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "door-open-door-close-set/qubodup-DoorSet/qubodup-DoorSet/flac/qubodup-DoorClose01.flac",
+   "door-open-door-close-set/qubodup-DoorSet/qubodup-DoorSet/flac/qubodup-DoorClose02.flac",
+   "door-open-door-close-set/qubodup-DoorSet/qubodup-DoorSet/flac/qubodup-DoorClose03.flac",
+   "door-open-door-close-set/qubodup-DoorSet/qubodup-DoorSet/flac/qubodup-DoorClose04.flac",
+   "door-open-door-close-set/qubodup-DoorSet/qubodup-DoorSet/flac/qubodup-DoorClose05.flac",
+   "door-open-door-close-set/qubodup-DoorSet/qubodup-DoorSet/flac/qubodup-DoorClose06.flac"
+  ]
+ },
+ {
+  "numero": "L63",
+  "nom": "Porte de pierre",
+  "famille": "Portes et objets",
+  "usage": "Un tombeau, une ruine",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Stone Door",
+    "auteur": "bonebrah",
+    "page": "https://opengameart.org/content/stone-door"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "stone-door/stone_door.ogg"
+  ]
+ },
+ {
+  "numero": "L64",
+  "nom": "Carte dépliée, repliée",
+  "famille": "Portes et objets",
+  "usage": "Ouvrir la carte de Varennes",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Opening and Closing a Map Sounds",
+    "auteur": "Spring Spring",
+    "page": "https://opengameart.org/content/opening-and-closing-a-map-sounds"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "opening-and-closing-a-map-sounds/snd_use_map.wav",
+   "opening-and-closing-a-map-sounds/snd_close_map.wav"
+  ]
+ },
+ {
+  "numero": "L65",
+  "nom": "Pages tournées",
+  "famille": "Portes et objets",
+  "usage": "Le cahier d’Elodie",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "10 Book Page Flips",
+    "auteur": "StarNinjas",
+    "page": "https://opengameart.org/content/10-book-page-flips"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "10-book-page-flips/book_flips_-_starninjas/book_flip.1.ogg",
+   "10-book-page-flips/book_flips_-_starninjas/book_flip.2.ogg",
+   "10-book-page-flips/book_flips_-_starninjas/book_flip.3.ogg",
+   "10-book-page-flips/book_flips_-_starninjas/book_flip.4.ogg",
+   "10-book-page-flips/book_flips_-_starninjas/book_flip.5.ogg",
+   "10-book-page-flips/book_flips_-_starninjas/book_flip.6.ogg"
+  ]
+ },
+ {
+  "numero": "L66",
+  "nom": "Bourse de pièces",
+  "famille": "Portes et objets",
+  "usage": "Un paiement",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Sack of Gold",
+    "auteur": "Amarikah",
+    "page": "https://opengameart.org/content/sack-of-gold"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "sack-of-gold/gold_sack.wav"
+  ]
+ },
+ {
+  "numero": "L67",
+  "nom": "Étoffe",
+  "famille": "Portes et objets",
+  "usage": "Un manteau, une cape",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Fabric Rustling",
+    "auteur": "Iochi Glaucus",
+    "page": "https://opengameart.org/content/fabric-rustling"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "fabric-rustling/rustling.ogg"
+  ]
+ },
+ {
+  "numero": "L68",
+  "nom": "Pas dans la neige sèche",
+  "famille": "Pas",
+  "usage": "Champirault",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "4 dry snow steps",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/4-dry-snow-steps"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "4-dry-snow-steps/qubodup-snow_steps_dry_0/qubodup-snow_steps_dry/snow_step_dry-01.flac",
+   "4-dry-snow-steps/qubodup-snow_steps_dry_0/qubodup-snow_steps_dry/snow_step_dry-02.flac",
+   "4-dry-snow-steps/qubodup-snow_steps_dry_0/qubodup-snow_steps_dry/snow_step_dry-03.flac",
+   "4-dry-snow-steps/qubodup-snow_steps_dry_0/qubodup-snow_steps_dry/snow_step_dry-04.flac"
+  ]
+ },
+ {
+  "numero": "L69",
+  "nom": "Pas dans la neige mouillée",
+  "famille": "Pas",
+  "usage": "Le redoux",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "9 wet snow steps",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/9-wet-snow-steps"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "9-wet-snow-steps/qubodup-wet_snow_steps/qubodup-wet_snow_steps/snow_step_wet-01.flac",
+   "9-wet-snow-steps/qubodup-wet_snow_steps/qubodup-wet_snow_steps/snow_step_wet-02.flac",
+   "9-wet-snow-steps/qubodup-wet_snow_steps/qubodup-wet_snow_steps/snow_step_wet-03.flac",
+   "9-wet-snow-steps/qubodup-wet_snow_steps/qubodup-wet_snow_steps/snow_step_wet-04.flac",
+   "9-wet-snow-steps/qubodup-wet_snow_steps/qubodup-wet_snow_steps/snow_step_wet-05.flac",
+   "9-wet-snow-steps/qubodup-wet_snow_steps/qubodup-wet_snow_steps/snow_step_wet-06.flac"
+  ]
+ },
+ {
+  "numero": "L70",
+  "nom": "Pas sur gravier enneigé",
+  "famille": "Pas",
+  "usage": "La route du col",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "42 Snow and Gravel Footsteps",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/42-snow-and-gravel-footsteps"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "42-snow-and-gravel-footsteps/corsica_s-walking_in_snow/Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_01.flac",
+   "42-snow-and-gravel-footsteps/corsica_s-walking_in_snow/Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_02.flac",
+   "42-snow-and-gravel-footsteps/corsica_s-walking_in_snow/Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_03.flac",
+   "42-snow-and-gravel-footsteps/corsica_s-walking_in_snow/Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_04.flac",
+   "42-snow-and-gravel-footsteps/corsica_s-walking_in_snow/Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_05.flac",
+   "42-snow-and-gravel-footsteps/corsica_s-walking_in_snow/Corsica_S-Walking_in_Snow/Corsica_S-Walking_on_snow_covered_gravel_06.flac"
+  ]
+ },
+ {
+  "numero": "L71",
+  "nom": "Pas sur la pierre",
+  "famille": "Pas",
+  "usage": "Une ville, une cour",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL1.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR1.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR2.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL3.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac"
+  ]
+ },
+ {
+  "numero": "L72",
+  "nom": "Pas dans le sable",
+  "famille": "Pas",
+  "usage": "Une plage, le désert",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandL1.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandR1.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandL2.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandR2.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandL3.flac",
+   "fantozzis-footsteps-grasssand-stone/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandR3.flac"
+  ]
+ },
+ {
+  "numero": "L73",
+  "nom": "Feuilles, gravier, boue, bois",
+  "famille": "Pas",
+  "usage": "Quatre sols, dans cet ordre",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Different steps on wood, stone, leaves, gravel and mud",
+    "auteur": "TinyWorlds",
+    "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "different-steps-on-wood-stone-leaves-gravel-and-mud/[kdd]DifferentSteps_0/leaves01.ogg",
+   "different-steps-on-wood-stone-leaves-gravel-and-mud/[kdd]DifferentSteps_0/leaves02.ogg",
+   "different-steps-on-wood-stone-leaves-gravel-and-mud/[kdd]DifferentSteps_0/gravel.ogg",
+   "different-steps-on-wood-stone-leaves-gravel-and-mud/[kdd]DifferentSteps_0/mud02.ogg",
+   "different-steps-on-wood-stone-leaves-gravel-and-mud/[kdd]DifferentSteps_0/wood01.ogg"
+  ]
+ },
+ {
+  "numero": "L74",
+  "nom": "Feu de camp",
+  "famille": "Feu",
+  "usage": "Le camp, le soir",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Campfire, close",
+    "auteur": "SKrafft",
+    "page": "https://freesound.org/s/681366/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "fire-bed"
+  ]
+ },
+ {
+  "numero": "L75",
+  "nom": "Grand brasier",
+  "famille": "Feu",
+  "usage": "Un incendie, une forge",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Sizzling bonfire",
+    "auteur": "florianreichelt",
+    "page": "https://freesound.org/s/563012/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "fire-heat"
+  ]
+ },
+ {
+  "numero": "L76",
+  "nom": "Crépitements séparés",
+  "famille": "Feu",
+  "usage": "À placer au hasard sur un feu",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Fire crackle, first take",
+    "auteur": "ahriik",
+    "page": "https://freesound.org/s/508110/"
+   },
+   {
+    "titre": "Fire crackle, second take",
+    "auteur": "ahriik",
+    "page": "https://freesound.org/s/508110/"
+   },
+   {
+    "titre": "Fire crackle, third take",
+    "auteur": "ahriik",
+    "page": "https://freesound.org/s/508110/"
+   },
+   {
+    "titre": "Fire crackle, fourth take",
+    "auteur": "ahriik",
+    "page": "https://freesound.org/s/508110/"
+   },
+   {
+    "titre": "Pinewood fire pop, first take",
+    "auteur": "YouMightLikeThis",
+    "page": "https://freesound.org/s/785057/"
+   },
+   {
+    "titre": "Pinewood fire pop, second take",
+    "auteur": "YouMightLikeThis",
+    "page": "https://freesound.org/s/785057/"
+   },
+   {
+    "titre": "Pinewood fire pop, third take",
+    "auteur": "YouMightLikeThis",
+    "page": "https://freesound.org/s/785057/"
+   }
+  ],
+  "depot": "s",
+  "fichiers": [
+   "fire-crackle-1",
+   "fire-crackle-2",
+   "fire-crackle-3",
+   "fire-crackle-4",
+   "fire-pop-1",
+   "fire-pop-2",
+   "fire-pop-3"
+  ]
+ },
+ {
+  "numero": "L77",
+  "nom": "Souffle de souterrain",
+  "famille": "Grotte et roche",
+  "usage": "La mine, une ruine",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Loopable Dungeon Ambience",
+    "auteur": "JaggedStone",
+    "page": "https://opengameart.org/content/loopable-dungeon-ambience"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "loopable-dungeon-ambience/dungeon_ambient_1_0.ogg"
+  ]
+ },
+ {
+  "numero": "L78",
+  "nom": "Gouttes en boucle",
+  "famille": "Grotte et roche",
+  "usage": "Une cave, une grotte",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Dripping water loop",
+    "auteur": "qubodup",
+    "page": "https://opengameart.org/content/dripping-water-loop"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "dripping-water-loop/atmosbasement.mp3_.flac"
+  ]
+ },
+ {
+  "numero": "L79",
+  "nom": "Éboulement",
+  "famille": "Grotte et roche",
+  "usage": "Un plafond qui cède",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Cave In",
+    "auteur": "StarNinjas",
+    "page": "https://opengameart.org/content/cave-in"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "cave-in/cave_in_-_starninjas_0.ogg"
+  ]
+ },
+ {
+  "numero": "L80",
+  "nom": "Rocher qui tombe",
+  "famille": "Grotte et roche",
+  "usage": "La gravité d’Elodie",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Moving Boulder",
+    "auteur": "themightyglider",
+    "page": "https://opengameart.org/content/moving-boulder"
+   },
+   {
+    "titre": "Breaking Rock",
+    "auteur": "themightyglider",
+    "page": "https://opengameart.org/content/breaking-rock"
+   }
+  ],
+  "depot": "oga9",
+  "fichiers": [
+   "moving-boulder/boulder_drop_0.ogg",
+   "breaking-rock/rock_break_0.ogg"
+  ]
+ },
+ {
+  "numero": "L81",
+  "nom": "Glace qui casse",
+  "famille": "Grotte et roche",
+  "usage": "Un lac gelé",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Ice breaking/shattering",
+    "auteur": "IgnasD",
+    "page": "https://opengameart.org/content/ice-breakingshattering"
+   }
+  ],
+  "depot": "oga11",
+  "fichiers": [
+   "ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta.ogg",
+   "ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta2.ogg",
+   "ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta4.ogg",
+   "ice-breakingshattering/IceShatters_0/IceShatters/LedasLuzta5.ogg"
+  ]
+ },
+ {
+  "numero": "L82",
+  "nom": "Flèche encochée",
+  "famille": "Arc de Lisa",
+  "usage": "Lisa prépare son tir",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Medieval sound effects - Weapon Textures",
+    "auteur": "Ben Jaszczak et Brian Nelson (StillNorthMedia)",
+    "page": "https://opengameart.org/content/medieval-sound-effects-weapon-textures"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "medieval-sound-effects-weapon-textures/medieval_sfx_textures_1_of_2/Scythian Recurve Nock Arrow.wav"
+  ]
+ },
+ {
+  "numero": "L83",
+  "nom": "Arc court bandé",
+  "famille": "Arc de Lisa",
+  "usage": "La corde se tend",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Medieval sound effects - Weapon Textures",
+    "auteur": "Ben Jaszczak et Brian Nelson (StillNorthMedia)",
+    "page": "https://opengameart.org/content/medieval-sound-effects-weapon-textures"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "medieval-sound-effects-weapon-textures/medieval_sfx_textures_1_of_2/Scythian Recurve Draw.wav"
+  ]
+ },
+ {
+  "numero": "L84",
+  "nom": "Tir à l’arc court",
+  "famille": "Arc de Lisa",
+  "usage": "Le lâcher",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Medieval sound effects - Weapon Textures",
+    "auteur": "Ben Jaszczak et Brian Nelson (StillNorthMedia)",
+    "page": "https://opengameart.org/content/medieval-sound-effects-weapon-textures"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "medieval-sound-effects-weapon-textures/medieval_sfx_textures_1_of_2/Scythian Recurve Shoot.wav"
+  ]
+ },
+ {
+  "numero": "L85",
+  "nom": "Flèche qui passe tout près",
+  "famille": "Arc de Lisa",
+  "usage": "Vue de la cible",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Medieval sound effects - Weapon Textures",
+    "auteur": "Ben Jaszczak et Brian Nelson (StillNorthMedia)",
+    "page": "https://opengameart.org/content/medieval-sound-effects-weapon-textures"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "medieval-sound-effects-weapon-textures/medieval_sfx_textures_1_of_2/Scythian Recurve Arrow Passby.wav"
+  ]
+ },
+ {
+  "numero": "L86",
+  "nom": "Tir au grand arc",
+  "famille": "Arc de Lisa",
+  "usage": "Les archers du fort",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Medieval sound effects - Weapon Textures",
+    "auteur": "Ben Jaszczak et Brian Nelson (StillNorthMedia)",
+    "page": "https://opengameart.org/content/medieval-sound-effects-weapon-textures"
+   }
+  ],
+  "depot": "oga8",
+  "fichiers": [
+   "medieval-sound-effects-weapon-textures/medieval_sfx_textures_1_of_2/English Longbow Shoot.wav"
+  ]
+ },
+ {
+  "numero": "L87",
+  "nom": "Coups dans le vide",
+  "famille": "Gestes",
+  "usage": "Six souffles d’arme",
+  "licence": "CC0",
+  "sources": [
+   {
+    "titre": "Swishes Sound Pack",
+    "auteur": "artisticdude",
+    "page": "https://opengameart.org/content/swishes-sound-pack"
+   }
+  ],
+  "depot": "oga12",
+  "fichiers": [
+   "swishes-sound-pack/swishes/swishes/swish-1.wav",
+   "swishes-sound-pack/swishes/swishes/swish-2.wav",
+   "swishes-sound-pack/swishes/swishes/swish-3.wav",
+   "swishes-sound-pack/swishes/swishes/swish-5.wav",
+   "swishes-sound-pack/swishes/swishes/swish-7.wav",
+   "swishes-sound-pack/swishes/swishes/swish-9.wav"
+  ]
+ }
+]

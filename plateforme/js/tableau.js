@@ -109,20 +109,30 @@ const Tableau = (() => {
       reste -= longs[i];
     }
   }
+  const longueur = points => points.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - points[i][0], p[1] - points[i][1]), 0);
+  // Marche régulière, avec un départ et un arrêt en douceur (260 ms au plus) ; celui qui sort de l'image ne ralentit pas avant le bord.
+  function allure(u, trajet, sort) {
+    const a = Math.min(.25, 260 / trajet), b = sort ? 0 : a, v = 1 / (1 - (a + b) / 2);
+    return u < a ? v * u * u / (2 * a) : u > 1 - b ? 1 - v * (1 - u) * (1 - u) / (2 * b) : v * (u - a / 2);
+  }
   // Où en est un geste après t millièmes de seconde : place, image, sens. Trois temps : le trajet (de -> a), la suite d'images jouée une fois, puis la boucle.
   function situer(g, t) {
     const ips = g.ips || 8, trajet = g.t || 0, un = v => v === undefined ? [] : v, suite = un(g.suite), boucle = g.boucle || [suite.length ? suite[suite.length - 1] : 0];
-    const u = trajet ? Math.max(0, Math.min(1, t / trajet)) : 1, k = g.doux ? u * u * (3 - 2 * u) : u;
-    const [x, sol, dir] = surChemin([g.de, ...(g.par || []), g.a], k), y = sol - (g.saut || 0) * 4 * u * (1 - u);
-    const marche = u < 1, pas = g.pas || boucle, fait = Math.max(0, t - trajet) / 1000 * ips;
-    const n = marche ? pas[Math.floor(t / 1000 * (g.cadence || 9)) % pas.length] : fait < suite.length ? suite[Math.floor(fait)] : boucle[Math.floor((fait - suite.length) * (g.lent || .5)) % boucle.length];
+    const u = trajet ? Math.max(0, Math.min(1, t / trajet)) : 1, pas = g.pas || boucle, foulee = g.foulee;
+    const k = g.doux ? u * u * (3 - 2 * u) : foulee && trajet ? allure(u, trajet, g.sort) : u, chemin = [g.de, ...(g.par || []), g.a];
+    const [x, sol, dir] = surChemin(chemin, k), y = sol - (g.saut || 0) * 4 * u * (1 - u);
+    const marche = u < 1, fait = Math.max(0, t - trajet) / 1000 * ips;
+    // foulée connue : l'image dépend du chemin parcouru, comptée depuis l'arrivée pour finir sur la pose qui suit (sinon jambes croisées)
+    let tours = t / 1000 * (g.cadence || 9) / pas.length;
+    if (foulee) { const fin = pas.indexOf(suite.length ? suite[0] : boucle[0]); tours = (fin < 0 ? .25 : fin / pas.length) + (g.recule ? 1 : -1) * (1 - k) * longueur(chemin) / foulee; }
+    const n = marche ? pas[(Math.floor(tours * pas.length + 1e-6) % pas.length + pas.length) % pas.length] : fait < suite.length ? suite[Math.floor(fait)] : boucle[Math.floor((fait - suite.length) * (g.lent || .5)) % boucle.length];
     const sens = marche && dir ? dir * (g.recule ? -1 : 1) : g.vers || (g.qui === 'Elodie' ? 1 : -1);
-    return { x, y, n, sens, fini: !marche && fait >= suite.length };
+    return { x, y, n, sens, tours, foulee, fini: !marche && fait >= suite.length };
   }
   function tracerGeste(a, t) {
     const g = a.g, i = image(g.img), [l, h] = g.cote || [96, 80], [ax, ay] = g.ancre || [48, 76];
     const fige = calme.matches ? 1e9 : t, e = situer(g, fige);
-    if (!calme.matches && a.id) { Sons.geste(a.id, g, t); if (g.t && t < g.t) Sons.marche(a.nom, g, t); }
+    if (!calme.matches && a.id) { Sons.geste(a.id, g, t); if (g.t && t < g.t) Sons.marche(a.nom, g, t, e.foulee ? e.tours : undefined); }
     if (g.encadre) { e.y = Math.ceil(hautVu) + 2; e.x = Math.max(coteVu[0] + ax + 3, Math.min(coteVu[1] - ax - 3, e.x)); }          // un souvenir encadré reste toujours sous les boutons
     if (!prete(i) || g.sort && e.fini) return;
     if (g.fond) c.globalAlpha *= Math.min(1, Math.max(0, fige) / g.fond);

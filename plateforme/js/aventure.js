@@ -97,7 +97,8 @@ const Aventure = (() => {
   const sprite = (n, place, d) => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place });
   const duree = g => (g.t || 0) + (g.suite || []).length / (g.ips || 8) * 1000 + (g.tenir || 0);
   // le bras bandé d'Elodie se voit à partir de sa blessure
-  const dessin = g => `plateforme/img/aventure/gestes/${g.img}${g.img === 'elodie-suite' && p.retient.cerf === 'doux' ? '-bande' : ''}.png?v=2`;
+  const dessin = g => `plateforme/img/aventure/gestes/${g.img}${g.img === 'elodie-suite' && p.retient.cerf === 'doux' ? '-bande' : ''}.png?v=${RECIT.foulees[g.img] ? 3 : 2}`;
+  const foulee = g => { const f = g.pas && RECIT.foulees[g.img]; return f && f[g.pas.length] || +f || 0; };     // pixels parcourus par un cycle de pas dessiné
   // Enchaîne les gestes de chacun : chaque geste part de là où le précédent s'est arrêté. Ceux de l'écran en cours se jouent, les autres sont déjà
   // finis, sauf s'ils se jouent encore : si on lit vite, une marche se termine au lieu de sauter à l'arrivée.
   function suivre(gestes, places, d) {
@@ -111,7 +112,7 @@ const Aventure = (() => {
       const debut = neuf ? Math.max(t, attend || 0) + (g.attente || 0) : -1e7;
       const cadrer = p => [Tableau.bord(p[0], (g.cote || [96])[0] / 2 + 4 + (g.retrait || 0)), p[1]];
       const depart = g.reprend ? !la && neuf && Tableau.place(g.qui) || g.a : g.de || ici;
-      const complet = { ...g, img: dessin(g), de: cadrer(depart), a: cadrer(g.a || g.de || ici) };
+      const complet = { ...g, img: dessin(g), foulee: foulee(g), de: cadrer(depart), a: cadrer(g.a || g.de || ici) };
       if (g.vitesse) complet.t = Math.hypot(complet.a[0] - complet.de[0], complet.a[1] - complet.de[1]) / g.vitesse * 1000;     // pixels par seconde
       const avant = la ? la : places[g.qui] && RECIT.persos[g.qui] ? sprite(g.qui, places[g.qui], d) : { nom: g.qui, place: complet.de };
       qui[g.qui] = { nom: g.qui, id, g: complet, neuf, debut, avant };
