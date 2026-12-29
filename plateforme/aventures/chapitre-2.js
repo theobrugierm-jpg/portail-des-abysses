@@ -1,0 +1,572 @@
+// Chapitre 2 de l'aventure d'Elodie : « Sur les traces de Clem », scènes 1 à 3 (la crête, le gué, le duel). Dialogues relus et corrigés par Théo.
+// Même mode d'emploi que prologue.js et chapitre-1.js. En plus :
+//   [[si: cerf=doux et hache=posee]]   -> les deux à la fois ;  [[si: non baume=donne]] -> le contraire ;  [[si: calme]] -> « animations réduites »
+//   décor « tourne » : la scène dessinée se joue une fois pendant qu'on lit, puis tourne en boucle sur sa fin
+// Scènes dessinées : chapitre-2-films.js (liste), outils/aventure/films_chapitre_2.py (fabrication). Suite : chapitre-2-suite.js.
+
+const FILMS_2 = {}, DECORS_2 = {};
+// Où se passe chaque scène, et les colonnes à ne jamais couper. La première ligne qui correspond au nom l'emporte.
+const LIEUX_2 = [
+  [/^gros-main/, 'gue', 'main', [0, 320]], [/^gros-carte/, 'infirmerie', 'carte', [0, 320]], [/^gros-carnet/, 'infirmerie', 'carnet', [0, 320]],
+  [/^duel/, 'clairiere', 'clairiere', [40, 420]], [/^c-feu/, 'nuit', 'nuit', [70, 365]], [/^(c|arrivee)-.*blesse/, 'clairiere', 'clairiere', [-44, 372]], [/^(c|arrivee)-/, 'clairiere', 'clairiere', [5, 395]],
+  [/^g-/, 'gue', 'gue', [100, 410]],
+  [/^f-sortie/, 'porte', 'porte', [130, 310]], [/^f-(borne|drapeau|pied)/, 'porte', 'porte', [85, 275]], [/^f-fuite/, 'couloir', 'couloir', [0, 320]],
+  [/^f-betes/, 'cages', 'cages', [-56, 415]], [/^f-(appel|libere|gland)/, 'cages', 'cages', [-90, 345]], [/^f-carnet-cherche/, 'infirmerie', 'infirmerie', [20, 350]], [/^f-/, 'infirmerie', 'infirmerie', [50, 350]],
+  [/^a-(poignet|deux-mains)/, 'soir', 'poignet', [-60, 360]], [/^a-combe/, 'combe', 'combe', [0, 320]], [/^a-vue/, 'soir', 'crete-soir', [20, 330]],
+  [/^a-(repos|montre|cloche)/, 'soir', 'crete-soir', [90, 350]], [/^a-noue/, 'rive', 'rive', [-64, 400]], [/^a-/, 'rive', 'rive', [-48, 400]]
+];
+// Trois décors par scène : « nom » la joue pendant qu'on lit ; « nom-la » reprend directement sa boucle ; « nom-film » attend que [[film: c2-nom]] la joue sans texte.
+for (const [nom, [images, a, b, ips, tranche]] of Object.entries(SCENES_2)) {
+  const [, lieu, image, zone] = LIEUX_2.find(([motif]) => motif.test(nom)), film = 'c2-' + nom;
+  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
+  const base = { ...LIEU_, sol: true, lieu: 'c2-' + lieu, fixe: true, film, image: `plateforme/img/aventure/c2-${image}.png`, zone, places: {}, ralenti: nom.startsWith('gros') ? 8 : 0 };
+  DECORS_2[nom] = { ...base, tourne: true, boucle: [a, b] };
+  DECORS_2[nom + '-la'] = { ...base, tourne: true, debut: a, boucle: [a, b] };
+  DECORS_2[nom + '-film'] = { ...base, boucle: [0, 0], jusque: a };
+}
+// Les fins de scènes très longues bougent encore un peu ; le bras blessé commence par quelques images où Elodie reprend son souffle.
+DECORS_2['arrivee-valide-fin'] = { ...DECORS_2['arrivee-valide-film'], boucle: [166, 171] };
+DECORS_2['arrivee-blesse-fin'] = { ...DECORS_2['arrivee-blesse-film'], boucle: [200, 205] };
+DECORS_2['arrivee-blesse-film'].boucle = [0, 14];
+
+// Le bon dessin selon le bras (valide, blessé) et la hache (posée, gardée). « condition » s'ajoute aux autres : un [[si]] ne peut pas en contenir un autre.
+const selon_ = (faire, condition) => [['blesse', 'cerf=doux'], ['valide', 'non cerf=doux']].flatMap(([bras, si1]) => [['posee', 'hache=posee'], ['gardee', 'non hache=posee']].map(([hache, si2]) =>
+  `[[si: ${[si1, si2, condition].filter(Boolean).join(' et ')}]]\n\n${faire(bras + '-' + hache)}\n\n[[fin]]`)).join('\n\n');
+const quatre_ = (nom, suite = '', condition) => selon_(v => `[[decor: ${nom}-${v}${suite}]]`, condition);
+const quatreFilms_ = nom => selon_(v => `[[decor: ${nom}-${v}-film]]\n\n[[film: c2-${nom}-${v}]]`);
+const jouer_ = nom => `[[decor: ${nom}-film]]\n\n[[film: c2-${nom}]]`;
+
+AVENTURE({
+  id: 'chapitre-2', nom: 'Chapitre 2', titre: 'Sur les traces de Clem',
+  films: FILMS_2,
+  decors: {
+    ...DECORS_2,
+    'c2-crete': lieu_('c2-crete', { Elodie: [108, 178], Lisa: [168, 178] }, { zone: [30, 330], bas: 186, dedans: ['Le scieur'] }),
+    'c2-gue': lieu_('c2-gue', { Elodie: [8, 160], Lisa: [40, 163] }, { zone: [-60, 370] }),
+    'c2-gue-apres': lieu_('c2-gue-apres', { Elodie: [328, 168], Lisa: [288, 171] }, { lieu: 'c2-gue', zone: [100, 410] })
+  },
+  objets: {
+    carnet: { nom: 'Le carnet du médecin', img: 'plateforme/img/aventure/objets/carnet.png',
+      texte: 'Vingt-deux jours de notes serrées. Des lignes noires, et un cercle blanc qu’elles contournent.', origine: 'Pris au fort, dans le tiroir du bas.' },
+    gland: { nom: 'Le gland du Sporien', img: 'plateforme/img/aventure/objets/gland.png',
+      texte: 'Il est tiède. Quand on le serre, on croit sentir des pas, très loin sous la terre.', origine: 'Donné par le petit être au chapeau.' },
+    'livre-tobie': { nom: 'Le livre de Tobie', img: 'plateforme/img/aventure/objets/livre-tobie.png',
+      texte: 'L’histoire d’un vieil homme et de la mer. Un fil rouge marque la page. « Vous me direz si ça finit bien. »', origine: 'Prêté par Tobie, à l’aube.' }
+  },
+  persos: {}
+});
+
+const SCIEUR_ = { qui: 'Le scieur', img: 'scieur-hache', pas: [0, 1, 2, 3], cadence: 7, vitesse: 52, boucle: [4, 5], ips: 3, lent: .4, vers: -1 };
+const ANE_ = { qui: 'ane', img: 'ane', pas: [0, 1, 2, 3, 4, 5, 6, 7], cadence: 11, vitesse: 52, boucle: [8, 9, 8, 9, 10, 9, 8, 11], ips: 3, lent: .6, vers: -1, ombre: 24 };
+// de pierre en pierre : un petit bond à chaque fois
+const PIERRES_ = [[8, 160], [40, 163], [71, 160], [103, 164], [135, 161], [168, 165], [199, 161], [230, 164]];
+const bond_ = (qui, n, plus) => ({ ...pose_(qui, 'debout'), pas: [3, 4], cadence: 5, a: PIERRES_[n], t: 420, saut: 9, ...plus });
+GESTES({
+  // ---------- 1. La crête ----------
+  'cr-lisa-entre': va_('Lisa', [168, 178], 'debout', 1, { de: ['gauche', 178] }),
+  'cr-elodie-entre': va_('Elodie', [108, 178], 'debout', 1, { de: ['gauche', 178], retrait: 74, vitesse: 50 }),
+  'cr-lisa-la': reprend_('Lisa', [168, 178]),
+  'cr-elodie-la': reprend_('Elodie', [108, 178]),
+  'cr-bottes': souvenir_('bottes-creuses', [5, 6], { de: [246, 6], suite: [0, 0, 1, 2, 3, 4], ips: 3, attente: 500 }),
+  'cr-bottes-fin': souvenir_('bottes-creuses', [6], { sort: true }),
+  'cr-scieur-entre': { ...SCIEUR_, de: ['droite', 176], a: [236, 176] },
+  'cr-ane-entre': { ...ANE_, de: ['droite', 174], retrait: 56, a: [294, 174] },
+  'cr-scieur-parle': { ...SCIEUR_, suite: [6, 7, 6], ips: 4 },
+  'cr-scieur-nord': { ...SCIEUR_, suite: [4, 4, 4], ips: 3 },
+  'cr-scieur-lache': { ...SCIEUR_, suite: [6, 7], boucle: [8, 9], ips: 5 },
+  'cr-hache-tombe': { ...OBJET_, qui: 'hache', img: 'hache-sol', de: [214, 178], cote: [72, 72], ancre: [36, 36], z: -20, attente: 380, fond: 120 },
+  'cr-scieur-part': { ...SCIEUR_, par: [[206, 194], [120, 196]], a: ['gauche', 190], vitesse: 74, cadence: 10, pas: [10, 11, 12, 13], attente: 900, sort: true },
+  'cr-ane-part': { ...ANE_, par: [[262, 194], [150, 197]], a: ['gauche', 190], vitesse: 70, cadence: 14, attente: 1000, sort: true },
+  'cr-scieur-passe': { ...SCIEUR_, de: ['droite', 194], a: [214, 194] },
+  'cr-ane-passe': { ...ANE_, de: ['droite', 193], retrait: 56, a: [272, 193] },
+  'cr-scieur-salue': { ...SCIEUR_, suite: [14, 15, 15, 15, 15, 14], ips: 4 },
+  'cr-scieur-s-eloigne': { ...SCIEUR_, par: [[90, 196]], a: ['gauche', 188], vitesse: 34, sort: true },
+  'cr-ane-s-eloigne': { ...ANE_, par: [[150, 196]], a: ['gauche', 188], vitesse: 34, attente: 300, sort: true },
+
+  // ---------- 2. Le gué ----------
+  'gue-lisa-entre': va_('Lisa', [2, 164], 'debout', 1, { de: ['gauche', 164], retrait: -30 }),
+  'gue-elodie-entre': va_('Elodie', [-32, 166], 'debout', 1, { de: ['gauche', 166], retrait: 20 }),
+  'gue-lisa-la': reprend_('Lisa', [2, 164]),
+  'gue-elodie-la': reprend_('Elodie', [-32, 166]),
+  'gue-lisa-regarde': { ...pose_('Lisa', 'debout'), boucle: [0, 1] },
+  ...Object.fromEntries(PIERRES_.map((_, n) => [`gue-lisa-${n}`, bond_('Lisa', n, { attente: n ? 90 : 0 })])),
+  ...Object.fromEntries(PIERRES_.map((_, n) => [`gue-elodie-${n}`, bond_('Elodie', n, { attente: n ? 190 : 700 })])),
+  'gue-elodie-milieu': { ...pose_('Elodie', 'inquiete'), de: PIERRES_[4] },
+  'gue-lisa-loin': { ...pose_('Lisa', 'debout'), de: PIERRES_[7] },
+  'gue-lisa-col': { ...pose_('Lisa', 'nue-parle'), de: [292, 171] },
+  'gue-elodie-col': { ...pose_('Elodie', 'baisse', -1), de: [328, 168] },
+  'gue-arc': { ...OBJET_, qui: 'arc', img: 'arc-sol', de: [364, 168], cote: [70, 40], ancre: [35, 30], z: -20 },
+  'gue-arc-repris': { ...OBJET_, qui: 'arc', img: 'arc-sol', cote: [70, 40], ancre: [35, 30], attente: 700, sort: true },
+  'gue-lisa-arc': va_('Lisa', [364, 175], 'arc', -1),
+  'gue-pot': { ...pose_('Elodie', 'pot', -1) }
+});
+
+// ---------- Scène 1. La crête ----------
+ETAPE({
+  id: 'crete', titre: 'La crête', decor: 'c2-crete', persos: ['Elodie', 'Lisa'],
+  corps: `
+[[geste: cr-lisa-entre, cr-elodie-entre]]
+
+[[si: faille=ensemble]]
+Lisa marche devant et se retourne tous les vingt pas. Elle ne vérifie pas le chemin. Elle vérifie Elodie.
+[[sinon]]
+Lisa marche devant depuis le carrefour. Elle n’a rien dit. Elle a juste ralenti, deux fois, quand Elodie ne suivait plus.
+[[fin]]
+
+[[geste: cr-lisa-la, cr-elodie-la]]
+
+**Lisa :** Ils portent quelqu’un.
+
+[[geste: l-genou, cr-bottes]]
+
+**Lisa :** Deux devant, deux derrière, et ils s’arrêtent souvent. On peut les rattraper avant la nuit.
+
+**Elodie :** Ce n’est pas Clem. Tu as vu sa semelle, il marche.
+
+[[geste: cr-bottes-fin]]
+
+**Lisa :** Je sais. Je me le répète depuis ce matin.
+
+[[geste: l-debout-g]]
+
+Elle se relève, et son regard passe par-dessus l’épaule d’Elodie.
+
+[[geste: l-montre-g]]
+
+**Lisa :** Elo. Retourne-toi.
+
+[[geste: e-grand-g]]
+
+D’ici, on ne voit pas des brins d’herbe. On voit une ombre, sans rien au-dessus pour la faire.
+
+[[geste: l-debout-g]]
+
+**Lisa :** C’est l’endroit où on était ce matin.
+
+**Elodie :** Oui.
+
+**Lisa :** Il était vert, ce matin.
+
+[[geste: e-baisse]]
+
+Elle a dit ça doucement. Elle attend qu’Elodie lui réponde qu’elle se trompe.
+`,
+  choix: [
+    { texte: 'Avouer à quelle vitesse l’herbe avance', retient: { crete: 'dit' }, vers: 'crete-dit',
+      note: 'J’ai dit à Lisa ce que j’avais vu au pied du hêtre. Elle n’a pas crié. Elle a cherché quoi faire.' },
+    { texte: 'La protéger de la vérité', retient: { crete: 'cache' }, vers: 'crete-cache',
+      note: 'J’ai dit à Lisa que ce n’était que l’ombre d’un nuage. Il n’y avait pas un nuage.' }
+  ]
+});
+ETAPE({
+  id: 'crete-dit', titre: 'La crête', decor: 'c2-crete', persos: ['Elodie', 'Lisa', 'Le scieur'],
+  corps: `
+[[geste: e-debout, l-debout-g]]
+
+[[si: vu-camp-lisiere]]
+**Elodie :** Trois pas par nuit, au début. La dernière nuit, vingt. Et ce matin, elle avançait encore, en plein jour.
+[[sinon]]
+**Elodie :** L’herbe était verte quand on est arrivées. Quand je me suis retournée, elle ne l’était plus. Ça a pris le temps de se décider.
+[[fin]]
+
+**Lisa :** Tu l’as vue. Et tu es venue quand même.
+
+[[geste: e-baisse]]
+
+**Elodie :** Tu m’aurais dit de rentrer.
+
+[[geste: l-colere-g]]
+
+**Lisa :** Bien sûr que je t’aurais dit de rentrer !
+
+[[geste: l-bras-g]]
+
+Sa voix résonne sur la roche. Elle ferme les yeux et recompte tout, depuis le début.
+
+[[geste: l-debout-g, e-debout, cr-scieur-entre, cr-ane-entre]]
+
+**Lisa :** Bon. On ne peut pas être aux deux endroits. Mais un message, si.
+
+[[geste: l-debout]]
+
+[[si: vu-scierie]]
+**Le scieur :** La petite à la main froide. Je cherche des troncs sains. Je n’en trouve plus un seul.
+[[sinon]]
+**Le scieur :** Elodie ? Ta mère sait que tu es si loin ?
+[[fin]]
+
+[[geste: e-montre]]
+
+**Elodie :** Rentrez au village. Ne marchez pas sur l’herbe noire, ne la touchez pas. Dites à mon père que ça vient, et que ça vient vite.
+
+[[geste: cr-scieur-parle, e-debout]]
+
+**Le scieur :** Il va me demander combien de temps.
+
+[[geste: e-grand-g]]
+
+Elodie regarde la tache. Elle n’a pas de chiffre à lui donner.
+
+[[geste: e-crie]]
+
+**Elodie :** Dites-lui que c’est imminent, il faut évacuer le ranch !
+
+[[geste: e-inquiete, cr-scieur-lache, cr-hache-tombe, cr-scieur-part, cr-ane-part]]
+
+Le scieur regarde à son tour vers le nord. Puis il laisse tomber sa hache dans l’herbe, pour aller plus vite.
+`,
+  vers: 'gue'
+});
+ETAPE({
+  id: 'crete-cache', titre: 'La crête', decor: 'c2-crete', persos: ['Elodie', 'Lisa', 'Le scieur'],
+  corps: `
+[[geste: e-montre-g, l-debout-g]]
+
+**Elodie :** C’est un nuage. Regarde, il bouge.
+
+[[geste: e-yeux]]
+
+Lisa lève la tête. Le ciel est bleu d’un bord à l’autre.
+
+**Lisa :** Un nuage.
+
+[[geste: e-baisse]]
+
+**Elodie :** Oui.
+
+[[si: aveu=peur]]
+[[geste: l-bras-g]]
+
+**Lisa :** Hier soir, tu m’as dit la vérité. Ça t’a coûté, et tu l’as fait. Alors je te laisse encore une chance.
+
+[[geste: e-debout]]
+
+**Elodie :** Il faut qu’on avance, Lisa.
+
+[[geste: l-debout]]
+
+Lisa hoche la tête. Elle sait.
+[[sinon]]
+[[geste: l-debout]]
+
+**Lisa :** D’accord. Si tu le dis.
+
+C’est exactement ce qu’elle a répondu la veille. Elodie aurait préféré qu’elle se fâche.
+[[fin]]
+
+[[geste: l-debout, e-debout, cr-scieur-passe, cr-ane-passe]]
+
+**Lisa :** Bonne route !
+
+[[geste: cr-scieur-salue, cr-scieur-s-eloigne, cr-ane-s-eloigne, e-baisse-g]]
+
+Le scieur lève son chapeau. Elodie le regarde s’éloigner vers le nord, et elle se tait.
+`,
+  vers: 'gue'
+});
+
+// ---------- Scène 2. Le gué ----------
+ETAPE({
+  id: 'gue', titre: 'Le gué', decor: 'c2-gue', persos: ['Elodie', 'Lisa'],
+  corps: `
+[[geste: gue-lisa-entre, gue-elodie-entre]]
+
+**Elodie :** Tu te souviens de la rivière, chez toi ? Tu passais toujours la première.
+
+[[geste: gue-lisa-la, gue-elodie-la, l-debout-g]]
+
+**Lisa :** Parce que tu avais peur.
+
+**Elodie :** Je n’avais pas peur. Je vérifiais juste la solidité des prises.
+
+[[geste: gue-lisa-regarde]]
+
+Lisa sourit presque. Puis elle regarde l’autre rive, et le sourire s’en va.
+
+[[geste: gue-lisa-0, gue-lisa-1, gue-lisa-2]]
+
+**Lisa :** Reste derrière moi. Pose tes pieds où je pose les miens.
+
+[[geste: gue-lisa-3, gue-lisa-4, gue-lisa-5, gue-lisa-6, gue-lisa-7, gue-elodie-0, gue-elodie-1, gue-elodie-2, gue-elodie-3, gue-elodie-4, gue-elodie-milieu]]
+
+Elodie s’arrête. Sous ses semelles, il n’y a pas de terre. Il n’y a que de l’eau, et des cailloux qui roulent. Pour la première fois depuis des jours, rien ne lui répond.
+
+[[persos: ]]
+
+${jouer_('g-sort')}
+
+[[decor: g-sort-la]]
+
+**Lisa :** Elo !
+
+**Elodie :** Je n’ai pas d’appui, Lisa. Je n’ai rien sous les pieds !
+`,
+  vers: [['baume=donne', 'gue-cerf'], 'gue-lisa']
+});
+ETAPE({
+  id: 'gue-cerf', titre: 'Le gué', decor: 'g-cerf-film', persos: [],
+  corps: `
+[[film: c2-g-cerf]]
+
+[[decor: g-cerf-la]]
+
+Le cerf reste au milieu de la rivière, l’eau jusqu’au poitrail. À son cou, là où était la plaie, le poil a repoussé tout blanc.
+
+**Lisa :** C’est lui. Elo, c’est lui !
+
+[[decor: g-approche]]
+
+Il baisse la tête vers Elodie, assez près pour qu’elle sente son souffle. Il est chaud, cette fois.
+
+**Elodie :** Merci, mon grand.
+
+**Lisa :** Ta mère dirait qu’il a payé sa dette.
+
+**Elodie :** Non. Elle dirait qu’il n’y en a jamais eu.
+`,
+  vers: 'duel-guet'
+});
+ETAPE({
+  id: 'gue-lisa', titre: 'Le gué', decor: 'g-lisa-film', persos: [],
+  corps: `
+[[film: c2-g-lisa]]
+
+[[decor: g-lisa-la]]
+
+Lisa sort Elodie de l’eau par le col. Elle la secoue, elle la serre, elle ne sait plus laquelle des deux choses elle est en train de faire.
+
+[[decor: c2-gue-apres]]
+
+[[persos: Elodie, Lisa]]
+
+[[geste: gue-lisa-col, gue-elodie-col, gue-arc]]
+
+**Lisa :** Respire. Regarde-moi. Respire.
+
+**Elodie :** Ça va. Je vais bien.
+
+[[geste: l-nue-poings]]
+
+**Lisa :** Ne me dis pas ça. Ne me dis plus jamais ça.
+
+[[geste: l-nue, e-inquiete-g]]
+
+Elle cache sa main derrière son dos. Pas assez vite.
+
+**Elodie :** Montre.
+
+[[persos: ]]
+
+[[decor: gros-main]]
+
+**Lisa :** Je l’ai touché, c’est tout. C’est froid. Ça ne fait pas mal.
+
+[[decor: c2-gue-apres]]
+
+[[persos: Elodie, Lisa]]
+
+[[geste: l-nue, e-debout-g, gue-arc]]
+
+**Elodie :** Tu m’avais dit de poser mes pieds où tu posais les tiens.
+
+[[geste: l-nue-parle]]
+
+**Lisa :** Elo…
+
+[[geste: e-baisse-g]]
+
+**Elodie :** J’ai glissé, et c’est toi qui l’as touché. C’est ma main qui devrait être noire.
+
+[[geste: l-nue-poings]]
+
+**Lisa :** Arrête. Je recommencerais tout de suite.
+
+[[geste: l-nue]]
+
+Elodie le sait. C’est bien ce qui lui fait le plus peur.
+
+[[si: a-baume]]
+[[geste: gue-pot]]
+
+Elodie sort le petit pot. Lisa referme les doigts dessus, de sa main valide.
+
+[[geste: l-nue-parle]]
+
+**Lisa :** Non. On ne sait pas dans quel état est Clem. Il n’y en a que pour une fois.
+[[fin]]
+
+[[geste: gue-lisa-arc, gue-arc-repris, e-inquiete]]
+
+Elle remet son gant et ramasse son arc. Elle ne dit pas qu’elle a du mal à le tenir.
+`,
+  vers: 'duel-guet'
+});
+
+// ---------- Scène 3. Le duel ----------
+ETAPE({
+  id: 'duel-guet', titre: 'La clairière', decor: 'c-guet', persos: [],
+  corps: `
+Les deux amies se couchent dans les fougères. Il n’y a qu’un soldat. Il tourne une page.
+
+**Elodie :** Il lit.
+
+**Lisa :** Il garde. Il lit parce qu’il est sûr de lui. C’est pire.
+
+**Lisa :** Je fais le tour par la rivière. Si Clem est derrière, je le trouve. Occupe-le. Occupe-le, Elo, c’est tout. Promets-moi.
+
+**Elodie :** Je te promets.
+
+[[decor: c-depart]]
+
+[[si: matin=pere]]
+*Un soldat d’Ardance, ça ne se rate pas deux fois.* Son père le disait en regardant sa canne.
+[[sinon]]
+*Une bête qui garde a toujours quelque chose à garder.* Sa mère le disait des chiens. Elodie se demande si ça marche aussi pour les soldats.
+[[fin]]
+`,
+  choix: [
+    { texte: 'S’avancer les mains vides', retient: { mains: 'vides' }, vers: 'duel-vides',
+      note: 'Je me suis avancée vers un soldat d’Ardance sans ma hache. Papa ne me le pardonnerait pas.' },
+    { texte: 'S’avancer la hache levée', retient: { mains: 'hache' }, vers: 'duel-levee',
+      note: 'J’ai marché vers lui la hache levée. Il s’est levé aussi. Je crois que ça l’a rendu triste.' }
+  ]
+});
+ETAPE({
+  id: 'duel-vides', titre: 'La clairière', decor: 'c-vides', persos: [],
+  corps: `
+**Elodie :** Je ne viens pas me battre.
+
+**Tobie :** Tant mieux. J’étais au milieu d’un chapitre.
+
+[[decor: c-ferme]]
+
+Il glisse un fil rouge entre deux pages et ferme le livre.
+
+**Elodie :** Vous avez pris quelqu’un. Un chasseur. Je viens le chercher.
+
+**Tobie :** Alors je suis désolé. J’ai donné ma parole que personne ne passerait.
+
+**Elodie :** Et moi, j’ai donné la mienne que je le ramènerais.
+
+${jouer_('c-ramasse')}
+
+[[decor: c-ramasse-la]]
+
+Elle ramasse sa hache. Il attend qu’elle l’ait bien en main.
+`,
+  vers: [['cerf=doux', 'duel-blesse'], 'duel-valide']
+});
+ETAPE({
+  id: 'duel-levee', titre: 'La clairière', decor: 'c-levee', persos: [],
+  corps: `
+**Tobie :** Vous pourriez dire bonsoir.
+
+**Elodie :** Où est-il ?
+
+**Tobie :** De qui parlez-vous ?
+
+**Elodie :** Où est-il !
+
+${jouer_('c-tire')}
+
+[[decor: c-tire-la]]
+
+Il glisse un fil rouge entre deux pages, pose le livre à l’abri, et tire son épée. Dans cet ordre.
+
+**Tobie :** J’ai donné ma parole que personne ne passerait. Je n’en ai qu’une.
+`,
+  vers: [['cerf=doux', 'duel-blesse'], 'duel-valide']
+});
+// « Arrêtez ça ! » est crié dans la scène animée ; il ne s'écrit que si les animations sont réduites.
+const CRI_ = `[[si: calme]]
+**La voix :** Arrêtez ça !
+[[fin]]`, PANIER_ = `Le panier tombe. Des fleurs blanches roulent dans l’herbe brûlée.
+
+Elodie et Tobie se regardent encore. Chacun attend que l’autre bouge le premier.`;
+const HACHE_ = (poser, garder) => [
+  { texte: poser, retient: { hache: 'posee' }, vers: 'retrouvailles', note: 'J’ai posé ma hache dans l’herbe, devant un soldat. Il a rangé son épée aussitôt. Il n’attendait que ça.' },
+  { texte: garder, retient: { hache: 'gardee' }, vers: 'retrouvailles', note: 'J’ai gardé ma hache. Il a gardé son épée. On s’est assis au même feu comme ça.' }
+];
+ETAPE({
+  id: 'duel-valide', titre: 'Le duel', decor: 'duel-valide-film', persos: [],
+  corps: `
+[[film: c2-duel-valide]]
+
+${CRI_}
+
+${jouer_('arrivee-valide')}
+
+[[decor: arrivee-valide-fin]]
+
+${PANIER_}
+`,
+  choix: HACHE_('Poser la hache la première', 'La garder en main')
+});
+ETAPE({
+  id: 'duel-blesse', titre: 'Le duel', decor: 'duel-blesse-film', persos: [],
+  corps: `
+[[film: c2-duel-blesse]]
+
+${CRI_}
+
+[[decor: arrivee-blesse-film]]
+
+**Tobie :** Vous êtes blessée. Pourquoi est-ce que vous ne l’avez pas dit ?
+
+**Elodie :** Vous auriez arrêté ?
+
+**Tobie :** …
+
+[[film: c2-arrivee-blesse]]
+
+[[decor: arrivee-blesse-fin]]
+
+${PANIER_}
+`,
+  choix: HACHE_('Laisser la hache dans l’herbe', 'La reprendre')
+});
+ETAPE({
+  id: 'retrouvailles', titre: 'Les retrouvailles', decor: 'c-guet', persos: [],
+  corps: `
+${quatreFilms_('c-choix')}
+
+${quatre_('c-course')}
+
+Lisa court. Elle s’arrête à un pas de lui, comme s’il pouvait encore disparaître.
+
+**Lisa :** Montre tes mains.
+
+**Clem :** Lisa…
+
+**Lisa :** Tes mains, Clem.
+
+${quatre_('c-mains')}
+
+Il les ouvre. Pas de corde, pas de marque. Elle les retourne quand même, l’une après l’autre.
+
+**Lisa :** Tu n’es pas attaché.
+
+**Clem :** Non.
+
+**Lisa :** J’ai compté tes encoches. J’ai compté leurs pas. Je n’ai pas dormi, parce que je comptais. Et tu n’étais pas attaché.
+
+**Clem :** Il y a un garçon qui va mourir, plus loin. Si je pars, il est tout seul.
+
+**Lisa :** Moi aussi, j’étais toute seule.
+
+${quatre_('c-baisse')}
+
+Clem baisse les yeux.
+
+[[si: hache=posee]]
+Derrière eux, Tobie ramasse son épée et la range sans bruit.
+
+**Tobie :** Il aurait pu partir tout à l’heure. Je n’aurais pas couru très vite.
+[[sinon]]
+Derrière eux, Tobie n’a pas rangé son épée.
+
+**Tobie :** Il a donné sa parole de rester. Je l’ai cru. Vous, je ne vous connais pas.
+[[fin]]
+`,
+  vers: 'feu-partage'
+});

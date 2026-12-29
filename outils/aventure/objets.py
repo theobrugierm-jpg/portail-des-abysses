@@ -1,5 +1,5 @@
 """Objets et souvenirs de l'aventure (demande de Théo, 27/12/2026).
-- Inventaire d'Elodie : hache, cahier, bois à livrer, pot de baume, pierre à affûter, en 64 x 64 -> plateforme/img/aventure/objets/<nom>.png
+- Inventaire d'Elodie : hache, cahier, bois à livrer, pot de baume, pierre à affûter, gland du Sporien, livre de Tobie, carnet du médecin, en 64 x 64 -> plateforme/img/aventure/objets/<nom>.png
 - Objets posés dans les scènes et « souvenirs » (petits tableaux encadrés de 108 x 76 qui montrent ce qu'on raconte) -> plateforme/img/aventure/gestes/<nom>.png
 Usage : python3 outils/aventure/objets.py [nom…]"""
 import os, sys
@@ -287,8 +287,61 @@ def loup():
     return [une('gisant'), une('gisant', epaule=(P.POSES['gisant']['epaule'][0], P.POSES['gisant']['epaule'][1] + 1)), une('gisant_oeil'), une('releve', gueule=.05), une('guette'), une('bond1', gueule=.05)]
 
 
-OBJETS = dict(hache=hache, cahier=cahier, bois=bois, baume=baume, pierre=pierre)
-SCENES_ = {f.__name__.strip('_').replace('_', '-'): f for f in (clous, bottes, traces, herbe_noire, biche, oeil, hurle, ranch, pile, froid, terre_, grince, filet, brins, charrette, loup)}
+# ---------- objets et souvenirs du chapitre 2 ----------
+def gland():
+    """Le gland du Sporien : sa cupule tressée, une feuille de chêne."""
+    t = T(64, 64)
+    f = rampe('1e3a20 2e5a2c 4a7e3a 74a850 a8d078')
+    q = t.poly([(6, 50), (10, 41), (8, 35), (17, 36), (19, 28), (27, 34), (34, 30), (36, 40), (45, 43), (39, 49), (42, 57), (32, 55), (25, 60), (21, 54), (12, 57), (13, 51)]); t.peindre(q, tons(f, np.clip(.62 - (t.Y - 34) * .014 + (alea(t.X // 2, t.Y // 2, 8) - .5) * .12, 0, .95))); t.ligne(9, 50, 38, 42, f[4])
+    for x in (16, 23, 30): t.ligne(x, 49 - (x - 16) // 4, x + 4, 39 - (x - 16) // 5, f[1]); t.ligne(x, 49 - (x - 16) // 4, x + 5, 55 - (x - 16) // 4, f[1])
+    g = rampe('4a2814 7c4a1e b07a30 dca84c f4d488 fff4c8'); u, v = (t.X - 36) * .86 + (t.Y - 34) * .5, -(t.X - 36) * .5 + (t.Y - 34) * .86
+    c = (np.hypot(u / 12.5, (v - 3) / 17.) < 1) | ((np.abs(u) < 1.8) & (v > 18) & (v < 23)); t.peindre(c, tons(g, np.clip(.66 - u * .032 - np.abs(v) * .006, .02, .95))); t.peindre((np.hypot((u + 5) / 2.2, (v - 6) / 6.) < 1) & c, g[5])
+    k = rampe('2c1a12 4e3220 7a5230 a87a48 d0a870'); m = (np.hypot(u / 15., (v + 8) / 9.5) < 1) & (v < -2); t.peindre(m, tons(k, np.clip(.6 - u * .03 + .22 * (((u + 60) // 3 + (v + 60) // 3) % 2 - .5), 0, .95))); t.peindre((np.abs(u) < 1.9) & (v < -16) & (v > -24), k[1]); t.peindre((np.abs(v + 2) < 1.2) & (np.abs(u) < 14.6), k[0])
+    return t.contour(h1('1c1010'))
+
+
+def livre_tobie():
+    """« L'histoire d'un vieil homme et de la mer » : couverture usée, une barque dorée, le fil rouge entre deux pages."""
+    t = T(64, 64); c = rampe('38121a 5c2024 7a342e 9c4c3c c06e50'); p = rampe('a89a78 d8c8a0 f0e4c4 fff8e4'); o = rampe('8a5a24 d8a044 ffe9a8')
+    t.peindre(t.poly([(13, 11), (50, 7), (56, 53), (19, 58)]), p[1]); [t.ligne(51 + i // 3, 11 + i * 3, 53 + i // 3, 11 + i * 3, p[0]) for i in range(13)]; [t.ligne(20, 55 + i // 2, 55, 51 + i // 2, p[2 - i % 2]) for i in range(4)]
+    t.peindre(t.poly([(10, 10), (47, 6), (53, 49), (16, 54)]), tons(c, np.clip(.6 - (t.X + t.Y - 40) * .007 + (alea(t.X // 2, t.Y // 2, 14) - .5) * .14, 0, .9))); t.ligne(11, 11, 47, 7, c[4]); t.peindre(t.poly([(10, 10), (16, 9), (22, 53), (16, 54)]), c[0]); t.ligne(16, 10, 22, 52, c[1])
+    for y in (17, 41): t.ligne(11 + (y - 10) // 7, y, 17 + (y - 10) // 7, y - 1, o[1], 2)
+    for a, b in (((21, 13), (44, 11)), ((44, 11), (48, 44)), ((48, 44), (26, 47)), ((26, 47), (21, 13))): t.ligne(*a, *b, o[0])
+    t.peindre(ell(t, 38, 19, 4, 4), o[1]); t.peindre(ell(t, 37, 18, 2.4, 2.4), o[2])                                       # le soleil bas
+    t.peindre(t.poly([(26, 32), (43, 30), (39, 36), (30, 37)]), o[1]); t.ligne(26, 32, 43, 30, o[2]); t.ligne(34, 31, 33, 18, o[1]); t.peindre(t.poly([(32, 19), (32, 29), (25, 30)]), o[2]); t.peindre(t.poly([(35, 20), (40, 28), (36, 29)]), o[1])      # la barque
+    for y, d in ((39, 0), (42, 2)): [t.pt(x, round(y - (x - 26) * .1 + (0, 0, 1, 1)[(x + d) % 4]), o[1 if y < 41 else 0]) for x in range(27, 46)]                 # la mer
+    f = rampe('8c1420 d62830 f46a60'); t.ligne(41, 7, 42, 2, f[1], 2); t.ligne(46, 51, 48, 60, f[1], 2); t.ligne(48, 60, 45, 63, f[1]); t.ligne(48, 60, 52, 62, f[0]); t.pt(46, 53, f[2])
+    return t.contour(h1('1c1010'))
+
+
+def carnet():
+    """Le vrai carnet du médecin : toile grise, coins de cuir, une serrure, des feuillets qui dépassent."""
+    t = T(64, 64); c = rampe('262c3a 3c4658 56647a 74869c 98aabc'); p = rampe('a89a78 d8c8a0 f0e4c4 fff8e4'); k = rampe('3a1e14 5e3220 86502e a87444')
+    t.peindre(t.poly([(16, 9), (52, 12), (49, 57), (13, 54)]), p[1]); [t.ligne(50, 14 + i * 3, 53, 14 + i * 3, p[0]) for i in range(13)]
+    t.peindre(t.poly([(40, 5), (56, 9), (53, 22), (38, 18)]), p[3]); t.ligne(43, 9, 52, 11, p[0]); t.ligne(42, 13, 51, 15, p[0])                                                # un feuillet glissé dedans
+    t.peindre(t.poly([(12, 8), (48, 11), (45, 55), (9, 52)]), tons(c, np.clip(.62 - (t.X + t.Y - 40) * .007 + ((t.X + t.Y) % 3 == 0) * .05 + (alea(t.X // 2, t.Y // 2, 24) - .5) * .1, 0, .9))); t.ligne(12, 8, 48, 11, c[4]); t.peindre(t.poly([(12, 8), (18, 9), (15, 53), (9, 52)]), k[1]); t.ligne(18, 9, 15, 53, k[0])
+    t.peindre(t.poly([(39, 10), (48, 11), (47, 20)]), k[2]); t.peindre(t.poly([(46, 45), (45, 55), (36, 54)]), k[2])
+    d = np.hypot((t.X - 31) / 9., (t.Y - 26) / 8.); t.peindre(t.boite(21, 17, 41, 35), p[2]); t.peindre(np.abs(d - .72) < .13, p[3]); t.peindre((np.abs(d - .72) < .1), h1('8c98ac'))                          # l'étiquette : un cercle
+    for a in np.arange(0, 6.3, .7): t.ligne(31 + 8.5 * math.cos(a), 26 + 7.5 * math.sin(a), 31 + 10 * math.cos(a + .3), 26 + 9 * math.sin(a + .3), h1('241c34'))
+    t.peindre(t.poly([(11, 39), (47, 42), (47, 46), (11, 43)]), k[0]); t.ligne(11, 39, 47, 42, k[3]); t.rect(39, 37, 48, 48, h1('d8a044')); t.rect(40, 38, 41, 47, h1('ffe9a8')); t.rect(43, 41, 45, 43, h1('241812')); t.rect(44, 43, 44, 46, h1('241812'))
+    return t.contour(h1('141018'))
+
+
+def bottes_creuses():
+    """Les pas sur la crête : deux devant, deux derrière ; ceux de derrière et de devant s'enfoncent plus que ceux d'un homme seul."""
+    def f(i):
+        t = T(100, 68); terre(t, 12)
+        for k, (x, y) in enumerate(((76, 20), (74, 50), (28, 19), (26, 50))):
+            if i <= k: continue
+            semelle(t, x, y, 1.5); a = ell(t, x - 10.5, y, 13.5, 9); t.peindre(a, h1('2a1812')); t.peindre(a & ~np.roll(a, 3, 0), h1('160c0a')); t.peindre(np.roll(a, 2, 0) & ~a & ~ell(t, x + 16.5, y, 8, 8.4), TERRE[4])
+            [t.peindre(ell(t, x - 10.5 + u, y + v, 2.2, 2), h1('080404')) for u, v in ((-6, 0), (4, -4), (4, 4))]
+        if i > 4: g = h1('ffe9a8' if i % 2 else 'd8a044'); [t.ligne(x, 35, x + 5, 35, g) for x in range(20 + i % 2 * 3, 82, 11)]
+        return t
+    return vue(f, 7)
+
+
+OBJETS = {'gland': gland, 'livre-tobie': livre_tobie, 'carnet': carnet} | dict(hache=hache, cahier=cahier, bois=bois, baume=baume, pierre=pierre)
+SCENES_ = {f.__name__.strip('_').replace('_', '-'): f for f in (clous, bottes, traces, herbe_noire, biche, oeil, hurle, ranch, pile, froid, terre_, grince, filet, brins, charrette, loup, bottes_creuses)}
 if __name__ == '__main__':
     os.makedirs(OBJ, exist_ok=True)
     for n in sys.argv[1:] or [*OBJETS, *SCENES_]:

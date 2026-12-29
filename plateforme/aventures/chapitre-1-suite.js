@@ -1042,7 +1042,7 @@ Elle marche quand même.
 `,
   vers: 'fin-ombre'
 });
-ETAPE({ id: 'fin-ombre', titre: 'Fin du chapitre 1', decor: 'montee', persos: [], fin: true, texte: 'Elodie suit l’ombre.' });
+ETAPE({ id: 'fin-ombre', titre: 'Fin du chapitre 1', decor: 'montee', persos: [], fin: true, texte: 'Elodie suit l’ombre. Cette route s’écrira plus tard. En attendant, « Changer le dernier choix » ramène au carrefour, et l’autre route continue au chapitre 2.' });
 ETAPE({
   id: 'route-bottes', titre: 'Le carrefour', decor: 'carrefour', persos: ['Elodie', 'Lisa'],
   corps: `
@@ -1100,4 +1100,4 @@ Au pied du vieux hêtre, l’herbe était verte quand elles sont arrivées. Elle
 `,
   vers: 'fin-bottes'
 });
-ETAPE({ id: 'fin-bottes', titre: 'Fin du chapitre 1', decor: 'carrefour', persos: [], fin: true, texte: 'Elodie suit les soldats.' });
+ETAPE({ id: 'fin-bottes', titre: 'Fin du chapitre 1', decor: 'carrefour', persos: [], fin: true, vers: 'crete', texte: 'Elodie suit les soldats.' });

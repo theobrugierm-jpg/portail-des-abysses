@@ -46,7 +46,7 @@ const Menu = (() => {
       `<h2>Musique</h2><p>« A Town in the Hills », « Battle! », « Campfire Stories », « Farewell Waltz », « Leaving Shore » et « Sunrise Over the Ruins », par <b>Lulle Music</b>, ` +
       `tirées de ${lien('https://store.godotengine.org/asset/lulle-music/emotional-and-cinematic-music-pack-for-rpgs/', 'Emotional and Cinematic Music Pack for RPGs')}, ` +
       `licence ${lien('https://creativecommons.org/licenses/by/4.0/deed.fr', 'CC BY 4.0')}. Volume et format modifiés.</p>` +
-      `<h2>Sons</h2><p>« RPG Audio » de ${lien('https://kenney.nl', 'Kenney')} (CC0), et des sons fabriqués pour le jeu.</p></div><a class="menu-retour" href="#/">← Menu principal</a>`;
+      `<h2>Sons</h2><p>« RPG Audio » de ${lien('https://kenney.nl', 'Kenney')} (CC0), des sons de ${lien('https://pixabay.com/sound-effects/', 'Pixabay')} retravaillés, et des sons fabriqués pour le jeu.</p></div><a class="menu-retour" href="#/">← Menu principal</a>`;
   }
 
   // Petite image d'un décor de l'aventure, avec ses personnages posés au sol

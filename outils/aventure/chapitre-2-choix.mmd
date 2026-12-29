@@ -1,0 +1,53 @@
+---
+title: "L'aventure d'Elodie · Chapitre 2 « Sur les traces de Clem »"
+---
+flowchart TB
+  D(["La crête, au matin<br/>Le scieur part prévenir le village"]):::scene
+  D --> C1{"CHOIX 1<br/>Que dire à Lisa<br/>de l'herbe noire ?"}:::choix
+  C1 -->|"Avouer sa vitesse"| A1["1A · Lisa sait"]:::suite
+  C1 -->|"La protéger<br/>de la vérité"| B1["1B · Lisa l'apprendra au fort"]:::suite
+  A1 --> G(["Le gué : un sanglier corrompu charge"]):::scene
+  B1 --> G
+  G --> Q1{"Chapitre 1 :<br/>le baume a-t-il guéri le cerf ?"}:::effet
+  Q1 -->|"Oui"| G1["Le grand cerf vient<br/>les défendre"]:::suite
+  Q1 -->|"Non"| G2["Lisa repousse la bête à main nue,<br/>une ligne noire entre dans sa paume"]:::suite
+  G1 --> T(["La clairière : Tobie lit sur une souche"]):::scene
+  G2 --> T
+  T --> C2{"CHOIX 2<br/>Comment s'avancer ?"}:::choix
+  C2 -->|"Les mains vides"| A2["2A · Il se lève quand même"]:::suite
+  C2 -->|"La hache levée"| B2["2B · Il tire son épée"]:::suite
+  A2 --> Q2{"Chapitre 1 :<br/>Elodie a-t-elle<br/>le bras blessé ?"}:::effet
+  B2 --> Q2
+  Q2 -->|"Non"| D1["Le duel, à forces égales"]:::suite
+  Q2 -->|"Oui"| D2["Le duel, d'une seule main :<br/>Tobie retient son dernier coup"]:::suite
+  D1 --> K(["« Arrêtez ça ! »<br/>Clem sort des arbres"]):::scene
+  D2 --> K
+  K --> C3{"CHOIX 3<br/>Et la hache ?"}:::choix
+  C3 -->|"La poser la première"| A3["3A · Tobie range son épée"]:::suite
+  C3 -->|"La garder en main"| B3["3B · Tobie garde la sienne"]:::suite
+  A3 --> F(["Le feu partagé, puis le fort et Perrin"]):::scene
+  B3 --> F
+  F --> C5{"CHOIX 4<br/>L'alarme sonne :<br/>que faire en premier ?"}:::choix
+  C5 -->|"Finir de soigner Perrin"| A5["4A · Perrin est guéri"]:::suite
+  C5 -->|"Prendre le carnet"| B5["4B · Le carnet du médecin"]:::suite
+  C5 -->|"Ouvrir les cages"| E5["4C · Les bêtes et le Sporien<br/>sont libres"]:::suite
+  B5 --> O5[/"+ Carnet du médecin"/]:::objet
+  E5 --> O6[/"+ Gland du Sporien"/]:::objet
+  A5 --> R(["La fuite, puis l'aube sur la rive"]):::scene
+  O5 --> R
+  O6 --> R
+  R --> Q3{"La hache a-t-elle<br/>été posée ?"}:::effet
+  Q3 -->|"Non"| N6["Tobie remonte au fort"]:::suite
+  Q3 -->|"Oui"| C6{"CHOIX 5<br/>Que dire à Tobie ?"}:::choix
+  C6 -->|"Lui demander de venir"| A6["5A · Tobie les suit"]:::suite
+  C6 -->|"Lui dire de rester"| B6["5B · Tobie reste au fort"]:::suite
+  B6 --> O7[/"+ Livre de Tobie"/]:::objet
+  A6 --> Z(["La crête, au soir<br/>La cloche sonne à Combe-aux-Hêtres"]):::scene
+  O7 --> Z
+  N6 --> Z
+
+  classDef scene fill:#4b3426,stroke:#2a1a12,color:#fff6df,stroke-width:2px
+  classDef choix fill:#e2ad3b,stroke:#6b2f1d,color:#2a1a12,stroke-width:3px
+  classDef suite fill:#fbf3dc,stroke:#8a6a48,color:#2a1a12
+  classDef effet fill:#d9e8d0,stroke:#4f7a43,color:#1d3318,stroke-width:2px
+  classDef objet fill:#cfe0ee,stroke:#3f6688,color:#142b3e,stroke-width:2px
