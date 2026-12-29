@@ -10,7 +10,7 @@ const fixe_ = (nom, plus) => ({ ...LIEU_, sol: true, lieu: nom, image: `platefor
 const film_ = (id, boucle, plus) => ({ ...LIEU_, lieu: 'creux', fixe: true, film: id, boucle, image: 'plateforme/img/aventure/creux-ouvert.png', dedans: ['Elodie', 'Lisa'], ...plus });
 // en plein jour, le vent passe par rafales : une boucle deux fois plus longue (outils/faille/souffle.py)
 const vent_ = (nom, places, plus) => lieu_(nom, places, { planche: `plateforme/img/aventure/${nom}-animee.webp?v=2`, images: 32, ...plus });
-const scene_ = (id, images) => ({ planche: `plateforme/films/${id}.webp`, largeur: 560, hauteur: 204, sol: true, colonnes: 16, images, ips: 15 });
+const scene_ = (id, images) => ({ planche: `plateforme/films/${id}.webp?v=2`, largeur: 560, hauteur: 204, sol: true, colonnes: 16, images, ips: 15 });
 const CREUX_ = { lieu: 'creux', zone: [14, 380] };
 
 AVENTURE({
@@ -66,7 +66,9 @@ const POSES_E = {
 const POSES_L = {
   debout: [0, 1], crie: [16, 17], montre: [18, 19], nue: [20, 21], 'nue-parle': [22, 23], 'nue-poings': [24, 25], genou: [26, 27], cendres: [[26, 26], 28, 29], arrache: [[30, 30, 30], 31], couteau: [32, 33],
   assise: [34, 35], 'assise-couteau': [36, 37, 38, 39], 'assise-serre': [40, 41], 'assise-rit': [42, 43], 'assise-parle': [44, 45], couchee: [47, 48], sursaut: [[49, 49, 49], 50], 'tient-tete': [51, 52], colere: [53, 54],
-  'prend-mains': [55, 56], bras: [57, 58], arc: [59, 60], compte: [61, 62], larmes: [63, 64], col: [65, 66], 'ferme-doigts': [67, 68], main: [69, 70], fleche: [[71, 71, 71], 72]
+  'prend-mains': [55, 56], bras: [57, 58], arc: [59, 60], compte: [61, 62], larmes: [63, 64], col: [65, 66], 'ferme-doigts': [67, 68], main: [69, 70], fleche: [[71, 71, 71], 72],
+  // la main plonge dans les cendres, ressort grise, puis elle l’essuie sur sa cape
+  essuie: [[26, 26, 28, 28, 28, 29, 29, 29, 29, 29, 73, 74, 73, 74, 73, 74, 73, 74], 26, 27]
 };
 const pose_ = (qui, nom, vers = 1) => {
   const l = (qui === 'Lisa' ? POSES_L : POSES_E)[nom], suite = Array.isArray(l[0]) ? l[0] : undefined, reste = suite ? l.slice(1) : l;
@@ -103,7 +105,7 @@ GESTES({
   'feu-lisa-entre': va_('Lisa', [160, 154], 'debout', 1, { de: ['gauche', 154], retrait: -40 }),
   'feu-fumee': { ...OBJET_, qui: 'fumee', img: 'fumee', de: [222, 124], cote: [48, 90], ancre: [24, 86], boucle: [0, 1, 2, 3, 4, 5, 6, 7], ips: 7, lent: 1, fond: 500, z: 40 },
   'feu-lisa-approche': va_('Lisa', [172, 152], 'genou'),
-  'feu-lisa-cendres': va_('Lisa', [172, 152], 'cendres'),
+  'feu-lisa-cendres': va_('Lisa', [172, 152], 'essuie'),
   'feu-arc': { ...OBJET_, qui: 'arc', img: 'arc-sol', de: [140, 160], cote: [70, 40], ancre: [35, 30], attente: 500, fond: 200, z: -10 },
   'feu-arc-repris': { ...OBJET_, qui: 'arc', img: 'arc-sol', cote: [70, 40], ancre: [35, 30], sort: true },
   'feu-elodie-tourne': va_('Elodie', [274, 160], 'genou', -1, { par: [[150, 172], [240, 172]], vitesse: 62 }),
@@ -343,7 +345,7 @@ Huit bols. Huit cuillères. Personne n’a eu le temps de s’asseoir.
 [[sinon]]
 [[geste: feu-lisa-cendres, feu-arc]]
 
-Lisa plonge la main dans les cendres et la retire, grise et froide.
+Lisa plonge la main dans les cendres et la retire, grise et froide. Elle s’essuie les doigts sur sa cape, très vite. Elle fait toujours ça.
 
 **Lisa :** Ils sont partis ce matin. Pendant qu’on écoutait les arbres.
 
@@ -558,7 +560,7 @@ Lisa ne plaisante pas. Elle réfléchit, longtemps, comme toujours quand elle a 
 
 [[geste: l-assise-parle]]
 
-**Lisa :** Je serai à côté. Alors on décide maintenant. Si ça déborde, qu’est-ce que je fais ?
+**Lisa :** Tu n’es pas la seule à avoir peur de tes mains, Elo. Je serai à côté. Alors on décide maintenant. Si ça déborde, qu’est-ce que je fais ?
 
 [[geste: e-assise]]
 

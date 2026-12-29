@@ -25,7 +25,7 @@ const PERSOS = {
   'Elodie':   { img: 'plateforme/img/persos/elodie.png' },
   'Christine': { img: 'plateforme/img/persos/mere-elodie.png' },
   'Gaetan':   { img: 'plateforme/img/persos/pere-elodie.png' },
-  'Lisa':     { img: 'plateforme/img/persos/lisa.png' },
+  'Lisa':     { img: 'plateforme/img/persos/lisa.png?v=2' },
   'Ormond':   { img: 'plateforme/img/persos/ormond.png' },
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
   'Tobie':    { img: 'plateforme/img/persos/tobie.png' },
@@ -317,7 +317,7 @@ const INTERIEURS = {
     ]
   },
   'place-roc': {
-    nom: 'La place de Roc-aux-Cerfs', dehors: true, image: 'plateforme/img/lieux/place-roc.png', animee: 'plateforme/img/lieux/place-roc-animee.webp', largeur: 1920, hauteur: 1080,
+    nom: 'La place de Roc-aux-Cerfs', dehors: true, image: 'plateforme/img/lieux/place-roc.png?v=2', animee: 'plateforme/img/lieux/place-roc-animee.webp?v=2', largeur: 1920, hauteur: 1080,
     ambiance: 'Fin d’après-midi, jour de marché',
     texte: 'Tout le village passe par ici : pour l’eau, pour le fromage, ou juste pour les nouvelles.',
     batiments: [
@@ -357,7 +357,7 @@ const INTERIEURS = {
     ]
   },
   'bergerie-roc': {
-    nom: 'La bergerie', dehors: true, image: 'plateforme/img/lieux/bergerie-roc.png', animee: 'plateforme/img/lieux/bergerie-roc-animee.webp', largeur: 1920, hauteur: 1080,
+    nom: 'La bergerie', dehors: true, image: 'plateforme/img/lieux/bergerie-roc.png?v=2', animee: 'plateforme/img/lieux/bergerie-roc-animee.webp?v=2', largeur: 1920, hauteur: 1080,
     ambiance: 'Aux dernières maisons, face aux sommets',
     texte: 'Une grange basse, un grand enclos et des cloches dans tous les sens.',
     batiments: [
@@ -389,7 +389,7 @@ const INTERIEURS = {
     ]
   },
   'belvedere-roc': {
-    nom: 'Le belvédère', dehors: true, image: 'plateforme/img/lieux/belvedere-roc.png', animee: 'plateforme/img/lieux/belvedere-roc-animee.webp', largeur: 1920, hauteur: 1080,
+    nom: 'Le belvédère', dehors: true, image: 'plateforme/img/lieux/belvedere-roc.png?v=2', animee: 'plateforme/img/lieux/belvedere-roc-animee.webp?v=2', largeur: 1920, hauteur: 1080,
     ambiance: 'Au soleil couchant, face au sud',
     texte: 'D’ici, on voit les cols, la forêt et l’Empire. C’est la plus belle vue du village, et la mieux gardée.',
     batiments: [
@@ -425,7 +425,7 @@ const INTERIEURS = {
     ]
   },
   'maison-lisa': {
-    nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png', animee: 'plateforme/img/interieurs/maison-lisa-rdc-animee.webp', largeur: 1920, hauteur: 1080,
+    nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png?v=2', animee: 'plateforme/img/interieurs/maison-lisa-rdc-animee.webp?v=2', largeur: 1920, hauteur: 1080,
     ambiance: 'Le rez-de-chaussée, à la tombée du jour', persos: ['Lisa', 'Clem'],
     texte: 'Une grande pièce de bois et de pierre, où tout est prêt pour repartir en montagne.',
     batiments: [
@@ -598,20 +598,20 @@ const FILMS = {
   },
   'attaque-loup': {
     titre: 'L’attaque du loup', sousTitre: 'Elodie, Lisa et un grand loup brun', lieu: 'combe/foret',
-    planche: 'plateforme/films/attaque-loup.webp?v=2', affiche: 'plateforme/films/attaque-loup-affiche.png',
+    planche: 'plateforme/films/attaque-loup.webp?v=3', affiche: 'plateforme/films/attaque-loup-affiche.png?v=2',
     largeur: 320, hauteur: 180, sol: true, sous: 99, colonnes: 16, images: 429,
     description: 'Un grand loup brun jaillit des buissons et frappe Elodie, qui bloque avec sa hache et vole en arrière. Trois flèches l’arrêtent ; Lisa accourt en criant « Elooo !!! ». Elodie répond « Je vais bien », se relève, et toutes deux font face au loup.'
   },
   // Les deux suites de « L'attaque du loup », jouées seulement dans l'aventure d'Elodie (pas de « lieu » : elles n'apparaissent pas sur la carte).
   'loup-combat': {
     titre: 'Le combat', sousTitre: 'Elodie et Lisa contre le loup',
-    planche: 'plateforme/films/loup-combat.webp?v=2', affiche: 'plateforme/films/loup-combat-affiche.png',
+    planche: 'plateforme/films/loup-combat.webp?v=3', affiche: 'plateforme/films/loup-combat-affiche.png?v=2',
     largeur: 320, hauteur: 180, sol: true, sous: 99, colonnes: 16, images: 291,
     description: 'Le loup esquive la flèche de Lisa et charge Elodie, qui saute en arrière et le repousse d’un coup de hache. Il se jette alors sur Lisa. Elodie bondit et l’arrête en plein saut. Le loup retombe, tente de se relever, puis ne bouge plus.'
   },
   'loup-poids': {
     titre: 'Le poids', sousTitre: 'La magie d’Elodie déborde',
-    planche: 'plateforme/films/loup-poids.webp?v=2', affiche: 'plateforme/films/loup-poids-affiche.png',
+    planche: 'plateforme/films/loup-poids.webp?v=3', affiche: 'plateforme/films/loup-poids-affiche.png?v=2',
     largeur: 320, hauteur: 180, sol: true, sous: 99, colonnes: 16, images: 435,
     description: 'Elodie lâche sa hache et avance les mains vides. Le loup bondit : sa magie de gravité l’arrête en l’air, puis l’écrase au sol jusqu’à ce qu’il perde connaissance. Elodie s’évanouit à son tour, et Lisa accourt. Quand elle rouvre les yeux, le loup dort, un pansement autour du flanc, et Lisa est à genoux près de lui.'
   },

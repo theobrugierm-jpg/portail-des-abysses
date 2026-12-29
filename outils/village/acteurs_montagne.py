@@ -10,6 +10,8 @@ def lisa_p(vue='f', **k):
     t = personne('41664c', '7a4a34', 4, vue, chale='2f5a3c', **{'dec': .37, **k}); C = deg('7a4a34'); d = -1 if vue == 'q' else 1
     if vue == 'd': t.peindre(t.boite(-6, -34, 6, -15) & (np.abs(t.X) < 6.5 - (t.Y + 34) * .08), tons(C, np.clip(.56 + np.sin(t.X * 1.2) * .16, 0, .99)))
     else: [t.rect(x, -29, x + 2, -16, C[3]) for x in ((-7, 5) if vue == 'f' else (-6 * d - 1,))]
+    if vue == 'd': [t.rect(2 + (y > -24), y, 3 + (y > -24), y, hexa('c4bfb9')) for y in range(-32, -15)]                       # sa mèche grise
+    else: x = -7 if vue == 'f' else -6 * d - 1; t.rect(x, -29, x + (vue != 'f'), -17, hexa('c4bfb9'))
     for y in range(-34, -5): x = round(9 * (1 - ((y + 20) / 15) ** 2) * .6) + 7; t.rect(-x * d, y, -x * d + 1, y, R['neuf'][4])
     return t.contour()
 

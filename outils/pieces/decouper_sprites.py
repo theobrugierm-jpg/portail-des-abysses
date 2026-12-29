@@ -169,16 +169,16 @@ def definitions():
            couper(l1, [(44, 25, 54, 52)], exclure=set(L['vert'])))
     ajoute('lisa', 'lisa_bottes', 'pieds', 'Paire de bottes de cuir hautes', 'F1', l1,
            couper(l1, [(26, 50, 47, 61)], exclure=set(L['vert']) | {'fde4cc', 'f4a07c'}))
-    # Lignée du 21/12/2026 (outils/lisa/) : sprites entiers, pièces de tenue des formes 2 à 4, arcs en objet
+    # Lignée de cendre du 29/12/2026 (outils/lisa/) : sprites entiers, pièces de tenue des formes 2 à 4, arcs en objet
     plein = lambda c: {(x, y) for y in range(c.height) for x in range(c.width) if c.getpixel((x, y))[3]}
-    for i, titre in enumerate(('chasseuse', 'pisteuse', 'archère sylvaine', "Flèche d'Erigne")):
+    for i, titre in enumerate(('chasseuse', 'pisteuse', 'archère de cendre', "Flèche d'Erigne")):
         ajoute('lisa', 'lisa_f%d_complet' % (i + 1), 'personnages', 'Lisa, %s (forme %d), sprite entier' % (titre, i + 1), 'F%d' % (i + 1), lisa[i], plein(lisa[i]))
     for nom, fam, usage in (
             ('f2-foulard', 'tissus', 'Foulard vert de pisteuse'),
             ('f2-epauliere', 'armure', 'Épaulière de cuir'),
             ('f2-tunique', 'tissus', 'Pans de tunique verte rallongés'),
             ('f2-revers', 'pieds', 'Revers verts des bottes'),
-            ('f2-cape', 'tissus', 'Longue cape de forêt au vent'),
+            ('f2-cape', 'tissus', 'Longue cape de forêt au vent, pointes en cendre'),
             ('f3-fermoir', 'or', 'Fermoir doré à gemme verte'),
             ('f3-ceinture', 'or', 'Ceinture dorée à gemme verte'),
             ('f3-jupe', 'tissus', 'Jupe de feuilles'),
@@ -186,21 +186,21 @@ def definitions():
             ('f3-revers', 'pieds', "Revers d'or et de feuilles des bottes"),
             ('f3-lierre', 'accessoires', 'Lierre des bottes'),
             ('f3-diademe', 'coiffes', 'Diadème fin à gemme verte'),
-            ('f3-cape', 'tissus', "Longue cape de forêt ourlée d'or"),
+            ('f3-cape', 'tissus', "Longue cape gagnée par la cendre, ourlée de braise"),
             ('f4-plastron', 'armure', 'Plastron de bois sombre à grande gemme'),
             ('f4-ceinture', 'or', 'Large ceinture dorée à gemme'),
-            ('f4-jupe', 'tissus', "Jupe de feuilles à pointes d'or"),
-            ('f4-epaulieres', 'armure', 'Épaulières de bois sombre et de feuilles'),
+            ('f4-jupe', 'tissus', "Jupe de feuilles de cendre à pointes d'or"),
+            ('f4-epaulieres', 'armure', 'Épaulières de bois brûlé et de feuilles de cendre'),
             ('f4-brassard', 'armure', 'Brassard doré'),
-            ('f4-jambieres', 'armure', 'Jambières de bois à rune verte'),
-            ('f4-couronne', 'coiffes', 'Couronne de laurier sur bandeau doré'),
-            ('f4-cape', 'tissus', 'Grande cape brodée de runes vertes')):
+            ('f4-jambieres', 'armure', 'Jambières de bois brûlé à rune de braise'),
+            ('f4-couronne', 'coiffes', 'Couronne de laurier de cendre sur bandeau doré'),
+            ('f4-cape', 'tissus', 'Grande cape de cendre brodée de runes de braise')):
         c = ouvre('lisa-pieces/' + nom)
         ajoute('lisa', 'lisa_' + nom.replace('-', '_'), fam, usage, nom[:2].upper(), c, plein(c))
-    for i, usage in enumerate(('arc de chasse en frêne', "bois d'if, premières feuilles", "lierre, bagues d'or, première rune éteinte",
-                               'bois sombre, rameau tressé, runes vertes allumées, corde de lumière')):
+    for i, usage in enumerate(('arc de chasse en frêne', "bois d'if, bouts brûlés, feuilles fanées", "veines de braise, bagues d'or",
+                               'bois brûlé qui se fend en éclats de braise, corde de feu')):
         c = ouvre('arc-lisa-f%d' % (i + 1))
-        ajoute('lisa', 'arc_lisa_f%d' % (i + 1), 'armes', 'Arc « Branche vivante », palier %d : %s (objet 64×64)' % (i + 1, usage), 'objet 64', c, plein(c))
+        ajoute('lisa', 'arc_lisa_f%d' % (i + 1), 'armes', 'Arc de Lisa, palier %d : %s (objet 64×64)' % (i + 1, usage), 'objet 64', c, plein(c))
 
     # ---------------- Elodie F1 (regarde à droite) ----------------
     e1 = elo[0]
@@ -336,7 +336,7 @@ def definitions():
         ajoute('theo', nom, 'armes', usage, 'objet', c, {(x, y) for y in range(c.height) for x in range(c.width) if pc[x, y][3]})
     # ---------------- Sprites entiers (toutes les formes) de Lisa, Elodie et Tobie ----------------
     tout = lambda c, q: {(x, y) for y in range(c.height) for x in range(c.width) if q[x, y][3]}
-    for perso, imgs, noms in (('lisa', lisa, ('chasseuse', 'pisteuse', 'archère sylvaine', 'Flèche d\'Erigne')),
+    for perso, imgs, noms in (('lisa', lisa, ('chasseuse', 'pisteuse', 'archère de cendre', 'Flèche d\'Erigne')),
                               ('elodie', elo, ('fermière', 'bûcheronne', 'gardienne du Bosquet', 'Cœur-de-Roc'))):
         for i, (c, n) in enumerate(zip(imgs, noms), 1):
             ajoute(perso, '%s_f%d_complet' % (perso, i), 'personnages', '%s, %s (sprite entier, forme %d)' % (perso.capitalize(), n, i), 'F%d' % i, c, tout(c, c.load()))
@@ -641,7 +641,7 @@ def main():
                   'note': 'Généré par Théo sur sprite-ai.art puis découpé. Retourné pour regarder à droite. '
                           'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'lisa': {'nom': 'Lisa, formes 1 à 4 (sprites validés)',
-                 'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : sprite entier et pièces de tenue ; arc « Branche vivante » en objet 64×64 (dessin : outils/lisa/).'},
+                 'note': 'Forme 1 découpée pièce par pièce ; formes 2 à 4 : sprite entier et pièces de tenue ; arc de Lisa en objet 64×64 (dessin : outils/lisa/).'},
         'exemples': {'nom': 'Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)',
                      'note': 'Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. '
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},

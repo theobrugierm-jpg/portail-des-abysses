@@ -11,10 +11,10 @@ const CERF_ = { lieu: 'trouee', fixe: true, origine: [120, 24], sous: 104, cadre
 AVENTURE({
   id: 'chapitre-1', nom: 'Chapitre 1', titre: 'La première faille',
   films: {
-    'cerf-poids':  { planche: 'plateforme/films/cerf-poids.webp', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 191, ips: 30 },
-    'cerf-doux-1': { planche: 'plateforme/films/cerf-doux-1.webp', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 72, ips: 15 },
-    'cerf-doux-2': { planche: 'plateforme/films/cerf-doux-2.webp', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 53, ips: 15 },
-    'cerf-doux-3': { planche: 'plateforme/films/cerf-doux-3.webp', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 60, ips: 15 },
+    'cerf-poids':  { planche: 'plateforme/films/cerf-poids.webp?v=2', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 191, ips: 30 },
+    'cerf-doux-1': { planche: 'plateforme/films/cerf-doux-1.webp?v=2', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 72, ips: 15 },
+    'cerf-doux-2': { planche: 'plateforme/films/cerf-doux-2.webp?v=2', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 53, ips: 15 },
+    'cerf-doux-3': { planche: 'plateforme/films/cerf-doux-3.webp?v=2', largeur: 560, hauteur: 204, sol: true, colonnes: 16, images: 60, ips: 15 },
     'cerf-soin':   { planche: 'plateforme/films/cerf-soin.webp', largeur: 320, hauteur: 180, sol: true, colonnes: 8, images: 90, ips: 15 }
   },
   decors: {

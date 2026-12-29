@@ -33,7 +33,7 @@ AVENTURE({
   },
   persos: {
     'Elodie':    { img: 'plateforme/img/persos/elodie-f2.png', pied: 61 },
-    'Lisa':      { img: 'plateforme/img/persos/lisa-f2.png', pied: 60 },
+    'Lisa':      { img: 'plateforme/img/persos/lisa-f2.png?v=2', pied: 60 },
     'Christine': { img: 'plateforme/img/persos/mere-elodie.png', pied: 62 },
     'Son père':  { img: 'plateforme/img/persos/pere-elodie.png', pied: 62 },
     'L’aubergiste':  { img: 'plateforme/img/persos/aubergiste.png' },
@@ -48,8 +48,8 @@ AVENTURE({
   // [[film: …]] se joue alors directement dans ce décor.
   // Courtes scènes propres à l'aventure (outils/aventure/diner.py) : ips = images par seconde, sol = planche avec son sol dessiné.
   films: {
-    'diner-poing':  { planche: 'plateforme/films/diner-poing.webp', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 26, ips: 12 },
-    'diner-coffre': { planche: 'plateforme/films/diner-coffre.webp', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 64, ips: 12 }
+    'diner-poing':  { planche: 'plateforme/films/diner-poing.webp?v=2', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 26, ips: 12 },
+    'diner-coffre': { planche: 'plateforme/films/diner-coffre.webp?v=2', largeur: 224, hauteur: 110, sol: true, colonnes: 8, images: 64, ips: 12 }
   },
   decors: {
     'buche-avant': { film: 'elodie-bois', boucle: [0, 27], bas: 136, dedans: ['Elodie'], image: 'plateforme/img/aventure/clairiere.png?v=2', cadre: [50, 60, 1] },
@@ -64,17 +64,17 @@ AVENTURE({
     // la même salle avant l'aube, et les parents couchés
     'salle-nuit': { lieu: 'maison', image: 'plateforme/img/aventure/salle-nuit.png', planche: 'plateforme/img/aventure/salle-nuit-animee.webp', cadre: [50, 50, 1], bas: 130, lumiere: 'nuit', zone: [0, 220], places: {} },
     // le dîner en gros plan (outils/aventure/diner.py) : tout le monde est déjà dessiné autour de la table ; sous = rangées de sol dessinées sous l'image, zone = colonnes à ne jamais couper, fond = image assombrie derrière, sur téléphone
-    diner:          { lieu: 'diner', image: 'plateforme/img/aventure/diner.png', planche: 'plateforme/img/aventure/diner-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    diner:          { lieu: 'diner', image: 'plateforme/img/aventure/diner.png?v=2', planche: 'plateforme/img/aventure/diner-animee.webp?v=2', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     // entree = un geste joué une fois à l'arrivée, avant la boucle : il pose sa cuillère, il se lève, Lisa trace la semelle, Christine donne le pot
-    'diner-calme': { lieu: 'diner', image: 'plateforme/img/aventure/diner-calme.png', planche: 'plateforme/img/aventure/diner-calme-animee.webp', entree: { planche: 'plateforme/films/diner-pose.webp', colonnes: 8, images: 32, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-leve': { lieu: 'diner', image: 'plateforme/img/aventure/diner-leve.png', planche: 'plateforme/img/aventure/diner-leve-animee.webp', entree: { planche: 'plateforme/films/diner-leve.webp', colonnes: 8, images: 32, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-trace':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-trace.png', planche: 'plateforme/img/aventure/diner-trace-animee.webp', entree: { planche: 'plateforme/films/diner-trace.webp', colonnes: 8, images: 25, ips: 7 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-poing':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-poing.png', planche: 'plateforme/img/aventure/diner-poing-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-hache':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-hache.png', planche: 'plateforme/img/aventure/diner-hache-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-calme': { lieu: 'diner', image: 'plateforme/img/aventure/diner-calme.png?v=2', planche: 'plateforme/img/aventure/diner-calme-animee.webp?v=2', entree: { planche: 'plateforme/films/diner-pose.webp?v=2', colonnes: 8, images: 32, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-leve': { lieu: 'diner', image: 'plateforme/img/aventure/diner-leve.png?v=2', planche: 'plateforme/img/aventure/diner-leve-animee.webp?v=2', entree: { planche: 'plateforme/films/diner-leve.webp?v=2', colonnes: 8, images: 32, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-trace':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-trace.png?v=2', planche: 'plateforme/img/aventure/diner-trace-animee.webp?v=2', entree: { planche: 'plateforme/films/diner-trace.webp?v=2', colonnes: 8, images: 25, ips: 7 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-poing':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-poing.png?v=2', planche: 'plateforme/img/aventure/diner-poing-animee.webp?v=2', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-hache':{ lieu: 'diner', image: 'plateforme/img/aventure/diner-hache.png?v=2', planche: 'plateforme/img/aventure/diner-hache-animee.webp?v=2', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     // fixe = courte scène jouée sur place, sans bouger le cadre ; décrite dans « films » ci-dessous
-    'avant-poing':  { lieu: 'diner', film: 'diner-poing', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-trace.png', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'avant-coffre':  { lieu: 'diner', film: 'diner-coffre', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-poing.png', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
-    'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png', planche: 'plateforme/img/aventure/diner-baume-animee.webp', entree: { planche: 'plateforme/films/diner-baume.webp', colonnes: 8, images: 17, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'avant-poing':  { lieu: 'diner', film: 'diner-poing', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-trace.png?v=2', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'avant-coffre':  { lieu: 'diner', film: 'diner-coffre', fixe: true, boucle: [0, 0], image: 'plateforme/img/aventure/diner-poing.png?v=2', zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
+    'diner-baume':  { lieu: 'diner', image: 'plateforme/img/aventure/diner-baume.png?v=2', planche: 'plateforme/img/aventure/diner-baume-animee.webp?v=2', entree: { planche: 'plateforme/films/diner-baume.webp?v=2', colonnes: 8, images: 17, ips: 8 }, taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie', 'Lisa', 'Christine', 'Son père'] },
     'aube-pierre':  { image: 'plateforme/img/aventure/aube-pierre.png', planche: 'plateforme/img/aventure/aube-pierre-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'aube-baume':   { image: 'plateforme/img/aventure/aube-baume.png', planche: 'plateforme/img/aventure/aube-baume-animee.webp', taille: [224, 110], zone: [14, 210], sous: 74, fond: 'plateforme/img/aventure/salle.png', cadre: [50, 50, 1], bas: 114, dedans: ['Elodie'] },
     'clairiere-soir': { zone: [2, 264], image: 'plateforme/img/aventure/clairiere.png?v=2', sol: true, sous: 89, taille: [288, 162], cadre: [50, 60, 1], bas: 148, lumiere: 'soir', places: { Elodie: [130, 143], Lisa: [206, 138] } },
@@ -597,6 +597,8 @@ Lisa trempe un doigt dans son verre et trace la semelle sur la table. Trois poin
 [[decor: diner-poing]]
 
 **Son père :** Ils ont signé. Ils ont signé, et ils sont chez nous !!!
+
+*Lisa a glissé sa main sous la table. Je n’ai pas besoin de regarder pour le savoir.*
 
 Personne ne parle pendant un long moment. Le feu craque.
 

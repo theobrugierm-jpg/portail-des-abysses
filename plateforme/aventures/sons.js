@@ -76,7 +76,7 @@
     'gueri-se-leve': [[200, 'naseaux', .4], [700, 'pas-lourd', .4]], 'gueri-s-eloigne': [[1700, 'naseaux', .35]], 'malade-se-leve': [[300, 'naseaux', .5], [1100, 'pas-lourd', .5]], 'malade-releve': [[200, 'naseaux', .5], [700, 'pas-lourd', .5]],
     'pot-range-poids': [[200, 'pot', .4]], 'pot-range-doux': [[200, 'pot', .4]], 'depart-lisa-bande': [[200, 'tissu', .4, 1300, 2]], 'depart-lisa-serre': [[400, 'tissu-2', .4]],
     // ---------- le camp ----------
-    'feu-lisa-cendres': [[900, 'tissu', .25]], 'feu-arc': [[100, 'pose', .3]], 'feu-elodie-papier': [[100, 'page-2', .5]], 'feu-lettre': [[0, 'page', .4]],
+    'feu-lisa-cendres': [[900, 'tissu', .25], [3600, 'tissu', .25], [4600, 'tissu', .2]], 'feu-arc': [[100, 'pose', .3]], 'feu-elodie-papier': [[100, 'page-2', .5]], 'feu-lettre': [[0, 'page', .4]],
     'tente-elodie-manteaux': [[900, 'tissu', .4]], 'cages-elodie-seau': [[1100, 'seau', .4]],
     'arbre-elodie-ballot': [[900, 'tissu', .35]], 'arbre-lisa-ballot': [[1200, 'tissu', .35]], 'arbre-lisa-arrache': [[300, 'couteau', .5]], 'arbre-ecorce': [[0, 'hache', .15]],
     // ---------- la nuit, l'aube, le carrefour ----------

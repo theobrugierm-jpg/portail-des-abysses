@@ -1,14 +1,12 @@
 """Lignée de Lisa (validée par Théo le 21/12/2026) : formes 2 à 4 habillées par-dessus la forme 1,
 sans toucher au visage ni aux cheveux, avec l'arc « Branche vivante » (arc_lisa.py).
-Usage (depuis la racine du dépôt) : python3 outils/lisa/lignee_lisa.py
--> outils/sprites-ia/lisa-f2..f4.png, lisa-f4-anim.png (6 images côte à côte) et lisa-pieces/ (une image par pièce de tenue)
-Ensuite : python3 outils/sprites/integrer_da.py et python3 outils/pieces/decouper_sprites.py"""
+Depuis le 29/12/2026, ce dessin vert sert de modèle à la lignée de cendre : lancer lignee_finale.py, pas ce fichier."""
 import os, math
 from PIL import Image
 import arc_lisa as R
 M, RUNE, N = R.M, R.RUNE, 64
 SPR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia')
-BASE = Image.open(os.path.join(SPR, 'lisa-f1.png')).convert('RGBA')
+BASE = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'modele', 'lisa-f1.png')).convert('RGBA')
 PIECES = {}      # nom -> image 64x64 de la pièce seule, pour la bibliothèque
 C = {**dict(zip('koOYA', M['or_'])), **dict(zip('12345', M['vert'])), **dict(zip('abcde', M['if_'])),
      **dict(zip('vwxyz', M['noyer'])), **dict(zip('pqstu', M['cuir'])), 'r': RUNE[1], 'R': RUNE[2], 'W': RUNE[3]}
@@ -116,14 +114,3 @@ def lisa(f, t=0):
             for q, c in (((x, y), C['5']), ((x + 1, y), C['4']), ((x + 1, y - 1), C['R'])) if k % 2 == 0 else (((x, y), C['W' if u % 2 else 'R']),):
                 if 0 <= q[0] < N and 0 <= q[1] < N and not p[q][3]: p[q] = c
     return im
-
-if __name__ == '__main__':
-    for f in (2, 3, 4): lisa(f).save(os.path.join(SPR, f'lisa-f{f}.png'))
-    pl = Image.new('RGBA', (6 * N, N))
-    for t in range(6): pl.paste(lisa(4, t), (t * N, 0))
-    pl.save(os.path.join(SPR, 'lisa-f4-anim.png'))
-    PIECES.clear()
-    for f in (2, 3, 4): tenue(f)
-    os.makedirs(os.path.join(SPR, 'lisa-pieces'), exist_ok=True)
-    for nom, im in PIECES.items(): im.save(os.path.join(SPR, 'lisa-pieces', nom + '.png'))
-    print(len(PIECES), 'pièces')

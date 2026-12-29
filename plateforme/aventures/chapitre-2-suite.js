@@ -20,6 +20,8 @@ ${quatre_('c-feu-frappe')}
 
 Elle le frappe à l’épaule. Puis elle laisse sa main là, et elle ne la retire plus.
 
+Elle n’a pourtant pas quitté Tobie des yeux. Elle ne surveille pas son épée. Elle regarde son visage.
+
 [[si: hache=posee]]
 *Ma hache est restée dans l’herbe, loin de moi. Papa dirait que je suis folle. Je n’ai pourtant pas envie d’aller la reprendre.*
 [[sinon]]
@@ -83,11 +85,11 @@ ${quatre_('c-feu-lune', '-la')}
 
 **Clem :** Le premier jour, je ne pensais qu’à ça. Le deuxième, Perrin m’a demandé si on en mourait. Je lui ai dit que non, sans rien en savoir. Alors maintenant, il faut que ce soit vrai.
 
-**Elodie :** C’est un soldat d’Ardance, Clem. Les siens se battaient contre nos parents.
+**Elodie :** C’est un soldat d’Ardance, Clem. Tu sais ce que les siens ont fait ici.
 
 **Clem :** Il a dix-sept ans, il n’était pas né. Il a peur du noir et il n’ose le dire à personne. Ne lui dis pas que je te l’ai dit.
 
-*Papa boite à cause d’eux. J’ai toujours cru que ça suffisait pour savoir qui ils étaient.*
+*Papa boite à cause d’eux. Je sais bien que ça ne suffit pas pour dire qui ils sont. Je le sais mieux que personne, et je l’avais quand même oublié.*
 `,
   vers: 'feu-questions-2'
 });

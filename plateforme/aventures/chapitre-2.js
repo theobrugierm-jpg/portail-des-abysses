@@ -15,12 +15,12 @@ const LIEUX_2 = [
   [/^a-(poignet|deux-mains)/, 'soir', 'poignet', [-60, 360]], [/^a-combe/, 'combe', 'combe', [-60, 400]], [/^a-vue/, 'soir', 'crete-soir', [20, 330]],
   [/^a-(repos|montre|cloche)/, 'soir', 'crete-soir', [90, 350]], [/^a-noue/, 'rive', 'rive', [-64, 400]], [/^a-/, 'rive', 'rive', [-48, 400]]
 ];
-const REFAITES_2 = /^(c-(?!feu)|g-|a-combe)/, FOUGERES_2 = /^c-(vides|ferme|ramasse|levee|tire)$/;      // planches redessinées le 29/12/2026 : adresse neuve, pour que le navigateur ne ressorte pas l'ancienne
+const INTACTES_2 = /^(gros-|a-(poignet|deux-mains|combe))/;      // sans Lisa en pied : les autres planches ont été refaites le 29/12/2026 (Lisa de cendre), adresse neuve pour que le navigateur ne ressorte pas l'ancienne
 // Trois décors par scène : « nom » la joue pendant qu'on lit ; « nom-la » reprend directement sa boucle ; « nom-film » attend que [[film: c2-nom]] la joue sans texte.
 for (const [nom, [images, a, b, ips, tranche]] of Object.entries(SCENES_2)) {
   const [, lieu, image, zone] = LIEUX_2.find(([motif]) => motif.test(nom)), film = 'c2-' + nom;
-  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp${FOUGERES_2.test(nom) ? '?v=3' : REFAITES_2.test(nom) ? '?v=2' : ''}`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
-  const base = { ...LIEU_, sol: true, lieu: 'c2-' + lieu, fixe: true, film, image: `plateforme/img/aventure/c2-${image}.png`, zone, places: {}, ralenti: nom.startsWith('gros') ? 8 : 0 };
+  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp${!INTACTES_2.test(nom) ? '?v=4' : nom === 'a-combe' ? '?v=2' : ''}`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
+  const base = { ...LIEU_, sol: true, lieu: 'c2-' + lieu, fixe: true, film, image: `plateforme/img/aventure/c2-${image}.png?v=2`, zone, places: {}, ralenti: nom.startsWith('gros') ? 8 : 0 };
   DECORS_2[nom] = { ...base, tourne: true, boucle: [a, b] };
   DECORS_2[nom + '-la'] = { ...base, tourne: true, debut: a, boucle: [a, b] };
   DECORS_2[nom + '-film'] = { ...base, boucle: [0, 0], jusque: a };
