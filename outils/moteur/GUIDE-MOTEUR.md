@@ -2,7 +2,7 @@
 
 Veille du 29/12/2026, à la demande de Théo : améliorer les outils qui fabriquent décors, animations et ambiances sonores.
 Règles nées d'un seul essai, « le ruisseau sous les hêtres » (hors histoire, affiché nulle part), **pas encore jugé par Théo**.
-Les décors en ligne gardent leurs propres scripts : rien n'est converti sans sa demande.
+Les décors en ligne gardent leurs propres scripts : rien n'est converti sans sa demande. Première demande, le 29/12/2026 : rendre le vent aux sept décors figés du chapitre 1 (voir plus bas).
 
 **[S…]** = règle tirée d'une source (liste à la fin). **[M]** = mesuré ou choisi par nous.
 
@@ -32,7 +32,7 @@ Chaque pixel retient « herbe, ton 3 », jamais un vert précis. La couleur n'es
 - Le vent agit sur les plantes elles-mêmes, pas sur « tout ce qui est de tel vert ».
 
 Ce dernier point explique un défaut réel : le vent de `outils/cerf/bosquet.py` retrouve l'herbe **à sa couleur exacte**. Au seuil du Bosquet il reconnaît 67,8 % des pixels ;
-au camp et au carrefour, recolorés avant, 0,0 %. Ces décors sont donc presque figés. [M]
+au camp et au carrefour, recolorés avant, 0,0 %. Ces décors étaient donc presque figés. [M]
 
 ## Règles de mouvement
 1. **Une seule rafale traverse l'image**, et tout lui répond : arbres, fougères, lanterne, feuilles qui tombent. Pas un hasard par plante. [S3, S4]
@@ -62,7 +62,7 @@ Mesurés sur nos 34 boucles en ligne et sur l'essai. Des signaux, pas des notes 
 | Couleurs | 133 | 97 | 86 | 192 |
 
 Le raccord compare le passage dernière → première image aux autres : au-dessous de ×1,6, il ne se remarque pas.
-**Un décor où l'on entend du vent doit bouger.** Sept n'y arrivent pas : camp, camp-feu, camp-cages, camp-lisiere, camp-arbre, carrefour, montee.
+**Un décor où l'on entend du vent doit bouger.** Sept n'y arrivaient pas : camp, camp-feu, camp-cages, camp-lisiere, camp-arbre, carrefour, montee.
 La halle et la grande salle bougent aussi très peu (moins de 1 %).
 Exception voulue : le Bosquet, « pas de vent ».
 
@@ -73,6 +73,14 @@ Exception voulue : le Bosquet, « pas de vent ».
 4. Ajouter le vent, puis **un** autre mouvement (eau, flamme, fumée). S'arrêter là, et regarder.
 5. `controle.py`, puis la boucle à vitesse réelle, avec un personnage et un dialogue devant.
 6. Choisir les sons : un lit, puis deux ou trois petits événements.
+
+## Rendre le vent à un décor déjà dessiné
+Méthode de `outils/faille/souffle.py`, pour les sept décors de jour du chapitre 1. Ils passent de 0,1 % à 3 ou 5 % d'image vivante. [M]
+1. **Redessiner le décor à chaque image** en remplaçant les pinceaux des plantes par les mêmes, penchés par le vent, avant la lumière. Rien à découper, et ce qui est devant reste devant.
+2. **Vérifier d'abord qu'avec un vent nul, l'image est identique au pixel près** à celle que Théo a validée.
+3. Accorder la force au son du décor : lisière 0,6 ; camp 0,85 ; montée 1,15.
+4. Fougères, touffes, buissons, feuillages du haut et drapeaux bougent. Troncs, tente et cages restent fixes. **L'herbe noire aussi** : que le vent ne la touche pas la rend inquiétante (choix de Claude, à confirmer par Théo).
+5. 32 images à 7 par seconde, planche deux fois plus lourde (50 Ko au lieu de 25). Taille changée : `?v=2` dans l'adresse.
 
 ## Limites
 - Un seul décor d'essai, en forêt. Ville, intérieur, neige et sable restent à écrire.

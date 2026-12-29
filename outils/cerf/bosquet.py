@@ -20,6 +20,7 @@ NOIRE = rampe('08060e 14101e 241c34 3c3054 6a5c8c')
 FEUILLE = rampe('0c2a24 14402c 205a32 34763a 5a9a44 94c454')
 
 
+HOULE = None                                               # creux des feuillages du haut, une valeur par colonne : posé par ../faille/souffle.py quand le vent passe
 def fond(t, clair=(170, 34), g=4):
     """Troncs serrés dans une lumière verte ; clair = d'où elle vient."""
     k = np.clip(np.hypot((xx - X0 - clair[0]) / 120, (yy - Y0 - clair[1]) / 52) * 3 + D.bruit(1, 9, 5) * .22, 0, 5).astype(int); t.px[:] = np.array(VERT_, np.uint8)[k]; t.op[:] = True
@@ -32,7 +33,7 @@ def fond(t, clair=(170, 34), g=4):
             t.aplat([(x + d - w * .4, 0), (x + d + w * .4, 0), (x + w * .5, pied - 8), (x + w, pied + 3), (x - w, pied + 3), (x - w * .5, pied - 8)], c)
             y = r.uniform(12, 34); s = r.choice((-1, 1)); t.trait([(x, y), (x + s * 9, y - 9), (x + s * 13, y - 18)], c, 1 + rang // 2)
     for g2, bas, c in ((11, 24, FEUILLE[2]), (12, 16, FEUILLE[1]), (13, 8, FEUILLE[0])):
-        b = bas + Y0 * .7 + 5 * D.bruit(g2, 5, 200)[0] + 2 * D.bruit(g2 + 5, 1.6, 200)[0] + 9 * np.clip((np.abs(np.arange(L) - X0 - clair[0]) - 50) / 120, 0, 1); t.px[yy < b] = c
+        b = bas + Y0 * .7 + 5 * D.bruit(g2, 5, 200)[0] + 2 * D.bruit(g2 + 5, 1.6, 200)[0] + 9 * np.clip((np.abs(np.arange(L) - X0 - clair[0]) - 50) / 120, 0, 1); t.px[yy < (b if HOULE is None else b + np.round(HOULE * bas / 24))] = c
 
 
 def rais(t, places):

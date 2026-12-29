@@ -8,6 +8,8 @@ const NUIT_ = '#949edb', AUBE_ = '#c8cce2', VEILLEE_ = '#d8bca8';
 const lieu_ = (nom, places, plus) => ({ ...LIEU_, lieu: nom, image: `plateforme/img/aventure/${nom}.png`, planche: `plateforme/img/aventure/${nom}-animee.webp`, places, ...plus });
 const fixe_ = (nom, plus) => ({ ...LIEU_, sol: true, lieu: nom, image: `plateforme/img/aventure/${nom}.png`, ...plus });
 const film_ = (id, boucle, plus) => ({ ...LIEU_, lieu: 'creux', fixe: true, film: id, boucle, image: 'plateforme/img/aventure/creux-ouvert.png', dedans: ['Elodie', 'Lisa'], ...plus });
+// en plein jour, le vent passe par rafales : une boucle deux fois plus longue (outils/faille/souffle.py)
+const vent_ = (nom, places, plus) => lieu_(nom, places, { planche: `plateforme/img/aventure/${nom}-animee.webp?v=2`, images: 32, ...plus });
 const scene_ = (id, images) => ({ planche: `plateforme/films/${id}.webp`, largeur: 560, hauteur: 204, sol: true, colonnes: 16, images, ips: 15 });
 const CREUX_ = { lieu: 'creux', zone: [14, 380] };
 
@@ -20,16 +22,16 @@ AVENTURE({
   },
   decors: {
     // le camp
-    camp: lieu_('camp', { Elodie: [56, 164], Lisa: [98, 152] }, { zone: [-14, 400] }),
+    camp: vent_('camp', { Elodie: [56, 164], Lisa: [98, 152] }, { zone: [-14, 400] }),
     'camp-tente': fixe_('camp-tente', { places: { Elodie: [186, 130], Lisa: [116, 136] }, zone: [0, 320], bas: 172 }),
     'camp-tente-manteaux': fixe_('camp-tente-manteaux', { lieu: 'camp-tente', places: { Elodie: [186, 130], Lisa: [116, 136] }, zone: [0, 320], bas: 172 }),
     'carnet-1': fixe_('carnet-1', { lieu: 'camp-tente', zone: [20, 300], dedans: ['Elodie', 'Lisa', 'Le carnet'], bas: 158 }),
     'carnet-2': fixe_('carnet-2', { lieu: 'camp-tente', zone: [20, 300], dedans: ['Elodie', 'Lisa', 'Le carnet'], bas: 158 }),
     'carnet-3': fixe_('carnet-3', { lieu: 'camp-tente', zone: [20, 300], dedans: ['Elodie', 'Lisa', 'Le carnet'], bas: 158 }),
-    'camp-feu': lieu_('camp-feu', { Elodie: [112, 162], Lisa: [160, 154] }, { zone: [30, 330], dedans: ['La lettre'] }),
-    'camp-cages': lieu_('camp-cages', { Elodie: [76, 162], Lisa: [200, 164] }, { zone: [10, 372] }),
-    'camp-lisiere': lieu_('camp-lisiere', { Elodie: [312, 128], Lisa: [150, 174] }, { zone: [30, 350] }),
-    'camp-arbre': lieu_('camp-arbre', { Elodie: [130, 162], Lisa: [194, 148] }, { zone: [30, 336] }),
+    'camp-feu': vent_('camp-feu', { Elodie: [112, 162], Lisa: [160, 154] }, { zone: [30, 330], dedans: ['La lettre'] }),
+    'camp-cages': vent_('camp-cages', { Elodie: [76, 162], Lisa: [200, 164] }, { zone: [10, 372] }),
+    'camp-lisiere': vent_('camp-lisiere', { Elodie: [312, 128], Lisa: [150, 174] }, { zone: [30, 350] }),
+    'camp-arbre': vent_('camp-arbre', { Elodie: [130, 162], Lisa: [194, 148] }, { zone: [30, 336] }),
     // le creux sous le rocher
     creux: lieu_('creux', { Elodie: [126, 160], Lisa: [78, 158] }, { lieu: 'veillee', teinte: VEILLEE_ }),
     'creux-nuit': lieu_('creux-nuit', { Elodie: [126, 160], Lisa: [62, 160] }, { ...CREUX_, zone: [14, 312], teinte: NUIT_ }),
@@ -49,8 +51,8 @@ AVENTURE({
     'derriere-ferme': film_('faille-derriere', [0, 0], { suite: true, zone: [60, 260], bas: 150, image: 'plateforme/img/aventure/derriere.png' }),
     'creux-aube': lieu_('creux-aube', { Elodie: [146, 161], Lisa: [112, 157] }, { teinte: AUBE_, zone: [14, 380] }),
     // le carrefour
-    carrefour: lieu_('carrefour', { Elodie: [122, 166], Lisa: [206, 162] }, { zone: [20, 345] }),
-    montee: lieu_('montee', { Elodie: [180, 146] }, { zone: [-20, 300] })
+    carrefour: vent_('carrefour', { Elodie: [122, 166], Lisa: [206, 162] }, { zone: [20, 345] }),
+    montee: vent_('montee', { Elodie: [180, 146] }, { zone: [-20, 300] })
   }
 });
 
