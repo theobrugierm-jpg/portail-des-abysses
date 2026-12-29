@@ -7,6 +7,7 @@ Point d'entrée de tous nos guides de pixel art (veille du 23/12/2026). Lire cet
 | un personnage ou une créature | [GUIDE-STYLE.md](sprites-ia/GUIDE-STYLE.md) (créatures : section 14 ; différencier les personnages : section 15 ; proportions, expressions et tenues en couches : section 16) | `sprites-ia/verif_style.py`, `sprites-ia/planche_controle.py` |
 | une arme ou un objet | [GUIDE-ARMES.md](armes/GUIDE-ARMES.md) | `controle_lisibilite.py arme` |
 | une ville, un quartier, un intérieur, un paysage | [GUIDE-LIEUX.md](village/GUIDE-LIEUX.md) (décor vu de côté, en couches : section 11) | `controle_lisibilite.py lieu` |
+| **un décor naturel animé, à plusieurs heures** | [GUIDE-MOTEUR.md](moteur/GUIDE-MOTEUR.md) (moteur commun, essai du 29/12/2026) | `moteur/controle.py` |
 | une animation ou une scène | [GUIDE-COMBAT.md](combat/GUIDE-COMBAT.md) (marche, bêtes, eau, feu : partie 11 ; dialogue : partie 12 ; rythmes mesurés : partie 13 ; **impact frames : partie 14** ; souplesse et gestes seconds : partie 15) | partie 10 du guide, `combat/essai_impact.py` pour compter les éclairs |
 | un son, une ambiance, une musique | [GUIDE-SONS.md](sons/GUIDE-SONS.md) | liste en fin de guide, puis l'oreille de Théo |
 

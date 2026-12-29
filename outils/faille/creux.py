@@ -148,6 +148,8 @@ def derriere(n, u=1.):
 
 
 # ---------- le carrefour ----------
+def plein_jour(a): return np.uint8(np.clip(a.astype(float) * np.array([1.05, 1.03, .98]) + 5, 0, 255))
+def jour_froid(a): return np.uint8(np.clip(a.astype(float) * np.array([.96, .98, 1.]) + 3, 0, 255))
 def carrefour():
     """Le vieux hêtre au milieu. À gauche l'herbe noire descend des hauts, quitte le chemin et file vers le village (hors du cadre, à gauche) ;
     à droite les bottes descendent vers le sud."""
@@ -158,7 +160,7 @@ def carrefour():
     K.pas_de_bottes(t, [(196 + 26 * i, float(np.interp(196 + 26 * i, (150, 220, 320, 440), (152, 152, 166, 206))) + (i % 3 - 1) * 5) for i in range(9)], (1, 4, 7))
     B.herber(t, k, ((60, 118, 130, 40), (290, 170, 150, 28), (160, 120, 46, 24)))
     B.planter(t, hetres=((160, 128, 44, 61), (322, 132, 22, 66)), rochers=((-74, 116, 20, 18, 5), (-50, 122, 10, 8, 6), (366, 226, 15, 12, 8), (-20, 218, 13, 10, 9)), fougeres=((226, 122, 3, 12), (-96, 134, 4, 14), (-88, 190, 7, 17), (40, 256, 9, 18), (300, 268, 10, 18), (-50, 272, 11, 18)))
-    a = np.uint8(np.clip(t.px.astype(float) * np.array([1.05, 1.03, .98]) + 5, 0, 255)); return a
+    return plein_jour(t.px)
 
 
 def montee():
@@ -167,7 +169,7 @@ def montee():
     cy = np.interp(SX, (-120, -20, 100, 250, 440), (92, 104, 132, 158, 176)); D.terre(t, np.abs(SY - cy) < np.interp(SX, (-120, 440), (6, 19)) + 1.6 * D.bruit(29, 7, 2))
     B.ligne_noire(t, [(460, 150), (330, 136), (240, 124), (150, 108), (60, 90), (-20, 78), (-60, 68), (-50, 62)], (15, 7), 8); B.ligne_noire(t, [(460, 214), (330, 192), (230, 178), (130, 160), (30, 134), (-50, 114), (-140, 100)], (15, 8), 9)
     B.herber(t, k, ((150, 140, 330, 60),)); B.planter(t, hetres=((-96, 146, 28, 61), (296, 118, 26, 67)), rochers=((60, 196, 17, 14, 8), (350, 238, 13, 10, 9)), fougeres=((-20, 176, 3, 14), (180, 214, 4, 15), *FOND_))
-    a = t.px.astype(float); return np.uint8(np.clip(a * np.array([.96, .98, 1.]) + 3, 0, 255))
+    return jour_froid(t.px)
 
 
 # ---------- le carnet ----------
