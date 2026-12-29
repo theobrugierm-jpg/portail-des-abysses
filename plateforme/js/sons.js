@@ -20,7 +20,7 @@ const Sons = (() => {
   }
   function preparer(nom, fichier) {
     return prets[nom] = prets[nom] || demander(fichier).then(() => {
-      const octets = Uint8Array.from(atob(donnees[nom]), c => c.charCodeAt(0)); delete donnees[nom];
+      const brut = atob(donnees[nom]), octets = new Uint8Array(brut.length); for (let i = 0; i < brut.length; i++) octets[i] = brut.charCodeAt(i); delete donnees[nom];      // vite fait : l'image ne doit pas s'arrêter
       return new Promise((oui, non) => audio.decodeAudioData(octets.buffer, oui, non));
     }).catch(e => { delete prets[nom]; throw e; });
   }

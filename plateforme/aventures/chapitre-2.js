@@ -8,27 +8,25 @@ const FILMS_2 = {}, DECORS_2 = {};
 // Où se passe chaque scène, et les colonnes à ne jamais couper. La première ligne qui correspond au nom l'emporte.
 const LIEUX_2 = [
   [/^gros-main/, 'gue', 'main', [0, 320]], [/^gros-carte/, 'infirmerie', 'carte', [0, 320]], [/^gros-carnet/, 'infirmerie', 'carnet', [0, 320]],
-  [/^duel/, 'clairiere', 'clairiere', [40, 420]], [/^c-feu/, 'nuit', 'nuit', [70, 365]], [/^(c|arrivee)-.*blesse/, 'clairiere', 'clairiere', [-44, 372]], [/^(c|arrivee)-/, 'clairiere', 'clairiere', [5, 395]],
+  [/^duel/, 'clairiere', 'clairiere', [40, 420]], [/^c-feu/, 'nuit', 'nuit', [70, 365]], [/^(c|arrivee)-.*blesse|^c-repit/, 'clairiere', 'clairiere', [-44, 372]], [/^(c|arrivee)-/, 'clairiere', 'clairiere', [5, 395]],
   [/^g-/, 'gue', 'gue', [100, 410]],
   [/^f-sortie/, 'porte', 'porte', [130, 310]], [/^f-(borne|drapeau|pied)/, 'porte', 'porte', [85, 275]], [/^f-fuite/, 'couloir', 'couloir', [0, 320]],
   [/^f-betes/, 'cages', 'cages', [-56, 415]], [/^f-(appel|libere|gland)/, 'cages', 'cages', [-90, 345]], [/^f-carnet-cherche/, 'infirmerie', 'infirmerie', [20, 350]], [/^f-/, 'infirmerie', 'infirmerie', [50, 350]],
-  [/^a-(poignet|deux-mains)/, 'soir', 'poignet', [-60, 360]], [/^a-combe/, 'combe', 'combe', [0, 320]], [/^a-vue/, 'soir', 'crete-soir', [20, 330]],
+  [/^a-(poignet|deux-mains)/, 'soir', 'poignet', [-60, 360]], [/^a-combe/, 'combe', 'combe', [-60, 400]], [/^a-vue/, 'soir', 'crete-soir', [20, 330]],
   [/^a-(repos|montre|cloche)/, 'soir', 'crete-soir', [90, 350]], [/^a-noue/, 'rive', 'rive', [-64, 400]], [/^a-/, 'rive', 'rive', [-48, 400]]
 ];
+const REFAITES_2 = /^(c-(?!feu)|g-|a-combe)/;      // planches redessinées le 29/12/2026 : adresse neuve, pour que le navigateur ne ressorte pas l'ancienne
 // Trois décors par scène : « nom » la joue pendant qu'on lit ; « nom-la » reprend directement sa boucle ; « nom-film » attend que [[film: c2-nom]] la joue sans texte.
 for (const [nom, [images, a, b, ips, tranche]] of Object.entries(SCENES_2)) {
   const [, lieu, image, zone] = LIEUX_2.find(([motif]) => motif.test(nom)), film = 'c2-' + nom;
-  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
+  FILMS_2[film] = { planche: `plateforme/films/${film}${tranche ? '-#' : ''}.webp${REFAITES_2.test(nom) ? '?v=2' : ''}`, largeur: 560, hauteur: 204, sous: 104, sol: true, colonnes: 16, images, ips, tranche };
   const base = { ...LIEU_, sol: true, lieu: 'c2-' + lieu, fixe: true, film, image: `plateforme/img/aventure/c2-${image}.png`, zone, places: {}, ralenti: nom.startsWith('gros') ? 8 : 0 };
   DECORS_2[nom] = { ...base, tourne: true, boucle: [a, b] };
   DECORS_2[nom + '-la'] = { ...base, tourne: true, debut: a, boucle: [a, b] };
   DECORS_2[nom + '-film'] = { ...base, boucle: [0, 0], jusque: a };
 }
-// Les fins de scènes très longues bougent encore un peu ; le bras blessé commence par quelques images où Elodie reprend son souffle.
-DECORS_2['arrivee-valide-fin'] = { ...DECORS_2['arrivee-valide-film'], boucle: [166, 171] };
-DECORS_2['arrivee-blesse-fin'] = { ...DECORS_2['arrivee-blesse-film'], boucle: [200, 205] };
-DECORS_2['arrivee-blesse-film'].boucle = [0, 14];
 
+for (const n of ['a-combe', 'a-combe-la', 'a-combe-film']) DECORS_2[n].etroit = [-60, 260];      // fenêtre presque carrée : la place et la halle suffisent
 // Le bon dessin selon le bras (valide, blessé) et la hache (posée, gardée). « condition » s'ajoute aux autres : un [[si]] ne peut pas en contenir un autre.
 const selon_ = (faire, condition) => [['blesse', 'cerf=doux'], ['valide', 'non cerf=doux']].flatMap(([bras, si1]) => [['posee', 'hache=posee'], ['gardee', 'non hache=posee']].map(([hache, si2]) =>
   `[[si: ${[si1, si2, condition].filter(Boolean).join(' et ')}]]\n\n${faire(bras + '-' + hache)}\n\n[[fin]]`)).join('\n\n');
@@ -496,7 +494,7 @@ ${CRI_}
 
 ${jouer_('arrivee-valide')}
 
-[[decor: arrivee-valide-fin]]
+[[decor: c-fin-valide]]
 
 ${PANIER_}
 `,
@@ -509,7 +507,7 @@ ETAPE({
 
 ${CRI_}
 
-[[decor: arrivee-blesse-film]]
+[[decor: c-repit]]
 
 **Tobie :** Vous êtes blessée. Pourquoi est-ce que vous ne l’avez pas dit ?
 
@@ -517,9 +515,9 @@ ${CRI_}
 
 **Tobie :** …
 
-[[film: c2-arrivee-blesse]]
+${jouer_('arrivee-blesse')}
 
-[[decor: arrivee-blesse-fin]]
+[[decor: c-fin-blesse]]
 
 ${PANIER_}
 `,

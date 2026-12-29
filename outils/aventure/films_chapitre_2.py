@@ -1,5 +1,5 @@
 """Range dans le jeu toutes les images du chapitre 2 : scènes dessinées (coupées en planches de 64 images), décors vides, crête et gué animés, liste des scènes.
-Les rendus viennent de ../duel/ (valide, blesse, arrivee, dialogues), ../sanglier/, ../fort/ et ../rive/, ../crete/ : un dossier chacun, dans DOSSIER/clairiere, gue, gros, fuite, finale.
+Les rendus viennent de ../duel/ (valide, blesse, arrivee, dialogues), ../sanglier/, ../fort/ et ../rive/, ../crete/ : un dossier chacun, dans DOSSIER/clairiere, gue, gros, fuite, finale (pour finale/combe : ../crete/gens.py d'abord).
 Usage : python3 films_chapitre_2.py DOSSIER   -> plateforme/films/c2-*.webp, plateforme/img/aventure/, plateforme/aventures/chapitre-2-films.js. Demande numpy, Pillow et scipy."""
 import json, math, os, sys
 from multiprocessing import Pool
@@ -23,7 +23,7 @@ def liste(d):
     l = []
     for sous, pre in (('clairiere', 'c'), ('fuite', 'f'), ('finale', 'a')):
         for n, v in json.load(open(f'{d}/{sous}/liste.json')).items(): l.append((f'{d}/{sous}/{n}.webp', 16, f'{pre}-{n}', v['images'], *v['boucle'], 15))
-    for n, k, a in (('sort', 129, 90), ('cerf', 225, 177), ('approche', 126, 78), ('lisa', 227, 185)): l.append((f'{d}/gue/gue-{n}.webp', 16, f'g-{n}', k, a, k - 1, 30))
+    for n, a in (('sort', 90), ('cerf', 177), ('approche', 78), ('lisa', 185)): l.append((f'{d}/gue/gue-{n}.webp', 16, f'g-{n}', a + 64, a, a + 63, 30))      # la boucle dure 64 images : un tour complet de l'eau
     for n, k in (('duel-valide', 612), ('duel-blesse', 474), ('arrivee-valide', 172), ('arrivee-blesse', 206)): l.append((f'{d}/clairiere/{n}.webp', 16, n, k, k - 1, k - 1, 30))
     for n, k, a in (('main', 56, 40), ('carte', 80, 64), ('carnet', 56, 40)): l.append((f'{d}/gros/{n}.webp', 8, f'gros-{n}', k, a, k - 1, 15))
     return l
