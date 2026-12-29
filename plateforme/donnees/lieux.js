@@ -23,6 +23,7 @@ const ROYAUME_PLUS = {
 const PERSOS = {
   'Elodie':   { img: 'plateforme/img/persos/elodie.png' },
   'Christine': { img: 'plateforme/img/persos/mere-elodie.png' },
+  'Gaetan':   { img: 'plateforme/img/persos/pere-elodie.png' },
   'Lisa':     { img: 'plateforme/img/persos/lisa.png' },
   'Ormond':   { img: 'plateforme/img/persos/ormond.png' },
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
@@ -277,14 +278,14 @@ const INTERIEURS = {
   },
   'maison-elodie': {
     nom: 'La maison d’Elodie', image: 'plateforme/img/interieurs/maison-elodie-rdc.png', largeur: 1920, hauteur: 1080,
-    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'Christine (la mère d’Elodie)', 'le père d’Elodie'],
+    ambiance: 'Le rez-de-chaussée, au petit matin', persos: ['Elodie', 'Christine (la mère d’Elodie)', 'Gaetan (le père d’Elodie)'],
     texte: 'Une grande salle autour du feu, l’atelier où Elodie range ses haches, et la chambre de ses parents.',
     batiments: [
       { id: 'table', nom: 'La grande table', zone: [50, 42.8, 18.1, 24.4],
         texte: 'Le repas du matin est servi : pain, pommes et fleurs du jardin.' },
       { id: 'cheminee', nom: 'La cheminée', zone: [55.9, 5, 12.8, 21.1],
         texte: 'Le feu ne s’éteint presque jamais. La marmite y mijote, le chien y dort.' },
-      { id: 'fauteuil', nom: 'Le fauteuil du père', zone: [49.7, 21.7, 6.6, 12.8], persos: ['le père d’Elodie'],
+      { id: 'fauteuil', nom: 'Le fauteuil de Gaetan', zone: [49.7, 21.7, 6.6, 12.8], persos: ['Gaetan (le père d’Elodie)'],
         texte: 'Tout près du feu, sa canne posée contre l’accoudoir.' },
       { id: 'convalescent', nom: 'Le petit convalescent', zone: [66.9, 24.4, 5.6, 8.3], persos: ['Christine (la mère d’Elodie)'],
         texte: 'Un levraut pansé, installé au chaud. Christine, la mère d’Elodie, recueille au ranch les bêtes blessées ; les plus fragiles passent d’abord par la maison.' },
@@ -293,7 +294,7 @@ const INTERIEURS = {
       { id: 'atelier', nom: 'L’atelier', zone: [14.1, 46.1, 20.9, 42.2], persos: ['Elodie'],
         texte: 'Haches, scie, établi et meule : c’est d’ici qu’Elodie part couper le bois du village. Les paniers sont pleins de sa dernière cueillette.' },
       { id: 'chambre-parents', nom: 'La chambre des parents', zone: [14.1, 5.6, 20.9, 37.8],
-        texte: 'Au rez-de-chaussée, pour éviter l’escalier au père d’Elodie.' },
+        texte: 'Au rez-de-chaussée, pour éviter l’escalier à Gaetan, le père d’Elodie.' },
       { id: 'etage', nom: 'Monter chez Elodie ↑', zone: [37.2, 3.9, 10.9, 21.1], interieur: 'chambre-elodie' },
       { id: 'sortir', nom: 'Sortir ↓', zone: [67.5, 76.1, 6.2, 8.9], remonte: true }
     ]
