@@ -43,7 +43,6 @@
 - **Sons** (Théo, 28/12/2026) : ambiances très discrètes, pas à peine audibles, ni grincement ni souffle continu. En ville, la musique est l'ambiance principale. Musique rare, à placer sur les grands moments : `SONS.musiques` par décor ou `[[musique: nom]]`, `[[musique]]` pour le silence. Le Bosquet reste sans ambiance.
 - **Crédits** (`#/credits`, dans `menu.js`) : obligatoires pour toute œuvre CC BY ou OGA-BY affichée ou jouée ; y ajouter chaque nouvel emprunt.
 - Changer l'atlas : modifier `plateforme/sources/`, puis `python3 outils/plateforme/generer_atlas.py`.
-- Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
 
 ## Jeu gacha (archive, `jeu/`)
 

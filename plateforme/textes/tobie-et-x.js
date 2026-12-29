@@ -3,7 +3,7 @@
 LIVRE({
   id: 'tobie-et-x',
   titre: 'Tobie et l’étranger',
-  sousTitre: 'Fondebraise, quelques semaines avant le début de l’histoire',
+  sousTitre: 'Fondebraise, l’été précédent',
   auteur: 'Théo',
   statut: 'Scène de référence',
   lieux: ['reliquaire', 'fondebraise', 'fondebraise/reliquaire', 'fondebraise/place/reliquaire', 'fondebraise/place/tobie'],

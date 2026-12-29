@@ -252,18 +252,6 @@
   "y_pct": 73.82
  },
  {
-  "id": "fort-veneur",
-  "nom": "Fort-Veneur",
-  "royaume": "Erigne",
-  "region": "Les Monts du Levant",
-  "type": "fort",
-  "x": 93,
-  "y": 124,
-  "visible": false,
-  "x_pct": 38.75,
-  "y_pct": 72.94
- },
- {
   "id": "port-salvene",
   "nom": "Port-Salvène",
   "royaume": "Salvène",
