@@ -11,9 +11,13 @@ ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.joi
 import elodie_combat as EC, variantes as V
 
 SPR = os.path.join(ICI, '..', 'sprites-ia')
+MODELE = os.path.join(ICI, '..', 'lisa', 'modele')          # Lisa avant la cendre : mêmes pixels, autres couleurs. Sert à reconnaître tenue, cape et arc
 ENCRE = hx('140a10')
 BOIS = [hx(c) for c in ('260e0a', '4c2016', '7a3a20', 'a65c30', 'd08c52')]           # arc de forme 2
 VERT = [hx(c) for c in ('041a18', '08362a', '105c3c', '26884a', '66bc58')]
+CHARBON = [hx(c) for c in ('160e12', '2c2226', '463a3c', '6a5a58', '9c8a84')]        # bouts de l'arc brûlés
+SAUGE = [hx(c) for c in ('0c201c', '26443a', '4c6650', '7c8f70', 'b4bc9c')]          # feuilles fanées
+DOIGTS = hx('b9b2ac')                                                              # cendre au bout des doigts
 CORDE, CORDE2 = hx('f4ecd0'), hx('c0b090')
 PEAU = V.Matiere('7a3428', 'a04c3c', 'e08c70', 'f4a07c', 'fde4cc', 'fde4cc', 'fde4cc')
 CUIR = V.Matiere('180c10', '38201e', '4a2820', '643828', '945a34', 'c48a4c', 'c48a4c')
@@ -29,11 +33,18 @@ def cerner(t):
     t.px[b] = ENCRE; t.op |= b; return t
 
 
+def bruler(b, haut, bas, axe=None):
+    """Les deux bouts de l'arc passent du bois au charbon, ton pour ton, avec une rangée de trame au passage."""
+    y, x = np.mgrid[0:b.op.shape[0], 0:b.op.shape[1]]; v = y if axe is None else axe(x, y); t = (x + y) % 2
+    m = b.op & ((v < haut - t) | (v > bas + t)); avant = b.px.copy()
+    for i, c in enumerate(BOIS): b.px[m & (avant == np.array(c)).all(2)] = CHARBON[i]
+
+
 def lisa():
     """Toile 88x72 ; le sprite 64x64 est posé en (OX, OY). Sol à y = 65."""
-    OX, OY = 6, 6; f2, f1 = (Image.open(f'{SPR}/lisa-{f}.png').convert('RGBA').load() for f in ('f2', 'f1'))
+    OX, OY = 6, 6; f2, f1, neuf = (Image.open(f).convert('RGBA').load() for f in (f'{MODELE}/lisa-f2.png', f'{SPR}/lisa-f1.png', f'{SPR}/lisa-f2.png'))
     im = Image.new('RGBA', (88, 72)); p = im.load(); P = lambda x, y, c: p.__setitem__((x + OX, y + OY), tuple(c[:3]) + (255,))
-    bois = {'%02x%02x%02x' % c[1][:3] for c in Image.open(f'{SPR}/arc-lisa-f2.png').convert('RGBA').getcolors() if c[1][3]} - {'%02x%02x%02x' % c for c in VERT}
+    bois = {'%02x%02x%02x' % c[1][:3] for c in Image.open(f'{MODELE}/arc-lisa-f2.png').convert('RGBA').getcolors() if c[1][3]} - {'%02x%02x%02x' % c for c in VERT}
     for y in range(64):
         for x in range(64):
             c = f2[x, y]; k = '%02x%02x%02x' % c[:3]
@@ -43,7 +54,7 @@ def lisa():
                 if k in bois or k not in ('38201e', '643828', '945a34', '180c10', 'fde4cc', 'f4a07c', '7a3428', '041a18', '08362a', '105c3c', '26884a'):
                     if not f1[x, y][3]: continue
                     c = f1[x, y]
-            P(x, y, c)
+            P(x, y, neuf[x, y] if c == f2[x, y] else c)
     # l'ancien bras proche s'efface : la cape et la tunique continuent dessous
     for y in range(32, 47):
         for x in range(28, 33):
@@ -57,9 +68,9 @@ def lisa():
     b = Toile(88, 72); pts = [(x + OX, y + OY) for x, y in arc]; b.trait(pts, BOIS[2], 2)
     m = b.op.copy(); clair = m & ~np.roll(m, 1, 0) | m & ~np.roll(m, -1, 1); b.px[clair] = BOIS[3]; b.px[m & ~np.roll(m, 1, 1)] = BOIS[1]
     b.trait([(56 + OX, 13 + OY), (57 + OX, 16 + OY)], BOIS[4]); b.trait([(46 + OX, 2 + OY), (47 + OX, 4 + OY)], BOIS[3]); b.trait([(46 + OX, 54 + OY), (47 + OX, 52 + OY)], BOIS[3])
-    b.contour(BOIS[0])
+    b.contour(BOIS[0]); bruler(b, 13 + OY, 45 + OY)
     for x, y, d in ((58, 12, 1), (60, 38, 1), (54, 48, 1)):                               # feuilles
-        for i, j, c in ((0, 0, 2), (1, -1, 3), (2, -1, 3), (2, -2, 4), (3, -2, 2), (1, 0, 1), (3, -1, 1)): b.pt(x + i + OX, y + j + OY, VERT[c])
+        for i, j, c in ((0, 0, 2), (1, -1, 3), (2, -1, 3), (2, -2, 4), (3, -2, 2), (1, 0, 1), (3, -1, 1)): b.pt(x + i + OX, y + j + OY, SAUGE[c])
     for y in range(23, 34): b.trait([(58 + OX, y + OY), (60 + OX, y + OY)], VERT[3 if y % 3 else 1]); b.pt(60 + OX, y + OY, VERT[4 if y % 3 else 2])
     for y, x in zip(*np.nonzero(b.op)): p[int(x), int(y)] = tuple(int(v) for v in b.px[y, x]) + (255,)
     # corde tirée jusqu'au menton, flèche encochée

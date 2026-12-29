@@ -63,12 +63,14 @@ def elodie(ecrit=False, geste=None):
     return corps, bras
 
 
-def lisa(leve, doigt=None):
-    """leve : 0 = main sur la table, 1 = tartine à la bouche ; doigt = (coude, main) quand elle trempe son doigt ou dessine sur la table."""
+def lisa(leve, doigt=None, cache=0):
+    """leve : 0 = main sur la table, 1 = tartine à la bouche ; cache : la main glisse au bord (.5), puis sous la table (1) ; doigt = (coude, main) quand elle trempe son doigt ou dessine sur la table."""
     s = ouvrir('lisa-f2'); clair = {hx('e4dcc0'), hx('c0b090')}; p0 = s.copy().load()
     corps = effacer(s, lambda x, y: y < 43 and x < 46 and not (x > 42 and p0[x, y] in clair) and not (y > 38 and x > 42))
     bras = Image.new('RGBA', (64, 64)); ME.membre(bras, [(43, 34, 2.1), (43, 38, 1.9)], BRASSARD); main(bras, 42, 40)
     if doigt: (cx, cy), (mx, my) = doigt; ME.membre(bras, [(27, 33, 2.4), (cx, cy, 2.2), (mx, my - 1, 1.9)], BRASSARD); main(bras, mx, my); ImageDraw.Draw(bras).line([mx, my + 2, mx, my + 4], fill=CHAIR[2]); return corps, bras
+    if cache == 1: ME.membre(corps, [(27, 33, 2.4), (26, 39, 2.3), (29, 47, 1.9)], BRASSARD); return corps, bras      # dessinée derrière le plateau
+    if cache: ME.membre(bras, [(27, 33, 2.4), (27, 36, 2.3), (29, 39, 1.9)], BRASSARD); main(bras, 30, 39); return corps, bras
     mx, my = round(33 + 4 * leve), round(40 - 12 * leve)
     ME.membre(bras, [(27, 33, 2.4), (29, 36, 2.3), (mx - 1, my + 1, 1.9)], BRASSARD); main(bras, mx, my)
     d = ImageDraw.Draw(bras); d.rectangle([mx - 1, my - 5, mx + 5, my - 2], fill=hx('8e5430')); d.rectangle([mx, my - 5, mx + 4, my - 3], fill=hx('f6dca0')); d.line([mx, my - 5, mx + 3, my - 5], fill=hx('fff4d0'))
@@ -119,7 +121,7 @@ def jeu_poing():
     """Deux coups : le bras monte, tient en l'air, tombe d'un coup ; la vaisselle saute, tout le monde sursaute."""
     b = dict(geste='table'); m = dict(geste='arme'); l = dict(geste='leve', dy=-1); f = dict(geste='frappe', dx=1, dy=1)
     return [b, b, m, l, l, l, {**f, 'saut': 3, 'peur': 1, 'secousse': 1}, {**f, 'saut': 2, 'peur': 1, 'secousse': -1}, {**f, 'peur': 1}, f, m, l, l, l, l,
-            {**f, 'saut': 5, 'peur': 2, 'secousse': 2, 'gouttes': 1}, {**f, 'saut': 5, 'peur': 2, 'secousse': 2, 'gouttes': 2}, {**f, 'saut': 3, 'peur': 2, 'secousse': -1, 'gouttes': 3}, {**f, 'saut': 1, 'peur': 2, 'secousse': 1, 'gouttes': 4}, {**f, 'peur': 1}, {**f, 'peur': 1}] + [f] * 5
+            {**f, 'saut': 5, 'peur': 2, 'secousse': 2, 'gouttes': 1}, {**f, 'saut': 5, 'peur': 2, 'secousse': 2, 'gouttes': 2}, {**f, 'saut': 3, 'peur': 2, 'secousse': -1, 'gouttes': 3}, {**f, 'saut': 1, 'peur': 2, 'secousse': 1, 'gouttes': 4}, {**f, 'peur': 1}, {**f, 'peur': 1}, f, {**f, 'cache': .5}] + [{**f, 'cache': 1}] * 3
 
 
 def jeu_coffre():
@@ -154,6 +156,9 @@ def jeu_baume():
 
 
 FILMS = dict(poing=jeu_poing, coffre=jeu_coffre, pose=jeu_pose, leve=jeu_leve, trace=jeu_trace, baume=jeu_baume); POSES = {'diner-leve': dict(geste='table'), 'diner-trace': dict(geste='table'), 'diner-baume': dict(geste='frappe', dx=1, dy=1), 'diner-poing': dict(geste='frappe', dx=1, dy=1), 'diner-hache': dict(geste='table', elodie='tient')}
+
+
+CACHE = ('diner-poing', 'diner-hache', 'diner-baume', 'film-coffre', 'film-baume')          # Lisa garde sa main sous la table (Théo, 29/12/2026)
 
 
 def christine(geste=None):
@@ -246,7 +251,7 @@ def scene(v, jeu=None):
     if aube: (a, b), x = elodie(True), 104; s.poser(couche(a, False, souffle(0)), x, 47, 60); bras.append((couche(b), x, 47))
     else:
         u = max(0, math.sin(2 * math.pi * (IMAGE_ / 32 - .12))) ** .5 if mange or v == 'diner-calme' else 0
-        for (a, b), x, y, m, d in ((elodie(geste=jeu.get('elodie')), 82 + peur - (3 if jeu.get('elodie') == 'prend' else 0), 47 - peur // 2, False, 0), (lisa(round(u * 3) / 3, jeu.get('doigt')), 143 + peur, 47 - peur // 2 + jeu.get('dl', 0), True, .3)): penchee(s, a, m, x, y) if m and jeu.get('dl', 0) > 5 else None; s.poser(couche(a, m, souffle(d)), x, y, 60); bras.append((couche(b, m), x, y))
+        for (a, b), x, y, m, d in ((elodie(geste=jeu.get('elodie')), 82 + peur - (3 if jeu.get('elodie') == 'prend' else 0), 47 - peur // 2, False, 0), (lisa(round(u * 3) / 3, jeu.get('doigt'), jeu.get('cache', int(v in CACHE))), 143 + peur, 47 - peur // 2 + jeu.get('dl', 0), True, .3)): penchee(s, a, m, x, y) if m and jeu.get('dl', 0) > 5 else None; s.poser(couche(a, m, souffle(d)), x, y, 60); bras.append((couche(b, m), x, y))
     # la table et ce qu'elle porte
     p = Toile(LG, 170, 0, 0); plateau(p); nu = p.a.copy()
     if aube:

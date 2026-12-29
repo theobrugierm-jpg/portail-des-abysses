@@ -51,13 +51,13 @@ def bande(c, fin, graine):
 
 
 _B = {}
-def poser(a, age, duree):
+def poser(a, age, duree, lisere=(190, 244, 150)):
     """Dessine les deux bandes sur la vue (H x L x 3). Entrée et sortie en quelques images, puis très lente dérive."""
     if not _B: _B.update(e=bande(ELODIE, True, 3), t=bande(TOBIE, False, 4))
     hh, ll = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ll]; e = min(1, age / 170); s = max(0, min(1, (age - duree + 130) / 130)); g = (1 - e) ** 2 * 340 + s ** 2 * 340; k = min(1, age / 120) * (1 - s); a *= 1 - k * np.array((.62, .66, .5))
     for nom, y0, sens, pente in (('e', 18, -1, -.045), ('t', 97, 1, -.045)):
         im = _B[nom]; der = round(sens * (g - age * .006)); haut = y0 + pente * (xx - ll / 2); v = np.floor(yy - haut).astype(int); u = xx - der + (L - ll) // 2; m = (v >= 0) & (v < H) & (u >= 0) & (u < L)
-        a[m] = im[v[m], u[m], :3]; b = ((v == -1) | (v == H) | (v == -2) | (v == H + 1)) & (u >= -400) & (u < L + 400) & (np.abs(der) < 330); a[b] = (255, 214, 140) if nom == 't' else (190, 244, 150)
+        a[m] = im[v[m], u[m], :3]; b = ((v == -1) | (v == H) | (v == -2) | (v == H + 1)) & (u >= -400) & (u < L + 400) & (np.abs(der) < 330); a[b] = (255, 214, 140) if nom == 't' else lisere
 
 
 if __name__ == '__main__':

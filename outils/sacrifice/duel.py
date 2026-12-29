@@ -1,4 +1,4 @@
-"""Le duel de Lisa et Samson en trois temps, écrit à part de la partition : arc contre épée, corps à corps, lame verte contre lame de feu.
+"""Le duel de Lisa et Samson en trois temps, écrit à part de la partition : arc contre épée, corps à corps, lame de cendre contre lame de feu.
 Chaque choc est calculé (`choc`) pour que les armes se touchent ; les effets lisent les listes COUPS, FLECHES, TRAITS, VAGUES et POUSSIERE."""
 from partition import *
 import partition as Q
@@ -15,7 +15,7 @@ TAILLES = dict(taille0=(-2, -44, 46, -.30, -2.95, 11), leve0=(-4, -28, 46, -3.88
 
 
 def touche(nom, d):
-    """Point de contact chez Lisa : à d px de la main sur la lame verte, ou décalage (x, y) depuis la main sur le bois de l'arc."""
+    """Point de contact chez Lisa : à d px de la main sur la lame de cendre, ou décalage (x, y) depuis la main sur le bois de l'arc."""
     l = nom[0] == 'l'; r = T.lisa(nom, 4 if l else 3, None, 0, 40 if l else 0, 1)[1]; x, y = r['main'][0] - T.CX_L, r['main'][1] - T.SOL_L
     if isinstance(d, tuple): return x + d[0], y + d[1]
     a = math.radians(r['lame']); return x + d * math.cos(a), y + d * math.sin(a)
@@ -152,7 +152,7 @@ def duel_lames():
     # lames engagées
     xs = choc(t + 1740, 'lverrou', 20, 'verrou0', 258, f=1.4, stop=110, te='M', tl=False); A(t + 1640, 'lhaut', None, 256, d=90); A(t + 1740, ['lverrou', 'lverrou1'], 258, p=70); S(t + 1640, 'haut0', None, xs + 3, d=90, **P_)(t + 1740, ['verrou0', 'verrou1'], xs, p=70, **P_); Q.VERROU = (t + 1740, t + 2560, 0, 0); X, Y = COUPS[-1][1:3]; Q.VERROU = (t + 1740, t + 2560, X, Y)
     COUPS.append((t + 2560, X, Y, 1.7, -1.57, 'M')); SECOUSSES.append((t + 2560, .8, (0, 1))); S(t + 2560, 'recul', xs, 380, d=380, **G_)(t + 2960, 'garde0', 380, **P_); V(t + 2560, t + 3000, 258, 208, 34, [(t + 2560, 'lsalto2'), (t + 2670, 'lsalto1'), (t + 2780, 'lsalto0'), (t + 2890, 'lvole')]); A(t + 3000, 'lpare', 208)
-    # vague de feu, croissant vert
+    # vague de feu, croissant de cendre
     S(t + 3080, 'bas0', 380, 374, d=170, **P_)(t + 3260, 'leve0', 372, **P_)(t + 3420, 'leve1', 372, **P_); trait(t + 3260, 'S', 'leve0'); SECOUSSES.append((t + 3260, .5, (-1, 0))); VAGUES.append((t + 3270, t + 3780, 330, 70, 0, 0, 'F'))
     V(t + 3330, t + 4060, 208, 216, 66, [(t + 3330, 'lvrille0'), (t + 3430, 'lvrille1'), (t + 3530, 'lhautv'), (t + 3680, 'lvole'), (t + 3860, 'lplonge')]); trait(t + 3680, 'L', 'lvole', False, 66); kx, ky = lame_s('hori1', 14); VAGUES.append((t + 3690, t + 3930, 258, 372 + kx, 92, -ky, 'V'))
     S(t + 3760, 'hori0', 372, **P_)(t + 3930, 'hori1', 372, 380, d=160, **P_)(t + 4110, 'hori2', 380, **P_); trait(t + 3930, 'S', 'hori1'); COUPS.append((t + 3930, 372 + kx, SOL + ky, 1.3, -2.4, 'V')); ARRETS.append((t + 3930, 90)); SECOUSSES.append((t + 3930, .5, (1, 0))); A(t + 4060, 'lbas', 216)

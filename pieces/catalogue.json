@@ -65344,7 +65344,7 @@
    "source": "lisa",
    "forme": "F1",
    "fichier": "nos-sprites/lisa/lisa_cheveux_longs.png",
-   "largeur": 34,
+   "largeur": 28,
    "hauteur": 33,
    "usage": "Longs cheveux châtains lâchés, mèches qui retombent vers l'arrière"
   },
@@ -65416,7 +65416,7 @@
    "fichier": "nos-sprites/lisa/lisa_f3_complet.png",
    "largeur": 52,
    "hauteur": 50,
-   "usage": "Lisa, archère sylvaine (forme 3), sprite entier"
+   "usage": "Lisa, archère de cendre (forme 3), sprite entier"
   },
   {
    "nom": "lisa_f4_complet",
@@ -65476,7 +65476,7 @@
    "fichier": "nos-sprites/lisa/lisa_f2_cape.png",
    "largeur": 25,
    "hauteur": 28,
-   "usage": "Longue cape de forêt au vent"
+   "usage": "Longue cape de forêt au vent, pointes en cendre"
   },
   {
    "nom": "lisa_f3_fermoir",
@@ -65556,7 +65556,7 @@
    "fichier": "nos-sprites/lisa/lisa_f3_cape.png",
    "largeur": 30,
    "hauteur": 30,
-   "usage": "Longue cape de forêt ourlée d'or"
+   "usage": "Longue cape gagnée par la cendre, ourlée de braise"
   },
   {
    "nom": "lisa_f4_plastron",
@@ -65586,7 +65586,7 @@
    "fichier": "nos-sprites/lisa/lisa_f4_jupe.png",
    "largeur": 13,
    "hauteur": 7,
-   "usage": "Jupe de feuilles à pointes d'or"
+   "usage": "Jupe de feuilles de cendre à pointes d'or"
   },
   {
    "nom": "lisa_f4_epaulieres",
@@ -65596,7 +65596,7 @@
    "fichier": "nos-sprites/lisa/lisa_f4_epaulieres.png",
    "largeur": 20,
    "hauteur": 9,
-   "usage": "Épaulières de bois sombre et de feuilles"
+   "usage": "Épaulières de bois brûlé et de feuilles de cendre"
   },
   {
    "nom": "lisa_f4_brassard",
@@ -65616,7 +65616,7 @@
    "fichier": "nos-sprites/lisa/lisa_f4_jambieres.png",
    "largeur": 16,
    "hauteur": 5,
-   "usage": "Jambières de bois à rune verte"
+   "usage": "Jambières de bois brûlé à rune de braise"
   },
   {
    "nom": "lisa_f4_couronne",
@@ -65626,7 +65626,7 @@
    "fichier": "nos-sprites/lisa/lisa_f4_couronne.png",
    "largeur": 16,
    "hauteur": 7,
-   "usage": "Couronne de laurier sur bandeau doré"
+   "usage": "Couronne de laurier de cendre sur bandeau doré"
   },
   {
    "nom": "lisa_f4_cape",
@@ -65636,7 +65636,7 @@
    "fichier": "nos-sprites/lisa/lisa_f4_cape.png",
    "largeur": 32,
    "hauteur": 32,
-   "usage": "Grande cape brodée de runes vertes"
+   "usage": "Grande cape de cendre brodée de runes de braise"
   },
   {
    "nom": "arc_lisa_f1",
@@ -65646,7 +65646,7 @@
    "fichier": "nos-sprites/lisa/arc_lisa_f1.png",
    "largeur": 46,
    "hauteur": 46,
-   "usage": "Arc « Branche vivante », palier 1 : arc de chasse en frêne (objet 64×64)"
+   "usage": "Arc de Lisa, palier 1 : arc de chasse en frêne (objet 64×64)"
   },
   {
    "nom": "arc_lisa_f2",
@@ -65656,7 +65656,7 @@
    "fichier": "nos-sprites/lisa/arc_lisa_f2.png",
    "largeur": 58,
    "hauteur": 57,
-   "usage": "Arc « Branche vivante », palier 2 : bois d'if, premières feuilles (objet 64×64)"
+   "usage": "Arc de Lisa, palier 2 : bois d'if, bouts brûlés, feuilles fanées (objet 64×64)"
   },
   {
    "nom": "arc_lisa_f3",
@@ -65666,7 +65666,7 @@
    "fichier": "nos-sprites/lisa/arc_lisa_f3.png",
    "largeur": 59,
    "hauteur": 59,
-   "usage": "Arc « Branche vivante », palier 3 : lierre, bagues d'or, première rune éteinte (objet 64×64)"
+   "usage": "Arc de Lisa, palier 3 : veines de braise, bagues d'or (objet 64×64)"
   },
   {
    "nom": "arc_lisa_f4",
@@ -65674,9 +65674,9 @@
    "source": "lisa",
    "forme": "objet 64",
    "fichier": "nos-sprites/lisa/arc_lisa_f4.png",
-   "largeur": 64,
-   "hauteur": 64,
-   "usage": "Arc « Branche vivante », palier 4 : bois sombre, rameau tressé, runes vertes allumées, corde de lumière (objet 64×64)"
+   "largeur": 61,
+   "hauteur": 61,
+   "usage": "Arc de Lisa, palier 4 : bois brûlé qui se fend en éclats de braise, corde de feu (objet 64×64)"
   },
   {
    "nom": "elodie_cheveux_carre",
@@ -66406,7 +66406,7 @@
    "fichier": "nos-sprites/lisa/lisa_f3_complet.png",
    "largeur": 52,
    "hauteur": 50,
-   "usage": "Lisa, archère sylvaine (sprite entier, forme 3)"
+   "usage": "Lisa, archère de cendre (sprite entier, forme 3)"
   },
   {
    "nom": "lisa_f4_complet",
@@ -70216,7 +70216,7 @@
   },
   "lisa": {
    "nom": "Lisa, formes 1 à 4 (sprites validés)",
-   "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : sprite entier et pièces de tenue ; arc « Branche vivante » en objet 64×64 (dessin : outils/lisa/)."
+   "note": "Forme 1 découpée pièce par pièce ; formes 2 à 4 : sprite entier et pièces de tenue ; arc de Lisa en objet 64×64 (dessin : outils/lisa/)."
   },
   "exemples": {
    "nom": "Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)",

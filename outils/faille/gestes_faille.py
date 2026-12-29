@@ -58,6 +58,8 @@ LISA = {
     'arc-main': vent(dict(ARC, incl=10, arc=(49, 38), tire=(46, 33), penche=1)), 'compte': vent(dict(ARC, tire=(45, 31), penche=1, tete=0)), 'larmes': vent(dict(ARC, tire=(43, 24), penche=2)),
     'col': [dict(AUTRE, arc=(54, 30), penche=3, vent=.2), dict(AUTRE, arc=(54, 32), penche=3, vent=.2, phase=1.4)], 'ferme-doigts': vent(dict(AUTRE, arc=(54, 36), penche=2)), 'main-prise': vent(dict(AUTRE, arc=(53, 39))),
     'fleche': [dict(ARC, tire=(48, 25), penche=1, vent=.2), dict(ARC, tire=(57, 27), penche=4, vent=.4)],
+    # toujours à la fin : les numéros des cases sont écrits dans chapitre-1-suite.js
+    'essuie': [dict(_g, arc=(38, 43), tire=(43, 42), vent=.1), dict(_g, arc=(36, 48), tire=(43, 42), vent=.2, phase=.6)],
 }
 
 
@@ -79,12 +81,13 @@ def lisa_couchee():
     """Enroulée dans sa cape, de dos : on ne voit que ses cheveux et la laine verte."""
     out = []
     for k in (0, 1):
-        a = np.zeros((80, 96, 4), np.uint8); V = np.array([tuple(c[:3]) for c in A.K.VERT][:5], np.uint8); R_ = np.array([GC.CC.hx(c) for c in ('4a281c', '6e3e26', '8a5230', 'b07840')], np.uint8); N_ = GC.CC.CL.D.nd.binary_dilation
+        a = np.zeros((80, 96, 4), np.uint8); V = np.array([tuple(c[:3]) for c in A.K.VERT][:5], np.uint8); R_ = np.array([GC.CC.hx(c) for c in ('4a281c', '6e3e26', '8a5230', 'b07840')], np.uint8); N_ = GC.CC.CL.D.nd.binary_dilation; GR_, CE_ = (np.array([GC.CC.hx(c) for c in l.split()], np.uint8) for l in ('4e474b 757071 a09b98 cbc6bf', '2e282c 575054 827b7a b0aaa4 b0aaa4'))
         y, x = np.mgrid[0:80, 0:96]; h = np.interp(x, (28, 34, 44, 56, 70, 82, 90), (0, 13, 17, 14, 13, 8, 0)) + k * (np.abs(x - 46) < 14); m = (77 - y <= h) & (77 - y > 0) & (h > 0)
-        n = np.clip((77 - y) / 17 + .16 * np.sin(x / 5. + y / 4), 0, .99); a[m] = np.dstack([V[np.clip(1 + n * 3.4, 0, 4).astype(int)], np.full(m.shape, 255, np.uint8)])[m]; e = GC.CC.CL.D.nd.binary_dilation(m) & ~m & (y < 78); a[e] = (*tuple(A.K.ENCRE)[:3], 255)
+        n = np.clip((77 - y) / 17 + .16 * np.sin(x / 5. + y / 4), 0, .99); a[m] = np.dstack([V[np.clip(1 + n * 3.4, 0, 4).astype(int)], np.full(m.shape, 255, np.uint8)])[m]; o = m & (x > 80 + 3 * ((y // 3) % 2)); a[o] = np.dstack([CE_[np.clip(1 + n * 3.4, 0, 4).astype(int)], np.full(m.shape, 255, np.uint8)])[o]; e = GC.CC.CL.D.nd.binary_dilation(m) & ~m & (y < 78); a[e] = (*tuple(A.K.ENCRE)[:3], 255)
         # la tête, puis les cheveux qui retombent sur l'épaule et dans l'herbe
         c = (np.hypot((x - 24) / 8.5, (y - 69) / 7.6) < 1) | (np.abs(y - np.interp(x, (22, 34, 46, 54), (66, 64, 66, 70))) < np.interp(x, (22, 36, 50, 55), (6, 5.5, 3, .5))) & (x > 21) & (x < 55) | (np.abs(x - 30 + (y - 70) * .4) < 5) & (y > 68) & (y < 77)
-        q = np.sin((y - 66) * 1.5 + 2.2 * np.sin(x / 6.) + x * .12) + .9 * (68 - y) / 8; a[c] = np.dstack([R_[np.clip((q + 1.1) * 1.35, 0, 3).astype(int)], np.full(c.shape, 255, np.uint8)])[c]; e = N_(c) & ~c & (y < 78); a[e] = (*GC.CC.hx('1c0e0c'), 255); f = (np.hypot(x - 36, (y - 61) / .5) < 2.2); a[f] = (*V[3], 255); out.append(Image.fromarray(a))
+        q = np.sin((y - 66) * 1.5 + 2.2 * np.sin(x / 6.) + x * .12) + .9 * (68 - y) / 8; nr = np.clip((q + 1.1) * 1.35, 0, 3).astype(int); a[c] = np.dstack([R_[nr], np.full(c.shape, 255, np.uint8)])[c]; gr = c & ((x > 45 + 2 * (y % 3)) | (np.abs(y - np.interp(x, (22, 34, 46), (64, 62, 65))) < .8) & (x > 20)); a[gr] = np.dstack([GR_[nr], np.full(c.shape, 255, np.uint8)])[gr];      # la mèche et les pointes grises
+        e = N_(c) & ~c & (y < 78); a[e] = (*GC.CC.hx('1c0e0c'), 255); f = (np.hypot(x - 36, (y - 61) / .5) < 2.2); a[f] = (*V[3], 255); out.append(Image.fromarray(a))
     return out
 def lisa():
     out = []
@@ -93,8 +96,18 @@ def lisa():
         elif n == 'court': out += [GC.lisa(f'court{k}') for k in range(6)]
         elif n == 'couchee': out += lisa_couchee()
         else:
-            for q in l: q = dict(q); q.pop('tete', 0); im = G.L_(**q); out.append(couteau(im, q, n) if n in ('arrache', 'couteau', 'assise-couteau', 'assise-serre', 'assise-rit') else im)
+            for q in l: q = dict(q); q.pop('tete', 0); im = G.L_(**q); im = cendre_main(im) if n == 'essuie' or n == 'cendres' and q['arc'][1] < 40 else im; out.append(couteau(im, q, n) if n in ('arrache', 'couteau', 'assise-couteau', 'assise-serre', 'assise-rit') else im)
     return out
+
+
+def cendre_main(im):
+    """La main avant sort des cendres, grise."""
+    x, y = G.MAINS_L['main']; g = [GC.CC.hx(c) for c in ('575054', '827b7a', 'b0aaa4', 'e4dfd6')]; p = im.load()
+    for i in range(round(x) - 2, round(x) + 3):
+        for j in range(round(y) - 2, round(y) + 3):
+            c = p[i, j]
+            if c[3] and c[0] > 100 and c[0] > c[2] + 20: p[i, j] = (*g[min(3, max(0, (c[0] + c[1]) // 2 - 100) // 34)], 255)
+    return im
 
 
 def couteau(im, q, n):
@@ -185,8 +198,8 @@ def veine():
     """La veine noire remonte dans le bois de l'arc."""
     def f(i):
         t = T(100, 68); t.peindre(t.X >= 0, O.tons(O.rampe('10201c 18302a 224238 305a48'), np.clip(.7 - t.Y / 100 + (O.alea(t.X // 5, t.Y // 4, 2) - .5) * .2, 0, .95))); y0 = 60 - .62 * t.X + 9 * np.sin(t.X / 26.); W = O.rampe('3a2016 6e4428 a06c3c cc9858 f0cc88'); d = t.Y - y0
-        t.peindre(np.abs(d) < 10, O.tons(W, np.clip(.62 - d * .05 + .10 * np.sin(t.X / 3 + d), 0, .95))); t.peindre((np.abs(d) >= 10) & (np.abs(d) < 11.5), h1('1c0e0a'))
-        for x, s_ in ((30, -1), (66, 1)): y = 60 - .62 * x + 9 * math.sin(x / 26); t.ligne(x, round(y + s_ * 9), x + 8, round(y + s_ * 18), W[1], 2); t.peindre(O.ell(t, x + 11, y + s_ * 20, 6, 3.4), h1('5a983e')); t.ligne(x + 7, round(y + s_ * 20), x + 15, round(y + s_ * 20), h1('b8dc6a'))
+        t.peindre(np.abs(d) < 10, O.tons(W, np.clip(.62 - d * .05 + .10 * np.sin(t.X / 3 + d), 0, .95))); brule = t.X + 5 * np.sin(t.Y / 4.) + 6 * O.alea(t.X // 2, t.Y // 2, 3) < 34; t.peindre((np.abs(d) < 10) & brule, O.tons(O.rampe('160e12 2c2226 463a3c 6a5a58 9c8a84'), np.clip(.66 - d * .05 + .10 * np.sin(t.X / 3 + d), 0, .95))); t.peindre((np.abs(d) >= 10) & (np.abs(d) < 11.5), h1('1c0e0a'))      # le bout brûlé de l'arc
+        for x, s_ in ((44, -1), (72, 1)): y = 60 - .62 * x + 9 * math.sin(x / 26); t.ligne(x, round(y + s_ * 9), x + 8, round(y + s_ * 18), W[1], 2); t.peindre(O.ell(t, x + 11, y + s_ * 20, 6, 3.4), h1('4e6a50')); t.ligne(x + 7, round(y + s_ * 20), x + 15, round(y + s_ * 20), h1('b4bc98'))
         n = min(94, 14 + 14 * i)
         for x in range(0, n): y = round(60 - .62 * x + 9 * math.sin(x / 26) + 2.6 * math.sin(x / 5.) + 1.4 * math.sin(x / 2.1)); t.rect(x, y, x, y + 1, h1('0c0814')); x % 5 == 0 and t.pt(x, y - 1, h1('6a34b0')); x % 17 == 9 and t.ligne(x, y, x + 5, y - 5, h1('0c0814'))
         return t

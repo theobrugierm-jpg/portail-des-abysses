@@ -97,7 +97,7 @@ const Aventure = (() => {
   const sprite = (n, place, d) => ({ nom: n, img: RECIT.persos[n].img, pied: RECIT.persos[n].pied, ...(d.poses || {})[n], place });
   const duree = g => (g.t || 0) + (g.suite || []).length / (g.ips || 8) * 1000 + (g.tenir || 0);
   // le bras bandé d'Elodie se voit à partir de sa blessure
-  const dessin = g => `plateforme/img/aventure/gestes/${g.img}${g.img === 'elodie-suite' && p.retient.cerf === 'doux' ? '-bande' : ''}.png`;
+  const dessin = g => `plateforme/img/aventure/gestes/${g.img}${g.img === 'elodie-suite' && p.retient.cerf === 'doux' ? '-bande' : ''}.png?v=2`;
   // Enchaîne les gestes de chacun : chaque geste part de là où le précédent s'est arrêté. Ceux de l'écran en cours se jouent, les autres sont déjà
   // finis, sauf s'ils se jouent encore : si on lit vite, une marche se termine au lieu de sauter à l'arrivée.
   function suivre(gestes, places, d) {

@@ -79,7 +79,8 @@ def hache_seule(angle):
 
 # --- Lisa : toile 120x100, sprite 64x64 posé en (OX, OY), pieds en y = SOL.
 OX, OY, LL, HL = 26, 26, 120, 100; SOL_L, CENTRE_L = OY + 59, OX + 35
-_f2 = Image.open(f'{K.SPR}/lisa-f2.png').convert('RGBA').load()
+_f2 = Image.open(f'{K.MODELE}/lisa-f2.png').convert('RGBA').load()       # l'ancien sprite dit ce qu'est chaque pixel, le nouveau donne sa couleur
+_neuf = Image.open(f'{K.SPR}/lisa-f2.png').convert('RGBA').load()
 _v = {'%02x%02x%02x' % c for c in VERT}
 def _trier():
     T, B, J, C = {}, {}, {}, {}
@@ -88,11 +89,11 @@ def _trier():
             c = _f2[x, y]
             if not c[3]: continue
             k = '%02x%02x%02x' % c[:3]
-            if y <= 24 or (x < 32 and y <= 38 and k not in _v) and not (28 <= x and y >= 32): T[x, y] = c
+            if y <= 24 or (x < 32 and y <= 38 and k not in _v) and not (28 <= x and y >= 32): T[x, y] = _neuf[x, y]
             elif x >= 45 or x >= 40 and 32 <= y <= 40 or x >= 43 or k in ('e4dcc0', 'c0b090'): continue
-            elif x <= 28 and k in _v or x <= 31 and y >= 34 and k in _v: C[x, y] = c
-            elif y <= 40 and x >= 32 or 25 <= y < 32: B[x, y] = c
-            elif 41 <= y <= 50 and 32 <= x and k in _v: J[x, y] = c
+            elif x <= 28 and k in _v or x <= 31 and y >= 34 and k in _v: C[x, y] = _neuf[x, y]
+            elif y <= 40 and x >= 32 or 25 <= y < 32: B[x, y] = _neuf[x, y]
+            elif 41 <= y <= 50 and 32 <= x and k in _v: J[x, y] = _neuf[x, y]
     return T, B, J, C
 TETE_L, BUSTE_L, JUPE_L, CAPE_L = _trier(); TETE_L.pop((51, 24), None)          # un pixel de son arc, resté devant le visage
 
@@ -102,10 +103,10 @@ def arc(im, cx, cy, incl, corde, fleche):
     p = im.load(); a = math.radians(incl); W = lambda x, y: (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)); f = 1 if corde else .72
     pts = [(-11, -23), (-9, -22), (-5, -19), (-2, -14), (0, -8), (.6, -2), (.6, 4), (0, 10), (-2, 16), (-5, 21), (-9, 24), (-11, 25)]; b = Toile(im.width, im.height)
     pts = [W(x * f + (0 if corde else -1), y * (1 if corde else 1.05)) for x, y in pts]; b.trait(pts, BOIS[2], 2); m = b.op.copy(); b.px[m & ~np.roll(m, 1, 0) | m & ~np.roll(m, -1, 1)] = BOIS[3]; b.px[m & ~np.roll(m, 1, 1)] = BOIS[1]
-    b.trait([W(-1, -5), W(0, 5)], VERT[3], 2); b.contour(BOIS[0])
+    b.trait([W(-1, -5), W(0, 5)], VERT[3], 2); b.contour(BOIS[0]); K.bruler(b, -13, 15, lambda x, y: -(x - cx) * math.sin(a) + (y - cy) * math.cos(a))
     for x, y in ((0, -15), (1, 11)):
         u, v = W(x, y)
-        for i, j, c in ((0, 0, 2), (1, -1, 3), (2, -1, 3), (2, -2, 4), (3, -2, 2), (1, 0, 1), (3, -1, 1)): b.pt(round(u) + i, round(v) + j, VERT[c])
+        for i, j, c in ((0, 0, 2), (1, -1, 3), (2, -1, 3), (2, -2, 4), (3, -2, 2), (1, 0, 1), (3, -1, 1)): b.pt(round(u) + i, round(v) + j, K.SAUGE[c])
     h, b1 = pts[0], pts[-1]
     for y, x in zip(*np.nonzero(b.op)): p[int(x), int(y)] = tuple(int(v) for v in b.px[y, x]) + (255,)
     def ligne(q0, q1, c, c2=None):
@@ -164,7 +165,7 @@ def lisa(nom, expr=None):
     for (x, y), k in JUPE_L.items(): p[x + bx, y + by] = k
     for (x, y), k in BUSTE_L.items(): p[b(x, y)] = k
     if not q['nue'] and not q.get('autre'): arc(im, *ma, q['incl'], mt if q['corde'] else None, q['fleche'])
-    main(ma, PEAUF)
+    main(ma, PEAUF); p[round(ma[0]) + 1, round(ma[1]) + 1] = K.DOIGTS + (255,)          # un peu de cendre au bout des doigts
     for (x, y), k in sorted(TETE_L.items()): p[x + tx, y + ty + (flotte(x, 29) if x < 29 else 0)] = k
     c = E.pli(e, mt, l1, l2, 1); V.membre(im, [(*e, 2.4), (*c, 2.1)], PEAU); V.membre(im, [(*c, 2.3), (*mt, 1.7)], CUIR)
     if q.get('autre'): arc(im, *mt, q['incl'], None, False)          # l'arc passé dans l'autre main : le bras avant est libre

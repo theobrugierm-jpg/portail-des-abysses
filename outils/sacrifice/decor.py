@@ -13,7 +13,7 @@ bruit, hexa = N.bruit, P.hexa
 CIEL = P.rampe('4c5464 5b6474 6d7785 818b97 98a2aa afb8bc c4cbcb d8dcd8')
 HERBE = P.rampe('18241f 22332a 304637 415c43 587350 74895f 97a478 bcc49a')
 CENDRE = P.rampe('14110f 211a18 352a26 4c3d36 675548 857261 a7947c cbb99c')
-TENDRE = P.rampe('12301e 1c4a2a 2c6a36 45903f 6bb84c 9cdc64 ccf48c f0ffc8')
+PALE = P.rampe('3a3436 554e50 706866 8a827d a39b94 bab2a9 d2cac0 e8e2d8')                    # la terre du côté de Lisa : couverte de cendre claire
 ROCHE = P.rampe('2c2430 3a2e38 4c3b42 62494c 7a5a56 957064 b08a78')
 yy, xx = np.mgrid[0:HAUT, 0:LARGE]
 
@@ -83,7 +83,7 @@ def monter():
     F['sol'], F['masque_sol'], F['val'] = sol, m, val
     # après : cratère au centre, herbe rase soufflée en rayons ; cendre à droite (le feu), herbe neuve à gauche (la terre)
     d = np.hypot(xx - CENTRE, (yy - SOL - 2) * 3.1) * (.82 + .36 * bruit(xx / 11., yy / 4., 9)); s2 = sol.copy(); an = np.arctan2((yy - SOL - 2) * 3.1, xx - CENTRE); ray = .10 * np.sin(an * 37 + 3 * bruit(xx / 9., yy / 9., 2)); v2 = np.clip(val * .82 + ray + .05, .02, .98)
-    cote = xx - CENTRE + 26 * (bruit(xx / 15., yy / 6., 12) - .5) > 0; g1 = P.alea(xx, yy, 31); sec = m & (g1 < np.clip(1.35 - d / 300., .15, 1)); s2[sec, :3] = P.tons(CENDRE, v2)[sec]; tr = m & ~cote & (g1 < np.clip(1.05 - d / 190., 0, .72)); s2[tr, :3] = P.tons(TENDRE, np.clip(v2 * .8, .02, .9))[tr]
+    cote = xx - CENTRE + 26 * (bruit(xx / 15., yy / 6., 12) - .5) > 0; g1 = P.alea(xx, yy, 31); sec = m & (g1 < np.clip(1.35 - d / 300., .15, 1)); s2[sec, :3] = P.tons(CENDRE, v2)[sec]; tr = m & ~cote & (g1 < np.clip(1.05 - d / 190., 0, .72)); s2[tr, :3] = P.tons(PALE, np.clip(v2 * .8, .02, .9))[tr]
     d3 = d * (.8 + .5 * bruit(xx / 5., yy / 2.5, 19)); cr = m & (d3 < 66); s2[cr, :3] = P.tons(CENDRE, np.clip(.16 + .26 * (d3 / 66.) ** 3 + .5 * ray + .24 * (yy > SOL + 5) * (d3 > 54) + (P.alea(xx // 2, yy, 17) - .5) * .16, .02, .98))[cr]; F['sol2'] = s2; F['dist'] = d; F['cote'] = cote; F['grain'] = g1
     q = random.Random(5); F['brins'] = [(x, y, q.randrange(4, 8) + (y > 170) * 2, min(7, 2 + q.randrange(3) + (q.random() < .15)), q.random()) for y in range(119, 199, 3) for x in (q.randrange(LARGE) for _ in range(17))]
     F['brins'] = [(x, y, h, c, g, d[min(HAUT - 1, y), x], bool(cote[min(HAUT - 1, y), x])) for x, y, h, c, g in F['brins']]
@@ -142,7 +142,7 @@ def herbes(a, t, cam, souffle, apres, choix):
         plie = souffle(x) * (1.5 + h * .28) + .7 * math.sin(td / 330 + 9 * g)
         if not apres: N.brin(a, x, y, h, c, plie, HERBE); continue
         if dist < 66 or g < 1.1 - dist / 210: continue               # rasée autour du choc
-        N.brin(a, x, y, h if not droite else max(3, h - 2), c if not droite else max(1, c - 1), plie + (2.5 if droite else -2.5), CENDRE if droite and dist < 230 else TENDRE if not droite and dist < 200 else HERBE)
+        N.brin(a, x, y, h if not droite else max(3, h - 2), c if not droite else max(1, c - 1), plie + (2.5 if droite else -2.5), CENDRE if droite and dist < 230 else PALE if not droite and dist < 200 else HERBE)
 
 
 def devant(a, t, cam, souffle, apres=False):

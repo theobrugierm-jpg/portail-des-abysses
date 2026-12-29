@@ -70,7 +70,7 @@ def ouvrir(chemin):
 S = 'outils/sprites-ia/'
 PERSOS = [
     ('Elodie', 'elodie', [('elodie-f1', 'Forme 1, fermière'), ('elodie-f2', 'Forme 2, bûcheronne'), ('elodie-f3', 'Forme 3, gardienne du Bosquet'), ('elodie-f4', 'Forme 4, Cœur-de-Roc')]),
-    ('Lisa', 'lisa', [('lisa-f1', 'Forme 1, chasseuse'), ('lisa-f2', 'Forme 2, pisteuse'), ('lisa-f3', 'Forme 3, archère sylvaine'), ('lisa-f4', "Forme 4, Flèche d'Erigne")]),
+    ('Lisa', 'lisa', [('lisa-f1', 'Forme 1, chasseuse'), ('lisa-f2', 'Forme 2, pisteuse'), ('lisa-f3', 'Forme 3, archère de cendre'), ('lisa-f4', "Forme 4, Flèche d'Erigne")]),
     ('Tobie', 'tobie', [('tobie-f1', "Forme 1, cadet d'Ardance"), ('tobie-f2', 'Forme 2, soldat de ligne'), ('tobie-f3', 'Forme 3, officier'), ('tobie-f4', 'Forme 4, porteur de Cendrelame')]),
     ('Robin', 'robin', [('robin-f1', 'Forme 1, le fromager'), ('robin-f2', 'Forme 2, Maître Croûtard'), ('robin-f3', "Forme 3, affineur d'orages"), ('robin-f4', 'Forme 4, le Grand Fromager'), ('robin-golem-1', 'Crouti'), ('robin-golem-2', 'Golem moyen'), ('robin-golem-3', 'Gros golem')]),
     ('Samson', 'samson', [('samson-f1', 'Forme 1, commandant'), ('samson-f2', 'Forme 2, éveillé'), ('samson-acier-f1', 'Acier bleu nuit 1'), ('samson-acier-f2', 'Acier bleu nuit 2')]),
