@@ -15,7 +15,7 @@ Tout l’atlas est validé. Chaque ligne donne le résumé d’un lieu, tel que 
 | **Salvène** | Ouest, côte | Eau | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Eris, Gérard |
 | **Empire d’Ardance** | Sud | Feu | Volcans, terres arides, académies, fermé depuis la guerre | Tobie, son frère |
 | **Lumen** | Est | Lumière | Cité-sanctuaire du savoir, Ordre des Invocateurs | Elise (Robin y a étudié) |
-| **Morne** | Nord | Ténèbres | Englouti par le Portail des Abysses, voilé | Léna, l’étranger « X » |
+| **Morne** | Nord | Ténèbres | Englouti par le Portail des Abysses, voilé | Léna |
 
 **Les mers** : la **Mer des Brumes** à l’ouest (Salvène), la **Mer de l’Aube** à l’est (Lumen), la **Mer Ardente** au sud (Ardance). Au nord, au-delà de Morne, personne ne sait.
 
@@ -199,4 +199,4 @@ La frange sud encore habitée, au pied des Cimes-Grises, d’où viennent les r�
 Tout le reste du royaume, noyé dans une ombre que personne ne traverse.
 
 - **Le Portail des Abysses** : la source des failles, au cœur de Morne.
-- **La cité engloutie** : l’ancienne capitale, dont on tait le nom ; c’est peut-être de là que vient l’étranger. *L’étranger « X ».*
+- **La cité engloutie** : l’ancienne capitale, dont on tait le nom.

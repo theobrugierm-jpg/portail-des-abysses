@@ -317,7 +317,6 @@ L_('clairiere-couchant', 'Clairière du Couchant', 'Erigne', 'La Forêt de Verva
 L_('roc-aux-cerfs', 'Roc-aux-Cerfs', 'Erigne', 'Les Monts du Levant', 'village', 120, 112)
 L_('col-levant', 'Col du Levant', 'Erigne', 'Les Monts du Levant', 'memorial', 130, 116)
 L_('clairiere-grise', 'Clairière Grise', 'Erigne', 'Les Monts du Levant', 'clairiere', 99.5, 125.5)
-L_('fort-veneur', 'Fort-Veneur', 'Erigne', 'Les Monts du Levant', 'fort', 93, 124, False)   # caché
 # Salvène
 L_('port-salvene', 'Port-Salvène', 'Salvène', 'La Côte Dorée', 'capitale', 32, 100)
 L_('anse-mouettes', 'Anse-aux-Mouettes', 'Salvène', 'La Côte Dorée', 'village', 40, 124)

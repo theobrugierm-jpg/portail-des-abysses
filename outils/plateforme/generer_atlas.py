@@ -99,7 +99,6 @@ def norm(s):
     return re.sub(r'[^a-z]', '', s)
 def propre(s):
     s = s.replace('’', "'").replace('\\~', '~').strip()
-    s = re.sub(r"\s*vers Fort-Veneur 🔒", '', s)
     return s
 
 md = open(os.path.join(SRC, 'atlas-varennes.md'), encoding='utf-8').read().replace('’', "'")

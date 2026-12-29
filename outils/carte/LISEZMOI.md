@@ -1,7 +1,6 @@
 # Carte de Varennes
 
 `carte_v5.py` dessine la carte du continent en pixel art : même forme que la v3, lieux de l'atlas validé (20/12/2026).
-Fort-Veneur est dans les données mais caché sur la carte (`visible: false`), il sera révélé par l'histoire.
 
     python3 outils/carte/carte_v5.py DOSSIER_SORTIE DOSSIER_POLICES [DOSSIER_PIECES]
 
