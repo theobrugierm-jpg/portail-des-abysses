@@ -16,12 +16,12 @@
 <main>
   <h1>Les sons de l’aventure</h1>
   <p>Clique pour écouter, clique encore pour arrêter. Le nom affiché est celui à donner pour demander un changement.</p>
-  <h2>Ambiances</h2><p>Fabriquées pour le jeu. Elles tournent en boucle.</p><div id="ambiances"></div>
+  <h2>Ambiances</h2><p>Elles tournent en boucle. Les feuilles sont un vrai enregistrement (Anya_Media, CC0) ; les autres sont fabriquées pour le jeu.</p><div id="ambiances"></div>
   <h2>Sons fabriqués pour le jeu</h2><div id="maison"></div>
   <h2>Sons de Kenney</h2><p>Pack « RPG Audio », libre de droits (CC0), kenney.nl.</p><div id="kenney"></div>
 </main>
 <script>
-  const FABRIQUES = 'pas-herbe-1 pas-herbe-2 pas-herbe-3 pas-herbe-4 pas-lourd choc-terre craquement branche feuillage fleche fleche-touche corde siffle grogne rugit plainte brame naseaux magie onde affute acier gouttes poing corps bois-fendu explosion'.split(' ');
+  const FABRIQUES = 'pas-herbe-1 pas-herbe-2 pas-herbe-3 pas-herbe-4 pas-lourd choc-terre craquement branche feuillage fleche fleche-touche corde siffle grogne rugit plainte brame naseaux magie onde affute acier gouttes poing corps bois-fendu explosion mesange-1 mesange-2 mesange-3 mesange-4 pinson-1 pinson-2 pinson-3 merle-1 merle-2 merle-3 merle-4 pic-1 pic-2 chouette-1 chouette-2 goutte-1 goutte-2 goutte-3 goutte-4 clapot-1 clapot-2 clapot-3 clapot-4 branchette-1 branchette-2 branchette-3'.split(' ');
   let joue = null;
   const arreter = () => { if (joue) { joue.a.pause(); joue.b.classList.remove('joue'); } joue = null; };
   const SONS = { recu(sons, duree) {
@@ -35,6 +35,6 @@
     }
   } };
 </script>
-<script src="feu.js"></script><script src="vent.js"></script><script src="feuilles.js"></script><script src="oiseaux.js"></script><script src="eau.js"></script><script src="grillons.js"></script><script src="faille.js"></script><script src="effets.js"></script>
+<script src="feu.js"></script><script src="vent.js"></script><script src="feuilles.js"></script><script src="ruisseau.js"></script><script src="oiseaux.js"></script><script src="eau.js"></script><script src="grillons.js"></script><script src="faille.js"></script><script src="effets.js"></script><script src="evenements.js"></script>
 </body>
 </html>

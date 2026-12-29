@@ -62,7 +62,9 @@ Zones et durées d'après [S5, S6], à ajuster. Couper tout ce qui est sous 25 H
 - Passer d'un lieu bruyant à un lieu muet se remarque beaucoup : c'est un effet, à réserver. Silent Hill 2 le fait en entrant dans un bâtiment. [S10]
 
 ### Ce qui rend une ambiance naturelle (veille du 29/12/2026, à confirmer à l'oreille)
-Outil : `ambiances.py`. Sons fabriqués, pas encore branchés dans l'aventure.
+Outil : `ambiances.py`. **Avis de Théo (29/12/2026)** : tout est gardé, sauf les feuilles fabriquées (`feuilles` et l'essai `feuillage-vent`) : « je ne retrouve pas le bruit des feuilles ».
+Elles étaient pourtant les mieux notées par nos mesures : **les chiffres ne disent pas si un son se reconnaît**. Pour le feuillage, prendre un vrai enregistrement (`sources/LISEZMOI.md`), grondement grave coupé.
+Pluie et tonnerre attendent une scène.
 - **Le vent respire d'un bloc** : grave, médium et aigu montent ensemble. C'est ce lien, plus que le timbre, qui fait reconnaître du vent. [S12]
 - **L'eau vive est stable** ; ce sont ses bulles qui vivent. Une bulle a une note, d'autant plus grave qu'elle est grosse, et cette note monte un peu. [S13]
 - **La pluie** : beaucoup de petites gouttes, peu de grosses, sur un fond doux. [S14]
@@ -72,7 +74,7 @@ Outil : `ambiances.py`. Sons fabriqués, pas encore branchés dans l'aventure.
 - Contrôle : `python3 outils/sons/ambiances.py --mesurer fichier`. Le raccord doit rester au-dessous de 1.
 
 ### Régler les événements et le calme
-Dans `plateforme/aventures/sons.js`. Les deux tables sont **vides** : tant qu'on n'y écrit rien, l'aventure sonne comme avant.
+Dans `plateforme/aventures/sons.js`. Les événements servent dans le prologue et au carrefour ; aucun au Bosquet, au camp ni la nuit de la faille. La table du calme est encore **vide**.
 ```js
 // décor : toutes les 4 à 11 secondes, un son tiré au hasard [nom, force, poids]. Fichier plateforme/sons/evenements.js, produit par ambiances.py
 SONS.evenements['nom-du-decor'] = { toutes: [4, 11], sons: [['merle', .2, 3], ['clapot', .14, 1]] };
@@ -90,7 +92,7 @@ Déclarer aussi le nombre de versions (`SONS.variantes.merle = 4`). Le calme ne 
 ## Ce que fait notre moteur, et ce qui lui manque
 | Aujourd'hui | Idée, si Théo le souhaite |
 |---|---|
-| Une ambiance par décor, fondu de 1,4 s, départ au hasard dans la boucle | événements au hasard par-dessus le lit : **prêt**, `SONS.evenements`, à brancher |
+| Une ambiance par décor, fondu de 1,4 s, départ au hasard dans la boucle | événements au hasard par-dessus le lit : **fait**, `SONS.evenements` |
 | `variantes` : jamais deux fois la même version, mais seulement pour les pas | 3 ou 4 versions des coups et des portes, hauteur changée de quelques % |
 | Tous les volumes fixes | musique et ambiance qui baissent avant un grand coup, puis remontent : **prêt**, `SONS.creux`, à brancher |
 | 14 sons à la fois au plus | suffisant |
