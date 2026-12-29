@@ -1,5 +1,16 @@
 # Carte de Varennes
 
+## Carte en ligne : v6, « Les Deux Rives » (29/12/2026)
+
+    python3 outils/carte/carte_v6.py              # demande numpy, pillow et scipy, environ 25 s
+    python3 outils/plateforme/generer_atlas.py    # met à jour plateforme/donnees/atlas.js
+
+- `varennes_v6.py` : toute la géographie (côtes, royaumes, régions, fleuves, routes, lieux), en jours de marche depuis Combe-aux-Hêtres.
+- `carte_v6.py` : le dessin. Écrit `plateforme/img/carte-varennes-v6.png`, `plateforme/sources/lieux-v6.json` et `zones-v6.json`.
+- Un lieu ajouté ici doit avoir sa ligne dans `plateforme/sources/atlas-varennes.md`, sinon le générateur s'arrête.
+
+## Ancienne carte : v5
+
 `carte_v5.py` dessine la carte du continent en pixel art : même forme que la v3, lieux de l'atlas validé (20/12/2026).
 
     python3 outils/carte/carte_v5.py DOSSIER_SORTIE DOSSIER_POLICES [DOSSIER_PIECES]

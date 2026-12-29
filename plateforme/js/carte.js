@@ -23,6 +23,7 @@ const Carte = (() => {
     monde.classList.toggle('sans-anim', !anime);
     monde.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
     monde.style.setProperty('--inv', 1 / s);
+    degager(s, tx, ty);
   }
   function recadrer(anime) {
     if (etat.rg) cadrer(etat.rg.bbox, 0.82, anime);
@@ -60,7 +61,7 @@ const Carte = (() => {
     col: 'Col', lac: 'Lac', pont: 'Pont', remarquable: 'Lieu remarquable', 'dans-ville': 'Dans la ville', ranch: 'Refuge',
     faille: 'Faille', arbre: 'Arbre sacré', memorial: 'Mémorial', fort: 'Fort', atelier: 'Atelier', salines: 'Marais salants',
     menhirs: 'Menhirs', phare: 'Phare', zone: 'Contrée', repaire: 'Repaire', academie: 'Académie', volcan: 'Volcan',
-    tour: 'Tour', portail: 'Portail', inconnu: 'Inconnu', camp: 'Camp', clairiere: 'Clairière'
+    tour: 'Tour', portail: 'Portail', inconnu: 'Inconnu', camp: 'Camp', port: 'Port', ruine: 'Ruines', abbaye: 'Abbaye', clairiere: 'Clairière'
   };
   function etiquettes() {
     let h = '';
@@ -83,6 +84,25 @@ const Carte = (() => {
       });
     }
     etq.innerHTML = h;
+  }
+
+  // Deux noms qui se gênent : on essaie dessous, dessus, à droite puis à gauche du point.
+  function degager(s, tx, ty) {
+    const points = [...etq.querySelectorAll('.etq-lieu')].map(e => ({ e, x: parseFloat(e.style.left) / 100 * W * s + tx, y: parseFloat(e.style.top) / 100 * H * s + ty }));
+    const pris = points.map(p => [p.x - 11, p.y - 11, p.x + 11, p.y + 11]);
+    points.forEach(({ e, x, y }, i) => {
+      const n = e.querySelector('span'), l = n.offsetWidth, h = n.offsetHeight;
+      const essais = [['', x - l / 2, y + 11], ['haut', x - l / 2, y - 11 - h], ['droite', x + 14, y - h / 2], ['gauche', x - 14 - l, y - h / 2]]
+        .map(([c, a, b]) => ({ c, r: [a, b, a + l, b + h] }));
+      essais.forEach(o => {
+        const r = o.r;
+        o.gene = pris.reduce((t, p, j) => t + (j === i ? 0 : Math.max(0, Math.min(r[2], p[2]) - Math.max(r[0], p[0])) * Math.max(0, Math.min(r[3], p[3]) - Math.max(r[1], p[1]))), 0) +
+          (r[0] < 0 || r[2] > vue.clientWidth || r[1] < 0 || r[3] > vue.clientHeight ? 500 : 0);
+      });
+      const choix = essais.reduce((a, b) => b.gene < a.gene ? b : a);
+      e.classList.remove('haut', 'droite', 'gauche'); if (choix.c) e.classList.add(choix.c);
+      pris.push(choix.r);
+    });
   }
 
   // ---------- souris ----------
@@ -130,7 +150,7 @@ const Carte = (() => {
       etat = { R, rg, lieu };
       survol = null; bulle.hidden = true;
       etiquettes(); dessiner();
-      if (change) recadrer(true);
+      recadrer(change);
     },
     recadrer
   };

@@ -4,8 +4,8 @@
 const CONTINENT = {
   nom: 'Varennes',
   intro: [
-    'Le continent de Varennes compte cinq royaumes : Erigne au centre, Salvène sur la côte ouest, l’Empire d’Ardance au sud, Lumen à l’est et Morne au nord, englouti par le Portail des Abysses.',
-    'Trois mers le bordent : la **Mer des Brumes** à l’ouest, la **Mer de l’Aube** à l’est, la **Mer Ardente** au sud. Au nord, au-delà de Morne, personne ne sait.',
+    'Le continent de Varennes compte cinq royaumes : Erigne au centre, Salvène sur la côte ouest, l’Empire d’Ardance au sud, Lumen à l’est et Morne au nord, englouti par le Portail des Abysses. Entre eux, les **Cités Franches** n’obéissent à personne.',
+    'Trois mers le bordent : la **Mer des Brumes** à l’ouest, la **Mer de l’Aube** à l’est, la **Mer Ardente** au sud. Une quatrième, la **Mer Close**, s’ouvre en son cœur, entre Lumen et Ardance. Au nord-ouest, des marins jurent avoir vu une autre terre : l’Outre-Brume.',
     'Deux grands fleuves le traversent : **l’Orbe**, des Cimes-Grises jusqu’à Bouche-d’Orbe, et **la Vervonne**, du Mont Ardent jusqu’à Port-Salvène, seule route naturelle entre Ardance et Erigne.'
   ]
 };
@@ -13,10 +13,11 @@ const CONTINENT = {
 // Élément et personnages principaux de chaque royaume (tableau « Vue d'ensemble » de l'atlas)
 const ROYAUME_PLUS = {
   erigne:  { element: 'Terre, Foudre', couleur: '#7fbf4f' },
-  salvene: { element: 'Eau', couleur: '#4fa8d8' },
-  ardance: { element: 'Feu', couleur: '#e0703a' },
-  lumen:   { element: 'Lumière', couleur: '#f3d877' },
-  morne:   { element: 'Ténèbres', couleur: '#a77ed8' }
+  salvene: { element: 'Eau, Terre', couleur: '#4fa8d8' },
+  ardance: { element: 'Feu, Foudre', couleur: '#e0703a' },
+  lumen:   { element: 'Terre, Lumière', couleur: '#f3d877' },
+  morne:   { element: 'Terre, Ténèbres', couleur: '#a77ed8' },
+  cites:   { element: 'Tous les éléments', couleur: '#4fb3a6', genre: 'Pays neutre' }
 };
 
 // Portraits (dernières versions validées : formes 1, Ormond v5, Crouti = golem de fromage 32 px). Clé = nom tel qu'il apparaît dans l'atlas.
