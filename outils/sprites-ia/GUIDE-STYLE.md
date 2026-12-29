@@ -390,3 +390,49 @@ Pour répondre à la demande de Théo : des personnages variés dans un style co
 - Q1. Langage des formes, RocketBrush : https://rocketbrush.com/blog/shape-language-in-game-character-design-how-to-make-characters-readable-and-consistent
 - Q2. Huit conseils pour les personnages, Innkeep : https://www.moddb.com/games/innkeep/tutorials/eight-ways-to-improve-your-pixel-art-characters
 - Q3. Slynyrd 55 : https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation
+
+## 16. Proportions, garde-robe et petits gestes (veille du 29/12/2026)
+Nouvelles règles, pas encore essayées sur un personnage.
+
+### Où se placent nos personnages
+Mesures d'un auteur sur 13 jeux, part de la tête dans la hauteur [R1] :
+| Famille | Tête | Yeux | Exemples |
+|---|---|---|---|
+| Très enfantin | 60 à 67 % | 1×2, sans bouche | Pokémon |
+| Aventure | 38 à 54 % | 1×2, puis 2×2 avec un reflet dès 27 px de haut | Chrono Trigger, Stardew Valley |
+| Héroïque | moins de 35 % | presque rien : c'est la silhouette qui parle | Hyper Light Drifter |
+
+- Nous sommes **entre aventure et héroïque** (2,5 à 3 têtes, soit 33 à 40 %). Conséquence : le visage aide peu, **la cape, la coiffure et l'arme portent l'identité**. [M]
+- Plus la tête est petite, plus le corps peut agir ; plus elle est grande, plus on lit l'émotion. Choix fait par Octopath Traveler II en réduisant la tête. [R1]
+- Donc, dans l'aventure : **corps pour l'action, gros plan ou portrait pour l'émotion**. Ne pas grossir la tête d'un sprite pour montrer un sentiment. [M]
+- Ne garder que les traits les plus distinctifs : c'est la règle de Kazuko Shibuya sur les premiers Final Fantasy. **Trois traits par personnage**, écrits avant de dessiner. [R1, M]
+- La bouche n'apparaît que dans une image d'expression, jamais au repos : cela confirme notre règle. [R1]
+
+### Une expression sans bouche
+Changer dans cet ordre, une chose à la fois : [R1, R2, M]
+1. hauteur de la tête et des épaules (1 ou 2 px) ;
+2. sourcils : relevés au centre = triste, en V = en colère ;
+3. paupières : fermées = joie ou fatigue, œil plus haut d'un pixel = surprise ;
+4. une main qui bouge.
+Un tic de Chrono Trigger (Lucca remonte ses lunettes) tient en **2 images de 200 ms et 35 pixels**. [R1]
+À préparer pour chaque personnage qui parle : un clignement, un regard de côté, **un geste à lui**.
+
+### Ranger un personnage en couches
+Pour changer de tenue ou d'expression sans tout redessiner. De l'arrière vers l'avant : [R1]
+cheveux arrière, sac ou cape, corps, chaussures, bas, haut, col, sangles, yeux, visage (lunettes), mèches de devant, chapeau, objet tenu.
+- **Les longueurs passent derrière, les mèches passent devant** : comme les cheveux de Celeste. [R1]
+- **Le corps décide de la place de tout.** Dessiner l'habit à partir du corps (« torse et trois premières rangées du bras »), puis n'ajouter que ce qui change la silhouette : capuche, col, ourlet. [R1]
+- Chaque chapeau dit ce qu'il fait des cheveux : les laisser, les couper sous le bord, ou les cacher. [R1]
+- Laisser de la marge au-dessus et sur les côtés de la toile pour les bras et les capes. [R1]
+
+### Matières
+- Une teinture = quatre tons : contour, ombre, base, lumière. La teinte tourne, elle ne fait pas que foncer (sections 5 et 14). [R1]
+- Le contour prend le ton le plus foncé **de sa matière**. Le contour noir uniforme reste une école valable, pas la nôtre. [R1]
+
+### Nouvelles références dans la bibliothèque
+- `pixelboy_combat` : 17 combattants de profil. À regarder : la **masse** (un gros corps, une petite tête) et la cape qui prolonge le geste. Contours noirs épais : ne pas reprendre.
+- `pixelfrog` : gestes exagérés (surprise, fuite, élan, réception). `portraits` : neuf visages cadrés serré, utiles si l'on passe un jour aux portraits.
+
+### Sources
+- R1. Personnages en pixel art, histoire et mesures (B. Crosley) : https://blakecrosley.com/blog/pixel-art-characters-on-iphone
+- R2. Proportions, visages et poses par taille : https://pixnote.net/en/learn/character/

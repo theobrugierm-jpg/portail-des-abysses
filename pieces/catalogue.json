@@ -329,6 +329,30 @@
    "url": "https://kenney.nl",
    "version": "copie de github.com/tiddybub/2d-assets",
    "note": "Bordures et séparateurs pour les menus et le cahier ; symboles à l'encre pour une carte sur parchemin."
+  },
+  "pixelboy_couches": {
+   "nom": "Pixel-boy, décors en couches",
+   "url": "https://github.com/sparklinlabs/superpowers-asset-packs",
+   "version": "copie de github.com/Papyszoo/CC0-Public-Domain-Sprites, e271317",
+   "note": "Un paysage découpé en 1 à 4 plans : la couche 1 est la plus lointaine. À empiler, puis à faire glisser à des vitesses différentes. Référence pour séparer ciel, lointain, milieu et avant-plan dans les décors de l'aventure."
+  },
+  "pixelboy_combat": {
+   "nom": "Pixel-boy, combats avec impact frames",
+   "url": "https://github.com/sparklinlabs/superpowers-asset-packs",
+   "version": "copie de github.com/Papyszoo/CC0-Public-Domain-Sprites, e271317",
+   "note": "Héros tournés vers la gauche, monstres vers la droite. Très utile pour voir les images d'impact dessinées dans le sprite : silhouettes blanches, noires ou d'une seule couleur juste avant et pendant le coup."
+  },
+  "pixelfrog": {
+   "nom": "Pixel Frog, pirates, roi et cochons",
+   "url": "https://pixelfrog-assets.itch.io",
+   "version": "copie de github.com/Papyszoo/CC0-Public-Domain-Sprites, e271317",
+   "note": "Gestes très exagérés et souples : élan avant le saut, écrasement à la réception, longues attentes, surprise, fuite. Référence pour les gestes, pas pour le dessin."
+  },
+  "tiopalada": {
+   "nom": "Tiny RPG, portraits et marches",
+   "url": "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits",
+   "version": "copie de github.com/sigco3111/assets-2d-pixel",
+   "note": "Trois portraits de 64 px et la marche du même personnage dans quatre directions."
   }
  },
  "externes": [
@@ -60047,6 +60071,5169 @@
    "auteurs": "Kenney",
    "liens": [
     "https://kenney.nl/assets/cartography-pack"
+   ]
+  },
+  {
+   "nom": "couche_foret_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_foret_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_foret_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_foret_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_foret_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_foret_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_4",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_4.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_dunes_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_dunes_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_dunes_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_dunes_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_dunes_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_dunes_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_roches_rouges_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_roches_rouges_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_roches_rouges_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_roches_rouges_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_roches_rouges_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_roches_rouges_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_plaine_et_village_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_plaine_et_village_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_plaine_et_village_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_plaine_et_village_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_plaine_et_village_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_plaine_et_village_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_nuages_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_nuages_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_nuages_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_nuages_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_nuages_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_nuages_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_prairie_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_prairie_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_prairie_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_prairie_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_prairie_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_prairie_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_pyramide_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_pyramide_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_pyramide_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_pyramide_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_pyramide_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_pyramide_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_plaine_doree_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_plaine_doree_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_plaine_doree_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_plaine_doree_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_plaine_doree_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_plaine_doree_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_bord_de_mer_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_bord_de_mer_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_bord_de_mer_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_bord_de_mer_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_bord_de_mer_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_bord_de_mer_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_grotte_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_grotte_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_grotte_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_grotte_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_iles_volantes_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_iles_volantes_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_colonnes_antiques_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_colonnes_antiques_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_colonnes_antiques_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_colonnes_antiques_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_colonnes_antiques_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_colonnes_antiques_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_colonnes_antiques_4",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_colonnes_antiques_4.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_canyon_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_canyon_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_canyon_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_canyon_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_canyon_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_canyon_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_lande_rouge_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_lande_rouge_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_lande_rouge_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_lande_rouge_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_lande_rouge_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_lande_rouge_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_foret_dense_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_foret_dense_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_foret_dense_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_foret_dense_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_fond_marin_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_fond_marin_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_fond_marin_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_fond_marin_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_fond_marin_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_fond_marin_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_palissade_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_palissade_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_palissade_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_palissade_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_palissade_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_palissade_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_sous_bois_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_sous_bois_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_sous_bois_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_sous_bois_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_grotte_moussue_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_grotte_moussue_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_grotte_moussue_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_grotte_moussue_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_neige_et_sapins_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_neige_et_sapins_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_neige_et_sapins_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_neige_et_sapins_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_neige_et_sapins_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_neige_et_sapins_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_volcan_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_volcan_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_volcan_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_volcan_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_volcan_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_volcan_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_collines_fleuries_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_collines_fleuries_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_collines_fleuries_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_collines_fleuries_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_collines_fleuries_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_collines_fleuries_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_salle_de_chateau_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_salle_de_chateau_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_champs_de_ble_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_champs_de_ble_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_champs_de_ble_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_champs_de_ble_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_arene_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_arene_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_arene_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_arene_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_sous_l_orage_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_sous_l_orage_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_sous_l_orage_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_sous_l_orage_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_chateau_sous_l_orage_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_chateau_sous_l_orage_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_archipel_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_archipel_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_nuit_de_lune_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_nuit_de_lune_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_nuit_de_lune_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_nuit_de_lune_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_nuit_de_lune_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_nuit_de_lune_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_mine_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_mine_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_mine_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_mine_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_mine_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_mine_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_ruines_1",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_ruines_1.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_ruines_2",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_ruines_2.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "couche_ruines_3",
+   "famille": "fonds_en_couches",
+   "source": "pixelboy_couches",
+   "fichier": "externes/pixelboy_couches/fonds_en_couches/couche_ruines_3.png",
+   "largeur": 137,
+   "hauteur": 89,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "magicien_rouge_attente",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/magicien_rouge_attente.png",
+   "largeur": 954,
+   "hauteur": 104,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    159,
+    104
+   ]
+  },
+  {
+   "nom": "magicien_rouge_attaque",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/magicien_rouge_attaque.png",
+   "largeur": 1113,
+   "hauteur": 104,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    159,
+    104
+   ]
+  },
+  {
+   "nom": "magicien_rouge_sort_de_feu",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/magicien_rouge_sort_de_feu.png",
+   "largeur": 2862,
+   "hauteur": 104,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 18,
+   "case": [
+    159,
+    104
+   ]
+  },
+  {
+   "nom": "magicien_rouge_touche",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/magicien_rouge_touche.png",
+   "largeur": 795,
+   "hauteur": 104,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    159,
+    104
+   ]
+  },
+  {
+   "nom": "archer_au_turban_attente",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/archer_au_turban_attente.png",
+   "largeur": 1248,
+   "hauteur": 162,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    156,
+    162
+   ]
+  },
+  {
+   "nom": "archer_au_turban_tir",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/archer_au_turban_tir.png",
+   "largeur": 1560,
+   "hauteur": 162,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    156,
+    162
+   ]
+  },
+  {
+   "nom": "archer_au_turban_tir_charge",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/archer_au_turban_tir_charge.png",
+   "largeur": 3744,
+   "hauteur": 162,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 24,
+   "case": [
+    156,
+    162
+   ]
+  },
+  {
+   "nom": "archer_au_turban_touche",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/archer_au_turban_touche.png",
+   "largeur": 624,
+   "hauteur": 162,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    156,
+    162
+   ]
+  },
+  {
+   "nom": "combattant_blond_attente",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/combattant_blond_attente.png",
+   "largeur": 745,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    149,
+    98
+   ]
+  },
+  {
+   "nom": "combattant_blond_coup_de_paume",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/combattant_blond_coup_de_paume.png",
+   "largeur": 298,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    149,
+    98
+   ]
+  },
+  {
+   "nom": "combattant_blond_coup_de_pied",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/combattant_blond_coup_de_pied.png",
+   "largeur": 1043,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    149,
+    98
+   ]
+  },
+  {
+   "nom": "combattant_blond_touche",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/combattant_blond_touche.png",
+   "largeur": 298,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    149,
+    98
+   ]
+  },
+  {
+   "nom": "paladin_a_la_cape_attente",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/paladin_a_la_cape_attente.png",
+   "largeur": 1482,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    247,
+    98
+   ]
+  },
+  {
+   "nom": "paladin_a_la_cape_attaque",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/paladin_a_la_cape_attaque.png",
+   "largeur": 2717,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    247,
+    98
+   ]
+  },
+  {
+   "nom": "paladin_a_la_cape_rayon_de_lumiere",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/paladin_a_la_cape_rayon_de_lumiere.png",
+   "largeur": 5681,
+   "hauteur": 98,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 23,
+   "case": [
+    247,
+    98
+   ]
+  },
+  {
+   "nom": "chevalier_au_heaume_attente",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/chevalier_au_heaume_attente.png",
+   "largeur": 1080,
+   "hauteur": 121,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    180,
+    121
+   ]
+  },
+  {
+   "nom": "chevalier_au_heaume_attaque",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/chevalier_au_heaume_attaque.png",
+   "largeur": 1080,
+   "hauteur": 121,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    180,
+    121
+   ]
+  },
+  {
+   "nom": "chevalier_au_heaume_parade",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/chevalier_au_heaume_parade.png",
+   "largeur": 1800,
+   "hauteur": 121,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    180,
+    121
+   ]
+  },
+  {
+   "nom": "chevalier_au_heaume_touche",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/chevalier_au_heaume_touche.png",
+   "largeur": 540,
+   "hauteur": 121,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    180,
+    121
+   ]
+  },
+  {
+   "nom": "lancier_cornu_attente",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/lancier_cornu_attente.png",
+   "largeur": 1190,
+   "hauteur": 102,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    238,
+    102
+   ]
+  },
+  {
+   "nom": "lancier_cornu_attaque",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/lancier_cornu_attaque.png",
+   "largeur": 1428,
+   "hauteur": 102,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    238,
+    102
+   ]
+  },
+  {
+   "nom": "lancier_cornu_garde",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/lancier_cornu_garde.png",
+   "largeur": 1190,
+   "hauteur": 102,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    238,
+    102
+   ]
+  },
+  {
+   "nom": "lancier_cornu_touche",
+   "famille": "heros_animes",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/heros_animes/lancier_cornu_touche.png",
+   "largeur": 476,
+   "hauteur": 102,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    238,
+    102
+   ]
+  },
+  {
+   "nom": "oeuf_aile_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/oeuf_aile_attente.png",
+   "largeur": 595,
+   "hauteur": 87,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    119,
+    87
+   ]
+  },
+  {
+   "nom": "oeuf_aile_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/oeuf_aile_attaque.png",
+   "largeur": 595,
+   "hauteur": 87,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    119,
+    87
+   ]
+  },
+  {
+   "nom": "oeuf_aile_tourbillon",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/oeuf_aile_tourbillon.png",
+   "largeur": 833,
+   "hauteur": 87,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    119,
+    87
+   ]
+  },
+  {
+   "nom": "oeuf_aile_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/oeuf_aile_touche.png",
+   "largeur": 238,
+   "hauteur": 87,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    119,
+    87
+   ]
+  },
+  {
+   "nom": "sanglier_moussu_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/sanglier_moussu_attente.png",
+   "largeur": 2844,
+   "hauteur": 176,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    237,
+    176
+   ]
+  },
+  {
+   "nom": "sanglier_moussu_charge",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/sanglier_moussu_charge.png",
+   "largeur": 1896,
+   "hauteur": 176,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    237,
+    176
+   ]
+  },
+  {
+   "nom": "sanglier_moussu_rugit",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/sanglier_moussu_rugit.png",
+   "largeur": 948,
+   "hauteur": 176,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    237,
+    176
+   ]
+  },
+  {
+   "nom": "sanglier_moussu_ecrasement",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/sanglier_moussu_ecrasement.png",
+   "largeur": 2607,
+   "hauteur": 176,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    237,
+    176
+   ]
+  },
+  {
+   "nom": "salamandre_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/salamandre_attente.png",
+   "largeur": 760,
+   "hauteur": 116,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    152,
+    116
+   ]
+  },
+  {
+   "nom": "salamandre_roulade",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/salamandre_roulade.png",
+   "largeur": 1520,
+   "hauteur": 116,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    152,
+    116
+   ]
+  },
+  {
+   "nom": "salamandre_rugit",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/salamandre_rugit.png",
+   "largeur": 456,
+   "hauteur": 116,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    152,
+    116
+   ]
+  },
+  {
+   "nom": "salamandre_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/salamandre_touche.png",
+   "largeur": 304,
+   "hauteur": 116,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    152,
+    116
+   ]
+  },
+  {
+   "nom": "dragon_jaune_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/dragon_jaune_attente.png",
+   "largeur": 1280,
+   "hauteur": 207,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    256,
+    207
+   ]
+  },
+  {
+   "nom": "dragon_jaune_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/dragon_jaune_attaque.png",
+   "largeur": 1792,
+   "hauteur": 207,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    256,
+    207
+   ]
+  },
+  {
+   "nom": "dragon_jaune_souffle",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/dragon_jaune_souffle.png",
+   "largeur": 2048,
+   "hauteur": 207,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    256,
+    207
+   ]
+  },
+  {
+   "nom": "dragon_jaune_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/dragon_jaune_touche.png",
+   "largeur": 512,
+   "hauteur": 207,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    256,
+    207
+   ]
+  },
+  {
+   "nom": "fantome_rond_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/fantome_rond_attente.png",
+   "largeur": 660,
+   "hauteur": 91,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    110,
+    91
+   ]
+  },
+  {
+   "nom": "fantome_rond_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/fantome_rond_attaque.png",
+   "largeur": 660,
+   "hauteur": 91,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    110,
+    91
+   ]
+  },
+  {
+   "nom": "fantome_rond_sort",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/fantome_rond_sort.png",
+   "largeur": 1540,
+   "hauteur": 91,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 14,
+   "case": [
+    110,
+    91
+   ]
+  },
+  {
+   "nom": "fantome_rond_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/fantome_rond_touche.png",
+   "largeur": 440,
+   "hauteur": 91,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    110,
+    91
+   ]
+  },
+  {
+   "nom": "geant_au_fleau_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/geant_au_fleau_attente.png",
+   "largeur": 2681,
+   "hauteur": 316,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    383,
+    316
+   ]
+  },
+  {
+   "nom": "geant_au_fleau_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/geant_au_fleau_attaque.png",
+   "largeur": 3447,
+   "hauteur": 316,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 9,
+   "case": [
+    383,
+    316
+   ]
+  },
+  {
+   "nom": "geant_au_fleau_coup_de_foudre",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/geant_au_fleau_coup_de_foudre.png",
+   "largeur": 4596,
+   "hauteur": 316,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    383,
+    316
+   ]
+  },
+  {
+   "nom": "geant_au_fleau_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/geant_au_fleau_touche.png",
+   "largeur": 1532,
+   "hauteur": 316,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    383,
+    316
+   ]
+  },
+  {
+   "nom": "coffre_mordeur_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/coffre_mordeur_attente.png",
+   "largeur": 1266,
+   "hauteur": 170,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    211,
+    170
+   ]
+  },
+  {
+   "nom": "coffre_mordeur_morsure",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/coffre_mordeur_morsure.png",
+   "largeur": 1055,
+   "hauteur": 170,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    211,
+    170
+   ]
+  },
+  {
+   "nom": "coffre_mordeur_colonne_de_feu",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/coffre_mordeur_colonne_de_feu.png",
+   "largeur": 2532,
+   "hauteur": 170,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    211,
+    170
+   ]
+  },
+  {
+   "nom": "coffre_mordeur_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/coffre_mordeur_touche.png",
+   "largeur": 422,
+   "hauteur": 170,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    211,
+    170
+   ]
+  },
+  {
+   "nom": "champignon_rouge_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/champignon_rouge_attente.png",
+   "largeur": 1710,
+   "hauteur": 151,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 9,
+   "case": [
+    190,
+    151
+   ]
+  },
+  {
+   "nom": "champignon_rouge_coup_de_chapeau",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/champignon_rouge_coup_de_chapeau.png",
+   "largeur": 2090,
+   "hauteur": 151,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    190,
+    151
+   ]
+  },
+  {
+   "nom": "champignon_rouge_ecrasement",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/champignon_rouge_ecrasement.png",
+   "largeur": 1710,
+   "hauteur": 151,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 9,
+   "case": [
+    190,
+    151
+   ]
+  },
+  {
+   "nom": "champignon_rouge_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/champignon_rouge_touche.png",
+   "largeur": 760,
+   "hauteur": 151,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    190,
+    151
+   ]
+  },
+  {
+   "nom": "reptile_a_la_hache_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/reptile_a_la_hache_attente.png",
+   "largeur": 1230,
+   "hauteur": 149,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    246,
+    149
+   ]
+  },
+  {
+   "nom": "reptile_a_la_hache_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/reptile_a_la_hache_attaque.png",
+   "largeur": 1476,
+   "hauteur": 149,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    246,
+    149
+   ]
+  },
+  {
+   "nom": "reptile_a_la_hache_garde",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/reptile_a_la_hache_garde.png",
+   "largeur": 492,
+   "hauteur": 149,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    246,
+    149
+   ]
+  },
+  {
+   "nom": "reptile_a_la_hache_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/reptile_a_la_hache_touche.png",
+   "largeur": 492,
+   "hauteur": 149,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    246,
+    149
+   ]
+  },
+  {
+   "nom": "gelee_bleue_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/gelee_bleue_attente.png",
+   "largeur": 695,
+   "hauteur": 105,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    139,
+    105
+   ]
+  },
+  {
+   "nom": "gelee_bleue_pic",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/gelee_bleue_pic.png",
+   "largeur": 695,
+   "hauteur": 105,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    139,
+    105
+   ]
+  },
+  {
+   "nom": "gelee_bleue_bond",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/gelee_bleue_bond.png",
+   "largeur": 1668,
+   "hauteur": 105,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    139,
+    105
+   ]
+  },
+  {
+   "nom": "gelee_bleue_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/gelee_bleue_touche.png",
+   "largeur": 278,
+   "hauteur": 105,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    139,
+    105
+   ]
+  },
+  {
+   "nom": "serpent_rouge_attente",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/serpent_rouge_attente.png",
+   "largeur": 725,
+   "hauteur": 92,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    145,
+    92
+   ]
+  },
+  {
+   "nom": "serpent_rouge_morsure",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/serpent_rouge_morsure.png",
+   "largeur": 870,
+   "hauteur": 92,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    145,
+    92
+   ]
+  },
+  {
+   "nom": "serpent_rouge_crache",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/serpent_rouge_crache.png",
+   "largeur": 725,
+   "hauteur": 92,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    145,
+    92
+   ]
+  },
+  {
+   "nom": "serpent_rouge_touche",
+   "famille": "creatures_animees",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/creatures_animees/serpent_rouge_touche.png",
+   "largeur": 435,
+   "hauteur": 92,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    145,
+    92
+   ]
+  },
+  {
+   "nom": "portrait_magicien_rouge",
+   "famille": "portraits",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/portraits/portrait_magicien_rouge.png",
+   "largeur": 93,
+   "hauteur": 94,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "portrait_archer_au_turban",
+   "famille": "portraits",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/portraits/portrait_archer_au_turban.png",
+   "largeur": 93,
+   "hauteur": 94,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "portrait_combattant_blond",
+   "famille": "portraits",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/portraits/portrait_combattant_blond.png",
+   "largeur": 93,
+   "hauteur": 94,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "portrait_paladin_a_la_cape",
+   "famille": "portraits",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/portraits/portrait_paladin_a_la_cape.png",
+   "largeur": 93,
+   "hauteur": 94,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "portrait_chevalier_au_heaume",
+   "famille": "portraits",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/portraits/portrait_chevalier_au_heaume.png",
+   "largeur": 93,
+   "hauteur": 94,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "portrait_lancier_cornu",
+   "famille": "portraits",
+   "source": "pixelboy_combat",
+   "fichier": "externes/pixelboy_combat/portraits/portrait_lancier_cornu.png",
+   "largeur": 93,
+   "hauteur": 94,
+   "licence": "CC0",
+   "auteurs": "Pixel-boy",
+   "liens": [
+    "https://github.com/sparklinlabs/superpowers-asset-packs"
+   ]
+  },
+  {
+   "nom": "pf_explosion_ronde",
+   "famille": "effets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/effets/pf_explosion_ronde.png",
+   "largeur": 312,
+   "hauteur": 55,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    52,
+    55
+   ]
+  },
+  {
+   "nom": "pf_petit_canon_tire",
+   "famille": "machines_de_guerre",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/machines_de_guerre/pf_petit_canon_tire.png",
+   "largeur": 172,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    43,
+    28
+   ]
+  },
+  {
+   "nom": "pf_porte_de_pierre_fermeture",
+   "famille": "architecture",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/architecture/pf_porte_de_pierre_fermeture.png",
+   "largeur": 138,
+   "hauteur": 56,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    46,
+    56
+   ]
+  },
+  {
+   "nom": "pf_porte_de_pierre_ouverture",
+   "famille": "architecture",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/architecture/pf_porte_de_pierre_ouverture.png",
+   "largeur": 230,
+   "hauteur": 56,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    46,
+    56
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_attaque",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_attaque.png",
+   "largeur": 234,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_mort",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_mort.png",
+   "largeur": 312,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_entre",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_entre.png",
+   "largeur": 624,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_sort",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_sort.png",
+   "largeur": 624,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_chute",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_chute.png",
+   "largeur": 78,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_reception",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_reception.png",
+   "largeur": 78,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_touche",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_touche.png",
+   "largeur": 156,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_attente",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_attente.png",
+   "largeur": 858,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_saut.png",
+   "largeur": 78,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "petit_roi_au_marteau_course",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/petit_roi_au_marteau_course.png",
+   "largeur": 624,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    78,
+    58
+   ]
+  },
+  {
+   "nom": "roi_cochon_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_attaque.png",
+   "largeur": 185,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    37,
+    28
+   ]
+  },
+  {
+   "nom": "roi_cochon_mort",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_mort.png",
+   "largeur": 148,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    37,
+    28
+   ]
+  },
+  {
+   "nom": "roi_cochon_chute",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_chute.png",
+   "largeur": 37,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "roi_cochon_reception",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_reception.png",
+   "largeur": 37,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "roi_cochon_touche",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_touche.png",
+   "largeur": 74,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    37,
+    28
+   ]
+  },
+  {
+   "nom": "roi_cochon_attente",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_attente.png",
+   "largeur": 444,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    37,
+    28
+   ]
+  },
+  {
+   "nom": "roi_cochon_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_saut.png",
+   "largeur": 37,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "roi_cochon_course",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/roi_cochon_course.png",
+   "largeur": 222,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    37,
+    28
+   ]
+  },
+  {
+   "nom": "cochon_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_attaque.png",
+   "largeur": 165,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    33,
+    28
+   ]
+  },
+  {
+   "nom": "cochon_mort",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_mort.png",
+   "largeur": 132,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    33,
+    28
+   ]
+  },
+  {
+   "nom": "cochon_chute",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_chute.png",
+   "largeur": 33,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "cochon_reception",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_reception.png",
+   "largeur": 33,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "cochon_touche",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_touche.png",
+   "largeur": 66,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    33,
+    28
+   ]
+  },
+  {
+   "nom": "cochon_attente",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_attente.png",
+   "largeur": 363,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    33,
+    28
+   ]
+  },
+  {
+   "nom": "cochon_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_saut.png",
+   "largeur": 33,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "cochon_course",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_course.png",
+   "largeur": 198,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    33,
+    28
+   ]
+  },
+  {
+   "nom": "cochon_a_la_caisse_attente",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_caisse_attente.png",
+   "largeur": 234,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 9,
+   "case": [
+    26,
+    29
+   ]
+  },
+  {
+   "nom": "cochon_a_la_caisse_ramasse",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_caisse_ramasse.png",
+   "largeur": 130,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    26,
+    29
+   ]
+  },
+  {
+   "nom": "cochon_a_la_caisse_course",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_caisse_course.png",
+   "largeur": 156,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    26,
+    29
+   ]
+  },
+  {
+   "nom": "cochon_a_la_caisse_lance",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_caisse_lance.png",
+   "largeur": 130,
+   "hauteur": 29,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    26,
+    29
+   ]
+  },
+  {
+   "nom": "cochon_a_la_bombe_attente",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_bombe_attente.png",
+   "largeur": 260,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    26,
+    25
+   ]
+  },
+  {
+   "nom": "cochon_a_la_bombe_ramasse",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_bombe_ramasse.png",
+   "largeur": 104,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    26,
+    25
+   ]
+  },
+  {
+   "nom": "cochon_a_la_bombe_course",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_bombe_course.png",
+   "largeur": 156,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    26,
+    25
+   ]
+  },
+  {
+   "nom": "cochon_a_la_bombe_lance",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_la_bombe_lance.png",
+   "largeur": 130,
+   "hauteur": 25,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    26,
+    25
+   ]
+  },
+  {
+   "nom": "cochon_dans_la_caisse_chute",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_dans_la_caisse_chute.png",
+   "largeur": 25,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "cochon_dans_la_caisse_reception",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_dans_la_caisse_reception.png",
+   "largeur": 25,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ]
+  },
+  {
+   "nom": "cochon_dans_la_caisse_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_dans_la_caisse_saut.png",
+   "largeur": 50,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    25,
+    19
+   ]
+  },
+  {
+   "nom": "cochon_dans_la_caisse_elan_du_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_dans_la_caisse_elan_du_saut.png",
+   "largeur": 50,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    25,
+    19
+   ]
+  },
+  {
+   "nom": "cochon_dans_la_caisse_guette",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_dans_la_caisse_guette.png",
+   "largeur": 75,
+   "hauteur": 19,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    25,
+    19
+   ]
+  },
+  {
+   "nom": "cochon_a_l_allumette_allume_le_canon",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_l_allumette_allume_le_canon.png",
+   "largeur": 78,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    26,
+    17
+   ]
+  },
+  {
+   "nom": "cochon_a_l_allumette_craque_l_allumette",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_l_allumette_craque_l_allumette.png",
+   "largeur": 78,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    26,
+    17
+   ]
+  },
+  {
+   "nom": "cochon_a_l_allumette_allumette_allumee",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/cochon_a_l_allumette_allumette_allumee.png",
+   "largeur": 78,
+   "hauteur": 17,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/kings-and-pigs"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    26,
+    17
+   ]
+  },
+  {
+   "nom": "pf_bombe_allumee",
+   "famille": "objets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/objets/pf_bombe_allumee.png",
+   "largeur": 320,
+   "hauteur": 51,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    32,
+    51
+   ]
+  },
+  {
+   "nom": "pf_explosion_de_bombe",
+   "famille": "effets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/effets/pf_explosion_de_bombe.png",
+   "largeur": 864,
+   "hauteur": 108,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 9,
+   "case": [
+    96,
+    108
+   ]
+  },
+  {
+   "nom": "pf_longue_chaine",
+   "famille": "decor_mural",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/decor_mural/pf_longue_chaine.png",
+   "largeur": 90,
+   "hauteur": 100,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    9,
+    100
+   ]
+  },
+  {
+   "nom": "pf_bougie",
+   "famille": "lumieres",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/lumieres/pf_bougie.png",
+   "largeur": 112,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    14,
+    32
+   ]
+  },
+  {
+   "nom": "pf_halo_de_bougie",
+   "famille": "lumieres",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/lumieres/pf_halo_de_bougie.png",
+   "largeur": 300,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    60,
+    58
+   ]
+  },
+  {
+   "nom": "pf_porte_de_bois_fermeture",
+   "famille": "architecture",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/architecture/pf_porte_de_bois_fermeture.png",
+   "largeur": 385,
+   "hauteur": 96,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    77,
+    96
+   ]
+  },
+  {
+   "nom": "pf_porte_de_bois_ouverture",
+   "famille": "architecture",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/architecture/pf_porte_de_bois_ouverture.png",
+   "largeur": 385,
+   "hauteur": 96,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 5,
+   "case": [
+    77,
+    96
+   ]
+  },
+  {
+   "nom": "pf_canon_tire",
+   "famille": "machines_de_guerre",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/machines_de_guerre/pf_canon_tire.png",
+   "largeur": 558,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 9,
+   "case": [
+    62,
+    46
+   ]
+  },
+  {
+   "nom": "pf_bulle_surprise",
+   "famille": "interface",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/interface/pf_bulle_surprise.png",
+   "largeur": 80,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    20,
+    22
+   ]
+  },
+  {
+   "nom": "pf_poussiere_de_reception",
+   "famille": "effets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/effets/pf_poussiere_de_reception.png",
+   "largeur": 480,
+   "hauteur": 10,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    80,
+    10
+   ]
+  },
+  {
+   "nom": "pf_coeur_flottant",
+   "famille": "interface",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/interface/pf_coeur_flottant.png",
+   "largeur": 440,
+   "hauteur": 18,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 22,
+   "case": [
+    20,
+    18
+   ]
+  },
+  {
+   "nom": "pf_bulle_question",
+   "famille": "interface",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/interface/pf_bulle_question.png",
+   "largeur": 80,
+   "hauteur": 22,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    20,
+    22
+   ]
+  },
+  {
+   "nom": "pf_poussiere_de_saut",
+   "famille": "effets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/effets/pf_poussiere_de_saut.png",
+   "largeur": 240,
+   "hauteur": 28,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    40,
+    28
+   ]
+  },
+  {
+   "nom": "pf_tonneau",
+   "famille": "objets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/objets/pf_tonneau.png",
+   "largeur": 42,
+   "hauteur": 44,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_bouteille_bleue",
+   "famille": "objets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/objets/pf_bouteille_bleue.png",
+   "largeur": 16,
+   "hauteur": 21,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_chaise",
+   "famille": "meubles",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/meubles/pf_chaise.png",
+   "largeur": 32,
+   "hauteur": 56,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_bouteille_verte",
+   "famille": "objets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/objets/pf_bouteille_verte.png",
+   "largeur": 14,
+   "hauteur": 24,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_bouteille_rouge",
+   "famille": "objets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/objets/pf_bouteille_rouge.png",
+   "largeur": 14,
+   "hauteur": 31,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_crane",
+   "famille": "objets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/objets/pf_crane.png",
+   "largeur": 19,
+   "hauteur": 14,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_table",
+   "famille": "meubles",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/meubles/pf_table.png",
+   "largeur": 80,
+   "hauteur": 32,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_hublot",
+   "famille": "architecture",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/architecture/pf_hublot.png",
+   "largeur": 58,
+   "hauteur": 61,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pf_poussiere_de_course",
+   "famille": "effets",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/effets/pf_poussiere_de_course.png",
+   "largeur": 72,
+   "hauteur": 10,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    12,
+    10
+   ]
+  },
+  {
+   "nom": "pf_petite_chaine",
+   "famille": "decor_mural",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/decor_mural/pf_petite_chaine.png",
+   "largeur": 90,
+   "hauteur": 52,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    9,
+    52
+   ]
+  },
+  {
+   "nom": "pf_lumiere_de_fenetre",
+   "famille": "lumieres",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/lumieres/pf_lumiere_de_fenetre.png",
+   "largeur": 680,
+   "hauteur": 139,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    170,
+    139
+   ]
+  },
+  {
+   "nom": "jeune_artificier_au_sol",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_au_sol.png",
+   "largeur": 232,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_coup_fatal",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_coup_fatal.png",
+   "largeur": 348,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_entre",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_entre.png",
+   "largeur": 928,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 16,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_sort",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_sort.png",
+   "largeur": 928,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 16,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_chute",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_chute.png",
+   "largeur": 116,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_reception",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_reception.png",
+   "largeur": 174,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_touche",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_touche.png",
+   "largeur": 464,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_attente",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_attente.png",
+   "largeur": 1508,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 26,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_saut.png",
+   "largeur": 232,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "jeune_artificier_elan_du_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_elan_du_saut.png",
+   "largeur": 58,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "jeune_artificier_course",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/jeune_artificier_course.png",
+   "largeur": 812,
+   "hauteur": 58,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 14,
+   "case": [
+    58,
+    58
+   ]
+  },
+  {
+   "nom": "pirate_chauve_attaque",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_attaque.png",
+   "largeur": 756,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_au_sol",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_au_sol.png",
+   "largeur": 252,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_coup_fatal",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_coup_fatal.png",
+   "largeur": 378,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_chute",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_chute.png",
+   "largeur": 126,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_reception",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_reception.png",
+   "largeur": 189,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_touche",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_touche.png",
+   "largeur": 504,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_attente",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_attente.png",
+   "largeur": 2142,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 34,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_saut.png",
+   "largeur": 252,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_chauve_elan_du_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_elan_du_saut.png",
+   "largeur": 63,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pirate_chauve_course",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/pirate_chauve_course.png",
+   "largeur": 882,
+   "hauteur": 67,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 14,
+   "case": [
+    63,
+    67
+   ]
+  },
+  {
+   "nom": "pirate_concombre_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_attaque.png",
+   "largeur": 704,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_souffle_la_meche",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_souffle_la_meche.png",
+   "largeur": 704,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_au_sol",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_au_sol.png",
+   "largeur": 256,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_coup_fatal",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_coup_fatal.png",
+   "largeur": 384,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_chute",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_chute.png",
+   "largeur": 128,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_reception",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_reception.png",
+   "largeur": 192,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_touche",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_touche.png",
+   "largeur": 512,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_attente",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_attente.png",
+   "largeur": 2304,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 36,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_saut.png",
+   "largeur": 256,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "pirate_concombre_elan_du_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_elan_du_saut.png",
+   "largeur": 64,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "pirate_concombre_course",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/pirate_concombre_course.png",
+   "largeur": 768,
+   "hauteur": 68,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    64,
+    68
+   ]
+  },
+  {
+   "nom": "gros_pirate_attaque",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_attaque.png",
+   "largeur": 847,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_au_sol",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_au_sol.png",
+   "largeur": 308,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_coup_fatal",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_coup_fatal.png",
+   "largeur": 462,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_chute",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_chute.png",
+   "largeur": 154,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_reception",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_reception.png",
+   "largeur": 231,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_touche",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_touche.png",
+   "largeur": 616,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_attente",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_attente.png",
+   "largeur": 2926,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 38,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_attente_chargee",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_attente_chargee.png",
+   "largeur": 77,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "gros_pirate_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_saut.png",
+   "largeur": 308,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_elan_du_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_elan_du_saut.png",
+   "largeur": 77,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "gros_pirate_ramasse",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_ramasse.png",
+   "largeur": 616,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_course",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_course.png",
+   "largeur": 1232,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 16,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_course_chargee",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_course_chargee.png",
+   "largeur": 1232,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 16,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "gros_pirate_lance",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/gros_pirate_lance.png",
+   "largeur": 847,
+   "hauteur": 74,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    77,
+    74
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_attaque",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_attaque.png",
+   "largeur": 560,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_au_sol",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_au_sol.png",
+   "largeur": 320,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_coup_fatal",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_coup_fatal.png",
+   "largeur": 480,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_chute",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_chute.png",
+   "largeur": 160,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_reception",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_reception.png",
+   "largeur": 240,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_touche",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_touche.png",
+   "largeur": 640,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 8,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_attente",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_attente.png",
+   "largeur": 2560,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 32,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_saut.png",
+   "largeur": 320,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_elan_du_saut",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_elan_du_saut.png",
+   "largeur": 80,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_course",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_course.png",
+   "largeur": 1120,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 14,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "capitaine_pirate_fuite",
+   "famille": "heros_animes",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/heros_animes/capitaine_pirate_fuite.png",
+   "largeur": 960,
+   "hauteur": 72,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 12,
+   "case": [
+    80,
+    72
+   ]
+  },
+  {
+   "nom": "baleine_attaque",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_attaque.png",
+   "largeur": 748,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 11,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_au_sol",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_au_sol.png",
+   "largeur": 272,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_coup_fatal",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_coup_fatal.png",
+   "largeur": 408,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_chute",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_chute.png",
+   "largeur": 136,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 2,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_reception",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_reception.png",
+   "largeur": 204,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 3,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_touche",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_touche.png",
+   "largeur": 476,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 7,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_attente",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_attente.png",
+   "largeur": 2992,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 44,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_saut.png",
+   "largeur": 272,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 4,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_elan_du_saut",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_elan_du_saut.png",
+   "largeur": 68,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ]
+  },
+  {
+   "nom": "baleine_course",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_course.png",
+   "largeur": 952,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 14,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "baleine_avale",
+   "famille": "creatures_animees",
+   "source": "pixelfrog",
+   "fichier": "externes/pixelfrog/creatures_animees/baleine_avale.png",
+   "largeur": 680,
+   "hauteur": 46,
+   "licence": "CC0",
+   "auteurs": "Pixel Frog",
+   "liens": [
+    "https://pixelfrog-assets.itch.io/pirate-bomb"
+   ],
+   "type": "animation",
+   "images": 10,
+   "case": [
+    68,
+    46
+   ]
+  },
+  {
+   "nom": "portrait_vieux_mage_au_chapeau",
+   "famille": "portraits",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/portraits/portrait_vieux_mage_au_chapeau.png",
+   "largeur": 64,
+   "hauteur": 64,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ]
+  },
+  {
+   "nom": "vieux_mage_au_chapeau_marche_face",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/vieux_mage_au_chapeau_marche_face.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "vieux_mage_au_chapeau_marche_cote",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/vieux_mage_au_chapeau_marche_cote.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "vieux_mage_au_chapeau_marche_dos",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/vieux_mage_au_chapeau_marche_dos.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "vieux_mage_au_chapeau_marche_autre_cote",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/vieux_mage_au_chapeau_marche_autre_cote.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "portrait_loup_au_manteau",
+   "famille": "portraits",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/portraits/portrait_loup_au_manteau.png",
+   "largeur": 64,
+   "hauteur": 64,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ]
+  },
+  {
+   "nom": "loup_au_manteau_marche_face",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/loup_au_manteau_marche_face.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "loup_au_manteau_marche_cote",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/loup_au_manteau_marche_cote.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "loup_au_manteau_marche_dos",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/loup_au_manteau_marche_dos.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "loup_au_manteau_marche_autre_cote",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/loup_au_manteau_marche_autre_cote.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "portrait_chat_au_casque",
+   "famille": "portraits",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/portraits/portrait_chat_au_casque.png",
+   "largeur": 64,
+   "hauteur": 64,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ]
+  },
+  {
+   "nom": "chat_au_casque_marche_face",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/chat_au_casque_marche_face.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "chat_au_casque_marche_cote",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/chat_au_casque_marche_cote.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "chat_au_casque_marche_dos",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/chat_au_casque_marche_dos.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
+   ]
+  },
+  {
+   "nom": "chat_au_casque_marche_autre_cote",
+   "famille": "heros_animes",
+   "source": "tiopalada",
+   "fichier": "externes/tiopalada/heros_animes/chat_au_casque_marche_autre_cote.png",
+   "largeur": 288,
+   "hauteur": 48,
+   "licence": "CC0",
+   "auteurs": "Gabriel « tiopalada » Lima",
+   "liens": [
+    "https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits"
+   ],
+   "type": "animation",
+   "images": 6,
+   "case": [
+    48,
+    48
    ]
   }
  ],
