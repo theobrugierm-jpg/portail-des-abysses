@@ -825,7 +825,7 @@ Au matin, les traces se séparent. Les bottes descendent vers le sud. L’herbe 
 
 [[geste: l-debout-g]]
 
-**Lisa :** Ils ont une journée d’avance, et ils sont à pied. On peut le rattraper avant la frontière.
+**Lisa :** Ils ont une nuit d’avance, et ils sont à pied. On peut le rattraper avant la frontière.
 
 [[geste: e-yeux-g]]
 

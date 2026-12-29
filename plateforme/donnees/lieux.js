@@ -13,10 +13,10 @@ const CONTINENT = {
 // Élément et personnages principaux de chaque royaume (tableau « Vue d'ensemble » de l'atlas)
 const ROYAUME_PLUS = {
   erigne:  { element: 'Terre, Foudre', couleur: '#7fbf4f' },
-  salvene: { element: 'Eau', couleur: '#4fa8d8' },
-  ardance: { element: 'Feu', couleur: '#e0703a' },
-  lumen:   { element: 'Lumière', couleur: '#f3d877' },
-  morne:   { element: 'Ténèbres', couleur: '#a77ed8' },
+  salvene: { element: 'Eau, Terre', couleur: '#4fa8d8' },
+  ardance: { element: 'Feu, Foudre', couleur: '#e0703a' },
+  lumen:   { element: 'Terre, Lumière', couleur: '#f3d877' },
+  morne:   { element: 'Terre, Ténèbres', couleur: '#a77ed8' },
   cites:   { element: 'Tous les éléments', couleur: '#4fb3a6', genre: 'Pays neutre' }
 };
 
@@ -615,7 +615,7 @@ const FILMS = {
     description: 'Elodie lâche sa hache et avance les mains vides. Le loup bondit : sa magie de gravité l’arrête en l’air, puis l’écrase au sol jusqu’à ce qu’il perde connaissance. Elodie s’évanouit à son tour, et Lisa accourt. Quand elle rouvre les yeux, le loup dort, un pansement autour du flanc, et Lisa est à genoux près de lui.'
   },
   'sacrifice-lisa': {
-    titre: 'Et si… Lisa contre Samson', sousTitre: 'Une histoire qui n’a pas eu lieu · 2 min 10', lieu: 'clairiere-grise',
+    titre: 'Et si… Lisa contre Samson', sousTitre: 'Une histoire qui n’a pas encore eu lieu · 2 min 10', lieu: 'clairiere-grise',
     video: 'plateforme/films/sacrifice-lisa.mp4', affiche: 'plateforme/films/sacrifice-lisa-affiche.png',
     largeur: 640, hauteur: 360, images: 3897,
     description: 'Et si… Samson domine Elodie dans une clairière grise. Lisa détourne son épée d’une flèche, confie Elodie à l’ours Mâchefer et reste seule face à lui. Le duel passe de l’arc au corps à corps, puis à la lame verte contre la lame de feu, jusqu’à une explosion. Lisa est vaincue, mais Elodie est sauvée ; Samson salue Lisa et renonce à la poursuite.'

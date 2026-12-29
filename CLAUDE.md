@@ -43,7 +43,6 @@
 - **Sons** (Théo, 28/12/2026) : ambiances très discrètes, pas à peine audibles, ni grincement ni souffle continu. En ville, la musique est l'ambiance principale. Musique rare, à placer sur les grands moments : `SONS.musiques` par décor ou `[[musique: nom]]`, `[[musique]]` pour le silence. Le Bosquet reste sans ambiance.
 - **Crédits** (`#/credits`, dans `menu.js`) : obligatoires pour toute œuvre CC BY ou OGA-BY affichée ou jouée ; y ajouter chaque nouvel emprunt.
 - Changer l'atlas : modifier `atlas-varennes.md`, puis `python3 outils/plateforme/generer_atlas.py`. Déplacer ou ajouter un lieu, une région, une route : modifier `outils/carte/varennes_v6.py`, lancer `python3 outils/carte/carte_v6.py`, puis le générateur. Un jour de marche = 52 px ; ne pas éloigner les lieux de l'aventure autour de Combe-aux-Hêtres.
-- Fort-Veneur (caché) n'apparaît nulle part sur la plateforme.
 
 ## Jeu gacha (archive, `jeu/`)
 

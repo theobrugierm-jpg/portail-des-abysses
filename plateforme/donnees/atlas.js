@@ -249,7 +249,7 @@ const ATLAS = {
        "type": "village",
        "x": 36.81,
        "y": 56.57,
-       "texte": "Village de bûcherons et de fermiers en lisière, en partie détruit pendant la guerre.",
+       "texte": "Village de bûcherons et de fermiers en lisière, en partie détruit pendant la guerre puis reconstruit.",
        "persos": [
         "Elodie",
         "ses parents"
@@ -262,7 +262,7 @@ const ATLAS = {
        "type": "ranch",
        "x": 36.04,
        "y": 55.59,
-       "texte": "Le refuge de Christine, la mère d'Elodie, où vivent les bêtes rescapées de la contamination.",
+       "texte": "Le refuge de Christine, la mère d'Elodie, où vivent les bêtes blessées que personne n'a su soigner.",
        "persos": [
         "Christine (la mère d'Elodie)"
        ]

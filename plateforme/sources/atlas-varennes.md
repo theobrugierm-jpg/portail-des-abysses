@@ -12,10 +12,10 @@ Les lieux marqués ◇ sont nouveaux : leur nom et leur texte sont des propositi
 | Royaume | Où | Élément | Caractère | Personnages |
 | --- | --- | --- | --- | --- |
 | **Erigne** | Centre | Terre, Foudre | Forêts et montagnes, coupé en deux par l’Échine, stable mais fissuré au sommet | Elodie, Lisa, Robin, Ormond, Mâchefer |
-| **Salvène** | Ouest, côte | Eau | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Eris, Gérard |
-| **Empire d’Ardance** | Sud, rive sud de la Mer Close | Feu | Volcans, terres arides, académies, fermé depuis la guerre | Tobie, son frère |
-| **Lumen** | Est, rive nord de la Mer Close | Lumière | Cité-sanctuaire du savoir, Ordre des Invocateurs | Elise (Robin y a étudié) |
-| **Morne** | Nord, derrière un isthme | Ténèbres | Englouti par le Portail des Abysses, voilé | Léna |
+| **Salvène** | Ouest, côte | Eau, Terre | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Eris, Gérard |
+| **Empire d’Ardance** | Sud, rive sud de la Mer Close | Feu, Foudre | Volcans, terres arides, académies, fermé depuis la guerre | Tobie, son frère |
+| **Lumen** | Est, rive nord de la Mer Close | Terre, Lumière | Cité-sanctuaire du savoir, Ordre des Invocateurs | Elise (Robin y a étudié) |
+| **Morne** | Nord, derrière un isthme | Terre, Ténèbres | Englouti par le Portail des Abysses, voilé | Léna |
 | **Cités Franches** ◇ | Rive ouest de la Mer Close | Tous | Pays neutre de marchands, sans roi ni armée | |
 
 **Les mers** : la **Mer des Brumes** à l’ouest (Salvène), la **Mer de l’Aube** à l’est (Lumen), la **Mer Ardente** au sud (Ardance). Au centre du continent s’ouvre la **Mer Close** ◇, entre Lumen et Ardance. La **Mer du Silence** ◇ borde Morne à l’est. Au nord-ouest, des marins jurent avoir vu une terre, l’**Outre-Brume** ◇.
@@ -69,8 +69,8 @@ Cœur politique du royaume, le long de l’Orbe, entre la montagne et la forêt.
 
 Immense forêt de chênes, de hêtres et de châtaigniers, traversée par la Vervonne ; la première touchée par l’ombre.
 
-- **Combe-aux-Hêtres** : village de bûcherons et de fermiers en lisière, en partie détruit pendant la guerre. *Elodie, ses parents.*
-- **Le Ranch** : le refuge de Christine, la mère d’Elodie, où vivent les bêtes rescapées de la contamination. *Christine (la mère d’Elodie).*
+- **Combe-aux-Hêtres** : village de bûcherons et de fermiers en lisière, en partie détruit pendant la guerre puis reconstruit. *Elodie, ses parents.*
+- **Le Ranch** : le refuge de Christine, la mère d’Elodie, où vivent les bêtes blessées que personne n’a su soigner. *Christine (la mère d’Elodie).*
 - **Le Bosquet** : coin de forêt autrefois paisible, aujourd’hui première faille ; on y rencontre Lisa. *Elodie, Lisa.*
 - **Hauts de Vervaille** ◇ : collines boisées au nord du Bosquet, d’où descendent les ruisseaux de la forêt.
 - **Croix-des-Rouliers** ◇ : bourg-relais à mi-chemin entre Combe-aux-Hêtres et la capitale, avec ses auberges et ses charretiers.

@@ -15,7 +15,7 @@ La scène se passe dans un village comme un autre dans le royaume de d’Erigne.
 
 Cela faisait déja 4 ans qu’Abel était venu dans ce village pour officier en tant que Mage officiel de ce village, a la demande de l’ordre. Contrairement à nombre de ses camarades, il n’avait pas été dérangé de devoir partir pour rejoindre Erigne. La vie en campagne l’avait toujours attiré et il trouvait un plaisir certain à officier en tant que Mage ici, à Champirault.
 
-Les missions d’un mage de village (terme précis à trouver) étaient variés. Abel était chargé des soins, tant des habitants que des bêtes (même si la zoologie n’avait pas été sa matière préférée au cours de ses études). Il était également en charge de certains matières à l’école, de l’entretiens des objets runé et référent sur les sujets et conflits autour de la magie. Il devait se rapporter au mage en charge de la région, qui lui-même se rapportait au mage de la cour d’Erigne.
+Les missions d’un mage juré étaient variés. Abel était chargé des soins, tant des habitants que des bêtes (même si la zoologie n’avait pas été sa matière préférée au cours de ses études). Il était également en charge de certains matières à l’école, de l’entretiens des objets runé et référent sur les sujets et conflits autour de la magie. Il devait se rapporter au mage en charge de la région, qui lui-même se rapportait au mage de la cour d’Erigne.
 
 Parfois, des requêtes “spéciales” lui redescendait par sa référente, par exemple lorsqu’un flux étrange doit être vérifié ou qu’un besoin d’un ingrédient spécifique, proche de son village, se déclare.
 
