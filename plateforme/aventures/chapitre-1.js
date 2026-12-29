@@ -51,7 +51,7 @@ GESTES({
   'c1-lisa-empreinte': { qui: 'Lisa', img: 'lisa-marche', a: [188, 146], t: 700, pas: MARCHE_, cadence: 11, vers: 1 },
   'c1-lisa-accroupie': { qui: 'Lisa', img: 'lisa-genou', suite: [0, 0], boucle: [1, 1, 2, 2], ips: 5, lent: .4, vers: 1 },
   'c1-lisa-leve-yeux': { qui: 'Lisa', img: 'lisa-genou', boucle: [3], vers: -1 },
-  'c1-arc-au-sol': { ...OBJET_, qui: 'arc', img: 'arc-sol', de: [176, 158], cote: [70, 40], ancre: [35, 30], attente: 900, fond: 200 },
+  'c1-arc-au-sol': { ...OBJET_, qui: 'arc', img: 'arc-sol', de: [176, 158], cote: [70, 40], ancre: [35, 30], apres: 'Lisa', attente: 200, fond: 200 },
   'c1-arc-repris': { ...OBJET_, qui: 'arc', img: 'arc-sol', cote: [70, 40], ancre: [35, 30], sort: true },
   'c1-souvenir-boue': { ...SOUVENIR_, img: 'clous-boue', de: [250, 6], suite: [0, 0, 0, 1, 2, 3], boucle: [3, 4, 5], ips: 4, attente: 1100 },
   'c1-souvenir-fin': { ...SOUVENIR_, img: 'clous-boue', sort: true },

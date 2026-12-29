@@ -7,7 +7,8 @@ const App = (() => {
   let chemin = '';     // chemin courant sans le livre
 
   function lire() {
-    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    let h = location.hash.replace(/^#\/?/, '');
+    try { h = decodeURIComponent(h); } catch (e) { /* lien abîmé (un « % » seul) : on le lit tel quel au lieu d'afficher une page blanche */ }
     const [p, q] = h.split('?');
     const livre = (q || '').match(/livre=([\w-]+)/);
     const film = (q || '').match(/film=([\w-]+)/);
@@ -44,7 +45,7 @@ const App = (() => {
   function pContinent() {
     return `<h1>${CONTINENT.nom}</h1><div class="sous">le continent</div>` +
       CONTINENT.intro.map(t => `<p>${enLigne(t)}</p>`).join('') +
-      '<h3>Jouer</h3>' + bouton('aventure', '<span><b>▶ L’aventure d’Elodie</b><small>Prologue et chapitre 1 · tes choix changent l’histoire</small></span>', 'entrer') +
+      '<h3>Jouer</h3>' + bouton('aventure', '<span><b>▶ L’aventure d’Elodie</b><small>Prologue, chapitres 1 et 2 · tes choix changent l’histoire</small></span>', 'entrer') +
       '<h3>Les royaumes et les cités</h3>' + ATLAS.royaumes.map(R => {
         const plus = ROYAUME_PLUS[R.id];
         return bouton(R.id, `<i class="puce" style="background:${plus.couleur}"></i><span><b>${echapper(titreRoyaume(R))}</b>` +
@@ -182,7 +183,7 @@ const App = (() => {
     }
     document.title = (b ? b.nom + ' · ' : '') + (items.length > 1 ? items[items.length - 1 - (b ? 1 : 0)][0] + ' · ' : '') + 'Varennes';
 
-    if (livre && LIVRES[livre]) Livre.ouvrir(livre); else Livre.fermer();
+    if (livre && Object.hasOwn(LIVRES, livre)) Livre.ouvrir(livre); else Livre.fermer();
     if (film && Object.hasOwn(FILMS, film)) Film.ouvrir(film); else Film.fermer();
   }
 

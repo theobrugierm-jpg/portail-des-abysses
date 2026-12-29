@@ -3,6 +3,7 @@
 //   qui     personnage (ou nom d'objet)           img     planche dans img/aventure/gestes/ (outils/aventure/gestes.py et objets.py)
 //   de, a   trajet [x, sol], par = étapes          t       durée du trajet en millièmes de seconde, pas = images de marche, cadence = images par seconde
 //   suite   images jouées une fois, à ips par s    boucle  images montrées ensuite, lent = vitesse de la boucle (part de ips)
+//   apres   'Lisa' = attend d'abord que Lisa soit arrivée (son arc ne se pose pas avant elle)
 //   attente temps avant de commencer               vers    1 = tourné vers la droite, -1 = vers la gauche ; sort: true = disparaît à la fin ; efface = s'efface en tant de ms
 //   cote, ancre  taille d'une case et point posé au sol, quand ce n'est pas un personnage ; z = plus haut, dessiné par-dessus ; ombre: 0 = sans ombre ; encadre = placé tout en haut de ce qu'on voit
 const MARCHE_ = [0, 1, 2, 3, 4, 5, 6, 7];
