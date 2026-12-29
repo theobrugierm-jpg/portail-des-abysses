@@ -1,0 +1,110 @@
+# Guide du son
+
+À lire avant d'ajouter un son, une ambiance ou une musique (veille du 29/12/2026). Moteur : `plateforme/js/sons.js`. Réglages : `plateforme/aventures/sons.js`.
+
+**[Théo]** = décision de Théo, elle passe avant tout. **[S]** = règle tirée d'une source (liste à la fin). **[M]** = notre choix.
+**Claude ne peut pas écouter** : il prépare, mesure et explique, Théo juge à l'oreille. Tout ce qui n'est pas [Théo] reste donc à confirmer à l'écoute.
+
+## Ce que Théo a décidé
+- Ambiances **très discrètes** : feuilles à 5 %, oiseaux à 20 % au plus, eau à 20 %, oiseaux et vent de ville à 2 %.
+- Pas discrets (0,4). Aucun souffle continu, **aucun grincement** dans une scène d'action.
+- En ville, la musique est l'ambiance principale. Ailleurs elle est rare, gardée pour les grands moments.
+- Le Bosquet n'a aucune ambiance : le silence y raconte quelque chose.
+- Un coup chargé de magie est une vraie « explosion », forte (`SONS.pleins`).
+
+## Dix règles
+1. **Le calme fait le bruit.** Juste avant un grand choc, retirer du son. Il paraîtra plus fort sans monter le volume. [S1, S2]
+2. **Un seul son important à la fois.** Au-delà de deux sujets, l'oreille mélange : les autres baissent ou se taisent. [S3]
+3. **Ce qu'on remarque dans une ambiance est de trop.** L'enlever avant d'ajouter autre chose. [S4]
+4. **Un choc = plusieurs couches lancées au même instant**, chacune dans sa zone : aigu, médium, grave. [S5]
+5. **Attaque franche** : le début du son arrive en moins de 10 ms. [S6]
+6. **Le son suit l'image** : sur l'image du contact, ou une image après. Jamais avant. [S6]
+7. **Ne jamais rejouer le même son deux fois de suite.** Au moins trois ou quatre versions pour ce qui se répète (pas, coups). [S7]
+8. **Juger dans la scène complète**, jamais le son tout seul. [S5]
+9. **Écouter sur un petit haut-parleur** : un grave seul y disparaît, il faut un corps dans le médium. [S5]
+10. **Un son doit dire quelque chose** : poids, matière, distance, humeur. Sinon, le silence. [S2, M]
+
+## Construire un choc
+| Couche | Zone | Durée | Rôle | Exemple |
+|---|---|---|---|---|
+| Claquement | au-dessus de 1 000 Hz | 10 à 50 ms | l'instant exact | bois sec, métal |
+| Corps | 150 à 1 000 Hz | 80 à 150 ms (léger), 200 à 400 ms (fort) | la matière : bois, chair, pierre | bûche, terre |
+| Grave | 60 Hz qui descend vers 30 | 200 à 400 ms | le poids | grosse frappe seulement |
+| Queue | large, faible | 0,3 à 1,5 s | le lieu et les débris | gravats, écho |
+
+Zones et durées d'après [S5, S6], à ajuster. Couper tout ce qui est sous 25 Hz : on ne l'entend pas et cela gêne le reste. [S5]
+- **Léger** : claquement et corps. **Fort** : plus le grave. **Décisif** : les quatre, avec un court silence de 100 à 200 ms avant. [M]
+- **Raté, paré et touché doivent se reconnaître les yeux fermés** : souffle seul ; métal sans grave ; corps et grave. [S8]
+- Pendant l'arrêt sur impact, le son continue et remplit le vide. [S8]
+- Un son inversé qui monte juste avant le choc l'annonce bien ; à garder pour un moment par chapitre. [S5, M]
+
+## Construire une magie
+- **Deux temps séparés : on la prépare, puis elle frappe.** Deux sons, pas un. [S9]
+- 3 à 8 couches, une seule brillante ; couper les aigus qui piquent. [S9]
+- Toutes les magies ne tintent pas : garder des sorts sourds et graves. [S9]
+- Signature par élément, à garder d'une scène à l'autre [M] :
+
+| Élément | Préparer | Frapper |
+|---|---|---|
+| Terre, gravité (Elodie) | grondement qui monte, cailloux qui tremblent, puis **le vide** | choc sourd, grave, gravats qui retombent |
+| Feu | souffle qui aspire, crépitement | éclat large, flammes courtes |
+| Foudre | grésillement irrégulier | claquement très sec, queue lointaine |
+| Eau | écoulement qui accélère | éclaboussure, gouttes |
+| Lumière | note tenue, douce | accord clair, sans grave |
+| Ténèbres | sons inversés, souffle bas | étouffé : le reste de la scène baisse |
+
+## Construire une ambiance
+- **Un lit très bas, puis de petits événements au hasard** : un oiseau, une branche, une goutte, espacés de 5 à 10 secondes ou plus. [S7]
+- Attendre la fin d'un événement avant d'en lancer un autre. [S7]
+- Boucle de 1 min 30 à 3 min ; plus courte, l'oreille la reconnaît. [S4]
+- Garder peu de grave : la place reste libre pour les chocs. Adoucir la zone 350 à 2 000 Hz, celle des voix et de la fatigue. [S4]
+- **Loin** = moins fort, moins d'aigus, un peu d'écho. Pas seulement moins fort. [S4]
+- Passer d'un lieu bruyant à un lieu muet se remarque beaucoup : c'est un effet, à réserver. Silent Hill 2 le fait en entrant dans un bâtiment. [S10]
+
+## Placer la musique
+- Relire le chapitre et **noter les points** où la musique compte : là où un personnage change, ou là où le monde se révèle. Ailleurs, l'ambiance suffit. [S11]
+- **Un motif par personnage ou par lien**, repris autrement quand la relation change. « Farewell Waltz » pour la séparation d'Elodie et Lisa pourrait devenir ce motif. [S11, M]
+- Le silence au moment d'un choix difficile ou d'une révélation est souvent plus fort. [S11]
+- **Tracer la courbe du chapitre** : intensité de 0 à 5, scène par scène. Deux scènes à 5 de suite s'annulent ; placer un 1 ou un 2 juste avant le 5. [S1]
+
+## Ce que fait notre moteur, et ce qui lui manque
+| Aujourd'hui | Idée, si Théo le souhaite |
+|---|---|
+| Une ambiance par décor, fondu de 1,4 s, départ au hasard dans la boucle | petits événements au hasard par-dessus le lit |
+| `variantes` : jamais deux fois la même version, mais seulement pour les pas | 3 ou 4 versions des coups et des portes, hauteur changée de quelques % |
+| Tous les volumes fixes | musique et ambiance qui baissent 200 ms avant un son de `SONS.pleins`, puis remontent en 1 s |
+| 14 sons à la fois au plus | suffisant |
+| Un son en retard de plus de 0,3 s est abandonné | à garder : un son en retard est pire que pas de son |
+
+**Premier essai conseillé : la baisse automatique avant un grand coup.** Un seul réglage, et c'est la règle n° 1. Rien n'a été changé dans le moteur.
+
+## Où trouver des sons
+- Licence : CC0 de préférence, CC BY avec une ligne dans l'écran Crédits. Jamais NC, ND ni « tous droits réservés ».
+- Sons Pixabay de Théo : retravaillés dans le jeu, oui ; fichiers d'origine dans ce dépôt public, non.
+- **Le dessin des vagues ne suffit pas** : écouter le fichier entier (voix, bruit de fond, coupure à la fin).
+- Annoncés CC0 par une collection, **à vérifier sur la page avant de télécharger** (non écoutés). Sur opengameart.org/content/ :
+  `forest-bird-sounds`, `dripping-water-loop` (grotte), `4-dry-snow-steps`, `9-wet-snow-steps` et `42-snow-and-gravel-footsteps` (Champirault l'hiver), `swishes-sound-pack` (coups dans le vide).
+
+## Contrôle avant de montrer à Théo
+- [ ] Liste numérotée des sons de la scène, avec leur volume, sous les yeux de Théo.
+- [ ] Le grand coup est précédé d'un creux.
+- [ ] Aucun son ne part avant l'image.
+- [ ] Rien ne se répète à l'identique.
+- [ ] La scène marche encore son coupé : aucune information seulement sonore.
+- [ ] Crédits à jour.
+
+## Limites de cette veille
+Lecture de textes seulement : aucun son écouté, aucune vidéo vue. Deux longs articles (S3 et S4) lus aux deux tiers environ. Les fréquences et durées viennent de studios qui travaillent sur de grosses productions : point de départ, pas vérité.
+
+## Sources
+- S1. Rob Bridgett, contrastes et courbe d'intensité : https://www.gamedeveloper.com/audio/dynamics-of-narrative
+- S2. Le silence dans les jeux, PC Gamer : https://www.pcgamer.com/the-sound-of-silence/
+- S3. Mélanger le son d'un jeu, Splice : https://splice.com/blog/dynamic-game-audio-mix/
+- S4. Ambiances de L.A. Noire et The Banner Saga : https://gamedeveloper.com/audio/creating-ambient-audio-for-la-noire-the-banner-saga
+- S5. Fabriquer un impact, Violet Recording : https://violetrecording.com/how-to-make-impact-sounds/ ; armes : https://violetrecording.com/how-to-design-weapon-sounds/
+- S6. Synchroniser effets et son en pixel art (blog) : https://gamineai.com/blog/pixel-art-combat-fx-hitstop-smear-frames-impact-timing-2026
+- S7. Système d'ambiance d'Eon Altar : https://www.gamedeveloper.com/audio/video-game-audio-under-the-hood-eon-altar-ambience-system
+- S8. Ce qui donne du poids aux coups : https://exputer.com/features/what-makes-combat-hits-feel-heavy-action-games/
+- S9. Fabriquer des sons de magie : https://www.gamedeveloper.com/audio/making-of-rpg-magic-2-sound-pack
+- S10. Silent Hill 2, exemple cité dans S2.
+- S11. Musique d'un roman visuel (D. Reconose) : https://8bitdigi.com/5-advice-composing-visual-novel-soundtrack/

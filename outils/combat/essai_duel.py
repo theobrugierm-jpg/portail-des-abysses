@@ -54,7 +54,7 @@ PHASES = [(0, 'Installer', 'On voit le lieu, la distance et les caractères avan
 def lissage(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
 
 
-def rendre(regles=True):
+def rendre(regles=True, contraste=True):                        # contraste=False : sans l'image d'impact (essai_impact.py la remplace)
     temps = C.Temps([(T1, 100), (T2, 200)], [(T2 + 34, T2 + 150, .55)]) if regles else C.Temps()
     table = temps.table(FIN); reel = lambda t: next(i for i, q in enumerate(table) if q[0] >= t) * C.IMAGE
     R1, R2, RA, RP, RR = (reel(t) for t in (T1, T2, ARME, LAME[0] + LAME[1], debut(TOBIE, 'reception'))); images = []; phases = []; cam = 50.
@@ -66,7 +66,7 @@ def rendre(regles=True):
         nuit = lissage((r - RA) / 220) * (r < R2) + (r >= R2) * max(0, 1 - (r - R2) / 700) if regles else 0
         if nuit: C.assombrir(a, .62 * nuit)
         if dy: a = np.roll(a, dy, 0); a[:max(dy, 0)] = a[max(dy, 0)]; a[180 + min(dy, 0):] = a[179 + min(dy, 0)]; pierre = np.roll(pierre, dy, 0)
-        X, Y = lambda x: x - c - dx, SOL + dy; choc = regles and arret is not None and t == T2 and arret < .3
+        X, Y = lambda x: x - c - dx, SOL + dy; choc = contraste and regles and arret is not None and t == T2 and arret < .3
         if choc: a[:] = (28, 10, 24)
         vib = lambda f: round(f * (1 - arret) * (1 if n % 2 else -1)) if arret is not None and regles else 0
         C.ombre(a, X(xs), Y, 19); C.ombre(a, X(xt), Y, 16)

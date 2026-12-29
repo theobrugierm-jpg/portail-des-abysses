@@ -55,7 +55,7 @@ Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/expor
 
 ## Pièces externes (`externes/`)
 
-3 256 pièces sous licence libre, rangées par source puis par famille :
+4 470 pièces sous licence libre, rangées par source puis par famille :
 - `externes/lpc/` (78) : Liberated Pixel Cup, personnages vus de profil vers la droite, à la même échelle que nos sprites
   (tête ≈ 18-20 px) : cheveux, barbes, coiffes, armes. Licences CC0, CC-BY ou OGA-BY.
 - `externes/dcss/` (191) : armes et boucliers de Dungeon Crawl Stone Soup, en CC0, plus petits (poupée 32×32 de face).
@@ -70,6 +70,12 @@ Tout est dessiné par `outils/village/` ; relancer `python3 outils/village/expor
   temples du désert, ruines grises, machines de siège. Pour Salvène, Lumen, Ardance et Morne. OGA-BY.
 - `externes/oga_animaux/` (151) : chevaux (5 robes), chats, chiens, oiseaux, ours, cerfs, renards, loups, sangliers. CC0, CC-BY, OGA-BY.
 - `externes/oga_tuiles/` (226) : moulins, rails de mine, enseignes, étals, arbres, statues, dolmen, puits. CC-BY.
+- `externes/luizmelo/`, `externes/pvfx/`, `externes/grotte_et_glyphes/`, `externes/kenney/` (905) : héros et bêtes de profil animés, 101 effets,
+  grotte et rails, glyphes, cadres et symboles de carte. CC0.
+- `externes/pixelboy_couches/` (83) : 31 paysages découpés en plans, du plus lointain (`_1`) au plus proche. CC0.
+- `externes/pixelboy_combat/` (73) : 17 combattants animés avec leurs impact frames, et 6 portraits. Héros tournés vers la gauche. CC0.
+- `externes/pixelfrog/` (138) : pirates, roi et cochons aux gestes très exagérés, portes, bougies, poussières, bulles. CC0.
+- `externes/tiopalada/` (15) : 3 portraits de 64 px et leurs marches dans quatre directions. CC0.
 
 Une « planche » est l'image d'origine avec toutes ses couleurs ; les objets numérotés (`decor_tonneaux_01`…) en sont découpés.
 Tout est listé dans `catalogue.json` (clé `externes`, avec licence et auteurs) et dans `CREDITS.md`.
@@ -81,7 +87,11 @@ rampes (la page le montre en choisissant une matière) puis passer `style64.py a
 Réimporter ou modifier la sélection (chaque script ne touche qu'à ses propres sources) :
 - personnages et armes : `python3 outils/pieces/importer_externes.py <clone LPC> <clone crawl/tiles>` ;
 - décors, objets, créatures, effets : `python3 outils/pieces/importer_decors.py` (les 4 dépôts à cloner sont en tête du script) ;
-- bateaux, antique, désert, animaux : `python3 outils/pieces/importer_opengameart.py <dossier>` (télécharge lui-même depuis opengameart.org).
+- bateaux, antique, désert, animaux : `python3 outils/pieces/importer_opengameart.py <dossier>` (télécharge lui-même depuis opengameart.org ; ce site refuse
+  désormais les robots comme Claude : télécharger à la main) ;
+- animations de profil et effets : `python3 outils/pieces/importer_animes.py <packs> <pvfx> <tiddy>` ;
+- décors en couches, combats, pirates, portraits : `python3 outils/pieces/importer_couches.py <packs> <tiny>`.
+
 Refusé : tout pack qui interdit la redistribution (la plupart des packs itch.io « gratuits »), tout ce qui vient d'un jeu commercial.
 
 ## Références privées (hors du dépôt)

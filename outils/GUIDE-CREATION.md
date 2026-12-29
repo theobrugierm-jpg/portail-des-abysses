@@ -4,16 +4,18 @@ Point d'entrée de tous nos guides de pixel art (veille du 23/12/2026). Lire cet
 
 | Je crée… | Guide | Contrôle |
 |---|---|---|
-| un personnage ou une créature | [GUIDE-STYLE.md](sprites-ia/GUIDE-STYLE.md) (créatures : section 14 ; différencier les personnages : section 15) | `sprites-ia/verif_style.py`, `sprites-ia/planche_controle.py` |
+| un personnage ou une créature | [GUIDE-STYLE.md](sprites-ia/GUIDE-STYLE.md) (créatures : section 14 ; différencier les personnages : section 15 ; proportions, expressions et tenues en couches : section 16) | `sprites-ia/verif_style.py`, `sprites-ia/planche_controle.py` |
 | une arme ou un objet | [GUIDE-ARMES.md](armes/GUIDE-ARMES.md) | `controle_lisibilite.py arme` |
-| une ville, un quartier, un intérieur, un paysage | [GUIDE-LIEUX.md](village/GUIDE-LIEUX.md) | `controle_lisibilite.py lieu` |
-| une animation ou une scène | [GUIDE-COMBAT.md](combat/GUIDE-COMBAT.md) (marche, bêtes, eau, feu : partie 11 ; dialogue : partie 12 ; rythmes mesurés : partie 13) | partie 10 du guide |
+| une ville, un quartier, un intérieur, un paysage | [GUIDE-LIEUX.md](village/GUIDE-LIEUX.md) (décor vu de côté, en couches : section 11) | `controle_lisibilite.py lieu` |
+| une animation ou une scène | [GUIDE-COMBAT.md](combat/GUIDE-COMBAT.md) (marche, bêtes, eau, feu : partie 11 ; dialogue : partie 12 ; rythmes mesurés : partie 13 ; **impact frames : partie 14** ; souplesse et gestes seconds : partie 15) | partie 10 du guide, `combat/essai_impact.py` pour compter les éclairs |
+| un son, une ambiance, une musique | [GUIDE-SONS.md](sons/GUIDE-SONS.md) | liste en fin de guide, puis l'oreille de Théo |
 
 Dans tous les guides : **[S…]** = règle venue d'une source, **[M]** = mesuré sur nos images ou choix à nous.
 En cas de conflit : l'avis de Théo passe avant nos mesures, et nos mesures avant les sources.
 
-**Avant de dessiner, chercher dans la bibliothèque** : `pieces/index.html` (plus de 4 100 pièces libres). Depuis le 28/12/2026 elle joue les animations :
+**Avant de dessiner, chercher dans la bibliothèque** : `pieces/index.html` (plus de 4 400 pièces libres). Depuis le 28/12/2026 elle joue les animations :
 héros et bêtes de profil, 101 effets, grotte et rails de mine, glyphes, cadres de menu, symboles de carte.
+Ajouts du 29/12/2026 : 31 paysages découpés en couches, 17 combattants avec leurs impact frames, pirates et cochons aux gestes exagérés, portraits.
 
 ## Dix règles communes à tout
 
@@ -46,11 +48,17 @@ héros et bêtes de profil, 101 effets, grotte et rails de mine, glyphes, cadres
 | Peindre en mode « incrustation » ou « produit », flous, halos doux | **écarté** | crée des centaines de tons presque identiques |
 | Packs « pixel art » lissés ou produits par IA | **écarté** | contours flous ou origine incertaine ; quelques packs douteux repérés le 28/12/2026 dans des collections annoncées CC0 |
 | Attente en 8 images avec extrêmes tenus | **adopté pour les dialogues**, à essayer | mesuré sur 17 héros libres (GUIDE-COMBAT, partie 13) |
+| Suite de trois impact frames (sombre, clair, couleur) | **adopté** (Théo, 29/12/2026) | pour le plus grand coup d'une scène, une seule fois (GUIDE-COMBAT, partie 14) |
+| Clignotement noir et blanc de 12 images | **écarté** | dépasse trois éclairs par seconde, dangereux en plein écran |
+| Arrêt de 150 ms sur les coups légers, comme dans les jeux de combat | **écarté** | dans une scène regardée, il casse le rythme ; nous restons à 50 ms au plus |
+| « Le fond est toujours plus clair » | **adapté** | vrai le jour seulement ; la règle sûre est le contraste qui monte vers l'avant (GUIDE-LIEUX, section 11) |
+| Grossir la tête pour lire l'émotion | **écarté** | gros plan ou geste à la place ; nos proportions sont validées |
 | Lumière calculée en direct dans le jeu | **écarté** | site sans dépendance ; la lumière se dessine dans l'image |
 
 ## Méthode de cette veille et limites
 - 75 pages lues, surtout Slynyrd (Raymond Schlitter), Pixel Joint, la Liberated Pixel Cup, le wiki de Wesnoth,
   Pixel Parmesan, Lospec, Game Developer et 80 Level.
+- Veille du 29/12/2026 : une trentaine de pages de plus (impact frames, personnages, décors en couches, son), et 48 planches de combat ou paysages mesurés.
 - Lecture du **texte**, par extraction automatique. Les GIF, vidéos et schémas n'ont pas été vus : les règles visuelles sont donc à confirmer sur essai.
 - Non lus : le guide des personnages de Dota 2 (page vide sans connexion), les tutoriels en images de Pedro Medeiros (Saint11), les livres payants.
 - Règles reformulées ; aucune image, palette ni sprite n'a été repris.

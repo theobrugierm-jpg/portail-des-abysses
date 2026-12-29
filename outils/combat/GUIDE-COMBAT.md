@@ -167,7 +167,7 @@ Bulle déchirée qui sort du bord de l'écran, du côté où se trouve celui qui
 ## 7. Confort et sécurité
 
 - Jamais plus de **3 éclairs par seconde**, ni de rouge vif clignotant en grand. [S27]
-- Une seule image contrastée par grand coup, pendant 2 images au plus. [M]
+- Une seule image contrastée par grand coup, pendant 2 images au plus. [M] Exception choisie par Théo : la suite de trois dessins, une fois par scène (partie 14).
 - Sur la plateforme, respecter `prefers-reduced-motion` : démarrer en pause, avec un bouton de lecture. [M]
 - Contrôle fait sur l'essai : une seule impulsion lumineuse, 11 % de l'image au plus.
 
@@ -391,6 +391,74 @@ corde ramenée à la joue, coude en arrière ; lâcher, main qui part derrière 
 - **5 à 8 couleurs par effet**, pas plus, sans transparence partielle.
 - Une boucle de feu de camp tient en 12 images et 0,9 s.
 
+## 14. Impact frames, le guide complet (veille du 29/12/2026)
+
+Une impact frame est **un dessin à part, très contrasté, glissé au moment exact d'un choc**. Elle ne montre pas le coup : elle montre sa force.
+Trois qualités à chercher : le contraste, la direction, l'expression. [S50]
+**Décidé par Théo le 29/12/2026 : la suite de trois dessins (niveau C) pour les plus grands coups de l'histoire, une seule fois par scène.** Choix fait sur `essai_impact.py` (versions A, B, C). Les scènes déjà en ligne ne changent pas ; les autres règles de cette partie restent à éprouver sur une vraie scène.
+
+### Choisir le bon niveau
+| Niveau | Ce qu'on voit | Durée à 30 images/s | Pour |
+|---|---|---|---|
+| 0. Rien | éclat et arrêt (partie 3) | | coup léger, parade, ambiance de jeu |
+| B. Dans le sprite | le décor reste ; **le personnage touché perd son contour foncé** et devient un aplat clair, puis un aplat de la couleur de l'élément | 2 images + 2 images | coup fort, coup répété |
+| A. Une image contrastée | fond sombre, silhouettes claires (nos scènes actuelles) | 1 ou 2 images | grand coup |
+| C. Suite de trois dessins | sombre, puis clair, puis couleur | 2 + 2 + 2 images, soit 200 ms : la durée de l'arrêt « décisif » | **le** coup de la scène, une seule fois **[Théo]** |
+
+### Composer une suite (niveau C)
+1. **Contenu.** Fond presque noir, peu de blanc, tout l'éclat au point de contact. [S51]
+2. **Éclaté.** Le clair prend tout l'écran, les corps deviennent noirs. [S51]
+3. **Retour.** Couleur de l'élément (feu : rouge et orange), moins de traits, pour rendre la main au décor. [S51, S52]
+- Changer seulement la durée du noir et du blanc ne fait pas une bonne suite : **c'est le dessin qui grandit** d'une image à l'autre. [S51]
+- Traits du fond : des **triangles pointés vers le contact**, inégaux, redessinés à chaque image. Le vide au centre est étiré dans le sens du coup. [S52, S53, M]
+- **Les deux silhouettes restent lisibles** : grands aplats, liseré sur le bord tourné vers le contact, rien par-dessus les corps sauf l'éclat. [S52, M]
+- Dessin simplifié : deux ou trois tons, pas de détail de visage ni d'ombre. [S53]
+- Pas de noir ni de blanc purs : nuit `#1c0a18`, ivoire `#fff4d6`. [M]
+
+### Placer la suite dans le coup
+- **Jamais avant le contact.** Première image = image du contact. [S52]
+- Peu de poses pour préparer, aucune image entre l'élan et le contact, puis beaucoup d'images pour la réaction. [S8, S53]
+- La suite **remplace** le début de l'arrêt, elle ne s'y ajoute pas. Étincelles, onde et recul démarrent à la sortie. [M]
+- Le reste de la scène bouge normalement et le fond se calme juste avant : une impact frame au milieu du bruit ne se voit pas. [S52, S53]
+- **Une par grand moment.** Si chaque coup en a une, aucune ne compte ; compter dix secondes d'action au moins entre deux. [S52]
+- Dans un jeu, elle marche surtout comme **récompense** d'un geste réussi (la contre-attaque de Prince of Persia: The Lost Crown). [S54]
+- Le son du choc part sur la **première** image, ou une image après, jamais avant : voir `../sons/GUIDE-SONS.md`. [S52]
+
+### Ce que montrent 17 combattants dessinés image par image
+Mesuré sur les planches de Pixel-boy (`pieces/externes/pixelboy_combat`) : 35 actions, hors attente et recul.
+- **15 actions sur 35 effacent le contour noir** au moment fort : il passe de 30 à 50 % du dessin à 0. C'est le signe le plus constant, plus que le blanc. [M]
+- **Un coup simple : 1 image** (dragon, fantôme, coffre, gelée). **Un sort ou un écrasement : 2 à 6 images** de suite. [M]
+- Avant le coup, la même pose de préparation est tenue 2 ou 3 images ; juste après, la pose finale est tenue 2 ou 3 images. [M]
+- Un sort change de couleur à chaque image (blanc, puis jaune, puis rouge) ; le fantôme passe même par une silhouette noire entre deux claires. [M]
+- Le lancier, l'archer et le serpent n'en ont pas : **une arme fine se contente d'une pointe vive ou d'une traînée**. [M]
+
+### Durées d'arrêt : ce que font les jeux
+À 60 images/s ; diviser par deux pour nos scènes.
+| Source | Léger | Moyen | Fort |
+|---|---|---|---|
+| Exemple donné par Capcom [S55] | 8 (133 ms) | 12 (200 ms) | 16 (267 ms) |
+| Moyenne observée des jeux de combat [S56] | 9 (150 ms) | 11 (183 ms) | 13 (217 ms) |
+- Plusieurs coups à la suite : arrêt plus court à chacun. Projectile : la cible se fige, le lanceur non. [S55]
+- Smash Bros. : l'arrêt grandit avec les dégâts, la foudre dure moitié plus longtemps, et **les particules continuent**. [S57]
+- Nos valeurs (partie 3) sont plus courtes pour les coups légers. À garder : dans une scène regardée, chaque arrêt retarde l'histoire. [M]
+
+### Sécurité, compte précis
+- Un éclair = un aller **et** retour de clarté d'au moins 10 %, quand le plus sombre des deux est sous 80 %. Au plus **trois par seconde**. [S27]
+- La tolérance pour les petites surfaces (environ 340 × 256 px à l'écran) **ne nous protège pas** : l'aventure est en plein écran. [S27, M]
+- Noir, clair, décor = 1 à 2 éclairs. Donc **une seule suite par seconde**, jamais de clignotement noir et blanc répété. [M]
+- `essai_impact.py` compte les éclairs : A = 1, B = 1, C = 1,5, sur 2,4 s. Reprendre sa fonction `eclairs()` pour toute nouvelle scène. [M]
+- Attention au rouge très saturé en grand : garder un peu de vert et de bleu dedans (rouge sous 80 % du total). [S27]
+
+## 15. Compléments : souplesse, gestes seconds, espace (veille du 29/12/2026)
+- **Trois mouvements à ne pas confondre.** Le tissu qui traîne pendant l'action, le tissu qui finit après l'arrêt, et le **geste second** : un geste choisi, qui dit le caractère (faire tourner son couteau en marchant). Le dernier ne vient pas de la physique, il faut l'écrire. [S58]
+- **Écraser et étirer gardent la même surface.** Mesuré sur six personnages de Pixel Frog : au décollage, 102 à 107 % de haut et 92 à 98 % de large ; à la réception, 90 à 96 % de haut et 103 à 107 % de large, tenus 2 images. Même en dessin très souple, l'écart reste **sous 10 %**. [M, S59]
+- Pour nos personnages (50 px de haut), cela fait 2 à 5 px. Écraser les genoux et le manteau, **jamais la tête ni les bras** (retour de Théo sur les longueurs). [M]
+- **Attentes longues** : 26 à 44 images chez Pixel Frog, contre 6 à 11 chez LuizMelo. Une boucle longue laisse la place à de petits gestes et se répète moins. Chez nous : garder la respiration de 4 à 8 images et ajouter un geste second de temps en temps. [M]
+- **Un éclat de rire ou de colère passe par la hauteur** du corps entier ; le visage est trop petit pour le dire seul. [M]
+- Pour qu'on comprenne la vitesse, garder un objet proche et immobile dans le cadre : sans repère, un grand bond paraît petit. [S60]
+- **Deux rythmes dans une même image** : combattants irréguliers et nerveux, témoins réguliers et calmes. Chacun rend l'autre plus fort. [S60]
+- Un raccord fonctionne quand le mouvement continue dans la même direction d'un plan à l'autre (poussière qui monte, puis caméra qui monte). [S60]
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés
@@ -398,7 +466,8 @@ corde ramenée à la joue, coude en arrière ; lâcher, main qui part derrière 
 - Les sources n'ont pas toutes le même poids : créateurs reconnus (Sakurai, Motomura, Slynyrd) et blogs plus modestes.
 - L'essai a été contrôlé sur images fixes et par mesures. Le rythme à vitesse réelle reste à juger par Théo.
 - Un seul type de scène testé : duel à l'épée, vu de côté. Magie, foule, bêtes et vue de dessus restent à éprouver.
-- Pas de son étudié ni produit.
+- Le son a son propre guide : `../sons/GUIDE-SONS.md`.
+- Impact frames (partie 14) : exemples décrits par écrit et planches fixes, aucun extrait animé regardé.
 
 ## Sources
 
@@ -451,3 +520,14 @@ corde ramenée à la joue, coude en arrière ; lâcher, main qui part derrière 
 - S47. Couples de sprites, RPG Maker : https://rpgmakerweb.com/blog/couples-behaviors-how-to-sprite-them
 - S48. Mise en scène d'un roman visuel, Of Sense and Soul : https://forsythiaproductions.itch.io/of-sense-and-soul/devlog/480454/sprites-camera-action-vn-cinematography-in-of-sense-and-soul
 - S49. Animations mesurées : LuizMelo https://luizmelo.itch.io/ ; PVFX Foundry https://github.com/wsk-builds/pvfx-foundry
+- S50. Accents et impact frames (P. Picaut) : https://80.lv/articles/learn-how-to-add-accents-to-your-animations-with-impact-frames
+- S51. Construire une suite d'impact frames, discussion d'animateurs (avis, pas une règle officielle) : https://www.sakugabooru.com/forum/show/1448
+- S52. Impact frames et traînées (page modeste) : https://slop.cc/wiki/impact-frames-and-smears ; recette de code : https://github.com/Cray5TP/sakuga-fx (son clignotement de 12 images est écarté : partie 7)
+- S53. Mise en scène de l'action dans Dan Da Dan : https://www.japanpowered.com/anime-articles/dan-da-dan-sakuga
+- S54. Impact frames dans Prince of Persia: The Lost Crown : https://buttondown.com/reframe/archive/the-impact-of-a-frame/
+- S55. Capcom, séminaire Street Fighter : https://game.capcom.com/cfn/sfv/column/131545?lang=en
+- S56. Arrêts sur impact comparés : https://sonichurricane.com/?p=1043
+- S57. Smash Bros., « hitlag » : https://ssbwiki.com/Hitlag
+- S58. Geste second (B. Heagney, enseignant) : https://brianheagney.itch.io/montys-birthday-bash/devlog/1065474/secondary-action
+- S59. Les douze principes appliqués à un petit sprite : https://cxong.github.io/2023/03/12-principles-of-animation ; planches mesurées : Pixel-boy https://github.com/sparklinlabs/superpowers-asset-packs et Pixel Frog https://pixelfrog-assets.itch.io
+- S60. Une scène de Yutaka Nakamura plan par plan : https://artistunknown.info/?p=612 ; sa fluidité : https://fullfrontal.moe/sakuga-expresso-5-my-hero-academia/

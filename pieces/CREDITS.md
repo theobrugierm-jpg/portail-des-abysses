@@ -1,6 +1,6 @@
 # Crédits des pièces externes
 
-Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py`, `importer_opengameart.py` et `importer_animes.py`.
+Pièces de `pieces/externes/`, importées par `outils/pieces/importer_externes.py`, `importer_decors.py`, `importer_opengameart.py`, `importer_animes.py` et `importer_couches.py`.
 Seules des licences qui autorisent la redistribution et la modification sont acceptées :
 CC0 (aucune obligation), CC-BY et OGA-BY (citer les auteurs). Rien en CC-BY-SA ni GPL.
 Modifications faites à l'import : recadrage, découpe des planches en objets, noms en français. Couleurs d'origine.
@@ -1145,5 +1145,37 @@ Source : https://kenney.nl (version copie de github.com/tiddybub/2d-assets)
 223 pièces, toutes en **CC0** (domaine public). Auteurs : Kenney.
 
 Pages d'origine : https://kenney.nl/assets/cartography-pack · https://kenney.nl/assets/fantasy-ui-borders
+
+## Pixel-boy, décors en couches
+
+Source : https://github.com/sparklinlabs/superpowers-asset-packs (version copie de github.com/Papyszoo/CC0-Public-Domain-Sprites, e271317)
+
+83 pièces, toutes en **CC0** (domaine public). Auteurs : Pixel-boy.
+
+Pages d'origine : https://github.com/sparklinlabs/superpowers-asset-packs
+
+## Pixel-boy, combats avec impact frames
+
+Source : https://github.com/sparklinlabs/superpowers-asset-packs (version copie de github.com/Papyszoo/CC0-Public-Domain-Sprites, e271317)
+
+73 pièces, toutes en **CC0** (domaine public). Auteurs : Pixel-boy.
+
+Pages d'origine : https://github.com/sparklinlabs/superpowers-asset-packs
+
+## Pixel Frog, pirates, roi et cochons
+
+Source : https://pixelfrog-assets.itch.io (version copie de github.com/Papyszoo/CC0-Public-Domain-Sprites, e271317)
+
+138 pièces, toutes en **CC0** (domaine public). Auteurs : Pixel Frog.
+
+Pages d'origine : https://pixelfrog-assets.itch.io/kings-and-pigs · https://pixelfrog-assets.itch.io/pirate-bomb
+
+## Tiny RPG, portraits et marches
+
+Source : https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits (version copie de github.com/sigco3111/assets-2d-pixel)
+
+15 pièces, toutes en **CC0** (domaine public). Auteurs : Gabriel « tiopalada » Lima.
+
+Pages d'origine : https://opengameart.org/content/tiny-rpg-cc0-characters-and-portraits
 
 Licences : CC0 https://creativecommons.org/publicdomain/zero/1.0/ · CC-BY 3.0 https://creativecommons.org/licenses/by/3.0/ · CC-BY 4.0 https://creativecommons.org/licenses/by/4.0/ · OGA-BY https://static.opengameart.org/OGA-BY-3.0.txt

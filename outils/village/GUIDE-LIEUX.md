@@ -119,6 +119,46 @@ sinon ils semblent posés là par erreur. [S11, S14]
 - [ ] Au moins trois détails racontent la vie du lieu.
 - [ ] Consignes de Théo relues, choses inventées signalées.
 
+## 11. Décors vus de côté, en couches (veille du 29/12/2026)
+Pour les décors de l'aventure et les scènes animées. Mesures sur 31 paysages de Pixel-boy découpés en plans (`pieces/externes/pixelboy_couches`).
+Nouvelles règles, pas encore essayées sur un de nos décors.
+
+### Trois ou quatre plans, pas plus
+| Plan | Surface | Clarté (0 à 100) | Contraste interne | Couleurs | Rôle |
+|---|---|---|---|---|---|
+| 1. Ciel, brume, mur du fond | 100 % | 86 | 3 | 4 | la lumière et l'heure |
+| 2. Lointain | 43 % | 73 | 5 | 5 | où l'on est |
+| 3. Sol et avant-plan | 18 % | 71 | 5 | 4 ou 5 | où l'on marche |
+
+Valeurs médianes des 22 paysages d'au moins trois plans. [M]
+- **Le contraste interne monte quand on s'approche** : vrai pour 17 paysages sur 22. C'est la règle la plus sûre, plus que « le fond est plus clair » (14 sur 22). [M]
+- **De nuit, sous l'orage ou dans une grotte, c'est l'inverse** : le fond garde la lumière (lune, éclair, fissure) et l'avant-plan devient une silhouette presque noire. [M]
+- Un plan tient en **3 à 7 couleurs**. Plusieurs plans simples valent mieux qu'un seul plan détaillé. [M, S20]
+- Hollow Knight sépare aussi en trois : le plan de jeu a les contours les plus nets et le plus fort contraste, le blanc est gardé pour les personnages, le noir pour l'avant-plan. [S19]
+
+### Faire ressortir le personnage
+1. **Trois gris suffisent.** Peindre le décor en trois gris (fond, sol, obstacles) : si l'on ne voit pas où marcher, ne pas ajouter de détail. [S21]
+2. **Liseré clair sur le bord du sol**, et le fond le plus sombre juste derrière ce bord. [S21]
+3. **Chaud devant, froid derrière** : un liseré brun-rouge discret avance, un bleu recule. L'inverse se tente, avec prudence. [S21]
+4. Le dessus du sol est légèrement incliné vers le fond, l'herbe **recouvre un peu les pieds** : le personnage est posé dedans, pas dessus. [S20]
+5. Montrer ce qui porte le sol : racines, étais, pierres. [S20]
+6. Une lumière désigne l'endroit important : lanterne, fenêtre, luciole. Le joueur apprend à la suivre. [S19]
+
+### Donner de la profondeur
+- **Un élément trop grand pour l'image** : tronc géant, arche, branche qui sort du cadre au premier plan. [S22]
+- Un voile de brume entre deux plans coûte peu et sépare bien. [S19]
+- Un détail du fond annonce la suite : une forme aperçue au loin avant qu'on la rencontre. [S19]
+
+### Faire glisser les plans (parallaxe)
+- Vitesses en **pixels entiers**, du plus lent (fond) au plus rapide (devant) : par exemple 1, 2 et 4 px. En dessous d'un pixel par image, le décor tremble. [S23]
+- La largeur de l'image se divise exactement par la vitesse, sinon la boucle saute. [S23]
+- Dans un plan qui se répète, **aucun objet remarquable** : l'œil le voit revenir. Le mettre dans un plan qui ne se répète pas. [S23]
+- Chez nous le personnage reste souvent sur place : un glissement de 2 à 4 px pendant un mouvement de caméra suffit. [M]
+- Ne rien laisser vide sous la scène : le sol du bas de l'écran est dessiné et vit aussi (retour de Théo, 28/12/2026).
+
+### Ordre de travail
+Une phrase (lieu, heure, humeur), trois gris, un aplat par plan, lumière, repère, détails du plan de jeu seulement, animation (section 9), puis poser Elodie et contrôler en gris.
+
 ## Sources
 - S1. CityCraft, dix conseils pour des villes de jeu : https://filmstories.co.uk/features/citycraft-ten-tips-for-building-better-game-cities/
 - S2. Planifier une ville de jeu : https://80.lv/articles/planning-of-video-game-cities/
@@ -139,3 +179,9 @@ sinon ils semblent posés là par erreur. [S11, S14]
 - S16. Slynyrd 11, paysages : https://www.slynyrd.com/blog/2018/11/16/pixelblog-11-landscape-pixeling
 - S17. Slynyrd 62, fonds de paysage : https://www.slynyrd.com/blog/2026/5/27/pixelblog-62-landscape-backgrounds
 - S18. Graveyard Keeper, lumière et vent : https://www.gamedeveloper.com/programming/graveyard-keeper-how-the-graphics-effects-are-made ; monde en 16 bits (B. Crosley) : https://blakecrosley.com/blog/pixel-art-world-on-iphone
+- S19. L'art de Hollow Knight (S. Mitchell) : https://medium.com/3d-environmental-art/the-art-of-hollow-knight-f4c05dda3882
+- S20. Slynyrd 28, décors vus de côté : https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles
+- S21. Séparer le sol et le fond (A. Saltsman, sur Metroid Fusion) : https://www.gamedeveloper.com/art/sexy-tiles-sidescrollers
+- S22. Profondeur dans un monde en pixel art, Return : https://jesseeisenbart.itch.io/return-alpha/devlog/384936/return-devlog-02-creating-visual-depth-in-a-2d-pixel-world
+- S23. Slynyrd 23, parallaxe : https://www.slynyrd.com/blog/2019/11/12/pixelblog-23-parallax-scrolling
+- Mesures de la section 11 : Pixel-boy https://github.com/sparklinlabs/superpowers-asset-packs
