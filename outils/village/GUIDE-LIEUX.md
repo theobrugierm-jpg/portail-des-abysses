@@ -110,7 +110,10 @@ sinon ils semblent posés là par erreur. [S11, S14]
   Pour le vent, le sommet bouge plus que le pied, et deux arbres voisins ne bougent pas ensemble. [S18]
 - Cascade : bord brillant, bandes qui s'assombrissent en descendant, éclaboussure calée sur la même boucle. Scintillement de l'eau : 6 images. [S15]
 
+**Décor neuf en pleine nature** : partir du moteur commun, [GUIDE-MOTEUR.md](../moteur/GUIDE-MOTEUR.md). Un seul dessin y donne quatre ambiances, et le vent touche tout ensemble. Essai du 29/12/2026, pas encore jugé par Théo.
+
 ## 10. Contrôle avant de montrer à Théo
+- [ ] Boucle animée passée dans `python3 outils/moteur/controle.py planche.webp LARGEUR HAUTEUR` : ni figée, ni clignotante.
 - [ ] Les six questions ont une réponse, et la fonction du lieu se devine sans texte.
 - [ ] En gris et en vignette, le repère se voit : `python3 outils/controle_lisibilite.py lieu planche.png image.png zones.json`.
 - [ ] Un sol calme, des toits qui ne crient pas tous.

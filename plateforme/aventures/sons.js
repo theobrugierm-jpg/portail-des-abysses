@@ -15,7 +15,7 @@
   // le Bosquet est silencieux, les pas y ressortent bien plus : encore baissés dans ce chapitre (Théo, 28/12/2026)
   SONS.chapitres['chapitre-1'] = pour('pas pas-herbe pas-lourd', .4);
   Object.assign(SONS.pleins, { 'explosion': true });               // joués à pleine force, sans être adoucis avec le reste
-  Object.assign(SONS.variantes, { 'pas': 4, 'pas-herbe': 4 });
+  Object.assign(SONS.variantes, { 'pas': 4, 'pas-herbe': 4, mesange: 4, pinson: 3, merle: 4, pic: 2, chouette: 2, goutte: 4, clapot: 4, branchette: 3 });
   Object.assign(SONS.ambiances, {
     ...pour('maison diner diner-calme diner-leve diner-trace diner-poing diner-hache diner-baume avant-poing avant-coffre auberge', FEU),
     ...pour('salle-nuit aube-pierre aube-baume', { feu: .28 }),
@@ -23,7 +23,7 @@
     ...pour('loup-face combat-avant combat-apres poids-avant poids-apres', { feuilles: .05 }),          // les oiseaux se sont tus
     // en ville, la musique est l'ambiance principale : oiseaux et vent à 2 % (Théo, 28/12/2026 ; .029 × .7 du réglage général = 2 %). L'eau, aussi forte que la musique avant, passe à 20 %
     ...pour('village halle', { oiseaux: .02, vent: .029 }),
-    lavoir: { eau: .2, oiseaux: .02 }, scierie: { eau: .2, vent: .029 },
+    lavoir: { ruisseau: .2, oiseaux: .02 }, scierie: { eau: .2, vent: .029 },
     ...pour('clairiere-soir charrette', { grillons: .22, feuilles: .05 }),
     'clairiere-aube': { vent: .25, grillons: .1 }, 'foret-aube': { vent: .3 },
     // le Bosquet : « le bruit s'arrête ». Pas d'oiseaux, pas de vent : aucune ambiance, on n'entend que les pas et les bêtes.
@@ -36,6 +36,14 @@
     ...pour('seule-2-avant seule-2-apres deux-2-avant deux-2-apres', { faille: .5 }), ...pour('derriere derriere-ferme', { faille: .6 }),
     ...pour('seule-3-avant deux-3-avant', { faille: .25 }), ...pour('seule-3-apres deux-3-apres', { vent: .1 }),
     'creux-aube': { vent: .2, oiseaux: .08 }, carrefour: { vent: .3, oiseaux: .1 }, montee: { vent: .42 }
+  });
+  // petits sons au hasard, un seul à la fois : { toutes: [secondes au moins, au plus], sons: [[nom, force, chances]] }. Gardés par Théo le 29/12/2026.
+  // Jamais là où le silence raconte quelque chose : le Bosquet, le camp vide, la nuit de la faille, ni après « il n'y a plus un seul oiseau »
+  Object.assign(SONS.evenements, {
+    ...pour('buche-avant buche-apres buche-seule loup-avant', { toutes: [9, 22], sons: [['pic', .16, 2], ['merle', .18, 2], ['mesange', .18, 1], ['pinson', .18, 1]] }),
+    ...pour('clairiere-soir charrette', { toutes: [12, 28], sons: [['chouette', .18, 3], ['branchette', .1, 1]] }),
+    lavoir: { toutes: [4, 10], sons: [['goutte', .18, 2], ['clapot', .16, 2]] }, scierie: { toutes: [6, 14], sons: [['clapot', .16, 1]] },
+    'clairiere-aube': { toutes: [9, 20], sons: [['merle', .14, 2], ['mesange', .12, 1]] }, carrefour: { toutes: [12, 26], sons: [['pinson', .1, 1], ['mesange', .1, 1]] }
   });
   // étape : [à partir de quel écran, décor dont on prend l'ambiance]. « Il n'y a plus un seul oiseau » : ils se taisent sur cette phrase
   Object.assign(SONS.ecrans, { foret: [2, 'loup-face'] });
