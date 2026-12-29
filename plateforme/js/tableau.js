@@ -9,7 +9,9 @@ const Tableau = (() => {
   const images = {};
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   let d = null, f = null, ox = 0, oy = 0, n = 0, sens = 1, neuf = true, joue = false, apres = null, ajouts = [], parle = '', depuis = 0, avant = 0, reste = 0, tour = 0, bouge = 0, hautBulle = 0, hautVu = 0, coteVu = [0, 320];
+  let pose = 0, venu = 0, bulleDe = null;     // pose : instant où le cadrage est arrivé, la scène attend jusque-là ; venu : arrivée dans ce décor ; bulleDe : endroit où la bulle a été mesurée
   let entree = null;                         // « entree » d'un décor : quelques images jouées une fois, pendant qu'on lit, avant sa boucle habituelle
+  const GLISSE = 480;                        // le cadrage glisse en 450 millièmes (style.css)
   const FONDU = 450;                         // durée des fondus légers, en millièmes de seconde
 
   const filmDe = id => FILMS[id] || RECIT.films[id];        // scène du site, ou courte scène propre à l'aventure
@@ -24,9 +26,10 @@ const Tableau = (() => {
   // Sont gardées ouvertes : la planche qu'on voit, la suivante (ou le début de la boucle) et celles des scènes qui viennent. En double-cliquant le site, on passe par l'image déjà chargée.
   const ouvertes = {}; let prochaines = [];
   const ATTENTE = 1500;                                     // au-delà, on se contente de l'image habituelle
+  // « q.sous » doit être celui du décor (rangées de sol dessinées) : découpée à une autre hauteur, la planche glisserait vers le bas d'une rangée à l'autre.
   function ouvrir(q, src) {
     if (ouvertes[src] || !window.createImageBitmap) return;
-    const e = ouvertes[src] = { des: performance.now() }, H = q.hauteur + (q.sol ? q.sous || 56 : 0), pause = () => new Promise(oui => setTimeout(oui, 4));
+    const e = ouvertes[src] = { des: performance.now() }, H = q.hauteur + (q.sol ? q.sous : 0), pause = () => new Promise(oui => setTimeout(oui, 4));
     const chargee = () => { const i = image(src); return i.decode().then(() => createImageBitmap(i)); };
     (location.protocol.startsWith('http') ? fetch(src).then(x => { if (!x.ok) throw new Error(src); return x.blob(); }).then(b => createImageBitmap(b)).catch(chargee) : chargee()).then(async g => {
       const rangees = [];
@@ -73,7 +76,7 @@ const Tableau = (() => {
     }
     const m = f.tranche ? n % f.tranche : n;
     const rang = Math.floor(m / f.colonnes), e = d.film && planche && ouvertes[feuille(f, n)];
-    if (e && e.rangees && e.rangees[rang]) c.drawImage(e.rangees[rang], m % f.colonnes * L, 0, L, grand, 0, 0, L, grand);
+    if (e && e.rangees && e.rangees[rang] && e.rangees[rang].height === grand) c.drawImage(e.rangees[rang], m % f.colonnes * L, 0, L, grand, 0, 0, L, grand);
     else if (planche && prete(planche)) c.drawImage(planche, m % f.colonnes * L, rang * grand, L, grand, 0, 0, L, grand);
     if (joue) return;
     const t = performance.now();
@@ -150,7 +153,9 @@ const Tableau = (() => {
     if (!d || !boite.clientWidth) return;
     const w = boite.clientWidth, h = boite.clientHeight, L = f.largeur, H = f.hauteur, S = f.sous, borner = (v, a, b) => Math.max(a, Math.min(b, v));
     if (barre.offsetHeight) { BOUTONS = barre.offsetHeight; REPLIQUE = 200 * Math.max(1, BOUTONS / 68); }
-    if (!dialogue.hidden) hautBulle = h - dialogue.offsetTop;
+    if (!dialogue.hidden) {                  // une réplique plus courte ne fait pas redescendre l'image : au même endroit, on garde la place de la plus haute
+      const ici = (d.lieu || d.film || d.image) + w + 'x' + h; hautBulle = Math.max(bulleDe === ici ? hautBulle : 0, h - dialogue.offsetTop); bulleDe = ici;
+    }
     const libre = d.film && !d.fixe, bulle = dialogue.hidden && !d.fixe ? 0 : hautBulle;   // scène fixe : le cadre ne bouge pas quand la bulle s'efface
     const [a, b] = zone().map(x => x + ox), bas = d.bas ? d.bas + oy : H;  // bas : dernière rangée de l'image à garder visible
     let k = Math.min(Math.max(w / L, h / H), w / (b - a));
@@ -173,7 +178,7 @@ const Tableau = (() => {
     tour = requestAnimationFrame(pas);
     if (t < bouge) dessiner(); else if (ajouts.some(a => a.sort)) { ajouts = ajouts.filter(a => !a.sort); dessiner(); }
     if (ajouts.length && (t - depuis < 900 || ajouts.some(a => a.images || a.g))) dessiner();
-    if (!f.planche || !planchePrete()) { avant = t; return; }
+    if (!f.planche || !planchePrete() || joue && t < pose) { avant = t; return; }
     // régulier : après un à-coup de l'ordinateur, la scène reprend où elle en était au lieu de sauter des images ; un écart infime avec l'écran est oublié
     const ips = joue || entree ? f.ips || IPS : d.tourne ? n >= d.boucle[0] && d.ralenti || f.ips || IPS : d.film ? IPS / 2 : f.ips || 7;
     reste += Math.min(1.25, (t - avant) * ips / 1000); avant = t;
@@ -196,9 +201,16 @@ const Tableau = (() => {
   function finirEntree() { f = { ...entree, sous: f.sous }; entree = null; n = 0; }
   const bout = () => d.jusque ?? f.images - 1;             // « jusque » d'un décor : la scène s'arrête là, la boucle qui suit prend le relais
   function finir() { const suivant = apres; joue = false; apres = null; if (suivant) suivant(); }
+  // La bulle s'efface et l'image reprend toute la hauteur : elle glisse d'abord jusqu'à sa place, et l'action ne part qu'une fois le cadre immobile.
+  function installer() {
+    const avant = toile.style.cssText, glisse = !calme.matches && performance.now() - venu > 200;
+    pose = 0; if (glisse) { toile.getBoundingClientRect(); toile.classList.remove('arrive'); }
+    caler(); if (glisse && toile.style.cssText !== avant) pose = performance.now() + GLISSE;
+  }
   // la fenêtre change de taille (plein écran) : l'image se recale d'un coup, sans glisser
+  function suivre() { if (d && performance.now() - venu > 800) toile.classList.remove('arrive'); caler(); }      // la bulle grandit ou s'efface : l'image glisse, elle ne saute pas
   function recaler() { const la = toile.classList.contains('arrive'); toile.classList.add('arrive'); caler(); toile.getBoundingClientRect(); if (!la) toile.classList.remove('arrive'); }
-  new ResizeObserver(recaler).observe(boite); new ResizeObserver(caler).observe(dialogue);
+  new ResizeObserver(recaler).observe(boite); new ResizeObserver(suivre).observe(dialogue);
 
   return {
     // vrai si cette scène peut se jouer dans le décor affiché (sinon : lecteur habituel, avec ses boutons)
@@ -207,7 +219,8 @@ const Tableau = (() => {
       if (nouveau !== d) {
         // même endroit : le cadrage glisse de l'un à l'autre ; ailleurs, la nouvelle image se cale d'un coup
         const taille = x => x.film ? filmDe(x.film).largeur : (x.taille || [320])[0];
-        toile.classList.toggle('arrive', !d || !(nouveau.film && d.film === nouveau.film || d.lieu && d.lieu === nouveau.lieu && taille(d) === taille(nouveau)));
+        toile.classList.toggle('arrive', !d || !(nouveau.film && d.film === nouveau.film || (nouveau.suite || d.lieu && d.lieu === nouveau.lieu) && taille(d) === taille(nouveau)));
+        if (toile.classList.contains('arrive')) venu = performance.now();
         const [largeur, hauteur] = nouveau.taille || [320, 180];
         d = nouveau; [ox, oy] = d.origine || [0, 0]; f = d.film ? filmDe(d.film) : { largeur, hauteur, planche: d.planche, colonnes: 4, images: d.images || 16, ips: d.ips, sol: d.sol === undefined ? !!d.planche : d.sol };
         f = { ...f, sous: f.sol ? f.sous || d.sous || 56 : Math.round(f.hauteur * .55) };   // rangées de sol sous l'image : dessinées, ou prolongées en miroir
@@ -244,7 +257,7 @@ const Tableau = (() => {
     caler,
     // les scènes qui peuvent venir juste après : leur première planche est ouverte d'avance
     preparer(decors) {
-      prochaines = decors.filter(x => x && x.film).slice(0, 3).map(x => { const q = filmDe(x.film); return [q, feuille(q, x.tourne ? x.debut || 0 : x.boucle[0])]; });
+      prochaines = decors.filter(x => x && x.film).slice(0, 3).map(x => { const q = { ...filmDe(x.film) }; q.sous = q.sous || x.sous || 56; return [q, feuille(q, x.tourne ? x.debut || 0 : x.boucle[0])]; });
       for (const [q, src] of prochaines) ouvrir(q, src);
       devancer();
     },
@@ -257,7 +270,7 @@ const Tableau = (() => {
     },
     // la copie suit le cadrage de la nouvelle image pendant qu'elle s'efface
     accompagner(k) { if (toile.classList.contains('arrive')) return; k.getBoundingClientRect(); for (const x of ['width', 'height', 'transform']) k.style[x] = toile.style[x]; },
-    jouer(ensuite) { joue = true; apres = ensuite; n = d.boucle[0]; reste = 0; ajouts = []; caler(); dessiner(); },
+    jouer(ensuite) { joue = true; apres = ensuite; n = d.boucle[0]; reste = 0; ajouts = []; installer(); dessiner(); },
     passer() { if (joue) { n = bout(); dessiner(); finir(); } },
     arreter() { joue = false; apres = null; if (d && d.film) { n = d.boucle[0]; dessiner(); } },
     cacher() { joue = false; apres = null; d = null; n = 0; toile.remove(); },
