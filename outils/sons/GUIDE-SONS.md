@@ -78,6 +78,15 @@ Zones et durées d'après [S5, S6], à ajuster. Couper tout ce qui est sous 25 H
 
 **Premier essai conseillé : la baisse automatique avant un grand coup.** Un seul réglage, et c'est la règle n° 1. Rien n'a été changé dans le moteur.
 
+## Bande complète d'une scène : la méthode de « L'entraînement » (29/12/2026, avis de Théo attendu)
+
+- `outils/entrainement/bruits.py` lit les instants de la partition de l'image : si un coup bouge, son bruit bouge avec lui.
+- Une seule vraie prise de choc suffit pour toute une scène : hauteur, longueur, corps sourd ou éclat changent à chaque coup (`fer`).
+- Le souffle de lame reste trois à quatre fois plus faible que le choc qu'il annonce, sinon on entend deux coups.
+- Silence complet pendant la demi-seconde qui précède le grand coup : musique, feu, ambiance et écho compris.
+- Écho d'une cour de pierre : quatre rebonds entre 30 et 120 ms, puis une traîne très courte.
+- Contrôler par la mesure (niveaux, attaque du bruit à moins de 5 ms de l'image), puis laisser Théo juger à l'oreille : page avec une liste numérotée.
+
 ## Où trouver des sons
 - Licence : CC0 de préférence, CC BY avec une ligne dans l'écran Crédits. Jamais NC, ND ni « tous droits réservés ».
 - Sons Pixabay de Théo : retravaillés dans le jeu, oui ; fichiers d'origine dans ce dépôt public, non.
