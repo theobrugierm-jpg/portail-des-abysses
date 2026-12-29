@@ -68169,6 +68169,26 @@
    "usage": "Bottes de mer noires"
   },
   {
+   "nom": "carte_varennes_v6",
+   "famille": "carte entière",
+   "source": "carte",
+   "forme": "carte",
+   "fichier": "nos-sprites/carte/carte_varennes_v6.png",
+   "largeur": 2880,
+   "hauteur": 2040,
+   "usage": "Carte de Varennes v6 « Les Deux Rives » avec les noms (29/12/2026)"
+  },
+  {
+   "nom": "carte_varennes_v6_sans_noms",
+   "famille": "carte entière",
+   "source": "carte",
+   "forme": "carte",
+   "fichier": "nos-sprites/carte/carte_varennes_v6_sans_noms.png",
+   "largeur": 1440,
+   "hauteur": 1020,
+   "usage": "Même carte sans les noms : fond de la carte du site"
+  },
+  {
    "nom": "carte_varennes_v5",
    "famille": "carte entière",
    "source": "carte",
