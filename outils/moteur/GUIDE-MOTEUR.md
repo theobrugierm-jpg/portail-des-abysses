@@ -24,6 +24,8 @@ python3 outils/moteur/essai_ruisseau.py DOSSIER --image nuit 12  une seule image
 python3 outils/moteur/controle.py planche.webp 560 308 4
 ```
 
+`essai_vallee.py` : grand paysage en trois couches (ciel, nuages qui défilent sans fin, terre animée), quatre heures. Règles : GUIDE-LIEUX.md, section 12.
+
 ## L'idée : dessiner des matières, pas des couleurs
 Chaque pixel retient « herbe, ton 3 », jamais un vert précis. La couleur n'est choisie qu'à la fin, selon l'heure. [S1, M]
 - **Un seul dessin donne toutes les heures.** On ne recolore plus une image finie.

@@ -92,7 +92,7 @@ def lisa_couchee():
 def lisa():
     out = []
     for n, l in LISA.items():
-        if n == 'marche': out += G.lisa_marche()
+        if n == 'marche': out += [G.marche_l(k) for k in range(8)]
         elif n == 'court': out += [GC.lisa(f'court{k}') for k in range(6)]
         elif n == 'couchee': out += lisa_couchee()
         else:

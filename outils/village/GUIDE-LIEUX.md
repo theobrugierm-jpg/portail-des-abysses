@@ -162,6 +162,41 @@ Valeurs médianes des 22 paysages d'au moins trois plans. [M]
 ### Ordre de travail
 Une phrase (lieu, heure, humeur), trois gris, un aplat par plan, lumière, repère, détails du plan de jeu seulement, animation (section 9), puis poser Elodie et contrôler en gris.
 
+## 12. Un beau paysage (seconde veille du 29/12/2026)
+Essai complet : `outils/moteur/essai_vallee.py` (hors histoire, à juger par Théo). Un seul dessin, quatre heures.
+
+### Les valeurs d'abord : quatre plans, quatre clartés [S24]
+La lumière vient du ciel : plus une surface lui fait face, plus elle est claire.
+
+| Plan | Règle | Notre vallée, plein jour (0 à 100) [M] |
+|---|---|---|
+| Ciel | le plus clair | 73 |
+| Sol à plat (champs, eau) | ensuite | 61 |
+| Pentes, collines | plus sombres | 44 |
+| Arbres, falaises (debout) | les plus sombres | 28 |
+
+- Exceptions : la neige passe devant le ciel ; au lever et au coucher, les pentes face au soleil s'éclairent ; la nuit, peu d'écarts et de grandes masses ; la brume éclaircit tout ce qui est debout. [S24]
+- Vérifier en gris, ou en plissant les yeux. Erreur courante : un sol trop sombre. [S24]
+
+### Le ciel fait la moitié de l'image
+- **Deux dégradés, pas un** : du haut vers l'horizon, et du côté opposé vers le soleil. Les quatre coins du ciel ont quatre couleurs différentes. [S25]
+- Chez nous : 12 couleurs en bandes franches, bords étirés en longueur, aucun tramage. [M]
+- Soleil bas : bleu profond en haut, jaunes et rouges éteints à l'horizon, ombres bleutées au sol. [S26]
+- **Nuages en perspective** : grands et détaillés en haut, petits, plats et serrés vers l'horizon. Base plate, dessus en boules de trois tailles, un seul côté éclairé. [S16, S17, M]
+- Les nuages ont leur propre couche et défilent sans fin, hors de la boucle du décor : ils ne reviennent jamais en arrière. [M]
+- **L'eau prend la couleur du ciel**, pas un bleu à elle. Un gris-bleu sous un ciel orange se voit tout de suite (erreur de notre premier jet). [M]
+
+### Composer
+1. Vignettes en noir et blanc d'abord, puis une seule vedette (ici le village), posée au tiers. [S27]
+2. Un chemin pour l'œil : la rivière en S part du premier plan et passe près du village.
+3. **Un premier plan sombre qui déborde du cadre** (le chêne) : il donne l'échelle et fait paraître le reste lumineux.
+4. Alterner clair et sombre d'un plan à l'autre ; tailles et écarts inégaux.
+5. Extraire l'essentiel et l'accentuer, ne pas tout rendre. Une vingtaine de couleurs de base suffit à Kazuo Oga, décorateur de Ghibli ; peu de détails, mais soignés. [S28]
+6. Tout au loin, plus aucune parcelle ni haie : de longues bandes calmes. Les petites formes y deviennent du bruit (erreur de notre premier jet). [M]
+
+### Changer d'heure
+Trois teintes de lointain, pas une : la brume, les montagnes et l'eau ont chacune la leur (`HEURES` dans l'essai). Avec une seule, les montagnes disparaissent dans le ciel. [M]
+
 ## Sources
 - S1. CityCraft, dix conseils pour des villes de jeu : https://filmstories.co.uk/features/citycraft-ten-tips-for-building-better-game-cities/
 - S2. Planifier une ville de jeu : https://80.lv/articles/planning-of-video-game-cities/
@@ -188,3 +223,8 @@ Une phrase (lieu, heure, humeur), trois gris, un aplat par plan, lumière, repè
 - S22. Profondeur dans un monde en pixel art, Return : https://jesseeisenbart.itch.io/return-alpha/devlog/384936/return-devlog-02-creating-visual-depth-in-a-2d-pixel-world
 - S23. Slynyrd 23, parallaxe : https://www.slynyrd.com/blog/2019/11/12/pixelblog-23-parallax-scrolling
 - Mesures de la section 11 : Pixel-boy https://github.com/sparklinlabs/superpowers-asset-packs
+- S24. Théorie des angles de Carlson : https://theartistsroad.net/articles/thecarlsontheoryofangles
+- S25. J. Gurney, les deux dégradés du ciel : https://gurneyjourney.blogspot.com/2011/02/
+- S26. J. Gurney, l'heure dorée : https://gurneyjourney.blogspot.com/2008/01/
+- S27. Slynyrd, « Sky Pit », « Amnesic Valley » et « Golden Romance », récits de trois paysages : https://www.slynyrd.com
+- S28. Ce que Kazuo Oga a en tête quand il peint : https://animationobsessive.substack.com/p/what-kazuo-oga-thinks-about-when

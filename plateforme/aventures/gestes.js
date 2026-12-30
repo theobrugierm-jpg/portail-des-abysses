@@ -6,7 +6,12 @@
 //   apres   'Lisa' = attend d'abord que Lisa soit arrivée (son arc ne se pose pas avant elle)
 //   attente temps avant de commencer               vers    1 = tourné vers la droite, -1 = vers la gauche ; sort: true = disparaît à la fin ; efface = s'efface en tant de ms
 //   cote, ancre  taille d'une case et point posé au sol, quand ce n'est pas un personnage ; z = plus haut, dessiné par-dessus ; ombre: 0 = sans ombre ; encadre = placé tout en haut de ce qu'on voit
-const MARCHE_ = [0, 1, 2, 3, 4, 5, 6, 7];
+const MARCHE_ = [0, 8, 1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15];     // 16 images ; 0 à 7 gardent leur place d'avant, 8 à 15 tombent entre deux
+const MARCHE_C_ = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];   // Christine : 0 = debout
+// Pixels parcourus par un cycle de pas DESSINÉ (deux pas). Pour ces planches, le jeu choisit l'image d'après la distance parcourue, pas d'après le temps :
+// le pied posé reste en place (à deux pixels près), on part et on s'arrête en douceur, et la marche finit sur la pose qui suit. « cadence » n'y sert plus.
+RECIT.foulees = { 'elodie-marche': 34, 'elodie-marche-nue': 34, 'elodie-bottes': 34, 'lisa-marche': 34, 'christine-marche': 28, 'christine-marche-levraut': 28, 'elodie-court': 72, 'lisa-arc': 72,
+  'lisa-suite': { 8: 34, 6: 72 }, 'elodie-suite': { 8: 34, 6: 72 } };     // planches qui contiennent la marche (8 images) et la course (6);
 const SOUVENIR_ = { qui: 'souvenir', cote: [108, 76], ancre: [54, 0], ombre: 0, z: 500, vers: 1, fond: 450, encadre: true };     // petit tableau encadré : ce dont on parle
 const OBJET_ = { ombre: 0, vers: 1 };
 
@@ -20,19 +25,19 @@ GESTES({
   'pere-rend': { qui: 'Son père', img: 'pere-manche', suite: [6, 7, 8, 9, 6, 7, 8, 8, 9, 10, 11, 12, 12, 12], boucle: [13], ips: 5 },
   'elodie-reprend': { qui: 'Elodie', img: 'elodie-manche', suite: [3, 3], attente: 2200, ips: 4, tenir: 100 },
   'elodie-epaule': { qui: 'Elodie', img: 'elodie-arret', boucle: [1] },
-  'christine-approche': { qui: 'Christine', img: 'christine-marche-levraut', par: [[286, 126]], a: [178, 127], t: 2500, pas: MARCHE_, cadence: 11 },
+  'christine-approche': { qui: 'Christine', img: 'christine-marche-levraut', par: [[286, 126]], a: [178, 127], t: 2500, pas: MARCHE_C_, cadence: 11 },
   'elodie-approche': { qui: 'Elodie', img: 'elodie-marche-nue', par: [[84, 126]], a: [141, 127], t: 1900, pas: MARCHE_, cadence: 11 },
   'elodie-mains': { qui: 'Elodie', img: 'elodie-levraut', suite: [0, 1, 2], boucle: [2, 3], ips: 5, lent: .25 },
   'levraut-calme': { qui: 'Christine', img: 'christine-levraut', suite: [0, 1, 0, 2, 2, 3, 4, 5, 4, 6, 4, 5, 6, 6, 3], boucle: [7], ips: 4 },
 
   // ---------- la bûche ----------
-  'christine-accourt': { qui: 'Christine', img: 'christine-marche', de: [306, 143], a: [198, 143], t: 1900, pas: MARCHE_, cadence: 12 },
+  'christine-accourt': { qui: 'Christine', img: 'christine-marche', de: [306, 143], a: [198, 143], t: 1900, pas: MARCHE_C_, cadence: 12 },
   'christine-la': { qui: 'Christine', img: 'christine-marche', de: [198, 143], boucle: [0] },
   'elodie-souche': { qui: 'Elodie', img: 'elodie-arret', boucle: [1] },
   'christine-paume': { qui: 'Christine', img: 'christine-genou', suite: [0, 1, 2], boucle: [2, 3], ips: 4, lent: .2 },
   'christine-releve': { qui: 'Christine', img: 'christine-genou', suite: [1, 0], boucle: [4], ips: 4 },
   'christine-hesite': { qui: 'Christine', img: 'christine-hesite', suite: [0, 0, 0, 1, 2, 2, 2, 2, 3, 0], boucle: [4], ips: 4 },
-  'christine-repart': { qui: 'Christine', img: 'christine-marche', a: [312, 143], t: 2100, pas: MARCHE_, cadence: 11, sort: true },
+  'christine-repart': { qui: 'Christine', img: 'christine-marche', a: [312, 143], t: 2100, pas: MARCHE_C_, cadence: 11, sort: true },
   'elodie-botte': { qui: 'Elodie', img: 'elodie-botte', attente: 1500, suite: [0, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4], boucle: [5, 6], ips: 6, lent: .25 },
   'terre-fissure': { ...OBJET_, qui: 'terre', img: 'terre', de: [134, 134], cote: [48, 20], ancre: [24, 16], attente: 1900, suite: [0, 1, 1, 1, 2, 2, 2, 2], boucle: [3], ips: 6, z: -8 },
 

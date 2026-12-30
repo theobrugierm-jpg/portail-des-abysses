@@ -6,9 +6,9 @@ Point d'entrée de tous nos guides de pixel art (veille du 23/12/2026). Lire cet
 |---|---|---|
 | un personnage ou une créature | [GUIDE-STYLE.md](sprites-ia/GUIDE-STYLE.md) (créatures : section 14 ; différencier les personnages : section 15 ; proportions, expressions et tenues en couches : section 16) | `sprites-ia/verif_style.py`, `sprites-ia/planche_controle.py` |
 | une arme ou un objet | [GUIDE-ARMES.md](armes/GUIDE-ARMES.md) | `controle_lisibilite.py arme` |
-| une ville, un quartier, un intérieur, un paysage | [GUIDE-LIEUX.md](village/GUIDE-LIEUX.md) (décor vu de côté, en couches : section 11) | `controle_lisibilite.py lieu` |
+| une ville, un quartier, un intérieur, un paysage | [GUIDE-LIEUX.md](village/GUIDE-LIEUX.md) (décor vu de côté, en couches : section 11 ; **beau paysage : section 12**) | `controle_lisibilite.py lieu` |
 | **un décor naturel animé, à plusieurs heures** | [GUIDE-MOTEUR.md](moteur/GUIDE-MOTEUR.md) (moteur commun, essai du 29/12/2026) | `moteur/controle.py` |
-| une animation ou une scène | [GUIDE-COMBAT.md](combat/GUIDE-COMBAT.md) (marche, bêtes, eau, feu : partie 11 ; dialogue : partie 12 ; rythmes mesurés : partie 13 ; **impact frames : partie 14** ; souplesse et gestes seconds : partie 15) | partie 10 du guide, `combat/essai_impact.py` pour compter les éclairs |
+| une animation ou une scène | [GUIDE-COMBAT.md](combat/GUIDE-COMBAT.md) (marche, bêtes, eau, feu : partie 11 ; dialogue : partie 12 ; rythmes mesurés : partie 13 ; **impact frames : partie 14** ; souplesse et gestes seconds : partie 15 ; **marche et fluidité : partie 17**) | partie 10 du guide, `combat/essai_impact.py` pour compter les éclairs |
 | un son, une ambiance, une musique | [GUIDE-SONS.md](sons/GUIDE-SONS.md) | liste en fin de guide, puis l'oreille de Théo |
 
 Dans tous les guides : **[S…]** = règle venue d'une source, **[M]** = mesuré sur nos images ou choix à nous.
@@ -54,12 +54,14 @@ Ajouts du 29/12/2026 : 31 paysages découpés en couches, 17 combattants avec le
 | Arrêt de 150 ms sur les coups légers, comme dans les jeux de combat | **écarté** | dans une scène regardée, il casse le rythme ; nous restons à 50 ms au plus |
 | « Le fond est toujours plus clair » | **adapté** | vrai le jour seulement ; la règle sûre est le contraste qui monte vers l'avant (GUIDE-LIEUX, section 11) |
 | Grossir la tête pour lire l'émotion | **écarté** | gros plan ou geste à la place ; nos proportions sont validées |
+| Image de marche choisie d'après la distance parcourue | **adopté**, à juger par Théo | les pieds ne glissent plus, quelle que soit la vitesse (GUIDE-COMBAT, partie 17) |
 | Lumière calculée en direct dans le jeu | **écarté** | site sans dépendance ; la lumière se dessine dans l'image |
 
 ## Méthode de cette veille et limites
 - 75 pages lues, surtout Slynyrd (Raymond Schlitter), Pixel Joint, la Liberated Pixel Cup, le wiki de Wesnoth,
   Pixel Parmesan, Lospec, Game Developer et 80 Level.
 - Veille du 29/12/2026 : une trentaine de pages de plus (impact frames, personnages, décors en couches, son), et 48 planches de combat ou paysages mesurés.
+- Seconde veille du 29/12/2026 : paysages, sons libres, fluidité. Une vingtaine de pages, plus un paysage et des marches d'essai.
 - Lecture du **texte**, par extraction automatique. Les GIF, vidéos et schémas n'ont pas été vus : les règles visuelles sont donc à confirmer sur essai.
 - Non lus : le guide des personnages de Dota 2 (page vide sans connexion), les tutoriels en images de Pedro Medeiros (Saint11), les livres payants.
 - Règles reformulées ; aucune image, palette ni sprite n'a été repris.

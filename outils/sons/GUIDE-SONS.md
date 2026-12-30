@@ -113,8 +113,11 @@ Déclarer aussi le nombre de versions (`SONS.variantes.merle = 4`). Le calme ne 
 - Licence : CC0 de préférence, CC BY avec une ligne dans l'écran Crédits. Jamais NC, ND ni « tous droits réservés ».
 - Sons Pixabay de Théo : retravaillés dans le jeu, oui ; fichiers d'origine dans ce dépôt public, non.
 - **Le dessin des vagues ne suffit pas** : écouter le fichier entier (voix, bruit de fond, coupure à la fin).
-- Annoncés CC0 par une collection, **à vérifier sur la page avant de télécharger** (non écoutés). Sur opengameart.org/content/ :
-  `forest-bird-sounds`, `dripping-water-loop` (grotte), `4-dry-snow-steps`, `9-wet-snow-steps` et `42-snow-and-gravel-footsteps` (Champirault l'hiver), `swishes-sound-pack` (coups dans le vide).
+- **87 vrais enregistrements CC0 déjà rangés, L1 à L87** : recette dans `bibliotheque_libre.py`, noms, auteurs et pages dans `sources/libres.json`. Vent, eau, pluie, mer, oiseaux, nuit, bêtes, village, portes, pas, feu, grotte, arc.
+  Licence relue sur la page de chaque son de Freesound ; pour les packs d'OpenGameArt, d'après leurs copies GitHub (une seule page relue). À écouter dans la bibliothèque privée de Théo ; un son n'entre dans le site qu'une fois choisi par lui.
+- **Lire le titre d'origine en entier** : une « pluie sur un toit » contenait des voitures et une sirène d'ambulance.
+- Ne pas parcourir opengameart.org (son robots.txt l'interdit) : copies GitHub `zuujis-cc0/opengameart-sound-effect`.
+- Il manque : marché, taverne, loup, cloches, poules, vaches, galop, roue à eau, scie, pluie sur un toit.
 
 ## Contrôle avant de montrer à Théo
 - [ ] Liste numérotée des sons de la scène, avec leur volume, sous les yeux de Théo.

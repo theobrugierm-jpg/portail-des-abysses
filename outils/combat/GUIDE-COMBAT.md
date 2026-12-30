@@ -471,6 +471,35 @@ Scène complète : `outils/entrainement/` (hors histoire). Ce qu'elle essaie de 
 - **Un arc de lame ne cache pas un visage** : le faire passer juste devant, pas dessus.
 - **Contacts** : `acteurs_cour.croiser` cherche l'écart entre les corps pour que les deux lames se touchent vraiment, à la distance voulue de la garde.
 
+## 17. Marcher sans glisser, bouger sans saccade (seconde veille du 29/12/2026, à juger par Théo)
+
+### Le pied posé ne bouge pas
+- **Un cycle de pas dessiné couvre une distance fixe, la foulée.** Elodie et Lisa : 34 px. Christine : 28. Course : 72. [M]
+- Avancer plus vite que cette distance, ou moins vite, fait patiner les pieds. L'image de marche se choisit donc d'après la **distance parcourue**, jamais d'après le temps. [S61, S62]
+- Chez nous : `RECIT.foulees` (`plateforme/aventures/gestes.js`) et `situer` (`tableau.js`). Vitesse libre, durée des gestes inchangée. Sans foulée connue, l'ancien calcul reste.
+- Mesure : pour les cinq marches au point de départ écrit, le pied glissait de 5 px par pas en moyenne et de 13 px au pire ; maintenant 0,1 px. Contrôle : `node outils/aventure/controle_pas.js`. [M]
+- Sur le dessin, le pied posé recule **du même nombre de pixels à chaque image**. S'il recule de 3, 5, 5 puis 4, il tremble même à la bonne vitesse. [S61, M]
+
+### Assez d'images
+- 16 images par cycle au lieu de 8 : le pied ne se décale plus que de 2 px entre deux dessins, contre 4. [M]
+- Garder les anciennes images à leur place dans la planche et ajouter les nouvelles à la fin : rien d'autre à corriger.
+- Un personnage dessiné 12 fois par seconde peut glisser et être filmé à pleine cadence : c'est le **déplacement** et la caméra qui doivent être lisses. Les gestes vifs se dessinent image par image. [S63]
+
+### Partir, s'arrêter, se retourner
+- Départ et arrêt sur 260 ms, pas de vitesse d'un coup. Qui sort de l'image ne ralentit pas avant le bord. [M]
+- La marche se compte **à rebours depuis l'arrivée** : elle finit exactement sur la pose qui suit, et aucun bruit de pas ne tombe après l'arrêt. [M]
+- Le bruit de pas suit le pied dessiné, pas une horloge.
+- Entre deux attitudes, une ou deux images de passage ; un demi-tour se dessine. [S64]
+
+### Tremblements : trouver la cause
+1. Arrêter le déplacement : si ça tremble encore, c'est le dessin.
+2. Superposer toutes les images : même taille de case, même point d'appui, le pied. [S65]
+3. **Contour qui bout** : garder la même silhouette et ne redessiner que l'intérieur. [S66]
+4. Respiration, balancement très lent : bouger d'un tiers de pixel en changeant la couleur du bord, avec les tons déjà présents. Jamais pour un grand geste. [S67]
+
+### Pas encore fait
+Les grandes scènes animées dessinées d'avance, le cerf, le scieur et les marches de `elodie-suite` et `lisa-suite` (8 images, mais déjà calées sur la distance).
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés
@@ -543,3 +572,10 @@ Scène complète : `outils/entrainement/` (hors histoire). Ce qu'elle essaie de 
 - S58. Geste second (B. Heagney, enseignant) : https://brianheagney.itch.io/montys-birthday-bash/devlog/1065474/secondary-action
 - S59. Les douze principes appliqués à un petit sprite : https://cxong.github.io/2023/03/12-principles-of-animation ; planches mesurées : Pixel-boy https://github.com/sparklinlabs/superpowers-asset-packs et Pixel Frog https://pixelfrog-assets.itch.io
 - S60. Une scène de Yutaka Nakamura plan par plan : https://artistunknown.info/?p=612 ; sa fluidité : https://fullfrontal.moe/sakuga-expresso-5-my-hero-academia/
+- S61. Cycle de marche en pixel art, vitesse et foulée : https://spritefy.com/blog/pixel-art-walk-cycle ; mesurer la foulée sur le dessin : https://tharosthedragon.blogspot.com/2015/02/animation-tips-from-programmer-how-to.html
+- S62. Animation pilotée par la distance, Unreal Engine : https://dev.epicgames.com/documentation/en-us/unreal-engine/distance-matching-in-unreal-engine
+- S63. Animer « par deux » : https://animperia.com/learn/animating-on-twos
+- S64. Images de passage, Shardpunk : https://bryqu.itch.io/shardpunk/devlog/330276/devlog-110-lets-make-it-smoother
+- S65. Diagnostic d'un sprite qui tremble : https://www.framesprite.com/guides/fix-sprite-animation-jitter
+- S66. Contours qui bougent : https://pixelartworkshop.com/guides/fix-jitter-boiling-how-to-animate-pixel-art
+- S67. Mouvements de moins d'un pixel : https://pixor.art/learn/sub-pixel-animation/

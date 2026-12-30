@@ -7,7 +7,7 @@ import math, random
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
-from couleurs import TONS, propre
+from couleurs import INDICE, TONS, propre
 
 SOLEIL = (-.45, -.75)                                          # d'où vient la lumière : en haut à gauche
 
@@ -81,7 +81,7 @@ def feuillage(p, l, h, graine, matiere='feuille', clair=0, trous=0., boule=9):
             q = r.choice(FEUILLES); a, b = q.shape; v = T[y - 1:y - 1 + a, x - 1:x - 1 + b]
             if v.shape == q.shape: v[(q > 0) & (v < 0)] = T[y, x]
     if trous: T[(bruit(H, L, graine + 5, 2.2) > 3 - 2.2 * trous) & (np.hypot((xx - L / 2) / l, (yy - H / 2) / h) > .2)] = -1
-    a = np.where(T >= 0, p.tons(matiere, T), 0).astype(np.uint8); a = propre(a, 3); return Sprite(cerner(a, p.i(matiere, 0)), L // 2 + 1, H // 2 + 1)
+    a = np.where(T >= 0, p.tons(matiere, T), 0).astype(INDICE); a = propre(a, 3); return Sprite(cerner(a, p.i(matiere, 0)), L // 2 + 1, H // 2 + 1)
 
 
 def tronc(p, large, haut, graine, matiere='ecorce', mousse='mousse', penche=0.):
@@ -92,7 +92,7 @@ def tronc(p, large, haut, graine, matiere='ecorce', mousse='mousse', penche=0.):
     for i in range(n): x = m0 + w * (1.5 - 3. * i / (n - 1)) * r.uniform(1.1, 1.65); rac += [(x, haut + r.randint(0, 3)), (m0 + w * (1.0 - 2. * (i + .5) / (n - 1)), haut - 1)] if i < n - 1 else [(x, haut + 1)]
     im = Image.new('1', (L, H)); ImageDraw.Draw(im).polygon(g + rac + d, fill=1); m = np.array(im); yy, xx = np.mgrid[0:H, 0:L]
     v = (xx - (m0 + penche * (haut - yy) / haut)) / w; strie = bruit(H, L, graine, .7, 9); T = np.round(np.interp(v, (-1.2, -.75, -.3, .2, .7, 1.1), (3, 4.4, 3.5, 2.5, 1.6, 1)) + .42 * strie * (large > 8))
-    a = np.where(m, p.tons(matiere, np.clip(T, 1, 5)), 0).astype(np.uint8)
+    a = np.where(m, p.tons(matiere, np.clip(T, 1, 5)), 0).astype(INDICE)
     for _ in range(max(1, int(haut / 26))):                     # cernes et vieilles branches tombées
         y = r.randint(6, max(8, int(haut * .8))); x = int(m0 + penche * (haut - y) / haut - w * .4 + r.uniform(0, w * .6)); k = max(2, large // 4)
         a[y, x:x + k] = p.i(matiere, 1); a[y + 1, x + 1:x + k + 1] = p.i(matiere, 4) if large > 8 else a[y + 1, x + 1:x + k + 1]
@@ -102,7 +102,7 @@ def tronc(p, large, haut, graine, matiere='ecorce', mousse='mousse', penche=0.):
 
 
 def fougere(p, l, graine, matiere='mousse'):
-    r = random.Random(graine); S = 2 * l + 14; a = np.zeros((l + 12, S), np.uint8); b = l + 8
+    r = random.Random(graine); S = 2 * l + 14; a = np.zeros((l + 12, S), INDICE); b = l + 8
     for i, an in enumerate((-162, -18, -140, -40, -118, -62, -92)):
         X, Y, q = S / 2, float(b), math.radians(an + r.uniform(-8, 8)); lon = l * r.uniform(.8, 1.05); j = 0.
         while j < lon:
@@ -115,7 +115,7 @@ def fougere(p, l, graine, matiere='mousse'):
 
 def touffe(p, h, graine, matiere='herbe', ton=3, brins=None, epi=None):
     """Touffe d'herbe : des brins courbes qui partent d'un même pied. epi = indice de couleur d'une fleur au bout de quelques brins."""
-    r = random.Random(graine); L = 2 * h + 8; a = np.zeros((h + 4, L), np.uint8); n = brins or r.randint(4, 7)
+    r = random.Random(graine); L = 2 * h + 8; a = np.zeros((h + 4, L), INDICE); n = brins or r.randint(4, 7)
     for k in range(n):
         e = (k - (n - 1) / 2) / n; x0 = L / 2 + e * n * 1.15; p1 = e * h * 1.15 + r.uniform(-1, 1); hh = h * r.uniform(.6, 1) * (1 - .35 * abs(e)); x = x0
         for j in range(int(hh) + 1): u = j / max(1, hh); x = round(x0 + p1 * u * u); y = h + 2 - j; a[y, min(L - 1, max(0, x))] = p.i(matiere, ton - 1 + round(1.7 * u))
@@ -142,7 +142,7 @@ def pierre(p, w, h, graine, matiere='roche', mousse='mousse'):
     r = random.Random(graine); L, H = 2 * w + 6, h + 6; q = lambda k: r.uniform(-k, k); x, y = L / 2, h + 3
     P = [(x - w, y), (x - w * .86, y - h * .5 + q(1)), (x - w * .4 + q(1), y - h * .95), (x + w * .3 + q(1), y - h), (x + w * .82, y - h * .55 + q(1)), (x + w, y), (x + w * .4, y + 1), (x - w * .5, y + 1)]
     im = Image.new('L', (L, H)); d = ImageDraw.Draw(im); d.polygon(P, fill=3); d.polygon([P[1], P[2], P[3], (x + w * .35, y - h * .58), (x - w * .45, y - h * .42)], fill=5); d.polygon([(x + w * .35, y - h * .58), P[3], P[4], P[5], P[6]], fill=2); T = np.array(im)
-    a = np.where(T > 0, p.tons(matiere, T - 1), 0).astype(np.uint8)
+    a = np.where(T > 0, p.tons(matiere, T - 1), 0).astype(INDICE)
     if mousse and w > 5: f = (T == 5) & (bruit(H, L, graine, 2) > -.2); a[f] = p.i(mousse, 3); a[f & ~np.roll(f, 1, 0)] = p.i(mousse, 4)
     return Sprite(cerner(a, p.i(matiere, 0)), L // 2 + 1, h + 4)
 
@@ -150,7 +150,7 @@ def pierre(p, w, h, graine, matiere='roche', mousse='mousse'):
 # ---------- sol et eau ----------
 def taches(v, seuils, mini=14):
     """Champ continu → grandes taches calmes : au-dessous de `mini` pixels, une tache rejoint sa voisine."""
-    return propre(np.digitize(v, seuils).astype(np.uint8), mini)
+    return propre(np.digitize(v, seuils).astype(INDICE), mini)
 
 
 def trace(pts, n=60):
@@ -177,4 +177,4 @@ def courant(p, u, v, t, graine=0, vitesse=2, pas=1.6, matiere='eau'):
     for k in range(filets):                                    # chaque filet a sa voie, sa longueur et sa vitesse
         voie = -.82 + 1.64 * (k + .5) / filets; vit = vitesse if abs(voie) < .5 else max(1, vitesse - 1); q = np.mod(u / pas - vit * t + r.random(), 1); lon = r.uniform(.16, .42); onde = .05 * np.sin(6.28 * (u / pas * 2 + r.random()))
         m = (q < lon) & (np.abs(v - voie - onde) < .055 * np.sin(math.pi * np.clip(q / lon, 0, 1)) ** .6); T[m] = 4 if k % 3 else 5
-    return np.where(np.abs(v) < 1, p.tons(matiere, T), 0).astype(np.uint8)
+    return np.where(np.abs(v) < 1, p.tons(matiere, T), 0).astype(INDICE)
