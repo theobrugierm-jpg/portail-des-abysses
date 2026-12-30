@@ -1,6 +1,6 @@
 """Théo, jeune pêcheur de l'Anse-aux-Mouettes (Salvène, Côte Dorée), sprite de combat 64x64. Pas encore validé par Théo.
 Mêmes codes que Gérard et Eris (outils/sprites-ia/GUIDE-STYLE.md) ; il tient sa canne à pêche ; `lance` (lance de Théo déjà validée,
-lance-theo-64-endormie.png) sert à la forme 2, dans lignee.py.
+lance-theo-64-endormie.png) sert à la forme 3, dans lignee.py.
 Construit par couches (filet, canne, jambes, buste, bras, tête) pour pouvoir l'animer. Tout est dessiné ici, visage compris.
 Usage : python3 outils/theo/theo.py [dossier, par défaut outils/sprites-ia] -> theo.png, theo-attente.png et theo-pieces/*.png"""
 import math, os, sys
@@ -181,11 +181,12 @@ def filet(im):
 BAS, HAUT = (42, 62), (52.5, 1)          # talon et pointe de la lance
 LONG = math.dist(BAS, HAUT); UX, UY = (HAUT[0] - BAS[0]) / LONG, (HAUT[1] - BAS[1]) / LONG
 sur = lambda t: (BAS[0] + UX * t, BAS[1] + UY * t)
-def lance(im):
-    """Lance inrunée endormie : talon d'acier, bois flotté, poignée bleue, bagues de nacre, ailerons, longue pointe en feuille."""
+def lance(im, nue=False, courte=False):
+    """Lance inrunée endormie (nue : sans ailerons ni coquillage ; courte : lame simple de la forme 2) : talon d'acier, bois flotté, poignée bleue, bagues de nacre, ailerons, longue pointe en feuille."""
     def demi(t):
         if t < 4: return .5 + t * .3
-        if t < 42: return 2.2 if any(abs(t - b) < 1 for b in (14, 30, 40.5)) else 1.6
+        if t < 42: return 2.2 if not courte and any(abs(t - b) < 1 for b in (14, 30, 40.5)) else 1.6
+        if courte: return 1.6 if t < 47 else 1.6 + 1.5 * math.sin(math.pi / 2 * (t - 47) / 4) if t < 51 else 3.1 * max(0, 1 - ((t - 51) / (LONG - 53)) ** 1.7) if t < LONG - 2 else -1
         if t < 45: return 1.7
         return 1.7 + 2.3 * math.sin(math.pi / 2 * (t - 45) / 6) if t < 51 else 4 * (1 - ((t - 51) / (LONG - 51)) ** 1.7)
     val = {}
@@ -195,13 +196,14 @@ def lance(im):
             if 0 <= t <= LONG and abs(b) <= demi(t): val[x, y] = t, b
     p = im.load()
     for (x, y), (t, b) in val.items():
-        bague = any(abs(t - q) < 1 for q in (14, 30, 40.5))
+        bague = not courte and any(abs(t - q) < 1 for q in (14, 30, 40.5))
         bord = any(q not in val for q in ((x - 1, y), (x + 1, y)))
         if bague: c = ACIER[2 if b < -.8 else 5 if b < .8 else 4]
         elif t < 4 or t > 41.5: c = ACIER[0 if bord and b < 0 else 1 if bord else 5 if abs(b) < .55 else 2 if b < 0 else 4 if b < 1.8 else 3]
         elif 15 <= t <= 29: c = GAINE[0 if b < -.8 else 2 if int(t + b) % 3 else 1]
         else: c = FLOTTE[0 if b < -.8 else 4 if b < .6 and int(t) % 5 else 2]
         p[x, y] = c
+    if nue: return
     x, y = sur(43); x, y = round(x), round(y)
     grille(im, x - 7, y - 5, '.00...\n0440..\n03.030\n.0.030\n...0320\n....00')      # ailerons à barbillon
     grille(im, x + 1, y - 4, '...00.\n..0440\n030.40\n0300.0\n0230..\n.00...')

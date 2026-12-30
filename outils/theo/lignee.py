@@ -2,7 +2,7 @@
 Forme 2 : plus de filet, gilet de cuir, coquille d'épaule, bottes. Forme 3 : armure « grand voilier » choisie par Théo le 30/12/2026
 (écailles au dos bleu nuit et au ventre argenté, nageoire d'épaule, demi-cape). Forme 4 (à valider) : la même armure rehaussée d'or,
 grande voile dorsale, longue cape qui devient de l'eau, courants autour de lui, lance éveillée.
-Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png, theo-f1..f4-attente.png et lance-theo-f3/f4.png"""
+Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png, theo-f1..f4-attente.png et lance-theo-f2..f4.png"""
 import math, os, sys
 from PIL import Image, ImageDraw
 import theo as T
@@ -146,41 +146,81 @@ def gilet(im):
             if i <= g1 or i >= g2: p[16 + i, 24 + j] = CUIR[0 if i in (a, b) or j == 0 else 3 if i in (g1, g2) else 1 if i < 5 else 2]
 
 
-def lance(im, f, bas=T.BAS, haut=T.HAUT):
-    """Lance évoluée : lame plus large et deux crocs d'acier (3) ; or, long croissant et rainure d'eau (4). Se dessine à toute taille et sous tout angle."""
-    lon = math.dist(bas, haut); ux, uy = (haut[0] - bas[0]) / lon, (haut[1] - bas[1]) / lon; e = lon / 61.6; val = {}
-    METAL = OR if f == 4 else ARGENT[:1] + ARGENT[2:]; fin = 53 if f == 4 else 49
-    CLAIR, VIF = T.hx('c8fcfc'), T.hx('38c8e8')
+# ---- les trois lances : simple (2), celle de Salvène (3), la même aboutie (4) ----
+FER = T.R('26323e 46545f 7f909c b4c2ca e6eef2')                    # acier gris de la lance simple
+CLAIR, VIF = T.hx('d8fcfc'), T.hx('38c8e8')                        # runes éveillées
+def crochet(im, pts, r):
+    """Trait fin d'un pixel, clair d'un côté et sombre de l'autre, cerné de sombre : le dessin des ailerons d'origine."""
+    p = im.load(); trait = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(abs(x1 - x0), abs(y1 - y0), 1)
+        trait += [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)) for i in range(n + 1)]
+    for x, y in trait:
+        for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= q[0] < N and 0 <= q[1] < N and q not in trait: p[q] = r[0]
+    for i, (x, y) in enumerate(trait): p[x, y] = r[3] if i > len(trait) * .45 else r[2]
+
+
+def lance(im, f):
+    """Lance tenue en main."""
+    if f == 3: return T.lance(im)
+    if f == 4:
+        T.lance(im); x, y = (round(v) for v in T.sur(43)); q = im.load()      # les ailerons et le coquillage d'origine, pointes dorées
+        for dx, dy, k in ((-5, -4, 3), (-4, -4, 3), (-6, -3, 2), (-6, -2, 2), (5, -3, 3), (6, -3, 3), (7, -2, 2), (7, -1, 2)):
+            if q[x + dx, y + dy] in T.ACIER[1:]: q[x + dx, y + dy] = OR[k]
+    c = Image.new('RGBA', (N, N)); T.lance(c, nue=True, courte=f == 2); q = c.load(); p = im.load()
     for x in range(N):
         for y in range(N):
-            dx, dy = x - bas[0], y - bas[1]; t, b = (dx * ux + dy * uy) / e, (-dx * uy + dy * ux) / e; a = abs(b)
-            if not 0 <= t <= 61.6: continue
-            if t < 4.5 and a <= .6 + .35 * t: z = 'talon'
-            elif t < 39 and a <= (2.4 if any(abs(t - q) < 1.1 for q in (5, 14, 30)) else 1.65): z = 'bague' if any(abs(t - q) < 1.1 for q in (5, 14, 30)) else 'gaine' if 15 < t < 29 else 'hampe'
-            elif 38 <= t < 43 and a <= (3.4 if f == 4 else 2.8) - abs(t - 40.5) * .35: z = 'collier'
-            elif t >= 43 and a <= (1.8 + 2.9 * math.sin(math.pi / 2 * min(1, (t - 43) / 6)) if t < 49 else 4.7 * (1 - ((t - 49) / 12.6) ** 1.6)): z = 'lame'
-            elif 39.5 <= t <= fin:
-                v = (t - 39.5) / (fin - 39.5); c = 2 + (6 if f == 4 else 5.2) * math.sin(math.pi / 2 * min(1, v * 1.25)) - (1.4 * max(0, v - .75) * 4 if f == 4 else 0)
-                if abs(a - c) > 1.75 - .75 * v: continue
-                z = 'croc+' if a - c > .45 - .3 * v else 'croc'
-            else: continue
-            val[x, y] = z, t, b
-    p = im.load()
-    for (x, y), (z, t, b) in val.items():
-        bord = any(q not in val for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))); a = abs(b)
-        if z in ('talon', 'collier', 'bague'): c = METAL[0 if bord and b < 0 else 1 if bord else 3 if a < 1 else 2]
-        elif z[:4] == 'croc': c = METAL[(0 if b < 0 else 1) if z == 'croc+' else 2 if b < 0 else 3]
-        elif z == 'gaine': c = T.GAINE[0 if bord and b < 0 else 2 if int(t + b) % 3 else 1]
-        elif z == 'hampe':
-            c = NUIT[0 if bord and b < 0 else 2 if bord else 3]
-            if not bord and (f == 4 or int(t) % 4 < 2): c = CLAIR if int(t) % 3 else VIF                              # runes de la hampe
-        else:
-            c = T.ACIER[0 if bord and b < 0 else 1 if bord else 5 if a < .6 else 2 if b < -1.6 else 3 if b < 0 else 4]
-            if f == 4 and not bord and a < 1.3 and 45 < t < 57: c = CLAIR if a < .6 else VIF
-            elif f == 3 and not bord and 45 < t < 55 and int(t) % 3 == 0 and a < 1.7: c = CLAIR
-        p[x, y] = c
-    x, y = round(bas[0] + ux * 40 * e), round(bas[1] + uy * 40 * e)
-    grille(im, x + 3, y + 3, '.S.\n.M.\n.S.\n.M.\n050\n454\n030')                                        # le même coquillage qu'au début
+            if not q[x, y][3]: continue
+            t = (x - T.BAS[0]) * T.UX + (y - T.BAS[1]) * T.UY; b = -(x - T.BAS[0]) * T.UY + (y - T.BAS[1]) * T.UX; v = q[x, y]
+            if f == 2 and v in T.ACIER: v = FER[min(4, max(0, T.ACIER.index(v) - (1 if T.ACIER.index(v) > 1 else 0)))]
+            if f == 4:
+                if v in T.ACIER and t < 41.6: v = OR[(1, 1, 2, 2, 3, 3)[T.ACIER.index(v)]]
+                elif t < 41 and v in T.FLOTTE and abs(b) < .8: v = CLAIR if int(t) % 3 else VIF
+                elif 46 < t < 57 and abs(b) < .55: v = CLAIR
+            p[x, y] = v
+
+
+def lance_objet(f):
+    """La lance seule, 64x64, à partir du sprite validé (outils/sprites-ia/lance-theo-64-endormie.png), qui est la lance 3."""
+    src = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia', 'lance-theo-64-endormie.png')).convert('RGBA')
+    if f == 3: return src
+    im = Image.new('RGBA', (N, N)); s = src.load()
+    if f == 4:                                                    # une petite paire d'ailerons sous la première, même dessin
+        haut = [(33, 28), (30, 25), (30, 21), (27, 21), (27, 23)]
+        crochet(im, haut, [T.hx('1e4a6a'), 0, T.hx('8cd0dc'), OR[3]]); crochet(im, [(64 - y, 64 - x) for x, y in haut], [T.hx('0c1624'), 0, T.hx('3c7890'), OR[2]])
+    p = im.load(); bois = {T.hx(h) for h in ('cbb898', 'a8947a', '7e6a54', '5a4a3a', '3a2e26', '2a1e18')}
+    acier = dict(zip(map(T.hx, ('1e4a6a', '8cd0dc', '5aa0b4', 'd8f4f4', '3c7890', '1e3c52', '163048', '14283a', '0c1624', 'e8f8f0', 'a0d8d0', '2a5670', '6a9a98')),
+                     map(T.hx, ('33414d', 'c8d4da', '93a4af', 'f4f8fa', '6a7a86', '4a5863', '93a4af', '2a343e', '0c1624', 'f4f8fa', 'c8d4da', '4a5863', '6a7a86'))))
+    for x in range(N):
+        for y in range(N):
+            c = s[x, y]; i = x + y - 61; l = (x - y + 62) / 2           # i : travers de la hampe (0 à 6), l : longueur
+            if f == 2 and l > 34.6:                                    # douille puis pointe en feuille, courte et sans gravure
+                e = 3.2 if l < 40 else 3.2 + 2.6 * math.sin(math.pi / 2 * (l - 40) / 5) if l < 45 else 5.8 * (1 - ((l - 45) / 13.5) ** 1.5) if l < 58.5 else -1
+                k = x + y - 64
+                if abs(k) > e: continue
+                g = abs(k) > e - 1
+                p[x, y] = T.hx('33414d' if g and k < 0 else '0c1624' if g else 'f4f8fa' if k == -1 else 'c8d4da' if k < 0 and abs(k) > e - 2 else '93a4af' if k < 0 else '6a7a86' if k == 0 else '4a5863')
+                continue
+            if not c[3] or (y >= 27 and (i > 8 or x > 38)) or (f == 2 and not -1 <= i <= 8): continue
+            anneau = c in acier and l < 36 and l > 7 and c not in (T.hx('1e4a6a'), T.hx('0c1624'))
+            if f == 2:
+                if l > 7 and not 0 <= i <= 6: continue               # plus de bagues saillantes
+                if anneau: c = [T.hx(h) for h in ('3a2e26', '7e6a54', '7e6a54', '5a4a3a', '5a4a3a', '3a2e26', '0c1624')][min(6, max(0, i))]
+                elif c in acier and l > 7 and i == 0: c = T.hx('3a2e26') if not 13 < l < 23 else c
+                elif c in acier and l <= 7: c = acier[c]
+            else:
+                if anneau or (l <= 7 and c in acier): c = OR[0 if c in (T.hx('1e4a6a'), T.hx('0c1624')) else 3 if c in (T.hx('e8f8f0'), T.hx('d8f4f4'), T.hx('8cd0dc')) else 2 if c in (T.hx('a0d8d0'), T.hx('5aa0b4')) else 1]
+                elif c in bois and i in (2, 3): c = (CLAIR if i == 2 else VIF) if int(l * 2) % 7 < 5 else c      # rainure de la hampe allumée
+                elif l < 46 and (i < -7 and y < 16 or i > 13 and x > 48) and c in acier and c not in (T.hx('1e4a6a'), T.hx('0c1624')): c = OR[3 if i < 0 else 2]      # pointes dorées
+                elif c == T.hx('163048') and l > 43: c = VIF            # signes gravés dans la lame
+                elif c == T.hx('d8f4f4') and l > 44: c = T.hx('f4ffff')
+            p[x, y] = c
+    if f == 4:                                                    # les coquillages d'origine, pendus sous la poignée
+        for x in range(38, 48):
+            for y in range(28, 42):
+                if s[x, y][3] and x + y > 68: p[x - 12, y + 11] = s[x, y]
+    return im
 
 
 # courants de la forme 4 : centre, rayons, inclinaison, départ et fin (en tours), épaisseur
@@ -207,7 +247,7 @@ def couches(im, quoi, f):
     if quoi == 'voile' and f == 4: nageoire(im, (23, 38), (108, 196), (29, 29, 27, 24, 21, 18, 14), VOILE)
     if quoi == 'cape' and f > 2: cape(im, f)
     if quoi == 'cape' and f == 2: grille(im, 6, 39, PAN2)
-    if quoi == 'lance': T.lance(im) if f == 2 else lance(im, f)
+    if quoi == 'lance': lance(im, f)
     if quoi == 'jambes':
         g = '\n'.join(T.JAMBES.strip('\n').split('\n')[:12]); grille(im, 14, 40, change(g, 'SMK', 'RSM') if f > 2 else g)
         grille(im, 14, 52, BOTTES if f == 2 else change(BOTTES, 'qQjJ', 'GOXY'))
@@ -288,5 +328,4 @@ if __name__ == '__main__':
         dessine(f).save(os.path.join(d, 'theo-f%d.png' % f)); p = Image.new('RGBA', (4 * N, N))
         for i, (t, r) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): p.paste(dessine(f, t, r), (i * N, 0))
         p.save(os.path.join(d, 'theo-f%d-attente.png' % f))
-    for f in (3, 4):                                              # les deux lances en objets 64x64
-        im = Image.new('RGBA', (N, N)); lance(im, f, (2, 61), (60, 3)); im.save(os.path.join(d, 'lance-theo-f%d.png' % f))
+    for f in (2, 3, 4): lance_objet(f).save(os.path.join(d, 'lance-theo-f%d.png' % f))      # les lances seules, en objets 64x64
