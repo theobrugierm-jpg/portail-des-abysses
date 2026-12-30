@@ -84,7 +84,6 @@ Les écarts ne sont pas des fautes : ils signalent ce qui s'éloigne du genre (e
 - `style64.py` : rampes, contour sélectif, attente, ombre, gabarit d'attaque, export GIF.
 - `verif_style.py` : contrôle chiffré d'un sprite.
 - `planche_controle.py` : taille réelle, silhouette et ressemblance entre personnages (section 12).
-- `../sprites/integrer_da.py` : convertit les sprites validés en données de jeu (`jeu/js/sprites-da.js`).
 - `../pieces/capture_vers_sprite.py` : retrouve le vrai sprite (grille d'origine, fond enlevé) dans une capture d'écran agrandie.
 
 ## 11. Leçons des sprites que Théo apprécie (23/12/2026)

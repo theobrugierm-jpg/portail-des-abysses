@@ -11,7 +11,7 @@ const Menu = (() => {
       '<b>L’Aventure d’Elodie</b><small>Une histoire où tes choix comptent</small></a>' +
       '<a class="menu-carte" href="#/monde"><span class="menu-image"><img src="plateforme/img/carte-varennes-v6.png" alt=""></span>' +
       '<b>Exploration du monde</b><small>La carte du continent, ses lieux et ses récits</small></a></div>' +
-      '<p class="menu-bas"><a class="menu-archive" href="#/credits">Crédits</a><a class="menu-archive" href="jeu/index.html">Ancien jeu gacha (archive)</a></p>';
+      '<p class="menu-bas"><a class="menu-archive" href="#/credits">Crédits</a></p>';
   }
 
   const quand = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' à ' + new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
