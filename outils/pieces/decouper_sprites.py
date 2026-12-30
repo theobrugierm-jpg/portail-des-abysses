@@ -614,6 +614,26 @@ def definitions():
             ('main_loin', 'mains', 'Main posée à plat, doigts vers le bas'),
             ('jambes', 'pieds', 'Bottes de mer noires')):
         c = ouvre('gerard-pieces/' + nom); ajoute('gerard', 'gerard_' + nom, fam, usage, 'F1', c, tout(c, c.load()))
+    # ---------------- Théo, jeune pêcheur de Salvène, lignée validée le 30/12/2026 (dessin : outils/theo/) ----------------
+    for i, n in enumerate(('canne à pêche et filet', 'gilet de cuir et lance simple', 'armure d\'écailles et lance de Salvène', 'grande nageoire, courants et lance aboutie'), 1):
+        c = ouvre('theo-f%d' % i); ajoute('theo', 'theo_f%d_complet' % i, 'personnages', 'Théo, le pêcheur : %s (sprite entier, forme %d)' % (n, i), 'F%d' % i, c, tout(c, c.load()))
+    for i, n in ((2, 'Lance simple de Théo : bois, poignée bleue, pointe d\'acier gris'), (4, 'Lance de Théo aboutie : bagues et pointes dorées, runes allumées, deux paires d\'ailerons')):
+        c = ouvre('lance-theo-f%d' % i); ajoute('theo', 'lance_theo_f%d' % i, 'armes', n + ' (objet 64×64)', 'objet', c, tout(c, c.load()))
+    for nom, fam, usage, forme in (
+            ('tete', 'visage', 'Tête de Théo : cheveux châtains rasés, yeux bleus', 'F1'),
+            ('canne', 'armes', 'Canne à pêche de bambou, fil, bouchon et hameçon', 'F1'),
+            ('filet', 'accessoires', 'Filet à poisson porté dans le dos, flotteurs de liège', 'F1'),
+            ('foulard', 'tissus', 'Foulard rouge noué', 'F1'),
+            ('buste', 'tissus', 'Chemise de lin ouverte et ceinture turquoise', 'F1'),
+            ('jambes', 'pieds', 'Pantalon de toile retroussé, pieds nus en sandales', 'F1'),
+            ('f3-buste', 'armure', 'Cuirasse d\'écailles, dos bleu nuit et ventre argenté', 'F3'),
+            ('f3-epaule', 'armure', 'Épaulière d\'argent à nageoire', 'F3'),
+            ('f3-cape', 'tissus', 'Demi-cape en nageoire', 'F3'),
+            ('f3-jambes', 'pieds', 'Bottes d\'argent, genouillères fines, petites nageoires', 'F3'),
+            ('f4-voile', 'armure', 'Grande nageoire dorsale', 'F4'),
+            ('f4-cape', 'tissus', 'Longue cape qui devient de l\'eau', 'F4'),
+            ('f4-epaule', 'armure', 'Épaulière d\'argent à deux fils d\'or', 'F4')):
+        c = ouvre('theo-pieces/' + nom); ajoute('theo', 'theo_' + nom.replace('-', '_'), fam, usage, forme, c, tout(c, c.load()))
     return P
 
 
@@ -645,8 +665,8 @@ def main():
         'exemples': {'nom': 'Exemples de Théo : 3 jeunes guerriers (sprite-ai.art)',
                      'note': 'Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. '
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
-        'theo': {'nom': 'Théo, le pêcheur : sa lance inrunée de Salvène',
-                 'note': 'Sprites d\'objet 48×48 dessinés à la main (script de dessin hors dépôt).'},
+        'theo': {'nom': 'Théo, le pêcheur de Salvène : quatre formes et ses lances',
+                 'note': 'Dessiné par Claude (outils/theo/), visage compris. Lignée validée par Théo le 30/12/2026.'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',

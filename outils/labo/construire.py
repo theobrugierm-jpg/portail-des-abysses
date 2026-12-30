@@ -81,6 +81,7 @@ PERSOS = [
     ("L'étranger", 'etranger', [('etranger-geste', 'Main levée'), ('etranger-clos', 'Manteau refermé'), ('etranger-depart', "Il s'en va"), ('etranger-geste-sans-capuche', 'Main levée, tête nue'), ('etranger-clos-sans-capuche', 'Manteau refermé, tête nue'), ('etranger-depart-sans-capuche', "Il s'en va, tête nue")]),
     ('Eris', 'eris', [('eris', 'Gardienne du phare')]),
     ('Gérard', 'gerard', [('gerard', 'Vieux marin')]),
+    ('Théo le pêcheur', 'theo', [('theo-f1', 'Forme 1'), ('theo-f2', 'Forme 2'), ('theo-f3', 'Forme 3'), ('theo-f4', 'Forme 4')]),
     ('Les villageois', 'villageois', [('aubergiste', 'Aubergiste'), ('scieur', 'Scieur'), ('marchand', 'Marchand de peaux'), ('lavandiere', 'Lavandière')]),
 ]
 for perso, _, formes in PERSOS:

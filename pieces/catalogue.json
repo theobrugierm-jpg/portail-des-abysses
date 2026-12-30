@@ -68169,6 +68169,196 @@
    "usage": "Bottes de mer noires"
   },
   {
+   "nom": "theo_f1_complet",
+   "famille": "personnages",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_f1_complet.png",
+   "largeur": 62,
+   "hauteur": 60,
+   "usage": "Théo, le pêcheur : canne à pêche et filet (sprite entier, forme 1)"
+  },
+  {
+   "nom": "theo_f2_complet",
+   "famille": "personnages",
+   "source": "theo",
+   "forme": "F2",
+   "fichier": "nos-sprites/theo/theo_f2_complet.png",
+   "largeur": 48,
+   "hauteur": 59,
+   "usage": "Théo, le pêcheur : gilet de cuir et lance simple (sprite entier, forme 2)"
+  },
+  {
+   "nom": "theo_f3_complet",
+   "famille": "personnages",
+   "source": "theo",
+   "forme": "F3",
+   "fichier": "nos-sprites/theo/theo_f3_complet.png",
+   "largeur": 55,
+   "hauteur": 61,
+   "usage": "Théo, le pêcheur : armure d'écailles et lance de Salvène (sprite entier, forme 3)"
+  },
+  {
+   "nom": "theo_f4_complet",
+   "famille": "personnages",
+   "source": "theo",
+   "forme": "F4",
+   "fichier": "nos-sprites/theo/theo_f4_complet.png",
+   "largeur": 62,
+   "hauteur": 64,
+   "usage": "Théo, le pêcheur : grande nageoire, courants et lance aboutie (sprite entier, forme 4)"
+  },
+  {
+   "nom": "lance_theo_f2",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo_f2.png",
+   "largeur": 60,
+   "hauteur": 59,
+   "usage": "Lance simple de Théo : bois, poignée bleue, pointe d'acier gris (objet 64×64)"
+  },
+  {
+   "nom": "lance_theo_f4",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "objet",
+   "fichier": "nos-sprites/theo/lance_theo_f4.png",
+   "largeur": 63,
+   "hauteur": 62,
+   "usage": "Lance de Théo aboutie : bagues et pointes dorées, runes allumées, deux paires d'ailerons (objet 64×64)"
+  },
+  {
+   "nom": "theo_tete",
+   "famille": "visage",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_tete.png",
+   "largeur": 15,
+   "hauteur": 16,
+   "usage": "Tête de Théo : cheveux châtains rasés, yeux bleus"
+  },
+  {
+   "nom": "theo_canne",
+   "famille": "armes",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_canne.png",
+   "largeur": 21,
+   "hauteur": 60,
+   "usage": "Canne à pêche de bambou, fil, bouchon et hameçon"
+  },
+  {
+   "nom": "theo_filet",
+   "famille": "accessoires",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_filet.png",
+   "largeur": 20,
+   "hauteur": 24,
+   "usage": "Filet à poisson porté dans le dos, flotteurs de liège"
+  },
+  {
+   "nom": "theo_foulard",
+   "famille": "tissus",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_foulard.png",
+   "largeur": 14,
+   "hauteur": 8,
+   "usage": "Foulard rouge noué"
+  },
+  {
+   "nom": "theo_buste",
+   "famille": "tissus",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_buste.png",
+   "largeur": 26,
+   "hauteur": 20,
+   "usage": "Chemise de lin ouverte et ceinture turquoise"
+  },
+  {
+   "nom": "theo_jambes",
+   "famille": "pieds",
+   "source": "theo",
+   "forme": "F1",
+   "fichier": "nos-sprites/theo/theo_jambes.png",
+   "largeur": 25,
+   "hauteur": 23,
+   "usage": "Pantalon de toile retroussé, pieds nus en sandales"
+  },
+  {
+   "nom": "theo_f3_buste",
+   "famille": "armure",
+   "source": "theo",
+   "forme": "F3",
+   "fichier": "nos-sprites/theo/theo_f3_buste.png",
+   "largeur": 20,
+   "hauteur": 18,
+   "usage": "Cuirasse d'écailles, dos bleu nuit et ventre argenté"
+  },
+  {
+   "nom": "theo_f3_epaule",
+   "famille": "armure",
+   "source": "theo",
+   "forme": "F3",
+   "fichier": "nos-sprites/theo/theo_f3_epaule.png",
+   "largeur": 21,
+   "hauteur": 18,
+   "usage": "Épaulière d'argent à nageoire"
+  },
+  {
+   "nom": "theo_f3_cape",
+   "famille": "tissus",
+   "source": "theo",
+   "forme": "F3",
+   "fichier": "nos-sprites/theo/theo_f3_cape.png",
+   "largeur": 24,
+   "hauteur": 29,
+   "usage": "Demi-cape en nageoire"
+  },
+  {
+   "nom": "theo_f3_jambes",
+   "famille": "pieds",
+   "source": "theo",
+   "forme": "F3",
+   "fichier": "nos-sprites/theo/theo_f3_jambes.png",
+   "largeur": 26,
+   "hauteur": 26,
+   "usage": "Bottes d'argent, genouillères fines, petites nageoires"
+  },
+  {
+   "nom": "theo_f4_voile",
+   "famille": "armure",
+   "source": "theo",
+   "forme": "F4",
+   "fichier": "nos-sprites/theo/theo_f4_voile.png",
+   "largeur": 21,
+   "hauteur": 31,
+   "usage": "Grande nageoire dorsale"
+  },
+  {
+   "nom": "theo_f4_cape",
+   "famille": "tissus",
+   "source": "theo",
+   "forme": "F4",
+   "fichier": "nos-sprites/theo/theo_f4_cape.png",
+   "largeur": 38,
+   "hauteur": 35,
+   "usage": "Longue cape qui devient de l'eau"
+  },
+  {
+   "nom": "theo_f4_epaule",
+   "famille": "armure",
+   "source": "theo",
+   "forme": "F4",
+   "fichier": "nos-sprites/theo/theo_f4_epaule.png",
+   "largeur": 12,
+   "hauteur": 7,
+   "usage": "Épaulière d'argent à deux fils d'or"
+  },
+  {
    "nom": "carte_varennes_v6",
    "famille": "carte entière",
    "source": "carte",
@@ -70223,8 +70413,8 @@
    "note": "Générés par Théo sur sprite-ai.art (outils/sprites-ia/exemples/), retournés pour regarder à droite. Compte gratuit : un usage commercial demanderait l'offre payante du générateur."
   },
   "theo": {
-   "nom": "Théo, le pêcheur : sa lance inrunée de Salvène",
-   "note": "Sprites d'objet 48×48 dessinés à la main (script de dessin hors dépôt)."
+   "nom": "Théo, le pêcheur de Salvène : quatre formes et ses lances",
+   "note": "Dessiné par Claude (outils/theo/), visage compris. Lignée validée par Théo le 30/12/2026."
   },
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
