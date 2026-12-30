@@ -8,7 +8,7 @@ N = 64
 hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 R = lambda s: [hx(c) for c in s.split()]
 # rampes, du contour au reflet
-CHATAIN = R('2a120e 4c2618 74401f 9c6232 cc9656')
+CHATAIN = R('4e2a1c 7c5038 98694a b88860')          # cheveux châtain rasés à ras, golfes creusés (Théo, 30/12/2026)
 PEAU = R('7a3428 bc6c4a e8ac7c fad4a8')
 LIN = R('5e5266 a89ca6 dcd2c4 faf4e6')
 EAU = R('10303e 1c5c70 2c90a0 5cc0c4 b0ece0')
@@ -20,26 +20,26 @@ ACIER = R('0c1624 1e4a6a 3c7890 5aa0b4 8cd0dc d8f4f4')
 FLOTTE = R('2a1e18 5a4a3a 7e6a54 a8947a cbb898')
 GAINE = R('0e2244 1e4a8a 4a84c4')
 C = {}
-for r, l in ((CHATAIN, 'oabhH'), (PEAU, 'lmuC'), (LIN, 'LADF'), (EAU, 'Vvewi'), (TOILE, 'RSMK'), (CORAIL, 'xyz'), (CORDE, 'cdfg'),
+for r, l in ((CHATAIN, '6789'), (PEAU, 'lmuC'), (LIN, 'LADF'), (EAU, 'Vvewi'), (TOILE, 'RSMK'), (CORAIL, 'xyz'), (CORDE, 'cdfg'),
              (CUIR, 'qQjJ'), (ACIER, '012345'), (R('201828 1c58c0 60b4fc fcfcfc'), 'nTtW')):
     C.update(zip(l, r))
 
 TETE = """
-......o..ooo.....
-..oo.obooHhho.o..
-...obobhHhbhhobo.
-.o.obbhHhbhHhhbo.
-.obobbhhhbhhhHhbo
-..obabbhbbhhbhHho
-.ooabbbhbahhbbhho
-obbbabbbaabhbabbo
-.oobbabbaCabbaCo.
-..oabaabCCCCaCCl.
-..obaloannnCCnnl.
-...oalmuCtWCCtWl.
-...oaluuCTtCuTtl.
-....oaluuCCCuCCl.
-.....olmuCCCCCul.
+.................
+.................
+.......66666.....
+.....667788866...
+....67778899986..
+...67777889999l..
+...67777788999Cl.
+..677777uC899CCl.
+..67777uCCC89CCCl
+..6777uCCCCCCCCCl
+...678lCunnnCCnnl.
+...67lumCtWCCtWl.
+....6lmuCTtCuTtl.
+....lluuuCCCuCCl.
+.....lmuCCCCCul..
 ......lmuuCuuul..
 ......lmmuuuul...
 ......lmmmlll....

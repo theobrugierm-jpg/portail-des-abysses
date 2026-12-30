@@ -1,34 +1,14 @@
 """Lignée de Théo, le pêcheur de Salvène : formes 2, 3 et 4, à partir de la forme 1 (theo.py). Pas encore validée par Théo.
-Forme 2 : plus de filet, gilet de cuir, coquille d'épaule, bottes. Forme 3 : cheveux rasés à ras, cuirasse d'écailles, cape, lance qui s'éveille.
-Forme 4 : cheveux rasés à ras, or et nacre, cape d'eau, lance éveillée, halo.
+Forme 2 : plus de filet, gilet de cuir, coquille d'épaule, bottes. Forme 3 : cuirasse d'écailles, cape, lance qui s'éveille.
+Forme 4 : or et nacre, cape d'eau, lance éveillée, halo.
 Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png et theo-f1..f4-attente.png"""
 import math, os, sys
 from PIL import Image, ImageDraw
 import theo as T
 from theo import N, R, C, grille, membre, ACIER, EAU, LIN, PEAU, TOILE, CUIR
 OR = R('5c2c10 a8641c e8a830 fce48c')
-C.update(zip('BNEP', OR)); C.update(zip('6789', R('4e2a1c 7c5038 98694a b88860')))
+C.update(zip('BNEP', OR))
 
-RASE = """
-.................
-.................
-.......66666.....
-.....667788866...
-....67778899986..
-...67777889999l..
-...67777788999Cl.
-..677777uC899CCl.
-..67777uCCC89CCCl
-..6777uCCCCCCCCCl
-...678lCunnnCCnnl.
-...67lumCtWCCtWl.
-....6lmuCTtCuTtl.
-....lEuuuCCCuCCl.
-.....lmuCCCCCul..
-......lmuuCuuul..
-......lmmuuuul...
-......lmmmlll....
-"""
 COQUILLE = """
 ...LLLLLL..
 .LLFDFFDFL.
@@ -150,7 +130,7 @@ def eau_lance(im):
 
 
 def couches(im, quoi, f):
-    if f == 2 and quoi in ('lance', 'foulard', 'tete'): return T.couches(im, quoi)
+    if f == 2 and quoi in ('lance', 'foulard'): return T.couches(im, quoi)
     if quoi == 'cape' and f > 2: cape(im, f)
     if quoi == 'lance': lance(im, f)
     if quoi == 'jambes':
@@ -180,7 +160,7 @@ def couches(im, quoi, f):
         grille(im, 13, 24, COQUILLE if f == 2 else change(COQUILLE, 'LADF', 'BNEP' if f == 4 else '0134'))
         if f == 3: grille(im, 13, 31, '.BNNENB\n...BBB')
     if quoi == 'foulard': T.couches(im, quoi)
-    if quoi == 'tete': grille(im, 18, 4, RASE)
+    if quoi == 'tete': grille(im, 18, 4, T.TETE if f == 2 else T.TETE.replace('lluuu', 'lEuuu'))          # boucle d'oreille aux formes 3 et 4
     if quoi == 'eau' and f == 4: eau_lance(im)
     return im
 
