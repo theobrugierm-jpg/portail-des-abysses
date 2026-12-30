@@ -51,7 +51,7 @@ def base(f):
 def lisa(f, t=0):
     global F
     F = f
-    if f == 1: return base(1)
+    if f == 1: im = base(1); F1.retouche(im.load()); return im
     v = CENDRE if f == 4 else VERT
     M['vert'][:] = v; L.C.update(zip('12345', v))
     if f == 3: L.C.update(zip('abcde', M['charbon']))

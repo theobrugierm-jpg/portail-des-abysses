@@ -26,6 +26,15 @@ def meche_claire(p):
     for x, y in coeur:
         for dx, ton in ((-1, 2), (0, 4)):                                  # deux pixels de large : une ombre, un clair
             if p[x + dx, y] in CHEVEUX: p[x + dx, y] = GRIS[ton - (1 if y % 5 == 0 and dx == 0 else 0)]
+# Retouche de Théo dans le labo (30/12/2026), forme 1 seulement : les pointes de derrière redeviennent châtain, seule la mèche grise reste. ton : pixels (x, y)
+RETOUCHE = {
+    '74442a': [(17, 24), (18, 24), (17, 25), (15, 26), (15, 27), (19, 33), (18, 34), (18, 35), (20, 35), (19, 36), (17, 37)],
+    'a46c3c': [(16, 25), (16, 26), (14, 28), (21, 32), (20, 33), (18, 36)],
+    '46241a': [(20, 31), (20, 32), (21, 33), (22, 33), (19, 34), (20, 34), (22, 34), (19, 35)],
+}
+def retouche(p):
+    for ton, pts in RETOUCHE.items():
+        for q in pts: p[q] = h(ton)
 def doigts(p, bras=False):
     for y in range(42, 46):
         for x in range(47, 52):

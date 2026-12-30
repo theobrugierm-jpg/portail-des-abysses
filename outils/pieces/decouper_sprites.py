@@ -517,10 +517,10 @@ def definitions():
     ajoute('samson', 'lame_fendue_lame', 'armes', 'Lame d\'Aubefendue seule', 'pièce', c, q - garde)
     ajoute('samson', 'lame_fendue_garde_poignee', 'armes', 'Garde, poignée et pommeau d\'Aubefendue', 'pièce', c, garde)
     # ---------------- L'étranger (X), validé le 22/12/2026 (dessin : outils/etranger/etranger.py) ----------------
-    for pose, txt in (('geste', 'main gantée levée'), ('clos', 'manteau refermé, mains cachées'), ('depart', 'il s\'en va, manteau au vent, pose de base')):
+    for pose, txt in (('geste', 'main gantée levée'), ('clos', 'manteau refermé, mains cachées'), ('depart', 'il s\'en va, manteau au vent')):
         for fin, tete in (('', 'capuche mise'), ('-sans-capuche', 'tête nue')):
             c = ouvre('etranger-' + pose + fin)
-            ajoute('etranger', 'etranger_%s%s_complet' % (pose, fin.replace('-', '_')), 'personnages', 'L\'étranger, %s, %s (sprite entier)' % (txt, tete), pose, c, tout(c, c.load()))
+            ajoute('etranger', 'etranger_%s%s_complet' % (pose, fin.replace('-', '_')), 'personnages', 'L\'étranger, %s, %s (sprite entier)' % (txt, tete + (', portrait du site' if pose == 'geste' and fin else '')), pose, c, tout(c, c.load()))
     for nom, fam, usage, forme in (
             ('tete_capuche', 'visage', 'Tête sous la capuche : cheveux noirs, yeux bleus', 'geste'),
             ('tete_nue', 'visage', 'Tête nue : cheveux noirs mi-longs, front dégagé, yeux bleus', 'tête nue'),
@@ -652,7 +652,7 @@ def main():
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
                    'note': 'Dessiné par Claude à partir du corps de Tobie forme 4 (outils/samson/). Version retenue : plates rouges, épée plantée ; « acier » = première version, bleu nuit. Son épée est la lame fendue 128×128 ; les trois épées 64×64 sont des essais réutilisables.'},
         'etranger': {'nom': 'L\'étranger (X) : trois poses, avec et sans capuche',
-                     'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s\'en va, manteau au vent, capuche mise.'},
+                     'note': 'Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base depuis le 30/12 (Théo) : main levée, tête nue.'},
         'machefer': {'nom': 'Mâchefer, l\'ours d\'Ormond : quatre poses et sa forme évoluée',
                      'note': 'Dessiné par Claude (outils/machefer/), validé par Théo le 23/12 : assis (pose de base), dressé, en marche, endormi, et la forme évoluée « gardien des Cimes ».'},
         'mere_elodie': {'nom': 'Christine, la mère d\'Elodie : fermière, et en tenue de guerre',
