@@ -500,6 +500,16 @@ Scène complète : `outils/entrainement/` (hors histoire). Ce qu'elle essaie de 
 ### Pas encore fait
 Les grandes scènes animées dessinées d'avance, le cerf, le scieur et les marches de `elodie-suite` et `lisa-suite` (8 images, mais déjà calées sur la distance).
 
+## 18. Une scène sans combat ni parole (« Théo face à la mer », 30/12/2026, avis de Théo attendu)
+
+Scène : `outils/plage/`. Ce qu'elle essaie, à garder ou à écarter selon son avis :
+- **La montée tient dans la taille des choses** : un filet, deux rubans, un banc de poissons, une baleine. Puis tout s'arrête, et le moment fort est une seule goutte.
+- **L'eau suit un lit** (`courant.py`) : un chemin fixe dans l'espace, dont l'eau n'occupe qu'un morceau qui avance. C'est ce qui la fait couler au lieu de flotter.
+- **Le cercle est penché** : bas devant lui, haut derrière. L'eau ne passe jamais devant son visage.
+- **Rien ne disparaît d'un coup** : les gouttes naissent sur les pixels mêmes de la baleine et des rubans.
+- **Trois cadrages à pixels entiers** : 480×270, 320×180 et 160×90, pour une même image de 960×540.
+- **Le décor joue** : la mer se tait quand il s'arrête, le soleil descend entre deux plans, le témoin est visible au loin dès la première image.
+
 ## Limites de cette étude
 
 - Lecture d'articles, de transcriptions et de schémas décrits. Les vidéos et les GIF animés n'ont **pas** été visionnés
