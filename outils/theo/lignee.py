@@ -59,7 +59,16 @@ VveewV.VvewV
 VvewV...VvwV
 .VVV.....VV.
 """
-GENOU = '.BBBB.\nBEPPEB\nBNEENB\n.BNNB.\n..BB..'
+COL = """
+...rssssssr...
+..Grsssssmr...
+.GOGrsssmrGG..
+.GOXGrssrGYXG.
+GOOXXGGGGXYYXG
+.GNEOXXYYXEEG.
+..GGNEEPPEGG..
+....GGGGGG....
+"""                                                                # cou nu et col montant, à la place de l'écharpe
 PLAQUE = '..GGGGGGGG..\n.GOXXYYYXXG.\nGOXXXYYXXXXG\nGBNNEEPPEEBG\n.BBBBBBBBBB.'
 change = lambda g, a, b: g.translate(str.maketrans(a, b))
 DEMI = [(16, 27), (24, 27), (22, 42), (18, 52), (14, 47), (9, 55), (7, 47), (1, 50), (5, 41), (10, 33)]
@@ -79,6 +88,47 @@ def ecailles(im, r, x0=16, y0=24, sombre=20, bord_or=False, ventre=None):
         if bord_or and v == 2 and k == 0: c = OR[1 if x < sombre else 2]
         if ventre and ventre(x, y) and k: c = ventre(x, y)[k]
         p[x, y] = c
+
+
+def fines(im, rampe, cx, demi, y0=24):
+    """Écailles fines des formes 3 et 4 (Théo, 30/12/2026 : « affine un peu le reste ») : le volume d'abord, puis de petits arcs à peine plus sombres."""
+    p = im.load(); val = {(x, y) for x in range(N) for y in range(N) if p[x, y][3]}
+    for x, y in val:
+        r = rampe(x, y)
+        if any(q not in val for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))): p[x, y] = r[0]; continue
+        d = (x - cx) / demi; k = 3 if -.25 < d < .55 else 2 if -.7 < d < .85 else 1
+        i, j = (x + 2 * (((y - y0) // 2) % 2)) % 4, (y - y0) % 2
+        if j == 1 and i != 1: k -= 1 if i != 3 else 0               # bas de l'écaille : un arc, un ton plus sombre
+        elif j == 0 and i == 1 and 0 < d < .35: k += 1               # un reflet, au centre seulement
+        p[x, y] = r[max(1, min(4, k))]
+
+
+def lisere(im, bas=True):
+    """Fil d'or d'un pixel, juste au-dessus du contour du bas."""
+    p = im.load()
+    for x in range(N):
+        ys = [y for y in range(N) if p[x, y][3]]
+        if len(ys) > 2: p[x, ys[-1] - 1] = OR[1 if x < 20 else 3 if 25 < x < 30 else 2]
+
+
+EPAULE = """
+...GGGGGG...
+.GGXXYYXXGG.
+GOXXXYYXXXOG
+GNEEEPPEEENG
+.GOXXYYXXOG.
+.GNEEPPEENG.
+..GGGGGGGG..
+"""
+EPAULE_LOIN = """
+.GGGGG...
+GXYYXXGG.
+GEPPEENOG
+.GXYXXOG.
+.GEPENG..
+..GGGG...
+"""
+GENOU = '..GG..\n.GYXG.\nGXEPOG\n.GXOG.\n..GG..'
 
 
 def masque(pts):
@@ -224,7 +274,7 @@ def lance_objet(f):
 
 
 # courants de la forme 4 : centre, rayons, inclinaison, départ et fin (en tours), épaisseur
-COURANTS = (((27, 51), 25, 5, -.12, .02, .92, 1.4), ((48, 22), 8, 3, -.3, .1, .95, 1.1), ((46, 44), 8, 3, -.25, .05, .85, 1.1))
+COURANTS = (((27, 51), 25, 5, -.12, .02, .92, .9), ((48, 22), 8, 3, -.3, .1, .95, .7), ((46, 44), 8, 3, -.25, .05, .85, .7))
 def courants(im, devant):
     """Rubans d'eau qui tournent autour de lui et de sa lance ; la moitié arrière passe derrière le corps."""
     p = im.load()
@@ -260,39 +310,49 @@ def couches(im, quoi, f):
             for x in (18, 33): nageoire(c, (x, 59), (120, 190), (6, 7, 5) if f == 3 else (8, 9, 7), VOILE)
             c.alpha_composite(im); im = c
     if quoi == 'jupe' and f > 2:
-        im = masque([(17, 39), (35, 39), (37, 45), (30, 45), (26, 49), (22, 45), (15, 45)] if f == 3 else [(17, 39), (35, 39), (38, 48), (31, 49), (26, 54), (21, 49), (13, 48)])
-        ecailles(im, ARGENT, 16, 39, 20, False, ventre); ourlet(im, OR)
+        im = masque([(17, 39), (35, 39), (37, 45), (30, 45), (26, 49), (22, 45), (15, 45)] if f == 3 else [(19, 38), (34, 38), (37, 46), (32, 47), (27, 53), (22, 47), (15, 46)])
+        fines(im, ventre, 28, 9, 39); lisere(im)
     if quoi == 'bras_loin':
-        h = Image.new('RGBA', (N, N)); membre(h, [(33, 28.5, 3.8), (38, 34, 3.7)], LIN if f == 2 else NUIT[:4])
-        if f > 2: ecailles(h, NUIT, 30, 24, 0)
+        h = Image.new('RGBA', (N, N)); membre(h, [(33, 28.5, 3.8), (38, 34, 3.7)] if f < 3 else [(33, 28, 3.3), (38, 33.6, 2.9)], LIN if f == 2 else NUIT[:4])
+        if f > 2: fines(h, lambda x, y: NUIT, 36, 6)
         membre(im, [(40, 34, 2.6), (45, 33.5, 2.3)], CUIR if f == 2 else argent); im.alpha_composite(h)
     if quoi == 'main_loin': grille(im, 44, 30, T.POING_LANCE)
     if quoi == 'epaule_loin' and f == 3: dome(im, 30, 24, 9, 7, NUIT, sombre=1)
-    if quoi == 'epaule_loin' and f == 4: nageoire(im, (34, 30), (78, 14), (10, 12, 9), VOILE); grille(im, 30, 24, 'BBBBBBB...\nBEPPPEEBB.\nBNEEPPEEEB\nBNNNEEENNB\n.BBBBBBBB.')
+    if quoi == 'epaule_loin' and f == 4: nageoire(im, (34, 30), (78, 14), (10, 12, 9), VOILE); grille(im, 31, 24, EPAULE_LOIN)
     if quoi == 'buste':
         grille(im, 16, 24, T.BUSTE)
         if f == 2: gilet(im)
         else:
-            b = Image.new('RGBA', (N, N)); b.paste(im.crop((0, 0, N, 37)), (0, 0)); ecailles(b, ARGENT, 16, 24, 21, False, ventre); im.alpha_composite(b); p = im.load()
+            b = Image.new('RGBA', (N, N)); b.paste(im.crop((0, 0, N, 37)), (0, 0)); q = b.load()
+            for y in range(30, 37):                                # taille plus fine que les épaules
+                for x in range(N):
+                    if not 18 + (y - 30) // 3 <= x <= 36 - (y - 30) // 3: q[x, y] = p[x, y] = (0, 0, 0, 0)
+            fines(b, ventre, 28, 9)
+            im.alpha_composite(b); p = im.load()
             for x in range(20, 34): p[x, 36] = OR[1 if x < 22 else 3 if 25 < x < 30 else 2]
-            if f == 4:                                            # double chevron doré
-                for x in range(18, 36):
+            if f == 4:                                            # fin chevron doré
+                for x in range(20, 35):
                     y = 34 - abs(x - 27) // 2
                     if p[x, y][3]: p[x, y] = OR[1 if x < 21 else 3 if 24 < x < 30 else 2]
         grille(im, 24, 37, BOUCLE)
         if f == 4:
             for x, y in ((26, 39), (27, 39)): p[x, y] = EAU[4]
     if quoi == 'bras_pres':                                       # poing sur la hanche ; le filet ne sert qu'à la première rencontre (Théo, 30/12/2026)
-        h = Image.new('RGBA', (N, N)); membre(h, [(19, 28.5, 3.9), (13.5, 34.5, 3.5)], LIN if f == 2 else NUIT[:4])
-        if f > 2: ecailles(h, NUIT, 9, 24, 12); nageoire(im, (15, 37), (120, 195), (6, 8, 7) if f == 3 else (9, 11, 9), VOILE)
-        im.alpha_composite(h); membre(im, [(13.5, 35.5, 3.2), (19, 38.5, 2.6)], CUIR if f == 2 else argent); p = im.load()
+        h = Image.new('RGBA', (N, N)); membre(h, [(19, 28.5, 3.9), (13.5, 34.5, 3.5)] if f < 3 else [(18.5, 28.5, 3.3), (13.8, 34, 2.8)], LIN if f == 2 else NUIT[:4])
+        if f > 2: fines(h, lambda x, y: NUIT, 17, 6)
+        if f > 2: nageoire(im, (15, 37), (120, 195), (6, 8, 7) if f == 3 else (9, 11, 9), VOILE)
+        im.alpha_composite(h); membre(im, [(13.5, 35.5, 3.2 if f < 3 else 2.7), (19, 38.5, 2.6 if f < 3 else 2.3)], CUIR if f == 2 else argent); p = im.load()
         for x, y in ((17, 36), (18, 37), (17, 38), (16, 39)): p[x, y] = CUIR[1] if f == 2 else OR[2]
         grille(im, 19, 36, T.POING)
     if quoi == 'epaule':
         if f == 2: grille(im, 13, 24, COQUILLE)
         if f == 3: nageoire(im, (20, 31), (108, 200), (13, 18, 19, 18, 15, 11), VOILE); grille(im, 12, 27, PLAQUE)
-        if f == 4: grille(im, 12, 25, change('..GGGGGGGG..\n.GOXXYYYXXG.\nGOXXXYYXXXXG\nGOOXXXXXXXOG\n.GGGGGGGGGG.\n.GBNNEEEEBG.\n..BBBBBBBB..', 'GOXY', 'BNEP'))
-    if quoi == 'foulard': T.couches(im, quoi)
+        if f == 4: grille(im, 12, 25, EPAULE)
+    if quoi == 'foulard' and f == 2: T.couches(im, quoi)         # Théo, 30/12/2026 : plus d'écharpe rouge aux formes 3 et 4, un col d'argent à la place
+    if quoi == 'foulard' and f > 2:
+        for j, l in enumerate(COL.strip('\n').split('\n')):
+            for i, c in enumerate(l):
+                if c != '.': p[21 + i, 21 + j] = T.hx({'r': '7a3428', 's': 'bc6c4a', 'm': 'e8ac7c'}[c]) if c in 'rsm' else C[c]
     if quoi == 'tete': grille(im, 18, 4, T.TETE if f == 2 else T.TETE.replace('lluuu', 'lEuuu'))          # boucle d'oreille aux formes 3 et 4
     if quoi == 'courant_pres' and f == 4: courants(im, True)
     return im
