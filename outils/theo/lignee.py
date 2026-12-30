@@ -1,5 +1,5 @@
 """Lignée de Théo, le pêcheur de Salvène : formes 2, 3 et 4, à partir de la forme 1 (theo.py). Pas encore validée par Théo.
-Forme 2 : gilet de cuir, coquille d'épaule, bottes. Forme 3 : cheveux rasés à ras, cuirasse d'écailles, cape, lance qui s'éveille.
+Forme 2 : plus de filet, gilet de cuir, coquille d'épaule, bottes. Forme 3 : cheveux rasés à ras, cuirasse d'écailles, cape, lance qui s'éveille.
 Forme 4 : cheveux rasés à ras, or et nacre, cape d'eau, lance éveillée, halo.
 Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png et theo-f1..f4-attente.png"""
 import math, os, sys
@@ -59,6 +59,22 @@ BEVVEB
 BNEENB
 .BBBB.
 """
+PAN2 = """
+.........VVv
+.......VVvew
+......Vvvewe
+.....VvvewwV
+....VvvewweV
+...VvvewiwV.
+..VvvewiwV..
+..VveewwVvV.
+.VvvewwVvwV.
+.VveewVvewV.
+VvvewV.VvwV.
+VveewV.VvewV
+VvewV...VvwV
+.VVV.....VV.
+"""
 change = lambda g, a, b: g.translate(str.maketrans(a, b))
 FER = lambda g: change(g, 'qQjJ', '0134')
 
@@ -106,15 +122,6 @@ def cape(im, f):
             p[x, y] = c
 
 
-def filet_hanche(im):
-    """Le filet, désormais roulé à la ceinture, avec deux flotteurs."""
-    val = {(x, y) for x in range(N) for y in range(N) if ((x - 14) / 5) ** 2 + ((y - 45) / 7) ** 2 <= 1}; p = im.load()
-    for x, y in val:
-        bord = any(q not in val for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)))
-        p[x, y] = C['d' if bord else 'g' if (x + y) % 5 == 0 or (x - y) % 5 == 0 else 'c']
-    grille(im, 8, 47, T.FLOTTEUR); grille(im, 13, 50, T.FLOTTEUR)
-
-
 def lance(im, f):
     """La lance s'éveille : quelques runes (3), puis toute la hampe et la lame (4)."""
     T.lance(im); p = im.load(); clair, vif = T.hx('b0f8fc'), T.hx('38c8e8')
@@ -143,7 +150,7 @@ def eau_lance(im):
 
 
 def couches(im, quoi, f):
-    if f == 2 and quoi in ('filet', 'lance', 'foulard', 'tete'): return T.couches(im, quoi)
+    if f == 2 and quoi in ('lance', 'foulard', 'tete'): return T.couches(im, quoi)
     if quoi == 'cape' and f > 2: cape(im, f)
     if quoi == 'lance': lance(im, f)
     if quoi == 'jambes':
@@ -154,7 +161,6 @@ def couches(im, quoi, f):
             if f == 4:
                 p = im.load()
                 for x, y in ((18, 57), (18, 58), (33, 57), (33, 58)): p[x, y] = OR[2]
-    if quoi == 'filet' and f == 3: filet_hanche(im)
     if quoi == 'bras_loin':
         membre(im, [(40, 34, 2.6), (45, 33.5, 2.3)], CUIR if f == 2 else ACIER[:2] + ACIER[3:5])
         membre(im, [(33, 28.5, 3.8), (38, 34, 3.7)], LIN if f == 2 else EAU[:4])
@@ -162,15 +168,14 @@ def couches(im, quoi, f):
     if quoi == 'epaule_loin' and f > 2:
         grille(im, 30, 23, change(COQUILLE, 'LADF', 'BNEP' if f == 4 else '0134'))
     if quoi == 'buste': buste(im, f)
-    if quoi == 'pan': grille(im, 10, 37, T.PAN)
+    if quoi == 'pan': grille(im, 6, 39, PAN2) if f == 2 else f > 2 or grille(im, 10, 37, T.PAN)
     if quoi == 'bras_pres':
-        if f == 2:
-            T.couches(im, quoi); membre(im, [(17.5, 36, 3), (21.5, 34, 2.7)], CUIR); grille(im, 24, 29, T.POING)
-        else:                                                     # poing sur la hanche
-            membre(im, [(19, 28.5, 3.9), (13.5, 34.5, 3.5)], EAU[:4]); membre(im, [(13.5, 35.5, 3.2), (19, 38.5, 2.6)], ACIER[:2] + ACIER[3:5])
-            p = im.load()
-            for x, y in ((17, 36), (18, 37), (17, 38), (16, 39)): p[x, y] = OR[2]
-            grille(im, 19, 36, T.POING)
+        # poing sur la hanche ; le filet de la forme 1 ne sert qu'à la première rencontre (Théo, 30/12/2026)
+        manche, brassard = (LIN, CUIR) if f == 2 else (EAU[:4], ACIER[:2] + ACIER[3:5])
+        membre(im, [(19, 28.5, 3.9), (13.5, 34.5, 3.5)], manche); membre(im, [(13.5, 35.5, 3.2), (19, 38.5, 2.6)], brassard)
+        p = im.load()
+        for x, y in ((17, 36), (18, 37), (17, 38), (16, 39)): p[x, y] = CUIR[1] if f == 2 else OR[2]
+        grille(im, 19, 36, T.POING)
     if quoi == 'epaule':
         grille(im, 13, 24, COQUILLE if f == 2 else change(COQUILLE, 'LADF', 'BNEP' if f == 4 else '0134'))
         if f == 3: grille(im, 13, 31, '.BNNENB\n...BBB')
@@ -180,7 +185,7 @@ def couches(im, quoi, f):
     return im
 
 
-ORDRE = ('cape', 'filet', 'lance', 'jambes', 'bras_loin', 'main_loin', 'epaule_loin', 'buste', 'pan', 'bras_pres', 'epaule', 'foulard', 'tete', 'eau')
+ORDRE = ('cape', 'lance', 'jambes', 'bras_loin', 'main_loin', 'epaule_loin', 'buste', 'pan', 'bras_pres', 'epaule', 'foulard', 'tete', 'eau')
 def halo(im):
     """Halo d'eau en aplats transparents, sans tramage, derrière le personnage."""
     a = im.getchannel('A').load(); h = Image.new('RGBA', (N, N)); p = h.load()
@@ -198,7 +203,7 @@ def dessine(f, tete=0, retard=0):
         return im
     im = Image.new('RGBA', (N, N)); eau = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        l = couches(Image.new('RGBA', (N, N)), c, f); dy = tete if c in ('tete', 'foulard') else retard if c in ('filet', 'cape', 'eau') else 0
+        l = couches(Image.new('RGBA', (N, N)), c, f); dy = tete if c in ('tete', 'foulard') else retard if c in ('cape', 'pan', 'eau') else 0
         (eau if c == 'eau' else im).alpha_composite(l, (0, dy))
     if f == 4: im = halo(im); im.alpha_composite(eau)
     return im
