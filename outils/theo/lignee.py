@@ -43,22 +43,6 @@ BEVVEB
 BNEENB
 .BBBB.
 """
-PAN2 = """
-.........VVv
-.......VVvew
-......Vvvewe
-.....VvvewwV
-....VvvewweV
-...VvvewiwV.
-..VvvewiwV..
-..VveewwVvV.
-.VvvewwVvwV.
-.VveewVvewV.
-VvvewV.VvwV.
-VveewV.VvewV
-VvewV...VvwV
-.VVV.....VV.
-"""
 COL = """
 ..............
 ..G........G..
@@ -296,7 +280,6 @@ def couches(im, quoi, f):
     if quoi == 'courant_loin' and f == 4: courants(im, False)
     if quoi == 'voile' and f == 4: nageoire(im, (23, 38), (108, 196), (29, 29, 27, 24, 21, 18, 14), VOILE)
     if quoi == 'cape' and f > 2: cape(im, f)
-    if quoi == 'cape' and f == 2: grille(im, 6, 39, PAN2)
     if quoi == 'lance': lance(im, f)
     if quoi == 'jambes':
         g = T.JAMBES.strip('\n').split('\n')[:12]
