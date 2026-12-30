@@ -2,7 +2,7 @@
 Usage (depuis la racine du dépôt) : python3 outils/lisa/lignee_finale.py
 -> outils/sprites-ia/ : lisa-f1..f4.png, lisa-f4-anim.png (6 images côte à côte), arc-lisa-f1..f4.png et lisa-pieces/
 Les dessins d'avant la cendre restent dans modele/ : mêmes pixels, autres couleurs, les scènes s'en servent pour reconnaître cape, cheveux et arc.
-Ensuite : python3 outils/sprites/integrer_da.py et python3 outils/pieces/decouper_sprites.py"""
+Ensuite : python3 outils/pieces/decouper_sprites.py"""
 import os
 from PIL import Image
 import arc_f4_fin as Y, lignee_cendre as X, lignee_lisa as V

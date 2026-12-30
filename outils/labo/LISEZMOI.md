@@ -5,6 +5,7 @@ Elle n'est pas sur le site public : elle contient des références dont l'auteur
 
 - `construire.py <sortie> [dossier jeu-gacha privé]` rassemble les images et copie `page/` ; publier ensuite tout le dossier de sortie.
 - Sprites pas encore publiés : les ajouter dans `labo/en-cours.json` du dossier privé, jamais dans le dépôt (secrets d'intrigue).
+- `anciens-sprites.json` : bêtes d'Erigne et six apprentis dans l'ancien style 32×32 (grilles et palettes), récupérés de l'ancien jeu. Seule image existante de Théo le pêcheur, Léna et Elise.
 - `page/js/` : `outils.js` (pixels, couleurs), `donnees.js` (images et mémoire), `galerie.js` (vitrine, recherche, comparaison),
   `atelier.js` (dessin, sélection, calques), `panneaux.js` (couleurs, calques, étude), `coller.js` (capture → vrais pixels), `app.js`.
 - Mémoire du labo : `versions` (retouches et pièces ; `statut: pret` = Théo attend une reprise, `repris` = c'est dans le jeu),

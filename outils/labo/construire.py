@@ -135,12 +135,10 @@ for dossier, groupe in [('lieux', 'Villes et villages'), ('interieurs', 'Intéri
         if nom.startswith(('pere-', 'elodie-')): continue
         ajouter(Image.open(c), nom, 'decors', groupe, 'décor', f'plateforme/img/{dossier}/{nom}.png')
 
-# ---------- Bestiaire et apprentis (ancien style, dessinés en code dans jeu/js) ----------
-def grilles(js, prefixe):
-    s = open(os.path.join(DEPOT, 'jeu/js', js), encoding='utf-8').read(); i = s.index(prefixe) + len(prefixe)
-    return json.JSONDecoder().raw_decode(s[i:])[0]
+# ---------- Bestiaire et apprentis (ancien style : grilles de caractères et palettes, dans anciens-sprites.json) ----------
+ANCIENS = json.load(open(os.path.join(ICI, 'anciens-sprites.json'), encoding='utf-8'))
 def peindre(g, pal):
-    """Même rendu que paintC (jeu/js/pixel-art.js) : le contour « o » prend la teinte sombre de la matière voisine."""
+    """Le contour « o » prend la teinte sombre de la matière voisine."""
     im = Image.new('RGBA', (len(g[0]), len(g))); hx = lambda v: tuple(int(v[k:k + 2], 16) for k in (1, 3, 5))
     for y, r in enumerate(g):
         for x, c in enumerate(r):
@@ -151,11 +149,11 @@ def peindre(g, pal):
             else: t = hx(pal.get(c, '#ff00ff'))
             im.putpixel((x, y), t + (255,))
     return im
-for k, v in grilles('sprites-betes.js', 'const MON=').items():
-    if 'g' in v: ajouter(peindre(v['g'], v['p']), k[:-2] + ' (version corrompue)' if k.endswith('_c') else k, 'betes', "Bêtes d'Erigne", 'bête', f'jeu/js/sprites-betes.js ({k})', reduire=False)
-HEROS = grilles('sprites-heros.js', 'const XD=')
+for k, v in ANCIENS['betes'].items():
+    if 'g' in v: ajouter(peindre(v['g'], v['p']), k[:-2] + ' (version corrompue)' if k.endswith('_c') else k, 'betes', "Bêtes d'Erigne", 'bête', f'outils/labo/anciens-sprites.json (betes, {k})', reduire=False)
+HEROS = ANCIENS['apprentis']
 for k, v in HEROS['H'].items():
-    ajouter(peindre(v, HEROS['P']), {'theo': 'Théo', 'lena': 'Léna', 'elise': 'Elise'}.get(k, k), 'betes', 'Apprentis, ancien style', 'apprenti', f'jeu/js/sprites-heros.js ({k})', reduire=False)
+    ajouter(peindre(v, HEROS['P']), {'theo': 'Théo', 'lena': 'Léna', 'elise': 'Elise'}.get(k, k), 'betes', 'Apprentis, ancien style', 'apprenti', f'outils/labo/anciens-sprites.json (apprentis, {k})', reduire=False)
 
 # ---------- Bibliothèque libre ----------
 for p in sorted(CAT['externes'], key=lambda p: (p['famille'], p['source'])):

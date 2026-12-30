@@ -1,7 +1,7 @@
 # Portail des Abysses : règles du projet
 
 **Depuis le 20/12/2026, le projet est une plateforme d'histoire** : une carte interactive du continent de Varennes
-(royaumes > régions > lieux) où l'on lit les scènes écrites par Théo. Le jeu gacha est archivé dans `jeu/`.
+(royaumes > régions > lieux) où l'on lit les scènes écrites par Théo. L'ancien jeu gacha a été supprimé le 30/12/2026 (Théo) ; il reste dans l'historique git.
 Échanges en français, tutoiement. Théo débute en code : avancer par petites étapes et expliquer simplement ce qui change.
 
 ## Plateforme (racine du site)
@@ -47,23 +47,6 @@
 - **Crédits** (`#/credits`, dans `menu.js`) : obligatoires pour toute œuvre CC BY ou OGA-BY affichée ou jouée ; y ajouter chaque nouvel emprunt.
 - Changer l'atlas : modifier `atlas-varennes.md`, puis `python3 outils/plateforme/generer_atlas.py`. Déplacer ou ajouter un lieu, une région, une route : modifier `outils/carte/varennes_v6.py`, lancer `python3 outils/carte/carte_v6.py`, puis le générateur. Un jour de marche = 52 px ; ne pas éloigner les lieux de l'aventure autour de Combe-aux-Hêtres.
 
-## Jeu gacha (archive, `jeu/`)
-
-| Fichier | Contenu |
-|---|---|
-| `jeu/index.html` | Squelette de la page (en-tête, menu, conteneurs) et ordre de chargement des scripts |
-| `jeu/css/style.css` | Tout le style visuel |
-| `jeu/js/donnees.js` | Raretés et taux, éléments, bêtes invocables, les 6 apprentis |
-| `jeu/js/pixel-art.js` | Dessin des sprites, icônes, `paintC` (contour teinté du style C) |
-| `jeu/js/sauvegarde.js` | Partie de départ, sauvegarde `localStorage` (clé `portailAbysses.v2`) |
-| `jeu/js/invocation.js` | Stats des unités et tirage gacha |
-| `jeu/js/interface.js` | Écrans Accueil, Unités, Invocations, Donjon, fiches, animation d'invocation |
-| `jeu/js/evenements.js` | Le seul écouteur de clics du jeu |
-| `jeu/js/donjon-bosquet.js` | Donjon 1 : ennemis, étages, récompenses, dialogues de Lisa et Elodie |
-| `jeu/js/combat.js` | Moteur de combat au tour par tour et son affichage |
-| `jeu/js/demarrage.js` | Lancement du jeu |
-| `jeu/js/sprites-betes.js`, `jeu/js/sprites-heros.js`, `jeu/js/sprites-da.js` | Données de sprites générées : ne pas lire ni modifier à la main (`sprites-da.js` = nouvelle DA, produit par `outils/sprites/integrer_da.py`) |
-
 ## Outils et bibliothèque
 
 | Dossier | Contenu |
@@ -72,9 +55,8 @@
 | `outils/moteur/` | **Moteur des décors vivants** (veille du 29/12/2026, à juger par Théo) : matières à six tons, quatre heures, vent, eau, plantes, contrôle des boucles ; exemples `essai_ruisseau.py` et `essai_vallee.py` (grand paysage, quatre heures, à juger par Théo), mode d'emploi `GUIDE-MOTEUR.md`. En ligne, seul son vent sert (camp, carrefour, montée : `outils/faille/souffle.py`) |
 | `outils/labo/` | **Labo des sprites** (Théo, 29/12/2026) : page privée, jamais sur le site public, pour regarder, comparer, retoucher et coller des sprites. `construire.py` rassemble les images, `page/` = le code. Mode d'emploi et reprise des retouches : `outils/labo/LISEZMOI.md` |
 | `outils/plateforme/` | `generer_atlas.py` : atlas et zones de la carte → `plateforme/donnees/atlas.js` |
-| `outils/sprites/` | Scripts Python des anciens sprites (style C), `png_vers_grille.py` (PNG → données) et `integrer_da.py` (sprites validés → `jeu/js/sprites-da.js`) |
 | `outils/sprites-ia/` | Sprites validés de la nouvelle DA (`lisa-f1..f4`, `lisa-pieces/`, `arc-lisa-f1..f4`, `elodie-f1..f4`, `elodie-anim`, `ormond-f1/f2`), `GUIDE.md`, `GUIDE-STYLE.md` (règles chiffrées), `style64.py`, `verif_style.py`, `planche_controle.py` (lisibilité et ressemblance entre personnages) |
-| `outils/lisa/` | Lignée de Lisa, archère de cendre, choisie par Théo le 29/12/2026 : `lignee_finale.py` écrit les sprites, les arcs et les pièces de tenue. `modele/` = les mêmes dessins avant la cendre : `outils/loup/acteurs.py` et `heroines.py` s'en servent pour reconnaître cape, cheveux et arc, et prennent les couleurs dans `sprites-ia/`. Ensuite : `integrer_da.py`, `decouper_sprites.py`, puis toutes les scènes et tous les gestes où elle paraît |
+| `outils/lisa/` | Lignée de Lisa, archère de cendre, choisie par Théo le 29/12/2026 : `lignee_finale.py` écrit les sprites, les arcs et les pièces de tenue. `modele/` = les mêmes dessins avant la cendre : `outils/loup/acteurs.py` et `heroines.py` s'en servent pour reconnaître cape, cheveux et arc, et prennent les couleurs dans `sprites-ia/`. Ensuite : `decouper_sprites.py`, puis toutes les scènes et tous les gestes où elle paraît |
 | `outils/etranger/` | L'étranger (X) validé le 22/12/2026 : `etranger.py` (trois poses, avec et sans capuche). Puis relancer `decouper_sprites.py` |
 | `outils/machefer/` | Mâchefer, l'ours d'Ormond, validé le 23/12/2026 : `machefer.py` (pose assise, méthode réutilisable pour une bête) et `poses.py` (dressé, en marche, endormi, pièces ; demande scipy), `gardien.py` (forme évoluée : crête de roche, plaque, runes, aura). Puis relancer `decouper_sprites.py` |
 | `outils/mere-elodie/` | Christine, la mère d'Elodie, validée le 23/12/2026 : `mere_elodie.py` (version de base et pièces), `guerre.py` (tenue de guerre de soldate du peuple, masse à deux mains, pièces). Puis relancer `decouper_sprites.py` |
@@ -91,25 +73,11 @@
 | `outils/loup/` | Image fixe « Elodie et Lisa contre le grand loup brun » (validée le 23/12/2026) : `pinceau.py` (masses, contours), `loup.py`, `heroines.py` (sprites validés de forme 2, seuls bras et arc bandé redessinés), `scene_loup.py` (décor et assemblage, écrit tout ; demande scipy). Scène animée « L'attaque du loup » (en ligne, forêt de Combe-aux-Hêtres) : `loup_profil.py` (loup articulé de profil), `acteurs.py` (poses au sol d'Elodie, course et tir de Lisa), `attaque_loup.py` (partition, effets, rendu). Ses deux suites dans l'aventure, selon le choix du joueur (27/12/2026) : `choix_loup.py combat` ou `poids` (la gravité écrase le loup, Elodie s'évanouit, réveil) |
 | `outils/sacrifice/` | Scène animée « Et si… Lisa contre Samson » (hors histoire officielle, validée et mise en ligne le 26/12/2026, Clairière Grise) : `partition.py` (instants, places, rôles), `duel.py` (le duel en trois temps : chocs, flèches, vagues), `troupe.py` (Samson, Lisa formes 3 et 4, Elodie forme 3 articulés), `ours.py` (Mâchefer au galop), `decor.py` (clairière grise, avant et après l'explosion), `sacrifice.py` (effets, bulles, rendu en MP4 ; demande scipy et ffmpeg) |
 | `outils/carte/` | Carte en ligne : v6 « Les Deux Rives » (continent trois fois plus large, Mer Close, Cités Franches ; Théo, 29/12/2026). Géographie dans `varennes_v6.py`, dessin dans `carte_v6.py`. Ancienne carte v5 : `carte_v5.py` ; images et décor dans `pieces/nos-sprites/carte/` |
-| `planches/` | Planches de design (HTML) montrées à Théo pour valider un style |
 | `pieces/` | Bibliothèque de pièces de pixel art (visages, mèches, mains, bottes, plaques) : `catalogue.json` = source, `png/` généré par `outils/pieces/generer.py`, `index.html` = page pour la parcourir. `externes/` = 4 470 pièces libres (personnages, décors, bateaux, architecture antique, animaux, objets, créatures, effets, fonds, décors en couches, portraits, animations de profil jouées sur la page) importées par `outils/pieces/importer_externes.py`, `importer_decors.py`, `importer_opengameart.py`, `importer_animes.py` et `importer_couches.py`, auteurs dans `CREDITS.md` (CC-BY / OGA-BY utilisés = écran « Crédits » obligatoire). `nos-sprites/` = pièces découpées dans Tobie (généré par Théo), Lisa et Elodie par `outils/pieces/decouper_sprites.py` |
 
-Dans la plateforme comme dans le jeu, les scripts sont chargés dans l'ordre de leur `index.html` et partagent les mêmes
-variables globales (plateforme : `ATLAS`, `SCENES`, `LIVRES`… ; jeu : `S` = sauvegarde, `B` = combat en cours, `SPECIES`, `MON`, `XD`…).
+Les scripts sont chargés dans l'ordre de `index.html` et partagent les mêmes variables globales (`ATLAS`, `SCENES`, `LIVRES`…).
 Un nouveau fichier JS doit y être ajouté au bon endroit.
 Pas d'outil de build : on ouvre `index.html` et ça marche (même en double-cliquant le fichier). Garder le site sans dépendance.
-
-## Règles du jeu (archive)
-
-- **Éléments** : Feu > Terre > Foudre > Eau > Feu ; Lumière <> Ténèbres. Avantage ×1,5, désavantage ×0,67.
-- **Raretés** : Commun, Rare, Très rare, Épique, Légendaire, Mystique.
-- **Clés basiques** : bêtes d'Erigne des raretés 1 à 3, taux 60 / 30 / 10 %.
-- **Clé spéciale** : personnages importants (affichée « Bientôt » pour l'instant). Certaines créatures rares au cas par cas.
-- **Apprentis** : 6 apprentis communs (Tobie Feu, Théo Eau, Elo Terre, Robin Foudre, Léna Ténèbres, Elise Lumière).
-  Le joueur en choisit un seul, une seule fois, après la 1re victoire au Bosquet ; il devient Chef d'équipe.
-  Leurs formes suivantes s'obtiennent uniquement par évolution (objets + pièces), avec un nouveau design à chaque palier.
-- **Donjons** : les bêtes y sont « corrompues » (version `_c` des sprites) et redeviennent sauvages une fois vaincues.
-- **Faune d'Erigne** : inspirée du Moyen Âge européen/nordique, ~2/3 animaux réels, 1/3 folklore, un animal = un élément.
 
 ## Style graphique
 
@@ -121,22 +89,21 @@ Références validées : Lisa et Elodie (4 formes chacune), Ormond (base + évol
 - Héros et alliés tournés vers la droite, ennemis vers la gauche.
 - En combat, les sprites 64×64 s'affichent ×1 (64 px) ; dans les dialogues ×2 (128 px).
 - Chaque forme d'évolution garde la silhouette et le visage et ajoute une couche (cape, or, coiffe, puis aura).
-- Animations : table `ANIM` (donnees.js) ; attente 4 images × 0,2 s, attaque ~12 images avec impact tenu.
-  Les unités de la nouvelle DA sont listées dans `HD` (donnees.js).
 - Scènes animées et combats : suivre `outils/combat/GUIDE-COMBAT.md` et y reporter les retours de Théo.
-- Ajouter un sprite validé : déposer le PNG dans `outils/sprites-ia/`, l'ajouter à `integrer_da.py`, relancer le script.
+- Ajouter un sprite validé : déposer le PNG dans `outils/sprites-ia/`, relancer `outils/pieces/decouper_sprites.py`.
 - Nouveau personnage : lire d'abord `GUIDE-STYLE.md` sections 11 à 14 (sprites que Théo apprécie, coiffures, ordre de travail, traits et matières, clarté et créatures), puis comparer avec `planche_controle.py`.
 - Nouvelle arme : lire `outils/armes/GUIDE-ARMES.md`. Nouveau lieu : lire `outils/village/GUIDE-LIEUX.md`. Y reporter les retours de Théo.
 - Ne jamais copier le visuel d'un jeu existant : s'inspirer du genre seulement.
-- Transition en cours : les bêtes et les 5 autres apprentis sont encore dans l'ancien style C (chibi 32×32).
 
 ## Lore
 
 Le lore (continent Varennes, royaume d'Erigne, fiches personnages) vit dans le Google Drive de Théo, dossier « Jeu ».
 Le dépôt est public : n'y mettre que ce que la plateforme montre (pas de secrets d'intrigue ni de lieux cachés). Ton : conte lumineux qui s'assombrit.
 
+- **Éléments** : Feu > Terre > Foudre > Eau > Feu ; Lumière <> Ténèbres.
+- **Faune d'Erigne** : inspirée du Moyen Âge européen/nordique, ~2/3 animaux réels, 1/3 folklore, un animal = un élément. Sprites dans l'ancien style (32×32) : `outils/labo/anciens-sprites.json`.
+
 ## Façon de travailler
 
 - Une branche et une pull request par changement ; Théo valide avant fusion dans `main`.
-- `main` est publié automatiquement sur GitHub Pages (plateforme à la racine, jeu sous `/jeu/`).
-- Si une sauvegarde du jeu change de format, changer la clé `KEY` dans `jeu/js/sauvegarde.js` (les anciennes parties repartent à zéro).
+- `main` est publié automatiquement sur GitHub Pages.
