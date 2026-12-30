@@ -299,10 +299,12 @@ def couches(im, quoi, f):
     if quoi == 'cape' and f == 2: grille(im, 6, 39, PAN2)
     if quoi == 'lance': lance(im, f)
     if quoi == 'jambes':
-        g = '\n'.join(T.JAMBES.strip('\n').split('\n')[:12]); grille(im, 14, 40, change(g, 'SMK', 'RSM') if f > 2 else g)
+        g = T.JAMBES.strip('\n').split('\n')[:12]
+        if f == 2: grille(im, 14, 40, '\n'.join(g))
+        else: grille(im, 14, 40 - MONTE, change('\n'.join(g[i] for i in (0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 9, 10, 11)), 'SMK', 'RSM'))      # cuisses allongées d'autant
         grille(im, 14, 52, BOTTES if f == 2 else change(BOTTES, 'qQjJ', 'GOXY'))
         if f > 2:
-            for x in (16, 30): grille(im, x, 50, GENOU)
+            for x in (16, 30): grille(im, x, 48, GENOU)
             if f == 4:
                 for x in (18, 33):
                     for y in (57, 58): p[x, y] = OR[2]
@@ -310,7 +312,7 @@ def couches(im, quoi, f):
             for x in (18, 33): nageoire(c, (x, 59), (120, 190), (6, 7, 5) if f == 3 else (8, 9, 7), VOILE)
             c.alpha_composite(im); im = c
     if quoi == 'jupe' and f > 2:
-        im = masque([(17, 39), (35, 39), (37, 45), (30, 45), (26, 49), (22, 45), (15, 45)] if f == 3 else [(19, 38), (34, 38), (37, 46), (32, 47), (27, 53), (22, 47), (15, 46)])
+        im = masque([(19, 38), (34, 38), (36, 44), (31, 45), (27, 49), (22, 45), (16, 44)] if f == 3 else [(19, 38), (34, 38), (37, 45), (32, 46), (27, 52), (22, 46), (15, 45)])
         fines(im, ventre, 28, 9, 39); lisere(im)
     if quoi == 'bras_loin':
         h = Image.new('RGBA', (N, N)); membre(h, [(33, 28.5, 3.8), (38, 34, 3.7)] if f < 3 else [(33, 28, 3.3), (38, 33.6, 2.9)], LIN if f == 2 else NUIT[:4])
@@ -355,6 +357,7 @@ def couches(im, quoi, f):
     return im
 
 
+MONTE = 3                                                          # buste remonté et jambes allongées aux formes 3 et 4 (Théo, 30/12/2026 : « un peu tassé »)
 ORDRE = ('courant_loin', 'voile', 'cape', 'lance', 'jambes', 'jupe', 'bras_loin', 'main_loin', 'epaule_loin', 'buste', 'bras_pres', 'epaule', 'foulard', 'tete', 'col', 'courant_pres')
 def halo(im):
     """Halo d'eau en aplats transparents, sans tramage, derrière le personnage."""
@@ -374,7 +377,7 @@ def dessine(f, tete=0, retard=0):
     eau = Image.new('RGBA', (N, N)); loin = Image.new('RGBA', (N, N))
     for c in ORDRE:
         l = couches(Image.new('RGBA', (N, N)), c, f); dy = tete if c in ('tete', 'foulard') else retard if c in ('cape', 'voile', 'courant_loin', 'courant_pres') else 0
-        {'courant_pres': eau, 'courant_loin': loin}.get(c, im).alpha_composite(l, (0, dy + 2 * (f > 2 and c == 'tete')))        # tête deux pixels plus bas aux formes 3 et 4 : cou plus court (Théo)
+        {'courant_pres': eau, 'courant_loin': loin}.get(c, im).alpha_composite(l, (0, dy + 2 * (f > 2 and c == 'tete') - MONTE * (f > 2 and c not in ('jambes', 'lance', 'courant_loin', 'courant_pres'))))        # tête deux pixels plus bas aux formes 3 et 4 : cou plus court (Théo)
     if f == 4: im = halo(im); loin.alpha_composite(im); loin.alpha_composite(eau); im = loin
     return im
 
