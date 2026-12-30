@@ -388,4 +388,6 @@ if __name__ == '__main__':
         dessine(f).save(os.path.join(d, 'theo-f%d.png' % f)); p = Image.new('RGBA', (4 * N, N))
         for i, (t, r) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): p.paste(dessine(f, t, r), (i * N, 0))
         p.save(os.path.join(d, 'theo-f%d-attente.png' % f))
+    for f, noms in ((3, ('buste', 'jupe', 'jambes', 'cape', 'epaule')), (4, ('buste', 'jupe', 'jambes', 'voile', 'cape', 'epaule'))):      # pièces pour la bibliothèque
+        for n in noms: couches(Image.new('RGBA', (N, N)), n, f).save(os.path.join(d, 'theo-pieces', 'f%d-%s.png' % (f, n)))
     for f in (2, 3, 4): lance_objet(f).save(os.path.join(d, 'lance-theo-f%d.png' % f))      # les lances seules, en objets 64x64

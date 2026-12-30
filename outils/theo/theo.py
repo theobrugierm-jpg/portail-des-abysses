@@ -1,4 +1,5 @@
-"""Théo, jeune pêcheur de l'Anse-aux-Mouettes (Salvène, Côte Dorée), sprite de combat 64x64. Pas encore validé par Théo.
+"""Théo, jeune pêcheur de l'Anse-aux-Mouettes (Salvène, Côte Dorée), sprite de combat 64x64. Validé par Théo le 30/12/2026.
+Ce script écrit les pièces de la forme 1 ; les sprites des quatre formes sont écrits par lignee.py.
 Mêmes codes que Gérard et Eris (outils/sprites-ia/GUIDE-STYLE.md) ; il tient sa canne à pêche ; `lance` (lance de Théo déjà validée,
 lance-theo-64-endormie.png) sert à la forme 3, dans lignee.py.
 Construit par couches (filet, canne, jambes, buste, bras, tête) pour pouvoir l'animer. Tout est dessiné ici, visage compris.
@@ -268,9 +269,5 @@ def attente():
 
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia')
-    dessine().save(os.path.join(d, 'theo.png'))
     os.makedirs(os.path.join(d, 'theo-pieces'), exist_ok=True)
     for c in ORDRE: dessine((c,)).save(os.path.join(d, 'theo-pieces', c + '.png'))
-    p = Image.new('RGBA', (4 * N, N))
-    for i, im in enumerate(attente()): p.paste(im, (i * N, 0))
-    p.save(os.path.join(d, 'theo-attente.png'))
