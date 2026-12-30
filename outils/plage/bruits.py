@@ -36,7 +36,7 @@ for i in range(13): pose(30.6 + .33 * i, hauteur(clapot[i % 4], rd.uniform(.95, 
 # la baleine : une grande éclaboussure ralentie, puis l'eau qui ruisselle
 ecl = libre('L20')[:int(2.2 * F)]; pose(35.75, hauteur(ecl, .55), .15, .55, 1.2); pose(35.9, filtre(hauteur(ecl, .38), 500, 'low'), .13, .5, 1.5)
 # l'arrêt : presque rien, quelques gouttes, et celle de la joue
-pose(45.6, hauteur(goutte[0], .7), .05, 0); [pose(q, hauteur(goutte[k], h), f, x) for q, k, h, f, x in ((47.6, 1, 1.1, .022, -.5), (48.7, 2, .95, .018, .6), (50.4, 3, .8, .040, 0), (52.2, 0, 1.2, .016, .4))]
+pose(45.6, hauteur(goutte[0], .7), .05, 0); [pose(q, hauteur(goutte[k], h), f, x) for q, k, h, f, x in ((47.6, 1, 1.1, .022, -.5), (48.7, 2, .95, .018, .6), (51.1, 3, .8, .034, 0), (52.2, 0, 1.2, .016, .4))]
 # la pluie douce : chaque goutte dessinée rend la sienne
 for q in np.sort(54.9 + 2.6 * rd.beta(2, 2.6, 150)): pose(q, hauteur(goutte[rd.integers(4)], rd.uniform(.8, 1.7)), rd.uniform(.006, .020), rd.uniform(-.8, .5))
 for q in np.sort(rd.uniform(55, 57.2, 14)): pose(q, hauteur(clapot[rd.integers(4)], rd.uniform(1, 1.5)), rd.uniform(.012, .028), rd.uniform(-.7, .4))

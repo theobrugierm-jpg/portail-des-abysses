@@ -29,13 +29,19 @@ def _membre(im, pts, r):
 
 
 def _main(im, x, y, a, ouverte):
-    """Main vue de côté : paume ronde ; ouverte, trois doigts qui prolongent le bras et un pouce."""
-    c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); pts = [[(x, y, 2.6), (x + c, y + s, 2.5)]]
-    if ouverte: pts = [[(x, y, 2.5), (x + 1.5 * c, y + 1.5 * s, 2.3)]] + [[(x + 2 * c, y + 2 * s, 1.3), (x + 5.2 * math.cos(math.radians(a + d)), y + 5.2 * math.sin(math.radians(a + d)), 1.0)] for d in (-16, 14)] + [[(x, y - 1, 1.2), (x + 3.4 * math.cos(math.radians(a - 58)), y + 3.4 * math.sin(math.radians(a - 58)), .9)]]
-    k = np.zeros((HA, LA), bool); val = np.full((HA, LA), 2)
-    for (xa, ya, ra), (xb, yb, rb) in pts:
-        g = math.hypot(xb - xa, yb - ya) or 1; u = np.clip(((_X - xa) * (xb - xa) + (_Y - ya) * (yb - ya)) / g ** 2, 0, 1); dx, dy = _X - xa - u * (xb - xa), _Y - ya - u * (yb - ya); m = np.hypot(dx, dy) <= ra + (rb - ra) * u; k |= m; val[m & (dx * .6 - dy * .8 > .3)] = 3
-    q = np.pad(k, 1); bord = k & ~(q[1:-1, 2:] & q[1:-1, :-2] & q[2:, 1:-1] & q[:-2, 1:-1]); val[bord & (val == 2)] = 1; dehors = (q[1:-1, 2:] | q[1:-1, :-2] | q[2:, 1:-1] | q[:-2, 1:-1]) & ~k; im[dehors, :3] = PEAU[0]; im[k, :3] = PEAU[val[k]]; im[dehors | k, 3] = 255
+    """Main dans le prolongement de l'avant-bras : petite paume et vrais doigts d'un pixel, séparés par un trait sombre (Théo, 30/12/2026 : les premières ressemblaient à des patates).
+    ouverte : doigts en éventail et pouce écarté ; sinon main détendue, doigts serrés un peu repliés."""
+    dv = lambda q: (math.cos(math.radians(a + q)), math.sin(math.radians(a + q))); cote = -1 if math.cos(math.radians(a)) >= -.3 else 1       # le pouce est du côté du ciel
+    paume = np.hypot(_X - x - dv(0)[0], _Y - y - dv(0)[1]) <= 1.8; val = np.full((HA, LA), -1); val[paume] = 2; val[paume & ((_X - x) * .6 - (_Y - y) * .8 > .5)] = 3; val[paume & ((_X - x) * .6 - (_Y - y) * .8 < -1.2)] = 1
+    D = [(-34, 4.7), (-12, 5.7), (12, 5.6), (35, 4.4)] if ouverte else [(-20, 4.6), (4, 5.2), (28, 4.6)]; P = (80, 3.9) if ouverte else (52, 3.6)
+    for k, (q, l) in enumerate(D + [(cote * P[0], P[1])]):
+        pouce = k == len(D); c, s_ = dv(q if pouce else -cote * q)
+        for r in np.arange(1.4, l + .01, .25):
+            plie = 0 if ouverte else .35 * max(0, r - 3); i, j = int(round(x + dv(0)[0] * .8 + c * r - s_ * plie)), int(round(y + dv(0)[1] * .8 + s_ * r + c * plie))
+            if 0 <= i < LA and 0 <= j < HA and not (paume[j, i] and not pouce): val[j, i] = 3 if pouce or k < 2 else 2
+    m = val >= 0; q = np.pad(m, 1); dehors = (q[1:-1, 2:] | q[1:-1, :-2] | q[2:, 1:-1] | q[:-2, 1:-1]) & ~m
+    if ouverte: dehors &= np.hypot(_X - x - dv(0)[0], _Y - y - dv(0)[1]) < 3.1                    # entre les doigts et au bout, on voit le décor : ils restent fins
+    im[dehors, :3] = PEAU[0]; im[m, :3] = PEAU[val[m]]; im[dehors | m, 3] = 255
 
 
 HAUT_BRAS, AVANT = 7., 8.5

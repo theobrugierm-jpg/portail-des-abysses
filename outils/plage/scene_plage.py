@@ -237,17 +237,16 @@ def suspendues(im, t):
     """Gros plan : l'eau arrêtée autour de lui. Une goutte se pose sur sa joue et descend."""
     for x, y, z in CHAMP:
         X, Y = x + .8 * math.sin(t * .6 + z * 30) - (t - 46.6) * (z - .3) * 1.1, y + 1.0 * math.sin(t * .5 + z * 50); r = 1 + (z > .45) + (z > .78) + (z > .9) + (z > .96)
-        if 60 < X < 84 and 40 < Y < 70: continue                # le visage reste dégagé
+        if 60 < X < 84 and 40 < Y < 70 or 92 < X < 108 and 62 < Y < 80 or 42 < X < 58 and 72 < Y < 90: continue                # le visage reste dégagé
         C.goutte(im, X, Y, r, math.sin(t * 1.5 + z * 70) > .2)
-    # la joue : sous l'œil gauche du visage, de haut en bas
-    jx, jy = JOUE; a = t - 49.2
+    # la larme : elle perle au bord de l'œil fermé, hésite, puis descend droit sur la joue
+    x, y0 = JOUE; a = t - 51.0
     if a > 0:
-        if a < 1.2: q = doux(a / 1.2); C.goutte(im, mel(jx - 30, jx, q), mel(jy - 24, jy, q), 2, True)
-        else:
-            b = min(1, max(0, (a - 1.7) / 2.0)); d = b * b * 5; y = int(jy + d); x = jx - (b > .75)
-            for j in range(int(jy), y): im[j, x] = np.uint8(im[j, x] * .6 + np.array((255, 232, 206)) * .4)
-            im[y:y + 2, x] = (214, 246, 240); im[y, x] = (255, 255, 240)
-JOUE = (70, 58)
+        b = min(1, max(0, (a - .7) / 1.5)); y = int(y0 + 3 * b * b)
+        for j in range(y0, y): im[j, x] = np.uint8(im[j, x] * .72 + np.array((226, 244, 240)) * .28)
+        im[y, x] = (190, 236, 236)
+        if a > .35: im[y + 1, x] = (255, 255, 246)
+JOUE = (75, 57)
 
 
 def goutte_elodie(im, t, ex, ey):
