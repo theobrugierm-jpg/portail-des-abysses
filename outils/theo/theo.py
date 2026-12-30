@@ -1,6 +1,7 @@
 """Théo, jeune pêcheur de l'Anse-aux-Mouettes (Salvène, Côte Dorée), sprite de combat 64x64. Pas encore validé par Théo.
-Mêmes codes que Gérard et Eris (outils/sprites-ia/GUIDE-STYLE.md) ; sa lance reprend la lance de Théo déjà validée (lance-theo-64-endormie.png).
-Construit par couches (filet, lance, jambes, buste, bras, tête) pour pouvoir l'animer. Tout est dessiné ici, visage compris.
+Mêmes codes que Gérard et Eris (outils/sprites-ia/GUIDE-STYLE.md) ; il tient sa canne à pêche ; `lance` (lance de Théo déjà validée,
+lance-theo-64-endormie.png) sert à la forme 2, dans lignee.py.
+Construit par couches (filet, canne, jambes, buste, bras, tête) pour pouvoir l'animer. Tout est dessiné ici, visage compris.
 Usage : python3 outils/theo/theo.py [dossier, par défaut outils/sprites-ia] -> theo.png, theo-attente.png et theo-pieces/*.png"""
 import math, os, sys
 from PIL import Image
@@ -207,11 +208,28 @@ def lance(im):
     grille(im, x + 3, y + 2, '.S.\n.M.\n.S.\n.M.\n050\n454\n030')        # cordon et coquillage
 
 
+BAMBOU = R('3c2410 7a5424 b88a3c e4c478')
+def canne(im):
+    """Canne à pêche de bambou, pliée vers le bout, fil, bouchon et hameçon (forme 1 ; la lance arrive à la forme 2)."""
+    p = im.load(); val = {}
+    for i in range(400):
+        u = i / 399; x = 43 + 6.5 * u + 9.5 * u ** 3; y = 62 - 59 * u; e = 1.7 - 1.3 * u
+        for k in range(-2, 3):
+            if abs(k) <= e and y >= 2: val.setdefault((round(x) + k, round(y)), (u, k))
+    for (x, y), (u, k) in val.items():
+        noeud = round(u * 59) % 9 == 0
+        c = BAMBOU[1 if noeud else 0 if (x - 1, y) not in val and u < .75 else 3 if k == 0 and u < .8 else 2 if u < .8 else 1]
+        if .3 < u < .42 or .55 < u < .6: c = GAINE[0 if (x - 1, y) not in val else 2 if y % 2 else 1]          # poignée et fil enroulé
+        p[x, y] = c
+    for y in range(4, 27): p[59 + (y > 9) + (y > 20), y] = C['A']
+    grille(im, 60, 18, '.x.\nxyz\nxyz\nWWF\n.L.'); grille(im, 58, 26, '..3\n0.3\n033')
+
+
 def couches(im, quoi):
     if quoi == 'filet':
         grille(im, 5, 23, POISSON); filet(im)
         for x, y in ((1, 37), (7, 42)): grille(im, x, y, FLOTTEUR)
-    if quoi == 'lance': lance(im)
+    if quoi == 'canne': canne(im)
     if quoi == 'jambes': grille(im, 14, 40, JAMBES)
     if quoi == 'bras_loin':
         membre(im, [(40, 34, 2.6), (45, 33.5, 2.3)], PEAU); membre(im, [(33, 28.5, 3.8), (38, 34, 3.7)], LIN)
@@ -228,7 +246,7 @@ def couches(im, quoi):
     return im
 
 
-ORDRE = ('filet', 'lance', 'jambes', 'bras_loin', 'main_loin', 'buste', 'bras_pres', 'foulard', 'tete')
+ORDRE = ('filet', 'canne', 'jambes', 'bras_loin', 'main_loin', 'buste', 'bras_pres', 'foulard', 'tete')
 def dessine(quoi=ORDRE):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:

@@ -2,7 +2,7 @@
 Forme 2 : plus de filet, gilet de cuir, coquille d'épaule, bottes. Forme 3 : armure « grand voilier » choisie par Théo le 30/12/2026
 (écailles au dos bleu nuit et au ventre argenté, nageoire d'épaule, demi-cape). Forme 4 (à valider) : la même armure rehaussée d'or,
 grande voile dorsale, longue cape qui devient de l'eau, courants autour de lui, lance éveillée.
-Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png et theo-f1..f4-attente.png"""
+Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png, theo-f1..f4-attente.png et lance-theo-f3/f4.png"""
 import math, os, sys
 from PIL import Image, ImageDraw
 import theo as T
@@ -146,15 +146,41 @@ def gilet(im):
             if i <= g1 or i >= g2: p[16 + i, 24 + j] = CUIR[0 if i in (a, b) or j == 0 else 3 if i in (g1, g2) else 1 if i < 5 else 2]
 
 
-def lance(im, f):
-    """La lance s'éveille : quelques runes (3), puis toute la hampe et la lame (4)."""
-    T.lance(im); p = im.load(); clair, vif = T.hx('b0f8fc'), T.hx('38c8e8')
-    for t in range(5, 41):
-        if 14 <= t <= 30 or (f == 3 and t % 4 > 1): continue
-        x, y = T.sur(t); x, y = round(x), round(y)
-        if p[x, y][3]: p[x, y] = clair if t % 3 else vif
-    for t in range(47, 58, 1 if f == 4 else 3):
-        x, y = T.sur(t); d = (0, 1, 0, -1)[t % 4]; p[round(x) + d, round(y)] = T.hx('fcfcfc') if t % 2 else clair
+def lance(im, f, bas=T.BAS, haut=T.HAUT):
+    """Lance évoluée : lame plus large et deux crocs d'acier (3) ; or, long croissant et rainure d'eau (4). Se dessine à toute taille et sous tout angle."""
+    lon = math.dist(bas, haut); ux, uy = (haut[0] - bas[0]) / lon, (haut[1] - bas[1]) / lon; e = lon / 61.6; val = {}
+    METAL = OR if f == 4 else ARGENT[:1] + ARGENT[2:]; fin = 53 if f == 4 else 49
+    CLAIR, VIF = T.hx('c8fcfc'), T.hx('38c8e8')
+    for x in range(N):
+        for y in range(N):
+            dx, dy = x - bas[0], y - bas[1]; t, b = (dx * ux + dy * uy) / e, (-dx * uy + dy * ux) / e; a = abs(b)
+            if not 0 <= t <= 61.6: continue
+            if t < 4.5 and a <= .6 + .35 * t: z = 'talon'
+            elif t < 39 and a <= (2.4 if any(abs(t - q) < 1.1 for q in (5, 14, 30)) else 1.65): z = 'bague' if any(abs(t - q) < 1.1 for q in (5, 14, 30)) else 'gaine' if 15 < t < 29 else 'hampe'
+            elif 38 <= t < 43 and a <= (3.4 if f == 4 else 2.8) - abs(t - 40.5) * .35: z = 'collier'
+            elif t >= 43 and a <= (1.8 + 2.9 * math.sin(math.pi / 2 * min(1, (t - 43) / 6)) if t < 49 else 4.7 * (1 - ((t - 49) / 12.6) ** 1.6)): z = 'lame'
+            elif 39.5 <= t <= fin:
+                v = (t - 39.5) / (fin - 39.5); c = 2 + (6 if f == 4 else 5.2) * math.sin(math.pi / 2 * min(1, v * 1.25)) - (1.4 * max(0, v - .75) * 4 if f == 4 else 0)
+                if abs(a - c) > 1.75 - .75 * v: continue
+                z = 'croc+' if a - c > .45 - .3 * v else 'croc'
+            else: continue
+            val[x, y] = z, t, b
+    p = im.load()
+    for (x, y), (z, t, b) in val.items():
+        bord = any(q not in val for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))); a = abs(b)
+        if z in ('talon', 'collier', 'bague'): c = METAL[0 if bord and b < 0 else 1 if bord else 3 if a < 1 else 2]
+        elif z[:4] == 'croc': c = METAL[(0 if b < 0 else 1) if z == 'croc+' else 2 if b < 0 else 3]
+        elif z == 'gaine': c = T.GAINE[0 if bord and b < 0 else 2 if int(t + b) % 3 else 1]
+        elif z == 'hampe':
+            c = NUIT[0 if bord and b < 0 else 2 if bord else 3]
+            if not bord and (f == 4 or int(t) % 4 < 2): c = CLAIR if int(t) % 3 else VIF                              # runes de la hampe
+        else:
+            c = T.ACIER[0 if bord and b < 0 else 1 if bord else 5 if a < .6 else 2 if b < -1.6 else 3 if b < 0 else 4]
+            if f == 4 and not bord and a < 1.3 and 45 < t < 57: c = CLAIR if a < .6 else VIF
+            elif f == 3 and not bord and 45 < t < 55 and int(t) % 3 == 0 and a < 1.7: c = CLAIR
+        p[x, y] = c
+    x, y = round(bas[0] + ux * 40 * e), round(bas[1] + uy * 40 * e)
+    grille(im, x + 3, y + 3, '.S.\n.M.\n.S.\n.M.\n050\n454\n030')                                        # le même coquillage qu'au début
 
 
 # courants de la forme 4 : centre, rayons, inclinaison, départ et fin (en tours), épaisseur
@@ -262,3 +288,5 @@ if __name__ == '__main__':
         dessine(f).save(os.path.join(d, 'theo-f%d.png' % f)); p = Image.new('RGBA', (4 * N, N))
         for i, (t, r) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): p.paste(dessine(f, t, r), (i * N, 0))
         p.save(os.path.join(d, 'theo-f%d-attente.png' % f))
+    for f in (3, 4):                                              # les deux lances en objets 64x64
+        im = Image.new('RGBA', (N, N)); lance(im, f, (2, 61), (60, 3)); im.save(os.path.join(d, 'lance-theo-f%d.png' % f))
