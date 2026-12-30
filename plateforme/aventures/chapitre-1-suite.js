@@ -106,7 +106,7 @@ GESTES({
   'feu-fumee': { ...OBJET_, qui: 'fumee', img: 'fumee', de: [222, 124], cote: [48, 90], ancre: [24, 86], boucle: [0, 1, 2, 3, 4, 5, 6, 7], ips: 7, lent: 1, fond: 500, z: 40 },
   'feu-lisa-approche': va_('Lisa', [172, 152], 'genou'),
   'feu-lisa-cendres': va_('Lisa', [172, 152], 'essuie'),
-  'feu-arc': { ...OBJET_, qui: 'arc', img: 'arc-sol', de: [140, 160], cote: [70, 40], ancre: [35, 30], attente: 500, fond: 200, z: -10 },
+  'feu-arc': { ...OBJET_, qui: 'arc', img: 'arc-sol', de: [140, 160], cote: [70, 40], ancre: [35, 30], apres: 'Lisa', attente: 500, fond: 200, z: -10 },
   'feu-arc-repris': { ...OBJET_, qui: 'arc', img: 'arc-sol', cote: [70, 40], ancre: [35, 30], sort: true },
   'feu-elodie-tourne': va_('Elodie', [274, 160], 'genou', -1, { par: [[150, 172], [240, 172]], vitesse: 62 }),
   'feu-elodie-papier': { ...pose_('Elodie', 'papier', -1), attente: 1500 },

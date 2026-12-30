@@ -108,7 +108,8 @@ const Aventure = (() => {
       const g = RECIT.gestes[id], la = qui[g.qui], marche = !!(g.a || g.de);
       const ici = la ? (neuf && !la.neuf && marche && Tableau.place(g.qui)) || la.g.a : neuf && Tableau.place(g.qui) || places[g.qui] || g.de || g.a;
       const attend = la && (la.neuf ? la.debut + duree(la.g) : marche ? 0 : la.debut + (la.g.t || 0));     // l'un après l'autre ; rester sur place attend la fin de la marche
-      const debut = neuf ? Math.max(t, attend || 0) + (g.attente || 0) : -1e7;
+      const autre = g.apres && qui[g.apres];                  // « apres » : attend qu'un autre soit arrivé (l'arc se pose quand Lisa s'agenouille)
+      const debut = neuf ? Math.max(t, attend || 0, autre && autre.neuf ? autre.debut + (autre.g.t || 0) : 0) + (g.attente || 0) : -1e7;
       const cadrer = p => [Tableau.bord(p[0], (g.cote || [96])[0] / 2 + 4 + (g.retrait || 0)), p[1]];
       const depart = g.reprend ? !la && neuf && Tableau.place(g.qui) || g.a : g.de || ici;
       const complet = { ...g, img: dessin(g), de: cadrer(depart), a: cadrer(g.a || g.de || ici) };
@@ -316,11 +317,16 @@ const Aventure = (() => {
       `<div class="av-boutons">${e.choix.map((c, i) => `<button data-i="${i}">${echapper(c.texte)}</button>`).join('')}</div>`;
     fenetre.querySelector('.av-boutons button').focus({ preventScroll: true });
   }
+  // À la fermeture du cahier ou du sac, le bouton ne reprend la main que si on l'avait atteint au clavier :
+  // sinon la barre d'espace rappuierait dessus au lieu de lire la suite.
+  let venait = null;
+  function rendreLaMain() { const b = venait; venait = null; if (b && b.closest('.av-barre')) b.focus(); else if (document.activeElement) document.activeElement.blur(); }
   function ouvrirCahier(oui) {
     if (enFilm) return;
     if (oui === cahier.hidden) Sons.jouer(oui ? 'cahier' : 'cahier-ferme', .4);
     sac.hidden = true; $('avNotes').innerHTML = lignes() || '<li class="vide">Les pages sont encore blanches.</li>';
-    cahier.hidden = !oui; (oui ? $('avCahierFermer') : $('avCahierOuvrir')).focus();
+    if (oui) venait = document.activeElement;
+    cahier.hidden = !oui; if (oui) $('avCahierFermer').focus(); else rendreLaMain();
   }
 
   // ---------- inventaire ----------
@@ -329,8 +335,9 @@ const Aventure = (() => {
   function ouvrirSac(oui) {
     if (enFilm) return;
     if (oui === sac.hidden) Sons.jouer('sac', .3);
+    if (oui) venait = document.activeElement;
     sac.hidden = !oui; if (oui) { cahier.hidden = true; $('avAnnonce').hidden = true; montrerSac(p.objets.includes(choisi) ? choisi : p.objets[0]); }
-    (oui ? sac.querySelector('.choisi') || $('avSacFermer') : $('avSacOuvrir')).focus();
+    if (oui) (sac.querySelector('.choisi') || $('avSacFermer')).focus(); else rendreLaMain();
   }
   function montrerSac(id) {
     choisi = id; const o = RECIT.objets[id], cases = Math.max(9, Math.ceil(p.objets.length / 3) * 3);
@@ -345,6 +352,7 @@ const Aventure = (() => {
   boite.addEventListener('click', e => {
     if (passage) return;
     const b = e.target.closest('button');
+    if (b && e.detail && b.closest('.av-barre')) b.blur();       // clic à la souris : la barre d'espace reste à la lecture
     if (b && b.dataset.objet) { const id = b.dataset.objet; montrerSac(id); sac.querySelector('.choisi').focus(); return; }
     if (b && b.dataset.i !== undefined) { choix.actions[+b.dataset.i](); return; }
     if (b && b.dataset.av) { ({ cahier: () => ouvrirCahier(true), fermer: () => ouvrirCahier(false), sac: () => ouvrirSac(sac.hidden), son: Sons.basculer, 'fermer-sac': () => ouvrirSac(false), passer: Tableau.passer, continuer: () => entrer(etape().vers), revenir, recommencer: () => confirmer(b) })[b.dataset.av](); return; }
@@ -369,6 +377,7 @@ const Aventure = (() => {
     montrer(n) {
       const q = lire(n);
       if (q === 'illisible') { location.replace('#/aventure'); return; }
+      if (!boite.hidden) { fermerFilm(); cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; }      // d'une partie à l'autre par l'adresse
       boite.hidden = false; document.body.classList.add('en-jeu'); decorActuel = ''; numero = n; vuA = Date.now(); boite.querySelectorAll('[data-sur]').forEach(oublier);
       p = q || neuve(); if (q) reprendre(); else entrer(p.etape);
     },

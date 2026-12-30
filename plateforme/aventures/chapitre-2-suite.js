@@ -563,7 +563,7 @@ ${REPLIQUE_2}
 
 [[decor: a-adieu]]
 
-Il se lève. Il n’a pas lâché la poignée de son épée depuis la clairière. Il la lâche maintenant.
+Il se tourne vers elles. Il n’a pas lâché la poignée de son épée depuis la clairière. Il la lâche maintenant.
 
 **Tobie :** Je vais remonter, et je vais lui poser la question de la borne. S’il me ment, je le saurai. Vous avez le temps qu’il lui faut pour répondre.
 
