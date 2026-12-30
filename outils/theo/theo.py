@@ -25,54 +25,53 @@ for r, l in ((CHATAIN, 'oabhH'), (PEAU, 'lmuC'), (LIN, 'LADF'), (EAU, 'Vvewi'), 
     C.update(zip(l, r))
 
 TETE = """
-.........o..oo......
-...oo...obooHho.....
-...obo.obhohHhho.o..
-....obobhHhbhHhbobo.
-.oo..obhhHhbhhHhbho.
-.obooabhhhbhhHhhbhho
-..obbbbhhbbhHhhbhHho
-...oabbhbbhhhbbhHhbo
-.oooabbbbbhhbabhhbho
-obbbbbabbhhbaabhbabo
-.oabbbabbhbaCabhbao.
-..oabbabbbaCCCabaCo.
-.oobbaabbaCCCCCaCCl.
-.obbaoabanznnCCnnnl.
-..ooballuunWTCCWTnl.
-....oalmuuCTtCCTtul.
-....oaaluuCCCCuCCul.
-.....obolmuCCCCCul..
-......oo.lmuCCuul...
-..........lmuull....
-..........lmmml.....
+......o..ooo.....
+..oo.obooHhho.o..
+...obobhHhbhhobo.
+.o.obbhHhbhHhhbo.
+.obobbhhhbhhhHhbo
+..obabbhbbhhbhHho
+.ooabbbhbahhbbhho
+obbbabbbaabhbabbo
+.oobbabbaCabbaCo.
+..oabaabCCCCaCCl.
+..obaloannnCCnnl.
+...oalmuCtWCCtWl.
+...oaluuCTtCuTtl.
+....oaluuCCCuCCl.
+.....olmuCCCCCul.
+......lmuuCuuul..
+......lmmuuuul...
+......lmmmlll....
 """
 FOULARD = """
-...xyyyyyx...
-.xyyzzzzzyyx.
-xyyzyyzzzyzyx
-.xxyyyyyyyyx.
-...xxxyzyxx..
-.....xyxzyx..
-....xyyx.xzx.
-.....xx...x..
+...xyyyyyyx...
+.xxyzzzzzyyxx.
+xyyzyyzzzyzyyx
+.xxyyyyyyyyxx.
+...xxxyzyxx...
+.....xyxzyx...
+....xyyx.xzx..
+.....xx...x...
 """
 BUSTE = """
-....LLADDDLLL...
-..LLADDFFDDFFLL.
-.LADDDFFDuCDFFFL
-.LADDFFDAuCADFFL
-LAADDFFDAuCADFFL
-LAADFFFFDAuAFFDL
-.LAADFFFFDAFFFDL
-.LAADFFDFFDFFDL.
-..LADDFFDFFDFDL.
-..LAADFFDFFDDDL.
-..LLAADDAFDDALL.
-..VvveewwwweevV.
-..VveewwiiwwevV.
-..VvvveewwweevV.
-...VVvvveeevVV..
+...LLLADDDDDLLLL....
+.LLADDDDFFDDDFFFLL..
+LADDDDFFDuCuDFFFFDL.
+LADDDFFFDuCCuDFFFFDL
+LADDDFFDAuCCuADFFFFL
+LAADDFFDAuCuCADFFFFL
+LAADDFFFDAuCuADFFFDL
+.LAADFFFFDAuADFFFDL.
+.LAADDFFFFDADFFFDDL.
+..LAADFFDFFDFFFDDL..
+..LAADDFFDFFDFFDDL..
+...LAADDFFDFFDDAL...
+...LLAAADDAFFDDALL..
+...VvveewwwwweeevV..
+...VveeewwiiwweevV..
+...VvvveewwwweeevV..
+....VVvvvveeeevVV...
 """
 PAN = """
 .....Vvev.
@@ -84,26 +83,29 @@ VvewvV....
 .VVVV.....
 """
 JAMBES = """
-...RSMMMMMMMMMSR......
-...RSMMMMKMSMMMSR.....
-..RSSMMMKMSRSMMKMR....
-..RSMMMKMMSRSMMKMSR...
-.RSSMMKMMSR.RSMMKMSR..
-.RSMMMKMMSR.RSSMMKMSR.
-.RSMMMKMMSR..RSMMKMSR.
-.RSSMMMMSR...RSMMMMSR.
-.RKKKKKKKR...RKKKKKKKR
-..SSSSSSR.....SSSSSSR.
-...lmuCl.......lmuCl..
-...lmuCCl......lmuCCl.
-...lmuuCl......lmuuCl.
-...lmuuCl......lmuCl..
-....lmuCl.......lmCl..
-....lmuCl.......lmCl..
-...qQmjuq......qQjuq..
-...qjQjCCqq....qjQCCqq
-...qQjjQjjJq...qQjQjjJq
-....AAAAAAAA....AAAAAAA
+...RSMMMMMMMMMMSR.......
+...RSMMMMMKMSMMMSR......
+..RSSMMMMKMSRSMMMMR.....
+..RSMMMMKMMSRSMMMKMSR...
+..RSMMMMKMMSRSSMMKMSR...
+.RSSMMMKMMSR.RSMMMKMSR..
+.RSMMMMKMMSR.RSSMMKMSR..
+.RSMMMKMMMSR..RSMMMKMSR.
+.RSMMMKMMSR...RSMMMKMSR.
+.RSSMMKMMSR...RSSMMKMSR.
+.RSMMMMMMSR....RSMMMMMSR
+.RSSMMMMSR.....RSMMMMMSR
+.RKKKKKKKR.....RKKKKKKKR
+..SSSSSSR.......SSSSSSR.
+...lmuuCl........lmuCCl.
+...lmuuCl........lmuuCl.
+...lmuuCl........lmuuCl.
+....lmuCl.........lmuCl.
+....lmuCl.........lmuCl.
+...qQmjuq........qQmjuq.
+...qjQjCCqq......qjQjCCqq
+...qQjjQjjJq.....qQjjQjjJq
+....AAAAAAAA......AAAAAAAA
 """
 POING = """
 .llll.
@@ -167,15 +169,15 @@ def membre(im, pts, r):
 PROFIL = (0, 3, 5, 7, 8, 9, 10, 10, 11, 11, 11, 11, 11, 10, 10, 9, 8, 6, 3)
 def filet(im):
     """Filet roulé jeté derrière l'épaule : mailles en losange sur fond sombre, corde de bord."""
-    val = {(x, 28 + j + (21 - x) // 5) for j, l in enumerate(PROFIL) for x in range(15 - l, 16 + l // 2)}
+    val = {(x, 25 + j + (21 - x) // 5) for j, l in enumerate(PROFIL) for x in range(15 - l, 16 + l // 2)}
     p = im.load()
     for x, y in val:
         bord = any(q not in val for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)))
         maille = (x + y) % 5 == 0 or (x - y) % 5 == 0
-        p[x, y] = C['f' if bord and y < 36 else 'd' if bord else 'c' if not maille else 'g' if (x - 11) ** 2 + (y - 35) ** 2 < 26 else 'f']
+        p[x, y] = C['f' if bord and y < 33 else 'd' if bord else 'c' if not maille else 'g' if (x - 11) ** 2 + (y - 32) ** 2 < 26 else 'f']
 
 
-BAS, HAUT = (39.5, 62), (52.5, 1.5)          # talon et pointe de la lance
+BAS, HAUT = (42, 62), (52.5, 1)          # talon et pointe de la lance
 LONG = math.dist(BAS, HAUT); UX, UY = (HAUT[0] - BAS[0]) / LONG, (HAUT[1] - BAS[1]) / LONG
 sur = lambda t: (BAS[0] + UX * t, BAS[1] + UY * t)
 def lance(im):
@@ -207,22 +209,22 @@ def lance(im):
 
 def couches(im, quoi):
     if quoi == 'filet':
-        grille(im, 7, 26, POISSON); filet(im)
-        for x, y in ((2, 40), (8, 45)): grille(im, x, y, FLOTTEUR)
+        grille(im, 5, 23, POISSON); filet(im)
+        for x, y in ((1, 37), (7, 42)): grille(im, x, y, FLOTTEUR)
     if quoi == 'lance': lance(im)
-    if quoi == 'jambes': grille(im, 15, 43, JAMBES)
+    if quoi == 'jambes': grille(im, 14, 40, JAMBES)
     if quoi == 'bras_loin':
-        membre(im, [(37, 38, 2.6), (42, 37, 2.1)], PEAU); membre(im, [(32, 32, 3.3), (36, 37, 3.2)], LIN)
-    if quoi == 'main_loin': grille(im, 42, 33, POING_LANCE)
-    if quoi == 'buste': grille(im, 18, 28, BUSTE); grille(im, 11, 40, PAN)
-    if quoi == 'foulard': grille(im, 21, 25, FOULARD)
-    if quoi == 'tete': grille(im, 17, 6, TETE)
+        membre(im, [(40, 34, 2.6), (45, 33.5, 2.3)], PEAU); membre(im, [(33, 28.5, 3.8), (38, 34, 3.7)], LIN)
+    if quoi == 'main_loin': grille(im, 44, 30, POING_LANCE)
+    if quoi == 'buste': grille(im, 16, 24, BUSTE); grille(im, 10, 37, PAN)
+    if quoi == 'foulard': grille(im, 20, 21, FOULARD)
+    if quoi == 'tete': grille(im, 18, 4, TETE)
     if quoi == 'bras_pres':
-        membre(im, [(18, 38, 2.6), (24, 36, 2.1)], PEAU); membre(im, [(20.5, 32, 3.2), (18, 36, 3.2)], LIN)
+        membre(im, [(17, 36, 3), (24, 33, 2.4)], PEAU); membre(im, [(19, 28.5, 3.9), (16, 33.5, 3.7)], LIN)
         p = im.load()
-        for i, (x, y) in enumerate(((25, 32), (24, 31), (23, 30), (22, 29), (21, 29), (20, 28), (19, 28), (18, 28))):      # corde du filet
+        for i, (x, y) in enumerate(((25, 29), (24, 28), (23, 27), (22, 26), (21, 25), (20, 24), (19, 24), (18, 24))):      # corde du filet
             p[x, y] = C['f' if i % 2 else 'g']; p[x - 1, y] = C['c']
-        grille(im, 24, 32, POING)
+        grille(im, 24, 29, POING)
     return im
 
 
