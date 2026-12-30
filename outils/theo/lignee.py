@@ -1,6 +1,6 @@
 """Lignée de Théo, le pêcheur de Salvène : formes 2, 3 et 4, à partir de la forme 1 (theo.py).
 Forme 2 : plus de filet, gilet de cuir, coquille d'épaule, bottes. Forme 3 : armure « grand voilier » choisie par Théo le 30/12/2026
-(écailles au dos bleu nuit et au ventre argenté, nageoire d'épaule, demi-cape). Forme 4 (à valider) : la même armure rehaussée d'or,
+(écailles au dos bleu nuit et au ventre argenté, nageoire d'épaule, demi-cape). Forme 4 : la même armure rehaussée d'or,
 grande voile dorsale, longue cape qui devient de l'eau, courants autour de lui, lance éveillée.
 Usage : python3 outils/theo/lignee.py [dossier, par défaut outils/sprites-ia] -> theo-f1..f4.png, theo-f1..f4-attente.png et lance-theo-f2..f4.png"""
 import math, os, sys
@@ -60,11 +60,11 @@ VvewV...VvwV
 .VVV.....VV.
 """
 COL = """
-...rssssssr...
+..............
 ..Grsssssmr...
 .GOGrsssmrGG..
-.GOXGrssrGYXG.
-GOOXXGGGGXYYXG
+.GOXGGGGGGYXG.
+GOOXXXYYYXYYXG
 .GNEOXXYYXEEG.
 ..GGNEEPPEGG..
 ....GGGGGG....
@@ -377,7 +377,7 @@ def dessine(f, tete=0, retard=0):
     eau = Image.new('RGBA', (N, N)); loin = Image.new('RGBA', (N, N))
     for c in ORDRE:
         l = couches(Image.new('RGBA', (N, N)), c, f); dy = tete if c in ('tete', 'foulard') else retard if c in ('cape', 'voile', 'courant_loin', 'courant_pres') else 0
-        {'courant_pres': eau, 'courant_loin': loin}.get(c, im).alpha_composite(l, (0, dy))
+        {'courant_pres': eau, 'courant_loin': loin}.get(c, im).alpha_composite(l, (0, dy + (f > 2 and c == 'tete')))            # tête un pixel plus bas aux formes 3 et 4 : cou plus court (Théo)
     if f == 4: im = halo(im); loin.alpha_composite(im); loin.alpha_composite(eau); im = loin
     return im
 
