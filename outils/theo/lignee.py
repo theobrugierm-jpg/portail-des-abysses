@@ -61,14 +61,14 @@ VvewV...VvwV
 """
 COL = """
 ..............
-..Grsssssmr...
-.GOGrsssmrGG..
+..G........G..
+.GOG......GGG.
 .GOXGGGGGGYXG.
 GOOXXXYYYXYYXG
 .GNEOXXYYXEEG.
 ..GGNEEPPEGG..
 ....GGGGGG....
-"""                                                                # cou nu et col montant, à la place de l'écharpe
+"""                                                                # col montant, devant le bas du cou
 PLAQUE = '..GGGGGGGG..\n.GOXXYYYXXG.\nGOXXXYYXXXXG\nGBNNEEPPEEBG\n.BBBBBBBBBB.'
 change = lambda g, a, b: g.translate(str.maketrans(a, b))
 DEMI = [(16, 27), (24, 27), (22, 42), (18, 52), (14, 47), (9, 55), (7, 47), (1, 50), (5, 41), (10, 33)]
@@ -349,16 +349,13 @@ def couches(im, quoi, f):
         if f == 3: nageoire(im, (20, 31), (108, 200), (13, 18, 19, 18, 15, 11), VOILE); grille(im, 12, 27, PLAQUE)
         if f == 4: grille(im, 12, 25, EPAULE)
     if quoi == 'foulard' and f == 2: T.couches(im, quoi)         # Théo, 30/12/2026 : plus d'écharpe rouge aux formes 3 et 4, un col d'argent à la place
-    if quoi == 'foulard' and f > 2:
-        for j, l in enumerate(COL.strip('\n').split('\n')):
-            for i, c in enumerate(l):
-                if c != '.': p[21 + i, 21 + j] = T.hx({'r': '7a3428', 's': 'bc6c4a', 'm': 'e8ac7c'}[c]) if c in 'rsm' else C[c]
+    if quoi == 'col' and f > 2: grille(im, 21, 21, COL)
     if quoi == 'tete': grille(im, 18, 4, T.TETE if f == 2 else T.TETE.replace('lluuu', 'lEuuu'))          # boucle d'oreille aux formes 3 et 4
     if quoi == 'courant_pres' and f == 4: courants(im, True)
     return im
 
 
-ORDRE = ('courant_loin', 'voile', 'cape', 'lance', 'jambes', 'jupe', 'bras_loin', 'main_loin', 'epaule_loin', 'buste', 'bras_pres', 'epaule', 'foulard', 'tete', 'courant_pres')
+ORDRE = ('courant_loin', 'voile', 'cape', 'lance', 'jambes', 'jupe', 'bras_loin', 'main_loin', 'epaule_loin', 'buste', 'bras_pres', 'epaule', 'foulard', 'tete', 'col', 'courant_pres')
 def halo(im):
     """Halo d'eau en aplats transparents, sans tramage, derrière le personnage."""
     a = im.getchannel('A').load(); h = Image.new('RGBA', (N, N)); p = h.load()
@@ -377,7 +374,7 @@ def dessine(f, tete=0, retard=0):
     eau = Image.new('RGBA', (N, N)); loin = Image.new('RGBA', (N, N))
     for c in ORDRE:
         l = couches(Image.new('RGBA', (N, N)), c, f); dy = tete if c in ('tete', 'foulard') else retard if c in ('cape', 'voile', 'courant_loin', 'courant_pres') else 0
-        {'courant_pres': eau, 'courant_loin': loin}.get(c, im).alpha_composite(l, (0, dy + (f > 2 and c == 'tete')))            # tête un pixel plus bas aux formes 3 et 4 : cou plus court (Théo)
+        {'courant_pres': eau, 'courant_loin': loin}.get(c, im).alpha_composite(l, (0, dy + 2 * (f > 2 and c == 'tete')))        # tête deux pixels plus bas aux formes 3 et 4 : cou plus court (Théo)
     if f == 4: im = halo(im); loin.alpha_composite(im); loin.alpha_composite(eau); im = loin
     return im
 
