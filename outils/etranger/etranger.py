@@ -1,7 +1,8 @@
 """L'étranger (X) de « Tobie et l'étranger » : manteau ample noir et violet, capuche, cheveux noirs, yeux bleus.
 Visage et bottes : pixels de Tobie forme 1 (tobie-f1.png) recoloriés ; capuche, cheveux, manteau et manches dessinés ici.
 Usage : python3 outils/etranger/etranger.py [dossier]   (par défaut : outils/sprites-ia)
-Validé par Théo le 22/12/2026. Trois poses, avec et sans capuche : 'geste' (la main gantée qui suit la lame), 'clos' (mains dans les manches), 'depart' (sprite de base, capuche mise : il s'en va, manteau au vent)."""
+Validé par Théo le 22/12/2026. Trois poses, avec et sans capuche : 'geste' (la main gantée qui suit la lame), 'clos' (mains dans les manches), 'depart' (il s'en va, manteau au vent).
+Portrait du site depuis le 30/12/2026 (Théo) : 'geste', tête nue."""
 import os, sys
 from PIL import Image, ImageDraw
 ICI = os.path.dirname(os.path.abspath(__file__)); SPR = os.path.join(ICI, '..', 'sprites-ia')
@@ -49,7 +50,7 @@ TETE = """
 """
 
 
-# tête nue : cheveux mi-longs, front dégagé, pointes sur la nuque (choix de Théo, 22/12)
+# tête nue : cheveux mi-longs, front dégagé, pointes sur la nuque (choix de Théo, 22/12) ; joue dégagée (retouche de Théo dans le labo, 30/12)
 TETE_NUE = """
 ....................
 ...........K.K......
@@ -64,8 +65,8 @@ TETE_NUE = """
 ..KhHHHhHGHhsssssHK.
 ...KHHhHHGhsssssth..
 ...KHhHHHhtsseeest..
-..KhHhHHhSthsebsst..
-.KhHhHHhHhhhseBsst..
+..KhHhHHhSttsebsst..
+.KhHhHHhHhtsseBsst..
 ..KKhHHhHhhtssssst..
 ...KhHhHhKhSssssss..
 ..KhKHhKHhKhtssst...

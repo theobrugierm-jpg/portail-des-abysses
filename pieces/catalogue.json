@@ -65344,7 +65344,7 @@
    "source": "lisa",
    "forme": "F1",
    "fichier": "nos-sprites/lisa/lisa_cheveux_longs.png",
-   "largeur": 28,
+   "largeur": 32,
    "hauteur": 33,
    "usage": "Longs cheveux châtains lâchés, mèches qui retombent vers l'arrière"
   },
@@ -67446,7 +67446,7 @@
    "fichier": "nos-sprites/etranger/etranger_geste_sans_capuche_complet.png",
    "largeur": 48,
    "hauteur": 56,
-   "usage": "L'étranger, main gantée levée, tête nue (sprite entier)"
+   "usage": "L'étranger, main gantée levée, tête nue, portrait du site (sprite entier)"
   },
   {
    "nom": "etranger_clos_complet",
@@ -67476,7 +67476,7 @@
    "fichier": "nos-sprites/etranger/etranger_depart_complet.png",
    "largeur": 41,
    "hauteur": 57,
-   "usage": "L'étranger, il s'en va, manteau au vent, pose de base, capuche mise (sprite entier)"
+   "usage": "L'étranger, il s'en va, manteau au vent, capuche mise (sprite entier)"
   },
   {
    "nom": "etranger_depart_sans_capuche_complet",
@@ -67486,7 +67486,7 @@
    "fichier": "nos-sprites/etranger/etranger_depart_sans_capuche_complet.png",
    "largeur": 41,
    "hauteur": 56,
-   "usage": "L'étranger, il s'en va, manteau au vent, pose de base, tête nue (sprite entier)"
+   "usage": "L'étranger, il s'en va, manteau au vent, tête nue (sprite entier)"
   },
   {
    "nom": "etranger_tete_capuche",
@@ -70236,7 +70236,7 @@
   },
   "etranger": {
    "nom": "L'étranger (X) : trois poses, avec et sans capuche",
-   "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base choisi par Théo le 22/12 : il s'en va, manteau au vent, capuche mise."
+   "note": "Dessiné par Claude (outils/etranger/), visage et bottes à partir de Tobie forme 1. Sprite de base depuis le 30/12 (Théo) : main levée, tête nue."
   },
   "machefer": {
    "nom": "Mâchefer, l'ours d'Ormond : quatre poses et sa forme évoluée",

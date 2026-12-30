@@ -25,7 +25,7 @@ const PERSOS = {
   'Elodie':   { img: 'plateforme/img/persos/elodie.png' },
   'Christine': { img: 'plateforme/img/persos/mere-elodie.png' },
   'Gaetan':   { img: 'plateforme/img/persos/pere-elodie.png' },
-  'Lisa':     { img: 'plateforme/img/persos/lisa.png?v=2' },
+  'Lisa':     { img: 'plateforme/img/persos/lisa.png?v=3' },
   'Ormond':   { img: 'plateforme/img/persos/ormond.png' },
   'Mâchefer': { img: 'plateforme/img/persos/machefer.png' },
   'Tobie':    { img: 'plateforme/img/persos/tobie.png' },
@@ -33,7 +33,7 @@ const PERSOS = {
   'Crouti':   { img: 'plateforme/img/persos/crouti.png' },
   'Eris':     { img: 'plateforme/img/persos/eris.png' },
   'Gérard':   { img: 'plateforme/img/persos/gerard.png' },
-  'L’étranger': { img: 'plateforme/img/persos/etranger.png' }
+  'L’étranger': { img: 'plateforme/img/persos/etranger.png?v=2' }
 };
 
 // Lieux qui ont leur propre image : on y entre en cliquant sur leur icône.
@@ -425,7 +425,7 @@ const INTERIEURS = {
     ]
   },
   'maison-lisa': {
-    nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png?v=2', animee: 'plateforme/img/interieurs/maison-lisa-rdc-animee.webp?v=2', largeur: 1920, hauteur: 1080,
+    nom: 'La maison de Lisa', image: 'plateforme/img/interieurs/maison-lisa-rdc.png?v=3', animee: 'plateforme/img/interieurs/maison-lisa-rdc-animee.webp?v=3', largeur: 1920, hauteur: 1080,
     ambiance: 'Le rez-de-chaussée, à la tombée du jour', persos: ['Lisa', 'Clem'],
     texte: 'Une grande pièce de bois et de pierre, où tout est prêt pour repartir en montagne.',
     batiments: [
