@@ -12,6 +12,7 @@ const Film = (() => {
   let f = null, planche = null, pret = false, n = 0, joue = false, avant = 0, reste = 0;
 
   const suite = document.getElementById('filmSuite');
+  const son = document.getElementById('filmSon');      // montré seulement pour une vidéo qui a une bande sonore (« son: true » dans FILMS)
   const auRalenti = () => ralenti.getAttribute('aria-pressed') === 'true';
   function dessiner() {
     if (planche) toile.getContext('2d').drawImage(planche, n % f.colonnes * f.largeur, Math.floor(n / f.colonnes) * (f.hauteur + (f.sol ? f.sous || 56 : 0)), f.largeur, f.hauteur, 0, 0, f.largeur, f.hauteur);
@@ -44,6 +45,7 @@ const Film = (() => {
 
   jouer.addEventListener('click', () => joue ? pause() : lancer());
   ralenti.addEventListener('click', () => { ralenti.setAttribute('aria-pressed', !auRalenti()); video.playbackRate = auRalenti() ? .5 : 1; });
+  son.addEventListener('click', () => { video.muted = !video.muted; son.textContent = video.muted ? 'Son : non' : 'Son : oui'; son.setAttribute('aria-pressed', !video.muted); });
   barre.addEventListener('input', () => { if (!pret) return; placer(+barre.value); pause(); });
   document.getElementById('filmFermer').addEventListener('click', () => quitter());
   suite.addEventListener('click', () => quitter());
@@ -63,6 +65,7 @@ const Film = (() => {
       f = FILMS[id]; planche = null; pret = false; n = 0; joue = false; video.pause();
       document.getElementById('filmTitre').textContent = f.titre;
       toile.hidden = !!f.video; video.hidden = !f.video;
+      son.hidden = !f.son; video.muted = !f.son || son.getAttribute('aria-pressed') !== 'true';
       toile.width = f.largeur; toile.height = f.hauteur; (f.video ? video : toile).setAttribute('aria-label', f.description);
       barre.max = f.images - 1; barre.value = 0; jouer.textContent = 'Lire'; jouer.disabled = barre.disabled = true;
       etat.textContent = 'Chargement de la scène…'; boite.hidden = false;

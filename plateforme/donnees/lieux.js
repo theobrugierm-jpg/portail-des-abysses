@@ -583,8 +583,14 @@ const INTERIEURS = {
 };
 
 // Scènes animées : lieu = clé du bâtiment (comme pour les livres). La planche range toutes les images côte à côte, à 30 images par seconde.
-// Une scène longue ne tient pas sur une planche : on donne alors « video » (fichier MP4) à la place de « planche » et « colonnes ».
+// Une scène longue ne tient pas sur une planche : on donne alors « video » (fichier MP4) à la place de « planche » et « colonnes », et « son: true » si elle a une bande sonore.
 const FILMS = {
+  'theo-plage': {
+    titre: 'Théo face à la mer', sousTitre: 'Un soir, sur la plage, le courant pour seule compagnie', lieu: 'anse-mouettes',
+    video: 'plateforme/films/theo-plage.mp4', affiche: 'plateforme/films/theo-plage-affiche.png', son: true,
+    largeur: 960, hauteur: 540, images: 2220,
+    description: 'Au coucher du soleil, Théo est seul au bord de la mer. Il tire l’eau des vagues et la fait danser autour de lui : des rubans, des poissons, une baleine. Une goutte glisse sur sa joue comme une larme. De loin, sur la dune, Elodie le regarde.'
+  },
   'elodie-bois': {
     titre: 'Elodie fend la bûche', sousTitre: 'Une clairière, une hache et une bûche têtue', lieu: 'combe/maison-elodie',
     planche: 'plateforme/films/elodie-bois.webp?v=2', affiche: 'plateforme/films/elodie-bois-affiche.png',
