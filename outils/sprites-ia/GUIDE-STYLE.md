@@ -345,10 +345,11 @@ Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
 - Des aplats trop larges paraissent « simplistes » : dessiner plis, mèches et doigts au pixel, viser des aplats d'environ 2,5 px de large en moyenne.
 - Une main n'est jamais une boule : poing aux doigts marqués sur le bord, main ouverte ou main au repos (`POING`, `OFFRE`, `REPOS` dans `outils/villageois/villageois.py`). [retour de Théo, 27/12]
 - **Main ouverte** (trois planches de mains partagées par Théo le 01/01/2027, auteurs inconnus : méthode seulement, jamais les pixels). Exemples : `MAIN_HAUT` et `MAIN_BAS` dans `../naia/naia.py`.
-  - Quatre doigts et un pouce, toujours comptés avant de montrer. Doigt = 1 px clair, 3 à 5 px de long, avec son propre contour. [M]
+  - Quatre doigts et un pouce, toujours comptés avant de montrer. Doigt = 1 px clair. [M]
   - **Jamais un peigne** : doigts en éventail, hauteurs différentes, majeur le plus long, deux doigts serrés et les autres écartés ; on voit le décor entre eux. [M]
   - Le creux entre deux doigts est sombre en haut et s'éclaircit vers la paume. [M]
   - Paume = une grande zone claire, une seule ombre du côté du petit doigt ou du talon ; le pouce part de côté, plus bas que les doigts. [M]
+  - **Taille d'abord** : 8 à 9 px de large et 7 à 8 px de haut, doigts compris, soit bien moins que le visage. À 12 px et plus, Théo les juge « bien trop grandes ». À cette taille, doigts de 2 à 3 px séparés par un ton moyen, sans contour autour de chacun. [retour de Théo, 01/01/2027]
   - Les deux mains d'un personnage ne sont pas le miroir l'une de l'autre. [M]
   - Le coude se voit : un angle net, une pointe sombre dessous. [retour de Théo, 01/01/2027]
 - Un personnage corpulent garde des épaules, une taille et des jambes : le ventre avance, le corps ne devient pas un rond. [27/12]
