@@ -650,6 +650,24 @@ def definitions():
             ('f2-foulard', 'tissus', 'Foulard ocre noué, pan sur la poitrine', 'F2'),
             ('f2-jambes', 'pieds', 'Jambes longues, bottes à bandes molletières', 'F2')):
         c = ouvre('bastien-pieces/' + nom); ajoute('bastien', 'bastien_' + nom.replace('-', '_'), fam, usage, forme, c, tout(c, c.load()))
+    # ---------------- Naïa, mage d'eau de Port-Salvène, validée le 01/01/2027 (dessin : outils/naia/) ----------------
+    c = ouvre('naia'); ajoute('naia', 'naia_complet', 'personnages', 'Naïa, mage d\'eau : bras runé, ruban d\'eau (sprite entier)', 'F1', c, tout(c, c.load()))
+    for nom, fam, usage in (
+            ('tete', 'visage', 'Tête de Naïa : carré noir à raie, peau hâlée, yeux bleus, longue oreille'),
+            ('oreille_loin', 'visage', 'Longue oreille, côté éloigné'),
+            ('bras_pres', 'mains', 'Bras plié, coude marqué, petite main ouverte paume vers le haut'),
+            ('bras_loin', 'mains', 'Avant-bras levé, petite main ouverte'),
+            ('runes', 'effets', 'Runes bleues à poser sur un bras, de l\'épaule à la paume'),
+            ('buste', 'tissus', 'Tunique croisée bleu nuit, ceinture et boucle d\'or'),
+            ('jupe', 'tissus', 'Longue jupe bleu nuit à galon bleu'),
+            ('manche_loin', 'tissus', 'Grande manche blanche, côté éloigné'),
+            ('manche_pres', 'tissus', 'Manche blanche fendue sur l\'épaule'),
+            ('traine', 'tissus', 'Pan arrière du manteau blanc'),
+            ('pieds', 'pieds', 'Chaussures bleu nuit'),
+            ('eau_haut', 'effets', 'Ruban d\'eau enroulé autour d\'une main'),
+            ('eau_pres', 'effets', 'Ruban d\'eau qui passe devant le corps'),
+            ('gouttes', 'effets', 'Gouttes d\'eau en suspension')):
+        c = ouvre('naia-pieces/' + nom); ajoute('naia', 'naia_' + nom, fam, usage, 'F1', c, tout(c, c.load()))
     return P
 
 
@@ -685,6 +703,8 @@ def main():
                  'note': 'Dessiné par Claude (outils/theo/), visage compris. Lignée validée par Théo le 30/12/2026.'},
         'bastien': {'nom': 'Bastien, l\'artisan : forme de base, tenue de combat et sa lance',
                     'note': 'Dessiné par Claude (outils/bastien/), sur la carrure de Théo. Validé par Théo le 01/01/2027.'},
+        'naia': {'nom': 'Naïa, mage d\'eau de Port-Salvène',
+                 'note': 'Dessinée par Claude (outils/naia/). Validée par Théo le 01/01/2027.'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
