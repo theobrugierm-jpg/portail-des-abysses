@@ -68489,6 +68489,156 @@
    "usage": "Jambes longues, bottes à bandes molletières"
   },
   {
+   "nom": "naia_complet",
+   "famille": "personnages",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_complet.png",
+   "largeur": 62,
+   "hauteur": 58,
+   "usage": "Naïa, mage d'eau : bras runé, ruban d'eau (sprite entier)"
+  },
+  {
+   "nom": "naia_tete",
+   "famille": "visage",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_tete.png",
+   "largeur": 22,
+   "hauteur": 23,
+   "usage": "Tête de Naïa : carré noir à raie, peau hâlée, yeux bleus, longue oreille"
+  },
+  {
+   "nom": "naia_oreille_loin",
+   "famille": "visage",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_oreille_loin.png",
+   "largeur": 6,
+   "hauteur": 8,
+   "usage": "Longue oreille, côté éloigné"
+  },
+  {
+   "nom": "naia_bras_pres",
+   "famille": "mains",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_bras_pres.png",
+   "largeur": 23,
+   "hauteur": 17,
+   "usage": "Bras plié, coude marqué, petite main ouverte paume vers le haut"
+  },
+  {
+   "nom": "naia_bras_loin",
+   "famille": "mains",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_bras_loin.png",
+   "largeur": 8,
+   "hauteur": 16,
+   "usage": "Avant-bras levé, petite main ouverte"
+  },
+  {
+   "nom": "naia_runes",
+   "famille": "effets",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_runes.png",
+   "largeur": 16,
+   "hauteur": 8,
+   "usage": "Runes bleues à poser sur un bras, de l'épaule à la paume"
+  },
+  {
+   "nom": "naia_buste",
+   "famille": "tissus",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_buste.png",
+   "largeur": 16,
+   "hauteur": 15,
+   "usage": "Tunique croisée bleu nuit, ceinture et boucle d'or"
+  },
+  {
+   "nom": "naia_jupe",
+   "famille": "tissus",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_jupe.png",
+   "largeur": 23,
+   "hauteur": 23,
+   "usage": "Longue jupe bleu nuit à galon bleu"
+  },
+  {
+   "nom": "naia_manche_loin",
+   "famille": "tissus",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_manche_loin.png",
+   "largeur": 15,
+   "hauteur": 25,
+   "usage": "Grande manche blanche, côté éloigné"
+  },
+  {
+   "nom": "naia_manche_pres",
+   "famille": "tissus",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_manche_pres.png",
+   "largeur": 14,
+   "hauteur": 27,
+   "usage": "Manche blanche fendue sur l'épaule"
+  },
+  {
+   "nom": "naia_traine",
+   "famille": "tissus",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_traine.png",
+   "largeur": 22,
+   "hauteur": 25,
+   "usage": "Pan arrière du manteau blanc"
+  },
+  {
+   "nom": "naia_pieds",
+   "famille": "pieds",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_pieds.png",
+   "largeur": 19,
+   "hauteur": 6,
+   "usage": "Chaussures bleu nuit"
+  },
+  {
+   "nom": "naia_eau_haut",
+   "famille": "effets",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_eau_haut.png",
+   "largeur": 17,
+   "hauteur": 23,
+   "usage": "Ruban d'eau enroulé autour d'une main"
+  },
+  {
+   "nom": "naia_eau_pres",
+   "famille": "effets",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_eau_pres.png",
+   "largeur": 52,
+   "hauteur": 17,
+   "usage": "Ruban d'eau qui passe devant le corps"
+  },
+  {
+   "nom": "naia_gouttes",
+   "famille": "effets",
+   "source": "naia",
+   "forme": "F1",
+   "fichier": "nos-sprites/naia/naia_gouttes.png",
+   "largeur": 62,
+   "hauteur": 54,
+   "usage": "Gouttes d'eau en suspension"
+  },
+  {
    "nom": "carte_varennes_v6",
    "famille": "carte entière",
    "source": "carte",
@@ -70549,6 +70699,10 @@
   "bastien": {
    "nom": "Bastien, l'artisan : forme de base, tenue de combat et sa lance",
    "note": "Dessiné par Claude (outils/bastien/), sur la carrure de Théo. Validé par Théo le 01/01/2027."
+  },
+  "naia": {
+   "nom": "Naïa, mage d'eau de Port-Salvène",
+   "note": "Dessinée par Claude (outils/naia/). Validée par Théo le 01/01/2027."
   },
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
