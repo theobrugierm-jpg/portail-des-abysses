@@ -100,6 +100,13 @@
   </div>
 </div>
 
+<section class="ouverture" id="ouverture" role="dialog" aria-modal="true" aria-label="Introduction : l’histoire du continent de Varennes" tabindex="-1" hidden>
+  <video id="ouvFilm" playsinline preload="auto"></video>
+  <p id="ouvEtat" role="status"></p>
+  <button id="ouvLire" class="ouv-lire" hidden>▶ Regarder l’introduction</button>
+  <div class="ouv-barre"><button id="ouvSon" title="Couper ou remettre le son (touche M)">Son : oui</button><button id="ouvPasser" title="Passer l’introduction (touche Entrée)">Passer ▸</button></div>
+</section>
+
 <div class="livre-fond" id="film" hidden>
   <div class="film" role="dialog" aria-modal="true" aria-labelledby="filmTitre">
     <button class="livre-fermer" id="filmFermer" aria-label="Fermer la scène">✕</button>
@@ -127,6 +134,7 @@
 <script src="plateforme/js/film.js"></script>
 <script src="plateforme/js/lieu.js"></script>
 <script src="plateforme/js/sons.js"></script>
+<script src="plateforme/js/ouverture.js"></script>
 <script src="plateforme/js/tableau.js"></script>
 <script src="plateforme/js/aventure.js"></script>
 <script src="plateforme/aventures/prologue.js"></script>

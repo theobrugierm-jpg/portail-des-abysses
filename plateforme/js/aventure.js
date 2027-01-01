@@ -274,7 +274,10 @@ const Aventure = (() => {
     const pile = p.pile; p = { ...JSON.parse(pile.pop()), pile, temps: p.temps };
     reprendre();
   }
-  function recommencer() { p = neuve(); entrer(p.etape); }
+  // toute nouvelle partie s'ouvre sur l'introduction ; l'emplacement reste vide tant qu'elle n'est pas finie ou passée
+  function commencer() { Sons.silence(); decorActuel = ''; Ouverture.jouer(() => { p = neuve(); vuA = Date.now(); entrer(p.etape); }); }
+  function recommencer() { oublierPartie(numero); commencer(); }
+  function oublierPartie(n) { try { localStorage.removeItem(CLE(n)); } catch (e) { /* rien à supprimer */ } }
   // « Recommencer » efface la partie : le premier clic demande confirmation, le second le fait
   function confirmer(b) {
     if (b.dataset.sur) { oublier(b); cahier.hidden = true; recommencer(); return; }
@@ -380,7 +383,7 @@ const Aventure = (() => {
       if (q === 'illisible') { location.replace('#/aventure'); return; }
       if (!boite.hidden) { fermerFilm(); cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; }      // d'une partie à l'autre par l'adresse
       boite.hidden = false; document.body.classList.add('en-jeu'); decorActuel = ''; numero = n; vuA = Date.now(); boite.querySelectorAll('[data-sur]').forEach(oublier);
-      p = q || neuve(); if (q) reprendre(); else entrer(p.etape);
+      p = q || neuve(); if (q) reprendre(); else commencer();
     },
     // de quoi remplir l'écran des parties
     parties() {
@@ -393,7 +396,7 @@ const Aventure = (() => {
         return { n, titre: e.titre, fini: !!e.fin && !e.aSuivre, chapitre: RECIT.chapitres[e.chapitre], decor: RECIT.decors[q.decor] ? q.decor : e.decor, quand: q.quand, temps: q.temps, choix: q.pile.length, objets: q.objets.map(o => RECIT.objets[o]).filter(Boolean) };
       });
     },
-    supprimer(n) { try { localStorage.removeItem(CLE(n)); } catch (e) { /* rien à supprimer */ } },
+    supprimer: oublierPartie,
     peutGarder,
     cacher() { document.body.classList.remove('en-jeu'); if (!boite.hidden) { arreterPassage(); fermerFilm(); Tableau.cacher(); Sons.silence(); decorActuel = ''; cahier.hidden = sac.hidden = $('avAnnonce').hidden = true; boite.hidden = true; } }
   };
