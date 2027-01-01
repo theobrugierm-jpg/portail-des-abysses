@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import theo as T, lignee as L
 from theo import N, R, hx, membre
 NOIR = R('100c12 231c20 3c3234 5c4e4a')            # cheveux et barbe noirs
+RAS = R('2c2224 54423e 7a6054 947464')            # cheveux rasés à ras : la peau se voit au travers (Théo, 01/01/2027)
 PEAU = R('6c2e22 b0623f dca070 f4cc9c')
 LIN = T.LIN; CUIR = T.CUIR
 SOMBRE = R('1c1410 3a2a20 5c4634 84684c')          # bottes
@@ -26,24 +27,22 @@ V = (None, 'A', 'B', 'C')
 TETE = """
 .................
 .................
-.......66666.....
-.....667889866...
-....67789999986..
-...67788999988l..
-...67788899988Cl.
-..677788mC988CCl.
-..67788mCCC88CCCl
-..67788CCCCCCCCCl
-...6787CnnnCCnnnl
-...lC77mtWCCtWCl.
-...lm77CTtCuTtCl.
-....l778CCuuCCCl.
-....l67788777887.
-.....67877777877.
-.....667887788776
-......66778887766
-.......66777766..
-.........6666....
+.......hhhhh.....
+.....hhikkkihh...
+....hiikjjjkiih..
+...hiikjjjjkkil..
+...hiikkjjjkkjCl.
+..hiiiikuCCkkCCl.
+..hiiikuCCCCkCCCl
+..hiii8CCCCCCCCCl
+...hi87CnnnCCnnnl
+...lC78mtWCCtWCl.
+...lm78CTtCuTtCl.
+....l788CCuuCCCl.
+....l67878888787.
+.....67887777887.
+......667788776..
+........66666....
 """
 COU = """
 .llmmmmm..
@@ -51,7 +50,7 @@ COU = """
 .lllmmmmm.
 ..llmmmm..
 """
-VISAGE = dict(zip('6789', NOIR)); VISAGE.update(zip('lmuC', PEAU)); VISAGE.update(T=hx('3c566e'), t=hx('8cabbe'), W=hx('fcfcfc'), n=NOIR[0])
+VISAGE = dict(zip('6789', NOIR)); VISAGE.update(zip('hikj', RAS)); VISAGE.update(zip('lmuC', PEAU)); VISAGE.update(T=hx('3c566e'), t=hx('8cabbe'), W=hx('fcfcfc'), n=NOIR[0])
 POING = dict(zip('lmuC', PEAU))
 
 
@@ -87,7 +86,7 @@ def point(im, c, *pts):
 
 # ------------------------------------------------ lances à dent de monstre
 d_fin = lambda e, k: e < 1.15 * k
-def lance(im, v, bas=T.BAS, haut=T.HAUT, k=1.0):
+def lance(im, v, bas=T.BAS, haut=T.HAUT, k=1.0, prise=None):
     """Hampe de bois, ligature, dent. k = grossissement (1 en main, 1.7 en objet seul)."""
     LG = math.dist(bas, haut); ux, uy = (haut[0] - bas[0]) / LG, (haut[1] - bas[1]) / LG
     l0 = {'A': 41, 'B': 43, 'C': 39}[v] / 62 * LG          # début de la dent
@@ -120,7 +119,7 @@ def lance(im, v, bas=T.BAS, haut=T.HAUT, k=1.0):
         else: c = BOIS[3 if abs(b) < .6 and int(t / k) % 6 else 1 if b > .9 or b < -.9 else 2]
         lien = l0 / LG * 62
         if quoi == 'h' and (lien - 5 < s or 22 < s < 32):
-            r = {'A': BRIQUE, 'B': OLIVE, 'C': RAISIN}[v] if 22 < s < 32 else CUIR
+            r = (prise or {'A': BRIQUE, 'B': OLIVE, 'C': RAISIN}[v]) if 22 < s < 32 else CUIR
             c = r[0 if bord and b < 0 else 3 if int(t / k + b) % 3 == 0 else 2 if int(t / k + b) % 3 == 1 else 1]
         p[x, y] = c
     def pos(t, b): return round(bas[0] + ux * t * LG / 62 - uy * b * k), round(bas[1] + uy * t * LG / 62 + ux * b * k)
@@ -142,7 +141,7 @@ def lance(im, v, bas=T.BAS, haut=T.HAUT, k=1.0):
 
 
 def objet(v):
-    im = Image.new('RGBA', (N, N)); lance(im, v, (3, 60), (60, 3), 1.55); return im
+    im = Image.new('RGBA', (N, N)); lance(im, 'A' if v == 'B' else v, (3, 60), (60, 3), 1.55, OLIVE if v == 'B' else None); return im
 
 
 # ------------------------------------------------ outils de la forme 1
@@ -295,7 +294,7 @@ def couche(quoi, v, f):
         if k == 'A2': forme(im, [(17, 27), (34, 27), (22, 44), (18, 54), (12, 51), (6, 55), (7, 45), (11, 34)], R('4c2c10 94601c d09838 f0cc70'), plis=(((16, 30), (10, 52)), ((20, 30), (15, 50))), sombre=.3, clair=.55)
         if k == 'B2': forme(im, [(16, 26), (34, 26), (24, 42), (21, 50), (17, 46), (14, 54), (11, 47), (6, 50), (9, 36)], FOURRURE, plis=(((15, 30), (11, 46)), ((20, 30), (16, 46))), motif=lambda x, y, t: FOURRURE[max(1, t - 1)] if (x * 2 + y * 3) % 7 == 0 else None)
     if quoi == 'arme':
-        if f == 2: lance(im, v)
+        if f == 2: lance(im, 'A', prise=OLIVE) if v == 'B' else lance(im, v)          # croc courbe préféré par Théo (01/01/2027)
         else: {'A': masse, 'B': pieu, 'C': chope}[v](im)
     if quoi == 'jambes':
         jambes(im, {'A1': BRUN, 'B1': ARDOISE, 'C1': TERRE, 'A2': BRUN, 'B2': BRUN, 'C2': ARDOISE}[k], {'A2': CUIR, 'B1': CUIR}.get(k, SOMBRE), f == 2)
@@ -376,7 +375,7 @@ def dessine(v, f, souffle=0):
     """souffle = 1 : la tête et le col descendent d'un pixel (respiration)."""
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        dy = (-3 if f == 2 and c not in ('arme', 'jambes') else 0) + (souffle if c in ('tete', 'col') else 0) + (1 if f == 2 and c == 'tete' else 0)
+        dy = (-3 if f == 2 and c not in ('arme', 'jambes') else 0) + (souffle if c in ('tete', 'col') else 0) + (c == 'tete')
         im.alpha_composite(decale(couche(c, v, f), dy))
     return im
 
