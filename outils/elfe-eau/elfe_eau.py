@@ -110,14 +110,15 @@ mCmmCCCCul
 ...muCul..
 """
 MAIN_BAS = """
-...mmmm...
-.mmCCCCmm.
-mCCuCCCCCm
-lmmuCuCuCC
-lCulCumCuu
-.lClluCull
-..ll.lul..
-......l...
+.......mm.
+....mmCCCm
+..mmCCCCCC
+.mCCCCCCCl
+mCCmCCmCCl
+lCmCCmCCul
+.llCmCCul.
+...llCul..
+....lll...
 """
 PIED = """
 .RSSMR...
@@ -192,6 +193,36 @@ def ruban(im, pts, phase=0):
         p[x, y] = EAU[0 if bas and v < .6 else 1 if bas else 4 if haut and v < .4 else 3 if haut else 4 if v < .1 else 3 if v < .28 else 2 if v < .72 else 1]
 
 
+BRAS = [(22, 30, 3.3), (18.5, 36, 3), (14.5, 40.3, 2.6), (11, 43, 2.1)]
+def membre(im, pts):
+    """Bras nu : lumière en haut à droite, ombre dessous, contour brun."""
+    val = {}
+    for (xa, ya, ra), (xb, yb, rb) in zip(pts, pts[1:]):
+        g = math.hypot(xb - xa, yb - ya)
+        for x in range(N):
+            for y in range(N):
+                u = max(0, min(1, ((x - xa) * (xb - xa) + (y - ya) * (yb - ya)) / g ** 2)); ray = ra + (rb - ra) * u
+                dx, dy = x - xa - u * (xb - xa), y - ya - u * (yb - ya)
+                if math.hypot(dx, dy) <= ray: val[x, y] = 3 if (-dx * .5 - dy * .85) / ray > -.35 else 2
+    p = im.load()
+    for (x, y), k in val.items():
+        haut = (x, y - 1) not in val or (x - 1, y) not in val; bas = (x, y + 1) not in val or (x + 1, y) not in val
+        p[x, y] = PEAU[0 if bas else 1 if haut else k]
+
+
+# runes du bras, de l'épaule aux doigts :
+# une tige suit l'axe du bras, de courtes branches partent d'un côté puis de l'autre
+RUNES = [(21, 32), (21, 33), (20, 34), (19, 35), (18, 36), (18, 37), (17, 38), (16, 39), (15, 40), (14, 41), (13, 42), (12, 42), (11, 43), (10, 43), (9, 44), (8, 44)]
+SIGNES = {2: [(21, 35), (21, 36)], 4: [(17, 35), (17, 34)], 6: [(18, 39), (18, 40)], 8: [(14, 39), (14, 38)], 10: [(14, 43)], 12: [(10, 42)]}   # rang sur la tige : branche
+RUNE = R('1450b4 2c8cf4 7cd8fc e4fcff')
+def runes(im, ph):
+    """La lumière descend le bras : un éclat blanc avance le long de la vague et fait un tour par boucle."""
+    p = im.load(); n = len(RUNES)
+    for i, q in enumerate(RUNES):
+        d = (i / n - ph) % 1; d = min(d, 1 - d)
+        for z in [q] + SIGNES.get(i, []): p[z] = RUNE[3 if d < .07 else 2 if d < .2 else 1 if z == q else 0]
+
+
 def goutte(im, x, y, grosse=False):
     grille(im, x, y, '.1.\n153\n132\n.1.' if grosse else '5\n2')
 
@@ -227,11 +258,15 @@ def couches(im, quoi, ph=0):
         ruban(im, HAUT, ph)
     if quoi == 'buste': grille(im, 22, 25, BUSTE)
     if quoi == 'cou': grille(im, 25, 20, COU)
-    if quoi == 'manche_pres':
-        grille(im, 4, 41, MAIN_BAS)
-        forme(im, [(23, 26), (27, 28), (27, 34), (24, 39), (21, 45), (18, 51), (13, 47), (11, 41), (15, 36), (18, 30), (20, 27)], BLANC,
-              [(3, (21, 28), (25, 29), (24, 34), (19, 39), (18, 34)), (1, (16, 38), (14, 42), (15, 46), (18, 41)), (1, (25, 33), (19, 47)), (1, (21, 36), (17, 46))])
-        galon(im, [(11, 41), (13, 46), (18, 50)])
+    if quoi == 'manche_pres':                                # manche fendue depuis l'épaule : elle tombe derrière le bras nu
+        forme(im, [(22, 27), (27, 28), (27, 36), (25, 42), (22, 48), (19, 53), (15, 50), (14, 44), (17, 36)], BLANC,
+              [(1, (20, 32), (16, 44), (17, 50), (20, 44), (23, 34)), (1, (26, 33), (21, 49)), (3, (24, 38), (20, 48))])
+        galon(im, [(15, 46), (16, 50), (19, 52)])
+    if quoi == 'bras_pres':                                  # bras nu, de l'épaule à la main
+        membre(im, BRAS); grille(im, 4, 41, MAIN_BAS)
+        forme(im, [(20, 26), (24, 25), (27, 27), (27, 30), (24, 32), (20, 31), (18, 29)], BLANC, [(3, (21, 27), (25, 27), (24, 29), (21, 29)), (1, (20, 30), (24, 31))])
+        galon(im, [(18, 29), (20, 31), (24, 32), (26, 30)])
+    if quoi == 'runes': runes(im, ph)
     if quoi == 'eau_pres':
         ruban(im, DEVANT, ph)
     if quoi == 'gouttes':
@@ -243,7 +278,7 @@ def couches(im, quoi, ph=0):
     return im
 
 
-ORDRE = ('eau_loin', 'traine', 'pieds', 'jupe', 'manche_loin', 'bras_loin', 'eau_haut', 'cou', 'buste', 'manche_pres', 'eau_pres', 'oreille_loin', 'tete', 'gouttes')
+ORDRE = ('eau_loin', 'traine', 'pieds', 'jupe', 'manche_loin', 'bras_loin', 'eau_haut', 'cou', 'buste', 'manche_pres', 'bras_pres', 'runes', 'eau_pres', 'oreille_loin', 'tete', 'gouttes')
 def dessine(quoi=ORDRE, ph=0):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
