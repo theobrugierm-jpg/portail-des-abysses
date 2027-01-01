@@ -344,6 +344,13 @@ Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
 **Eris, gardienne du Phare des Brumes (validée par Théo le 23/12/2026) : ses retours, valables pour tous.** Script : `../eris/eris.py`.
 - Des aplats trop larges paraissent « simplistes » : dessiner plis, mèches et doigts au pixel, viser des aplats d'environ 2,5 px de large en moyenne.
 - Une main n'est jamais une boule : poing aux doigts marqués sur le bord, main ouverte ou main au repos (`POING`, `OFFRE`, `REPOS` dans `outils/villageois/villageois.py`). [retour de Théo, 27/12]
+- **Main ouverte** (trois planches de mains partagées par Théo le 01/01/2027, auteurs inconnus : méthode seulement, jamais les pixels). Exemples : `MAIN_HAUT` et `MAIN_BAS` dans `../naia/naia.py`.
+  - Quatre doigts et un pouce, toujours comptés avant de montrer. Doigt = 1 px clair, 3 à 5 px de long, avec son propre contour. [M]
+  - **Jamais un peigne** : doigts en éventail, hauteurs différentes, majeur le plus long, deux doigts serrés et les autres écartés ; on voit le décor entre eux. [M]
+  - Le creux entre deux doigts est sombre en haut et s'éclaircit vers la paume. [M]
+  - Paume = une grande zone claire, une seule ombre du côté du petit doigt ou du talon ; le pouce part de côté, plus bas que les doigts. [M]
+  - Les deux mains d'un personnage ne sont pas le miroir l'une de l'autre. [M]
+  - Le coude se voit : un angle net, une pointe sombre dessous. [retour de Théo, 01/01/2027]
 - Un personnage corpulent garde des épaules, une taille et des jambes : le ventre avance, le corps ne devient pas un rond. [27/12]
 - Un objet porté à l'épaule passe à côté de la tête : il ne croise ni le cou ni le visage. [27/12]
 - Une arme ne sépare jamais la main de son avant-bras : poignet et manchette restent visibles, dans l'axe du bras.
