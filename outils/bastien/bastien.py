@@ -26,23 +26,24 @@ FOURRURE = R('241a18 4e3c34 7c6654 b09a80')
 V = (None, 'A', 'B', 'C')
 TETE = """
 .................
-.................
-.......hhhhh.....
-.....hhikkkihh...
-....hiikjjjkiih..
-...hiikjjjjkkil..
-...hiikkjjjkkjCl.
-..hiiiikuCCkkCCl.
-..hiiikuCCCCkCCCl
-..hiii8CCCCCCCCCl
-...hi87CnnnCCnnnl
-...lC78mtWCCtWCl.
-...lm78CTtCuTtCl.
-....l788CCuuCCCl.
-....l67878888787.
-.....67887777887.
-......667788776..
-........66666....
+........hhhh.....
+......hhikkihh...
+.....hiikjjkiih..
+....hiikjjjjkkh..
+....hikkjjjjkkl..
+...hiikkjjkkuCCl.
+...hiikuCkkCCCCl.
+...hiikuCCCCCCCl.
+...hii8CCCCCCCCl.
+...hi87CnnCCnnnl.
+...lC78tWCCtWCCl.
+...lm78TtCuTtCCl.
+....l78CCCuCCCl..
+....l678CCuCCC7..
+.....6788888887..
+......678777787..
+......66788876...
+.......666666....
 """
 COU = """
 .llmmmmm..
@@ -202,9 +203,9 @@ def tonneau(im):
     g(im, cx - 2, cy + 1, '.bb.\nb32b\nb21b\n.bb.', {'b': BRONZE[0], '3': BRONZE[3], '2': BRONZE[2], '1': BRONZE[1]})
 
 
-def bouclier(im):
+def bouclier(im, cx=14, cy=38, r=12.3):
     """Bouclier taillé dans un fond de tonneau, cerclé de fer."""
-    cx, cy, r = 14, 38, 12.3; p = im.load()
+    p = im.load()
     for x in range(N):
         for y in range(N):
             d = math.hypot(x - cx, y - cy); s = (x - cx) * .5 - (y - cy) * .85
@@ -219,10 +220,47 @@ def bouclier(im):
 
 
 # ------------------------------------------------ corps
+JAMBES_2 = """
+....RSMMMMMMMMMSR.......
+....RSMMMMMKMSMMR.......
+....RSMMMMKMSRSMMR......
+...RSMMMMMKMSRSMMKR.....
+...RSMMMMKMMSRSMMKSR....
+...RSMMMMKMSR.RSMMKR....
+...RSMMMKMMSR.RSMMKSR...
+...RSMMMKMMSR..RSMMKR...
+...RSMMMKMSR...RSMMKSR..
+..RSMMMMKMSR...RSMMMKR..
+..RSMMMKMMSR....RSMMKSR.
+..RSMMMKMSR.....RSMMKSR.
+..RSMMMMMSR.....RSMMMMR.
+..RSSMMMMSR.....RSSMMMSR
+..RSMMMMSR.......RSMMMSR
+..RSSMMMSR.......RSSMMSR
+...RSMMMSR.......RSMMSR.
+"""
+BOTTES_2 = """
+..qQjjjjJq......qQjjjjJq.
+..qQQjjjJq......qQQjjjJq.
+...qQjjJq........qQjjJq..
+...qQjjJq........qQjjJq..
+...qQjJq.........qQjJq...
+...qQjJq.........qQjJq...
+...qQjJq.........qQjJq...
+...qQjjQq........qQjjQq..
+...qQjjjjqq......qQjjjjqq
+...qQQjjjJJq.....qQQjjjJJ
+....qqqqqqqq......qqqqqqq
+"""
+MONTE = {'A': 3, 'B': 5, 'C': 3}                   # jambes allongées en forme 2 ; B : silhouette élancée (Théo, 01/01/2027 : « trop trapu »)
 def jambes(im, pan, bottes, grand):
     l = T.JAMBES.strip('\n').split('\n')[:12]; d = dict(zip('RSMK', pan))
     if grand: l = [l[i] for i in (0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 9, 10, 11)]
     g(im, 14, 52 - len(l), '\n'.join(l), d); g(im, 14, 52, L.BOTTES, dict(zip('qQjJ', bottes)))
+
+
+def jambes_elancees(im, pan, bottes):
+    g(im, 14, 35, JAMBES_2, dict(zip('RSMK', pan))); g(im, 14, 52, BOTTES_2, dict(zip('qQjJ', bottes)))
 
 
 def torse(im, r, ceinture=CUIR):
@@ -234,6 +272,8 @@ def boucle(im): g(im, 25, 37, L.BOUCLE, {**dict(zip('BNEP', BRONZE)), 'V': CUIR[
 
 
 CUISSES = [(18, 37), (37, 37), (39, 45), (33, 47), (28, 44), (22, 47), (16, 45)]
+CUISSES_2 = [(20, 37), (34, 37), (36, 46), (31, 45), (27, 48), (23, 45), (18, 46)]
+TORSE_2 = [(20, 24), (33, 24), (35, 28), (33, 37), (21, 37), (18, 29)]
 TORSE = [(19, 24), (33, 24), (36, 28), (35, 37), (19, 37), (17, 29)]
 
 
@@ -272,11 +312,14 @@ def bras(im, v, f, cote):
     if loin:
         if v == 'C' and f == 1:                                     # chope levée
             membre(im, [(38, 33.5, 2.8), (43.5, 29, 2.4)], nu); membre(im, [(33, 28.5, 3.9), (37, 32.5, 3.6)], manche); return
+        if v == 'B' and f == 2:
+            membre(im, [(39.5, 35, 2.4), (45, 35.5, 2.1)], avant); membre(im, [(33, 28, 3.2), (38, 34.4, 2.9)], manche); point(im, BRONZE[2], (42, 34), (42, 35), (42, 36)); return
         membre(im, [(39.5, 34, 2.8), (45, 33.5, 2.4)], avant); membre(im, [(33, 28.5, 3.8), (38, 33.8, 3.6)], nu if v == 'A' and f == 1 else manche)
         if f == 2: point(im, BRONZE[2], (42, 32), (42, 33), (42, 34), (42, 35))
         return
     if v == 'C' and f == 1:                                         # bras passé autour du tonnelet
         membre(im, [(15.5, 36, 3), (21, 42, 2.6)], nu); membre(im, [(19, 28.5, 4), (15.5, 34, 3.7)], manche); g(im, 19, 40, T.POING, POING); return
+    if v == 'B' and f == 2: membre(im, [(19, 28, 3.3), (14.5, 34.5, 2.9)], manche); return
     if v == 'C': membre(im, [(19, 28.5, 3.9), (15, 34, 3.5)], manche); return
     if v == 'B' and f == 1:                                         # marteau au bout du bras, le long du corps
         membre(im, [(15.5, 36, 3), (15.5, 42.5, 2.4)], nu); membre(im, [(19, 28.5, 4), (16, 34.5, 3.7)], manche)
@@ -292,17 +335,17 @@ def couche(quoi, v, f):
     im = Image.new('RGBA', (N, N)); k = v + str(f)
     if quoi == 'dos':
         if k == 'A2': forme(im, [(17, 27), (34, 27), (22, 44), (18, 54), (12, 51), (6, 55), (7, 45), (11, 34)], R('4c2c10 94601c d09838 f0cc70'), plis=(((16, 30), (10, 52)), ((20, 30), (15, 50))), sombre=.3, clair=.55)
-        if k == 'B2': forme(im, [(16, 26), (34, 26), (24, 42), (21, 50), (17, 46), (14, 54), (11, 47), (6, 50), (9, 36)], FOURRURE, plis=(((15, 30), (11, 46)), ((20, 30), (16, 46))), motif=lambda x, y, t: FOURRURE[max(1, t - 1)] if (x * 2 + y * 3) % 7 == 0 else None)
+        if k == 'B2': forme(im, [(17, 26), (33, 26), (24, 46), (22, 57), (18, 53), (15, 61), (12, 54), (8, 57), (10, 38)], FOURRURE, plis=(((15, 30), (11, 46)), ((20, 30), (16, 46))), motif=lambda x, y, t: FOURRURE[max(1, t - 1)] if (x * 2 + y * 3) % 7 == 0 else None)
     if quoi == 'arme':
         if f == 2: lance(im, 'A', prise=OLIVE) if v == 'B' else lance(im, v)          # croc courbe préféré par Théo (01/01/2027)
         else: {'A': masse, 'B': pieu, 'C': chope}[v](im)
     if quoi == 'jambes':
-        jambes(im, {'A1': BRUN, 'B1': ARDOISE, 'C1': TERRE, 'A2': BRUN, 'B2': BRUN, 'C2': ARDOISE}[k], {'A2': CUIR, 'B1': CUIR}.get(k, SOMBRE), f == 2)
+        if k == 'B2': jambes_elancees(im, BRUN, SOMBRE)
+        else: jambes(im, {'A1': BRUN, 'B1': ARDOISE, 'C1': TERRE, 'A2': BRUN, 'B2': BRUN, 'C2': ARDOISE}[k], {'A2': CUIR, 'B1': CUIR}.get(k, SOMBRE), f == 2)
         if k == 'A2':
             for x in (17, 33): g(im, x, 49, '.aaa.\nabcca\nabdca\nabcca\n.abca\n.abca\n..aa.', dict(zip('abcd', BRONZE)))
         if k == 'B2':
-            for x in (17, 32):
-                for y in (52, 55): point(im, FOURRURE[3], *[(x + i, y) for i in range(0, 5, 2)]); point(im, FOURRURE[2], *[(x + i, y) for i in range(1, 5, 2)])
+            for x in (17, 31): point(im, FOURRURE[3], *[(x + i, 52) for i in range(0, 6, 2)]); point(im, FOURRURE[2], *[(x + i, 52) for i in range(1, 6, 2)], *[(x + i, 53) for i in range(0, 6, 2)])
         if k == 'C2':
             for x in (17, 33): g(im, x, 49, '.aaa.\nabcda\nabdca\n.aba.\n..a..', dict(zip('abcd', ACIER[:4])))
     if quoi == 'buste':
@@ -335,33 +378,35 @@ def couche(quoi, v, f):
                 g(im, 25, 28, '..a.b.\n.aab..\ncdcdc.\ndcdcd.\n.cdc..\n..d...', dict(a=OLIVE[3], b=OLIVE[2], c=BRONZE[3], d=BRONZE[2]))
             else:
                 r = {'A': BRIQUE, 'B': OLIVE}[v]; 
-                for pts, cy in ((CUISSES, 39), (TORSE, 24)):
+                for pts, cy in ((CUISSES if v == 'A' else CUISSES_2, 39), (TORSE if v == 'A' else TORSE_2, 24)):
                     c = Image.new('RGBA', (N, N)); forme(c, pts, r, motif=rivets(r) if v == 'A' else None)
                     if v == 'B': L.fines(c, lambda x, y: r + [hx('c0cc84')], 28, 9, cy)
                     L.lisere(c) if v == 'A' else None; im.alpha_composite(c)
-            g(im, 19, 36, 'qQjjJJjjjjJjQQq\nqQQjjjjjjjjQQQq\nqqqqqqqqqqqqqqq', dict(zip('qQjJ', CUIR))); boucle(im)
+            g(im, 20, 36, 'qQjjJJjjjjJQq\nqQQjjjjjjjQQq\nqqqqqqqqqqqqq', dict(zip('qQjJ', CUIR))) if v == 'B' else g(im, 19, 36, 'qQjjJJjjjjJjQQq\nqQQjjjjjjjjQQQq\nqqqqqqqqqqqqqqq', dict(zip('qQjJ', CUIR)))
+            boucle(im)
     if quoi == 'bras_loin': bras(im, v, f, 'loin')
-    if quoi == 'main_loin': g(im, *((42, 23) if k == 'C1' else (44, 30)), T.POING, POING)
+    if quoi == 'main_loin': g(im, *((42, 23) if k == 'C1' else (44, 32) if k == 'B2' else (44, 30)), T.POING, POING)
     if quoi == 'sous' and k == 'C1': tonneau(im)
     if quoi == 'bras_pres': bras(im, v, f, 'pres')
     if quoi == 'dessus':
         if k == 'A2': g(im, 12, 24, EPAULE, dict(zip('abcdefg', [BRIQUE[0], BRIQUE[1], BRIQUE[2], BRIQUE[3], BRONZE[1], BRONZE[2], BRONZE[3]])))
-        if k == 'B2': g(im, 11, 24, MACHOIRE, dict(zip('abcdw', IVOIRE[:4] + [IVOIRE[4]])))
+        if k == 'B2': 
+            g(im, 12, 24, MACHOIRE, dict(zip('abcdw', IVOIRE[:4] + [IVOIRE[4]]))); bouclier(im, 12, 41, 10.6)
         if k == 'C2':
             g(im, 12, 24, EPAULE, dict(zip('abcdefg', [CUIR[0], CUIR[1], CUIR[2], CUIR[3], CUIR[0], CUIR[1], CUIR[2]]))); bouclier(im)
     if quoi == 'col':
         if k == 'A1': g(im, 21, 23, '.abccccccba.\nabcddcccddba\n.aabbbccbaa.\n...aaaaaa...', dict(zip('abcd', LIN)))
         if k == 'A2': g(im, 21, 23, '.abccddccba.\nabcddddccdba\n.aabbccbbaa.\n...aaaaaa...', dict(zip('abcd', BRONZE)))
         if k == 'B2':
-            g(im, 17, 21, """
-..a..a.......a..a...
-.aba.ba.....abaaba..
-abcbacbaaaaabcbacba.
-abcdcdcbcbcbcdcdcba.
-.abcdcdcdcdcdcdcba..
-aabacbcdcbcdcbcabaa.
-...a.abacbabca.a....
-......a.aba.a.......
+            g(im, 18, 22, """
+..a..a.....a..a..
+.aba.ba...abaaba.
+abcbacbaaabcbacba
+.bcdcdcbcbcdcdcb.
+aabcdcdcdcdcdcbaa
+..abacdcbdcbaba..
+....a.abcba.a....
+.......a.a.......
 """, dict(zip('abcd', FOURRURE)))
             g(im, 22, 28, 'q.........q\n.q.w.w.w.q.\n..qwqwqwq..\n...i.w.i...\n.....i.....', dict(q=CUIR[1], w=IVOIRE[4], i=IVOIRE[2]))
         if k == 'C2': g(im, 21, 23, '.abccddccba.\nabcdcdcdcdba\n.aabcbcbcba.\n...aaaaaa...', dict(zip('abcd', ACIER[:4])))
@@ -375,7 +420,7 @@ def dessine(v, f, souffle=0):
     """souffle = 1 : la tête et le col descendent d'un pixel (respiration)."""
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        dy = (-3 if f == 2 and c not in ('arme', 'jambes') else 0) + (souffle if c in ('tete', 'col') else 0) + (c == 'tete')
+        dy = (-MONTE[v] if f == 2 and c not in ('arme', 'jambes') else 0) + (souffle if c in ('tete', 'col') else 0) + (c == 'tete')
         im.alpha_composite(decale(couche(c, v, f), dy))
     return im
 
