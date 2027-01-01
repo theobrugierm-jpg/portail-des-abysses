@@ -132,6 +132,7 @@ const Sons = (() => {
   montrer();
 
   return {
+    allume: () => actif,
     chapitre(id) { chapitre = id; },
     jouer,
     lieu(id) { if (id !== decor) { decor = id; accorder(); chanter(); guetter(); } },

@@ -121,6 +121,7 @@ const App = (() => {
 
   // ---------- affichage ----------
   function afficher() {
+    Ouverture.fermer();                           // on change d'écran pendant l'introduction : elle s'arrête
     const { parts, livre, film } = lire();
     const menu = parts[0] === 'aventure' ? !['1', '2', '3'].includes(parts[1]) && 'parties' : parts[0] === 'credits' ? 'credits' : !parts.length && !livre && !film && 'accueil';
     if (menu) {

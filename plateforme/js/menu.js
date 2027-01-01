@@ -35,7 +35,7 @@ const Menu = (() => {
   function parties() {
     return '<h1 class="menu-titre petit">L’Aventure d’Elodie</h1><p class="menu-sous">Choisis une partie. Elle se sauvegarde toute seule pendant que tu joues.</p>' +
       (Aventure.peutGarder() ? '' : '<p class="menu-alerte">Ton navigateur bloque les sauvegardes : ta partie sera perdue en quittant la page.</p>') +
-      `<div class="menu-slots">${Aventure.parties().map(partie).join('')}</div><a class="menu-retour" href="#/">← Menu principal</a>`;
+      `<div class="menu-slots">${Aventure.parties().map(partie).join('')}</div><p class="menu-bas"><button class="menu-archive" data-menu="intro">▶ Revoir l’introduction</button><a class="menu-retour" href="#/">← Menu principal</a></p>`;
   }
 
   // Auteurs à citer : obligatoire pour les musiques (licence CC BY 4.0). Tout nouvel emprunt CC BY s'ajoute ici.
@@ -77,6 +77,7 @@ const Menu = (() => {
   }
   corps.addEventListener('click', e => {
     const b = e.target.closest('[data-menu]'); if (!b) return;
+    if (b.dataset.menu === 'intro') { Ouverture.jouer(() => b.focus({ preventScroll: true })); return; }
     const n = aSupprimer;
     if (b.dataset.menu === 'demander') { aSupprimer = +b.dataset.n; dessiner('[data-menu=garder]'); }
     else { if (b.dataset.menu === 'effacer') Aventure.supprimer(n); aSupprimer = 0; dessiner(`a[href="#/aventure/${n}"], [data-n="${n}"]`); }
