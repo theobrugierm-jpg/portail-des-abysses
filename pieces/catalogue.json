@@ -68359,6 +68359,136 @@
    "usage": "Épaulière d'argent à deux fils d'or"
   },
   {
+   "nom": "bastien_f1_complet",
+   "famille": "personnages",
+   "source": "bastien",
+   "forme": "F1",
+   "fichier": "nos-sprites/bastien/bastien_f1_complet.png",
+   "largeur": 45,
+   "hauteur": 62,
+   "usage": "Bastien, l'artisan : poseur de clôtures, pieu et marteau (sprite entier, forme 1)"
+  },
+  {
+   "nom": "bastien_f2_complet",
+   "famille": "personnages",
+   "source": "bastien",
+   "forme": "F2",
+   "fichier": "nos-sprites/bastien/bastien_f2_complet.png",
+   "largeur": 54,
+   "hauteur": 62,
+   "usage": "Bastien, l'artisan : tenue de combat, lance à croc de monstre et bouclier (sprite entier, forme 2)"
+  },
+  {
+   "nom": "lance_bastien",
+   "famille": "armes",
+   "source": "bastien",
+   "forme": "objet",
+   "fichier": "nos-sprites/bastien/lance_bastien.png",
+   "largeur": 57,
+   "hauteur": 59,
+   "usage": "Lance de Bastien : croc de monstre courbe, virole de bronze, poignée bleu marine (objet 64×64)"
+  },
+  {
+   "nom": "bastien_tete",
+   "famille": "visage",
+   "source": "bastien",
+   "forme": "F1",
+   "fichier": "nos-sprites/bastien/bastien_tete.png",
+   "largeur": 13,
+   "hauteur": 18,
+   "usage": "Tête de Bastien : cheveux rasés, golfes creusés, pattes marquées, barbe noire taillée"
+  },
+  {
+   "nom": "bastien_pieu",
+   "famille": "armes",
+   "source": "bastien",
+   "forme": "F1",
+   "fichier": "nos-sprites/bastien/bastien_pieu.png",
+   "largeur": 11,
+   "hauteur": 62,
+   "usage": "Pieu de clôture taillé en pointe, anneau de corde"
+  },
+  {
+   "nom": "bastien_marteau",
+   "famille": "armes",
+   "source": "bastien",
+   "forme": "F1",
+   "fichier": "nos-sprites/bastien/bastien_marteau.png",
+   "largeur": 24,
+   "hauteur": 13,
+   "usage": "Marteau tenu le long du corps, poing fermé"
+  },
+  {
+   "nom": "bastien_gilet",
+   "famille": "tissus",
+   "source": "bastien",
+   "forme": "F1",
+   "fichier": "nos-sprites/bastien/bastien_gilet.png",
+   "largeur": 21,
+   "hauteur": 18,
+   "usage": "Gilet olive ouvert, corde en bandoulière"
+  },
+  {
+   "nom": "bastien_jambes",
+   "famille": "pieds",
+   "source": "bastien",
+   "forme": "F1",
+   "fichier": "nos-sprites/bastien/bastien_jambes.png",
+   "largeur": 24,
+   "hauteur": 23,
+   "usage": "Pantalon bleu ardoise et bottes de cuir"
+  },
+  {
+   "nom": "bastien_f2_bouclier",
+   "famille": "armure",
+   "source": "bastien",
+   "forme": "F2",
+   "fichier": "nos-sprites/bastien/bastien_f2_bouclier.png",
+   "largeur": 21,
+   "hauteur": 21,
+   "usage": "Bouclier taillé dans un fond de tonneau, quartiers bleu marine et écrus"
+  },
+  {
+   "nom": "bastien_f2_tabard",
+   "famille": "armure",
+   "source": "bastien",
+   "forme": "F2",
+   "fichier": "nos-sprites/bastien/bastien_f2_tabard.png",
+   "largeur": 21,
+   "hauteur": 30,
+   "usage": "Gambison écru et tabard bleu marine à l'épi doré"
+  },
+  {
+   "nom": "bastien_f2_epauliere",
+   "famille": "armure",
+   "source": "bastien",
+   "forme": "F2",
+   "fichier": "nos-sprites/bastien/bastien_f2_epauliere.png",
+   "largeur": 11,
+   "hauteur": 8,
+   "usage": "Épaulière de fer à trois lames"
+  },
+  {
+   "nom": "bastien_f2_foulard",
+   "famille": "tissus",
+   "source": "bastien",
+   "forme": "F2",
+   "fichier": "nos-sprites/bastien/bastien_f2_foulard.png",
+   "largeur": 13,
+   "hauteur": 9,
+   "usage": "Foulard ocre noué, pan sur la poitrine"
+  },
+  {
+   "nom": "bastien_f2_jambes",
+   "famille": "pieds",
+   "source": "bastien",
+   "forme": "F2",
+   "fichier": "nos-sprites/bastien/bastien_f2_jambes.png",
+   "largeur": 23,
+   "hauteur": 28,
+   "usage": "Jambes longues, bottes à bandes molletières"
+  },
+  {
    "nom": "carte_varennes_v6",
    "famille": "carte entière",
    "source": "carte",
@@ -70415,6 +70545,10 @@
   "theo": {
    "nom": "Théo, le pêcheur de Salvène : quatre formes et ses lances",
    "note": "Dessiné par Claude (outils/theo/), visage compris. Lignée validée par Théo le 30/12/2026."
+  },
+  "bastien": {
+   "nom": "Bastien, l'artisan : forme de base, tenue de combat et sa lance",
+   "note": "Dessiné par Claude (outils/bastien/), sur la carrure de Théo. Validé par Théo le 01/01/2027."
   },
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",

@@ -634,6 +634,22 @@ def definitions():
             ('f4-cape', 'tissus', 'Longue cape qui devient de l\'eau', 'F4'),
             ('f4-epaule', 'armure', 'Épaulière d\'argent à deux fils d\'or', 'F4')):
         c = ouvre('theo-pieces/' + nom); ajoute('theo', 'theo_' + nom.replace('-', '_'), fam, usage, forme, c, tout(c, c.load()))
+    # ---------------- Bastien, l'artisan, meilleur ami de Théo, validé le 01/01/2027 (dessin : outils/bastien/) ----------------
+    for i, n in enumerate(('poseur de clôtures, pieu et marteau', 'tenue de combat, lance à croc de monstre et bouclier'), 1):
+        c = ouvre('bastien-f%d' % i); ajoute('bastien', 'bastien_f%d_complet' % i, 'personnages', 'Bastien, l\'artisan : %s (sprite entier, forme %d)' % (n, i), 'F%d' % i, c, tout(c, c.load()))
+    c = ouvre('lance-bastien'); ajoute('bastien', 'lance_bastien', 'armes', 'Lance de Bastien : croc de monstre courbe, virole de bronze, poignée bleu marine (objet 64×64)', 'objet', c, tout(c, c.load()))
+    for nom, fam, usage, forme in (
+            ('tete', 'visage', 'Tête de Bastien : cheveux rasés, golfes creusés, pattes marquées, barbe noire taillée', 'F1'),
+            ('pieu', 'armes', 'Pieu de clôture taillé en pointe, anneau de corde', 'F1'),
+            ('marteau', 'armes', 'Marteau tenu le long du corps, poing fermé', 'F1'),
+            ('gilet', 'tissus', 'Gilet olive ouvert, corde en bandoulière', 'F1'),
+            ('jambes', 'pieds', 'Pantalon bleu ardoise et bottes de cuir', 'F1'),
+            ('f2-bouclier', 'armure', 'Bouclier taillé dans un fond de tonneau, quartiers bleu marine et écrus', 'F2'),
+            ('f2-tabard', 'armure', 'Gambison écru et tabard bleu marine à l\'épi doré', 'F2'),
+            ('f2-epauliere', 'armure', 'Épaulière de fer à trois lames', 'F2'),
+            ('f2-foulard', 'tissus', 'Foulard ocre noué, pan sur la poitrine', 'F2'),
+            ('f2-jambes', 'pieds', 'Jambes longues, bottes à bandes molletières', 'F2')):
+        c = ouvre('bastien-pieces/' + nom); ajoute('bastien', 'bastien_' + nom.replace('-', '_'), fam, usage, forme, c, tout(c, c.load()))
     return P
 
 
@@ -667,6 +683,8 @@ def main():
                              'Compte gratuit : un usage commercial demanderait l\'offre payante du générateur.'},
         'theo': {'nom': 'Théo, le pêcheur de Salvène : quatre formes et ses lances',
                  'note': 'Dessiné par Claude (outils/theo/), visage compris. Lignée validée par Théo le 30/12/2026.'},
+        'bastien': {'nom': 'Bastien, l\'artisan : forme de base, tenue de combat et sa lance',
+                    'note': 'Dessiné par Claude (outils/bastien/), sur la carrure de Théo. Validé par Théo le 01/01/2027.'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
