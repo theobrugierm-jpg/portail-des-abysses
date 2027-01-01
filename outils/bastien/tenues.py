@@ -5,6 +5,7 @@ import os, sys
 import bastien as B
 from bastien import Image, N, R, L, T, g, forme, membre, point, decale, CUIR, BRONZE, OLIVE, LIN, ARDOISE, BRUN, SOMBRE, ACIER, TERRE, IVOIRE
 FORET = R('12241c 24483a 3c6e48 68985a a8c480')     # écailles
+MARINE = R('0a1026 17244a 243864 42598a')           # tenue 3, retenue par Théo le 01/01/2027 en bleu marine
 OCRE = R('4c2c10 94601c d09838 f0cc70')
 ECRU = R('5c4c44 a8987c d8ccac f4ecd4')
 CAPUCHE = """
@@ -96,7 +97,7 @@ def piece(quoi, t):
                 y = 34 - abs(x - 27) // 2; point(im, BRONZE[1 if x < 23 else 3 if 25 < x < 30 else 2], (x, y))
         if t == 3:
             forme(im, [(20, 37), (34, 37), (37, 47), (17, 47)], ECRU, motif=matelas); forme(im, B.TORSE_2, ECRU, motif=matelas)
-            forme(im, [(22, 24), (32, 24), (32, 38), (34, 51), (28, 53), (21, 51), (22, 38)], OLIVE, plis=(((24, 40), (23, 50)), ((30, 40), (31, 51))), sombre=.25, clair=.7)
+            forme(im, [(22, 24), (32, 24), (32, 38), (34, 51), (28, 53), (21, 51), (22, 38)], MARINE, plis=(((24, 40), (23, 50)), ((30, 40), (31, 51))), sombre=.25, clair=.7)
             for x in range(22, 34): point(im, OCRE[2 if x > 24 else 1], (x, 51 + (25 < x < 30) - (x < 23 or x > 32)))
             g(im, 24, 41, EPI, dict(a=OCRE[2], b=OCRE[3]))
         ceinture(im)
@@ -117,12 +118,13 @@ def piece(quoi, t):
         if t == 3: g(im, 12, 24, EPAULIERE, dict(zip('abcd', ACIER[:4])))
         c = Image.new('RGBA', (N, N)); B.bouclier(c, 12, 41, 10.6)
         if t == 2: fond_bouclier(c, lambda x, y: FORET)
-        if t == 3: fond_bouclier(c, lambda x, y: OLIVE if (x < 12) == (y < 41) else ECRU)
+        if t == 3: fond_bouclier(c, lambda x, y: MARINE if (x < 12) == (y < 41) else ECRU)
         im.alpha_composite(c)
     elif quoi == 'col':
         if t == 1: g(im, 18, 22, CAPUCHE, dict(zip('abcd', OLIVE)))
         if t == 2: g(im, 21, 23, '.abccddccba.\nabcddddccdba\n.aabbccbbaa.\n...aaaaaa...', dict(zip('abcd', BRONZE)))
         if t == 3: g(im, 20, 23, ECHARPE, dict(zip('abcd', OCRE)))
+    elif quoi == 'arme' and t == 3: B.lance(im, 'A', prise=MARINE)
     else: im = B.couche(quoi, 'B', 2)
     return im
 
@@ -135,5 +137,11 @@ def dessine(t, souffle=0):
     return im
 
 
+def base_marine():
+    """Forme de base avec le gilet bleu marine, pour que les deux formes aillent ensemble (proposition de Claude)."""
+    vert, B.OLIVE = B.OLIVE, MARINE; im = B.dessine('B', 1); B.OLIVE = vert; return im
+
+
 if __name__ == '__main__':
     for t in (1, 2, 3): dessine(t).save(os.path.join(sys.argv[1], 'bastien-tenue%d.png' % t))
+    base_marine().save(os.path.join(sys.argv[1], 'bastien-base-marine.png'))
