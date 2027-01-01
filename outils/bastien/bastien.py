@@ -1,6 +1,7 @@
 """Bastien, l'artisan, meilleur ami de Théo le pêcheur (Salvène) : trois propositions, chacune en forme 1 (métier) et forme 2 (combat).
 Même carrure que Théo : mannequin et outils de dessin repris de outils/theo/ ; tête, tenues, outils et lances à dent de monstre dessinés ici.
-A = le maçon (terre cuite), B = le poseur de clôtures (olive), C = le bon vivant (raisin).
+A = le maçon (terre cuite), B = le poseur de clôtures (olive ; RETENU pour la forme 1 le 01/01/2027), C = le bon vivant (raisin).
+Forme de combat retenue et export des sprites : tenues.py.
 Usage : python3 outils/bastien/bastien.py dossier -> bastien-a1.png, a2, b1…, lance-bastien-a.png…"""
 import math, os, sys
 from PIL import Image, ImageDraw

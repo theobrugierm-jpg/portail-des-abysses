@@ -1,6 +1,8 @@
-"""Bastien, forme de combat : trois tenues proposées à Théo le 01/01/2027, sur la silhouette élancée de bastien.py (même tête, même lance, même bouclier).
-1 = cuir du chasseur, 2 = écailles et fil d'or, 3 = gambison et tabard à l'épi doré.
-Usage : python3 outils/bastien/tenues.py dossier -> bastien-tenue1.png à bastien-tenue3.png"""
+"""Bastien, l'artisan, meilleur ami de Théo le pêcheur : lignée validée par Théo le 01/01/2027.
+Forme 1 : le poseur de clôtures (proposition B de bastien.py). Forme 2 : tenue de combat 3, gambison écru et tabard bleu marine à l'épi doré,
+lance à croc de monstre, bouclier taillé dans un fond de tonneau. Les tenues 1 (cuir) et 2 (écailles) n'ont pas été retenues.
+Usage : python3 outils/bastien/tenues.py -> outils/sprites-ia/bastien-f1, -f2, -attente, bastien-pieces/ et lance-bastien.png
+        python3 outils/bastien/tenues.py dossier -> les trois tenues proposées. Puis relancer outils/pieces/decouper_sprites.py"""
 import os, sys
 import bastien as B
 from bastien import Image, N, R, L, T, g, forme, membre, point, decale, CUIR, BRONZE, OLIVE, LIN, ARDOISE, BRUN, SOMBRE, ACIER, TERRE, IVOIRE
@@ -137,11 +139,25 @@ def dessine(t, souffle=0):
     return im
 
 
-def base_marine():
-    """Forme de base avec le gilet bleu marine, pour que les deux formes aillent ensemble (proposition de Claude)."""
-    vert, B.OLIVE = B.OLIVE, MARINE; im = B.dessine('B', 1); B.OLIVE = vert; return im
+def attente(f):
+    """Respiration, 4 images de 0,2 s : la tête et le col descendent d'un pixel."""
+    p = Image.new('RGBA', (4 * N, N))
+    for i, s in enumerate((0, 1, 1, 0)): p.paste(B.dessine('B', 1, s) if f == 1 else dessine(3, s), (i * N, 0))
+    return p
+
+
+def retenu(d):
+    os.makedirs(os.path.join(d, 'bastien-pieces'), exist_ok=True); ici = lambda *n: os.path.join(d, *n)
+    for f, im in ((1, B.dessine('B', 1)), (2, dessine(3))): im.save(ici('bastien-f%d.png' % f)); attente(f).save(ici('bastien-f%d-attente.png' % f))
+    lance = Image.new('RGBA', (N, N)); B.lance(lance, 'A', (3, 60), (60, 3), 1.55, MARINE); lance.save(ici('lance-bastien.png'))
+    for n, c in (('tete', 'tete'), ('pieu', 'arme'), ('gilet', 'buste'), ('jambes', 'jambes')): B.couche(c, 'B', 1).save(ici('bastien-pieces', n + '.png'))
+    b = B.couche('bras_pres', 'B', 1); b.paste((0, 0, 0, 0), (0, 0, N, 38)); b.save(ici('bastien-pieces', 'marteau.png'))
+    for n, c in (('tabard', 'buste'), ('foulard', 'col'), ('jambes', 'jambes')): piece(c, 3).save(ici('bastien-pieces', 'f2-%s.png' % n))
+    h = Image.new('RGBA', (N, N)); B.bouclier(h, 12, 41, 10.6); fond_bouclier(h, lambda x, y: MARINE if (x < 12) == (y < 41) else ECRU); h.save(ici('bastien-pieces', 'f2-bouclier.png'))
+    e = Image.new('RGBA', (N, N)); g(e, 12, 24, EPAULIERE, dict(zip('abcd', ACIER[:4]))); e.save(ici('bastien-pieces', 'f2-epauliere.png'))
 
 
 if __name__ == '__main__':
-    for t in (1, 2, 3): dessine(t).save(os.path.join(sys.argv[1], 'bastien-tenue%d.png' % t))
-    base_marine().save(os.path.join(sys.argv[1], 'bastien-base-marine.png'))
+    if len(sys.argv) < 2: retenu(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia'))
+    else:
+        for t in (1, 2, 3): dessine(t).save(os.path.join(sys.argv[1], 'bastien-tenue%d.png' % t))
