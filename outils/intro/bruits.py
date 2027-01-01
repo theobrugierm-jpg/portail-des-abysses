@@ -24,10 +24,11 @@ lit(filtre(libre(4), 4000, 'low'), ((0, 0), (1, 1), (6, .5), (9.3, 0)), .014)
 lit(filtre(libre(30), 6000, 'low'), ((8.7, 0), (9.6, 1), (15.4, 1), (16.6, 0)), .030)
 m = libre(32); [coup(t, filtre(m, 4500, 'low'), f, x, 1.4) for t, f, x in ((10.2, .05, .4), (13.6, .035, -.4))]
 lit(libre(33), ((15.8, 0), (17, .8), (22, .8), (23.4, 0)), .010); lit(libre(34), ((22.8, 0), (24, 1), (29.2, 1), (30.4, 0)), .012); lit(libre(15), ((22.8, 0), (24, 1), (29.2, 1), (30.4, 0)), .010)
-en = libre(52); [coup(t, filtre(en, 5000, 'low'), f, .5) for t, f in ((30.7, .07), (34.0, .05))]
+# Ardance : le feu du foyer et le marteau sur l'enclume, aux instants de plans.py (COUP = 1,25 s, frappe à 80 %)
+lit(filtre(libre(75), 5000, 'low'), ((29.8, 0), (31, 1), (36.2, 1), (37.4, 0)), .016); en = libre(52)[int(.59 * F):]; [coup(30 + 1.25 * (i + .8), filtre(en, 5500, 'low'), .075 + .012 * (i % 2), -.15, 1.1) for i in range(6)]
 # les pas de la troupe : un coup sourd et le gravier, d'abord loin, puis tout près
 u = np.arange(int(.22 * F)) / F; tambour = (np.sin(math.tau * (52 * u + 1.4 * (1 - np.exp(-u * 30)))) * np.exp(-u * 17))[:, None] * (1, 1); gr = filtre(libre(70), 2600, 'low')
-for i, t in enumerate(np.arange(31.0, 44.4, .5)): k = np.interp(t, (31, 36, 37.5, 42.5, 44.4), (.25, .4, .7, 1, 0)); coup(t, tambour, .16 * k + 1e-4, 0); coup(t, gr[int((.3 + .45 * (i % 9)) * F):], .05 * k + 1e-4, .3 * (-1) ** i, .3)
+for i, t in enumerate(np.arange(37.5, 44.4, .5)): k = np.interp(t, (31, 36, 37.5, 42.5, 44.4), (.25, .4, .7, 1, 0)); coup(t, tambour, .16 * k + 1e-4, 0); coup(t, gr[int((.3 + .45 * (i % 9)) * F):], .05 * k + 1e-4, .3 * (-1) ** i, .3)
 lit(filtre(libre(75), 6000, 'low'), ((43.8, 0), (45.2, .7), (48, 1), (51, 1), (52.6, 0)), .050); lit(libre(76), ((44, 0), (46, 1), (51, 1), (52.4, 0)), .016)
 lit(filtre(libre(6), 2500, 'low'), ((51.6, 0), (53, 1), (63.5, .8), (65.6, 0)), .018); co = libre(37); [coup(t, co, f, x, 1.8) for t, f, x in ((58.2, .05, -.5), (62.8, .06, .5))]
 lit(libre(28), ((64.6, 0), (65.8, 1), (70.2, 1), (71.6, 0)), .022)

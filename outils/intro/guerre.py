@@ -41,7 +41,7 @@ def marche():
         for i in range(24):
             x = 210 + 40 * t - i * 24 + 3 * math.sin(i * 5); q = int(t * 10 + i * 3) % 8; y = y2[int(np.clip(x + c, 0, LARGE - 1))] + 2
             if not -40 < x < W + 40: continue
-            if i % 7 == 2: m, a, b, p = HA[q]; silhouette(im, m, x, y, (36, 16, 32), (200, 84, 60)); etendard(im, int(x - a + p[0]), int(y + 2 - m.shape[0] + p[1]), t, 30, 17, DRAP, -1, i)
+            if i % 7 == 2: m, a, b, p = HA[q]; silhouette(im, m, x, y, (36, 16, 32), (200, 84, 60)); etendard(im, int(x - a + p[0]), int(y + 2 - m.shape[0] + p[1]), t, 30, 17, DRAP, -1, i, 'ardance')
             else: silhouette(im, (S2 if i % 3 else S2b)[q], x, y, (36, 16, 32), (200, 84, 60))
         coller(im, A3, -int(cam * 1.0) + 30)
         for j in range(26): a = (j * .137 + t * .16) % 1; x = (j * 83 + 90 * t * (.5 + j % 3 * .3)) % W; y = 262 - 130 * a; im[int(y), int(x)] = (255, 150 + j % 3 * 30, 80)
@@ -158,7 +158,7 @@ def serment():
         for j in range(9): q = x + d * 38; im[y - 20 + j, min(q, q + d * (9 - j)):max(q, q + d * (9 - j)) + 1] = co[1]
         for mx, mh in ((-18, 62), (12, 74)):
             im[y - 11 - mh:y - 11, x + mx:x + mx + 2] = co[0]
-            for j in range(mh - 22): b = 15 + int(5 * math.sin(math.pi * (j + 4) / (mh - 14))); z = y - 16 - mh + 14 + j; im[z, x + mx - b:x + mx + b] = c[2]; im[z, x + mx - b:x + mx - b + 7] = c[1]; (mh - 22) // 3 < j < (mh - 22) // 3 + 9 and im.__setitem__((z, slice(x + mx - 6, x + mx + 7)), c[3])
+            for j in range(mh - 22): b = 15 + int(5 * math.sin(math.pi * (j + 4) / (mh - 14))); z = y - 16 - mh + 14 + j; im[z, x + mx - b:x + mx + b] = c[2]; im[z, x + mx - b:x + mx - b + 7] = c[1]; j == (mh - 22) // 2 + 5 and signe(im, 'ardance' if s == 0 else 'erigne', x + mx + 2, z - 4, c[3])
             etendard(im, x + mx, y - 11 - mh, t, 15, 7, [c[0], c[3], c[3]], -1, mx)
         for j in range(1, 20): w = 34 - j; q = int(3 * math.sin(j * 1.1 + t * 2.2)); im[y + j, x - w + q:x + w + q] = np.uint8(im[y + j, x - w + q:x + w + q] * .68 + co[1] * .32)
     a, b = rvb('5e1420 c8a49c ecd0bc a82a28'), rvb('16382e a8b8a4 dce4cc 2c6a44')
@@ -170,24 +170,26 @@ def serment():
     return image
 
 
-# ---------- L'acte : deux cires, et une place vide ----------
+# ---------- L'acte : les armes des deux royaumes en tête, deux sceaux, et une place vide ----------
 @plan
 def acte():
     yy, xx = np.mgrid[0:H, 0:W]; g = N.bruit(H, W, 3, 22, 3); f = N.bruit(H, W, 4, 3, 1.5); PI, PA, EN = rvb('2a2634 3a3644 4e4856 645c68 7a707a 92868a'), rvb('a8845a c8a474 dcbc8a ead0a0 f2dcb2 f8e8c8'), (92, 62, 54)
     im0 = PI[np.clip(np.round(2.3 + .6 * g + .3 * f), 0, 5).astype(int)]; x0, x1, y0, y1 = 66, 414, 14, 250; bo = 2.2 * N.bruit(1, W, 7, 5)[0]; bv = 2.2 * N.bruit(1, H, 8, 5)[0]; k = (yy > y0 + bo + 7) & (yy < y1 + bo + 7) & (xx > x0 + bv[:, None] + 6) & (xx < x1 + bv[:, None] + 6); im0[k] = PI[0]
     pa = (yy > y0 + bo) & (yy < y1 + bo) & (xx > x0 + bv[:, None]) & (xx < x1 + bv[:, None]); e = np.minimum.reduce([yy - y0 - bo, y1 + bo - yy, xx - x0 - bv[:, None], x1 + bv[:, None] - xx]); im0[pa] = PA[np.clip(np.round(3.6 + .35 * g + .12 * f - 2.2 * np.exp(-np.maximum(e, 0) / 5)), 0, 5).astype(int)][pa]
     r = random.Random(6)
-    for i, y in enumerate(range(52, 128, 9)):                  # écriture illisible : des mots, pas des lettres
-        x = 104 + (16 if i == 0 else 0); fin = 376 if i < 7 else 260
+    for i, y in enumerate(range(52, 124, 9)):                  # écriture illisible : des mots, pas des lettres
+        x = 150 if i < 3 else 104; fin = 334 if i < 3 else 376 if i < 7 else 250
         while x < fin:
             n = r.randint(7, 24)
             for q in range(x, min(fin, x + n)): a = int(round(1.1 * math.sin(q * 1.7) + .6 * math.sin(q * .7 + i))); im0[y + a, q] = EN; (q * 7 + i) % 11 == 0 and im0.__setitem__((slice(y - 4, y), q), EN)
             x += n + 4
     for x in range(150, 330): im0[36 + int(1.5 * math.sin(x * .09)), x] = (150, 52, 46)
     for x in range(196, 284): im0[30:34, x] = (150, 52, 46) if (x * 5) % 9 < 5 else im0[30, x]
-    im0[168, 92:388] = (168, 120, 88)
-    CI = {'or': rvb('6a3c14 a86a1c d89a2c f0c050 fce08c'), 'verte': rvb('10302a 1c5040 2c7050 4c9468 84c08c'), 'grise': rvb('6e6a70 8c888c')}; LX = {'or': 150, 'verte': 240, 'grise': 330}; CY = 206; R = 23
-    EMB = {'or': lambda a, b: (np.abs(b - 4) < 3) & (np.abs(a) < 10) | ((b < 3) & (b > -8) & (np.abs(np.mod(a + 10, 10) - 5) > (b + 8) * .42) & (np.abs(a) < 10)), 'verte': lambda a, b: (np.hypot(a, b + 3) < 7.5) | ((np.abs(a) < 1.7) & (b > 3) & (b < 11)) | ((np.abs(b - 11) < 1.1) & (np.abs(a) < 5)), 'grise': lambda a, b: (b < 8) & (b > -9) & (np.abs(a + 2) < (b + 9) * .72) | ((b < 8) & (b > -2) & (np.abs(a - 7) < (b + 3) * .6))}
+    im0[134, 92:388] = (168, 120, 88)
+    sys.path.insert(0, os.path.join(ICI, '..', 'blasons')); import blasons
+    for n, x in (('ardance-a', 76), ('erigne-a', 348)): coller(im0, blasons.ecu(n), x, 18)
+    CI = {'or': rvb('6a3c14 a86a1c d89a2c f0c050 fce08c'), 'verte': rvb('10302a 1c5040 2c7050 4c9468 84c08c'), 'grise': rvb('6e6a70 8c888c')}; LX = {'or': 150, 'verte': 240, 'grise': 330}; CY = 168; R = 23
+    EMB = {'or': lambda a, b: (np.abs(b - 6) < 2.2) & (np.abs(a) < 10.5) | (b <= 4) & (b > -9) & (np.minimum(np.minimum(np.abs(a), np.abs(a + 9)), np.abs(a - 9)) < (b + 9) * .36) & (np.abs(a) < 10.5), 'verte': lambda a, b: (np.hypot(a, b + 3) < 7.5) | ((np.abs(a) < 1.7) & (b > 3) & (b < 11)) | ((np.abs(b - 11) < 1.1) & (np.abs(a) < 5)), 'grise': lambda a, b: (b < 8) & (b > -9) & (np.abs(a + 2) < (b + 9) * .72) | ((b < 8) & (b > -2) & (np.abs(a - 7) < (b + 3) * .6))}
     def vide(im, n, op=1.):
         a, b = xx - LX[n], yy - CY; d = np.hypot(a, b); k = (np.abs(d - R) < .7) & (np.mod(np.arctan2(b, a) * R / 4, 1) < .6); im[k] = (176, 136, 100); z = EMB[n](a, b); c = z & ~nd.binary_erosion(z); im[c] = (190, 150, 112)
     def cire(im, n, s, marque):
@@ -207,7 +209,7 @@ def acte():
         for n, d in DEP.items():
             u = t - d
             if 0 < u < 1.5: sceau(im, n, 190 * (1 - u / .3) ** 2 if u < .3 else 0 if u < .85 else 190 * ((u - .85) / .65) ** 2)
-        k = rampe(t, 5.6, 7.2); fl = .5 + .5 * math.sin(t * 5) * math.sin(t * 3.1); cx, cy = 200 + 130 * k, 120 + 86 * k; d = np.hypot(xx - cx, (yy - cy) * 1.25); l = np.clip(1.06 - np.maximum(0, d - (190 - 128 * k) - 3 * fl) / (210 - 90 * k), .34, 1); l = np.round(l * 14) / 14
+        k = rampe(t, 5.6, 7.2); fl = .5 + .5 * math.sin(t * 5) * math.sin(t * 3.1); cx, cy = 200 + 130 * k, 120 + 48 * k; d = np.hypot(xx - cx, (yy - cy) * 1.25); l = np.clip(1.06 - np.maximum(0, d - (190 - 128 * k) - 3 * fl) / (210 - 90 * k), .34, 1); l = np.round(l * 14) / 14
         im = np.uint8(np.clip(im * l[..., None] * np.array((1.04, .97, .84)), 0, 255)); return im
     return image
 

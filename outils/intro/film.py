@@ -10,11 +10,11 @@ IPS = 30
 PARTITION = [('carte', 9), ('salvene', 7), ('lumen', 7), ('erigne', 7), ('ardance', 7), ('marche', 7), ('brule', 8), ('hivers', 13), ('serment', 6), ('acte', 9), ('printemps', 7), ('morne', 7), ('combe', 16)]
 TEXTES = [                                                     # début, fin (secondes dans le film), lignes
     (1.4, 4.9, ['Varennes. Un seul continent, cinq royaumes…']), (5.2, 8.7, ['… et des frontières que seules les hirondelles ignorent.']),
-    (9.8, 15.4, ['À l’ouest, Salvène vit de la mer, du sel et du vent.']), (16.8, 22.4, ['À l’est, Lumen garde les livres et le savoir.']),
-    (23.8, 29.4, ['Au centre, Erigne tient debout', 'entre ses forêts et ses montagnes.']), (30.8, 36.4, ['Au sud, l’Empire d’Ardance forge ses armes', 'et forme ses soldats.']),
-    (38.2, 43.2, ['Un jour, l’Empire franchit la frontière d’Erigne.']), (45.4, 51.0, ['Les villages de la lisière brûlèrent les premiers.']),
-    (53.0, 57.6, ['Puis la guerre s’arrêta dans la neige des cols.']), (59.4, 63.8, ['Elle y resta sept hivers.']), (65.8, 70.4, ['À bout de forces, l’Empire proposa un armistice.']),
-    (71.8, 75.6, ['Le roi d’Erigne y mit sa cire. La Forêt aussi.']), (76.6, 79.6, ['La Montagne, jamais.']), (81.6, 86.0, ['Dix-huit ans ont passé.']), (99.6, 104.8, ['En Erigne, on appelle cela la paix.'])]
+    (9.8, 15.4, ['À l’ouest, Salvène vit de la mer, du sel et du vent.']), (16.8, 22.4, ['À l’est, Lumen, terre de livres et de savoir.']),
+    (23.8, 29.4, ['Au centre, Erigne tient debout', 'entre ses forêts et ses montagnes.']), (30.8, 36.4, ['Au sud, l’Empire d’Ardance a dompté le feu :', 'nul n’égale ses forgerons ni ses verriers.']),
+    (38.2, 43.2, ['Un jour, l’Empire d’Ardance', 'franchit la frontière d’Erigne.']), (45.4, 51.0, ['Les villages de la lisière brûlèrent les premiers.']),
+    (53.0, 57.6, ['Puis la guerre s’embourba dans la neige des cols.']), (59.4, 63.8, ['Elle y resta sept hivers.']), (65.8, 70.4, ['À bout de forces, l’Empire proposa un armistice.']),
+    (71.6, 75.8, ['Le roi d’Erigne signa,', 'soutenu par les gens de la forêt.']), (76.3, 79.7, ['Ceux de la montagne refusèrent.']), (81.6, 86.0, ['Dix-huit ans ont passé.']), (99.6, 104.8, ['En Erigne, on appelle cela la paix.'])]
 DEBUTS = np.cumsum([0] + [d for _, d in PARTITION]); FIN = int(DEBUTS[-1]); FONDU = .5
 NOIR = {'morne': .9, 'combe': .7}                              # ces plans s'ouvrent depuis le noir, les autres en fondu enchaîné
 prets = {}

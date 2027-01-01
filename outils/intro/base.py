@@ -134,7 +134,7 @@ def soldat(h, pas, arme='lance', sens=1, bras=0., clair=None, graine=0):
     return m, cx, sol, (mn[0], mn[1] - 24 * k)
 
 
-def etendard(im, x, y, t, l, h, c, sens=-1, graine=0):
+def etendard(im, x, y, t, l, h, c, sens=-1, graine=0, nom=None):
     """Drapeau au vent, accroché en (x, y) ; c = trois tons."""
     for i in range(l):
         u = i / l; o = (1.6 + 2.2 * u) * u * math.sin(t * 5.5 - i * .42 + graine); a = int(round(y + o + 1.5 * u * u * 4)); hh = int(h * (1 - .12 * u)); X = int(x + sens * i); pente = math.cos(t * 5.5 - i * .42 + graine)
@@ -143,7 +143,17 @@ def etendard(im, x, y, t, l, h, c, sens=-1, graine=0):
         if 0 <= X < im.shape[1]:
             for j in range(hh):
                 if abs(j - hh / 2) < coupe: continue
-                if 0 <= a + j < im.shape[0]: im[a + j, X] = c[1 + (pente > .35) - (pente < -.5)]
+                sg = nom and SIGNES[nom]; u_, v_ = i - (l * .46 - 3.5), j - (hh / 2 - 4.5); or_ = sg and 0 <= u_ < 7 and 0 <= v_ < 9 and sg[int(v_)][int(u_)] == '#'
+                if 0 <= a + j < im.shape[0]: im[a + j, X] = (246, 200, 92) if or_ else c[1 + (pente > .35) - (pente < -.5)]
+
+
+# petits signes des drapeaux et des voiles, tirés des blasons (outils/blasons/) : la flamme d'Ardance, le chêne d'Erigne
+SIGNES = {'ardance': ('...#...', '..##...', '..###..', '.####.#', '.######', '##.####', '##..###', '.##.##.', '..###..'), 'erigne': ('..###..', '.#####.', '#######', '#######', '.#####.', '...#...', '...#...', '..###..', '.#.#.#.')}
+def signe(im, nom, x, y, c, sens=1):
+    """Pose un signe de 7 × 9 centré en (x, y)."""
+    for j, l in enumerate(SIGNES[nom]):
+        for i, q in enumerate(l[::sens]):
+            if q == '#' and 0 <= y - 4 + j < im.shape[0] and 0 <= x - 3 + i < im.shape[1]: im[y - 4 + j, x - 3 + i] = c
 
 
 FEU = rvb('7a1c1c c8341c f06a20 fca434 ffdc74 fffbe0')
