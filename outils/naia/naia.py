@@ -1,7 +1,7 @@
-"""Elfe d'eau, sprite de combat 64x64 (proposition du 01/01/2027, d'après une image d'inspiration de Théo ; nom et histoire à trouver).
+"""Naïa, mage d'eau de Port-Salvène, sprite de combat 64x64 (01/01/2027, d'après une image d'inspiration de Théo).
 Trois traits : longues oreilles, carré noir à raie, grandes manches blanches ; un ruban d'eau suit ses mains.
 Construite par couches (ORDRE) pour pouvoir l'animer. Règles : outils/sprites-ia/GUIDE-STYLE.md. Tout est dessiné ici.
-Usage : python3 outils/elfe-eau/elfe_eau.py [dossier, par défaut outils/sprites-ia] -> elfe-eau.png, elfe-eau-attente.png, elfe-eau-pieces/*.png"""
+Usage : python3 outils/naia/naia.py [dossier, par défaut outils/sprites-ia] -> naia.png, naia-attente.png, naia-pieces/*.png"""
 import math, os, sys
 from PIL import Image, ImageDraw
 N = 64
@@ -98,27 +98,30 @@ BUSTE = """
 ...pPPPgyygggPp...
 """
 MAIN_HAUT = """
-...m.mm...
-..mCmCm.m.
-..mCmCmmCm
-..mCuCumCm
-mm.mCCuCul
-mCmmCCCCul
-.mCCCCCul.
-..muCCul..
-...muCul..
-...muCul..
+.....m.....
+...mmCmm...
+..mCmCmCm..
+..mCmCmCmm.
+m.mCmCmCmCm
+CmmCCCCCmCm
+mCCCCCCCCCm
+.mCCCuuCCm.
+..muCCCul..
+...muCul...
+...muCul...
 """
 MAIN_BAS = """
-.......mm.
-....mmCCCm
-..mmCCCCCC
-.mCCCCCCCl
-mCCmCCmCCl
-lCmCCmCCul
-.llCmCCul.
-...llCul..
-....lll...
+.....m.......
+...mmCmm.....
+..mClClCm....
+.mmClClCm....
+mClClClCm....
+mClClClCm..mm
+mCCCCCCCm.mCm
+.mCCCCCCCmCCl
+..mCCCCCCCCl.
+...lCCCCCll..
+....llCCu....
 """
 PIED = """
 .RSSMR...
@@ -193,7 +196,7 @@ def ruban(im, pts, phase=0):
         p[x, y] = EAU[0 if bas and v < .6 else 1 if bas else 4 if haut and v < .4 else 3 if haut else 4 if v < .1 else 3 if v < .28 else 2 if v < .72 else 1]
 
 
-BRAS = [(22, 30, 3.3), (18.5, 36, 3), (14.5, 40.3, 2.6), (11, 43, 2.1)]
+BRAS = [(22, 30, 3.2), (19, 38, 2.9), (10, 34, 2.1)]
 def membre(im, pts):
     """Bras nu : lumière en haut à droite, ombre dessous, contour brun."""
     val = {}
@@ -212,8 +215,8 @@ def membre(im, pts):
 
 # runes du bras, de l'épaule aux doigts :
 # une tige suit l'axe du bras, de courtes branches partent d'un côté puis de l'autre
-RUNES = [(21, 32), (21, 33), (20, 34), (19, 35), (18, 36), (18, 37), (17, 38), (16, 39), (15, 40), (14, 41), (13, 42), (12, 42), (11, 43), (10, 43), (9, 44), (8, 44)]
-SIGNES = {2: [(21, 35), (21, 36)], 4: [(17, 35), (17, 34)], 6: [(18, 39), (18, 40)], 8: [(14, 39), (14, 38)], 10: [(14, 43)], 12: [(10, 42)]}   # rang sur la tige : branche
+RUNES = [(21, 32), (21, 33), (21, 34), (20, 35), (20, 36), (19, 37), (18, 38), (17, 38), (16, 37), (15, 37), (14, 36), (13, 36), (12, 35), (11, 35), (10, 34), (9, 33), (9, 32), (8, 31), (7, 30)]
+SIGNES = {2: [(22, 35), (22, 36)], 4: [(19, 35), (19, 34)], 8: [(16, 36), (17, 35)], 10: [(14, 37)], 12: [(12, 34), (13, 33)], 16: [(10, 31)], 17: [(6, 32), (7, 32)]}   # rang sur la tige : branche
 RUNE = R('1450b4 2c8cf4 7cd8fc e4fcff')
 def runes(im, ph):
     """La lumière descend le bras : un éclat blanc avance le long de la vague et fait un tour par boucle."""
@@ -253,7 +256,7 @@ def couches(im, quoi, ph=0):
         galon(im, [(47, 34), (48, 38), (47, 44), (45, 49)])
     if quoi == 'bras_loin':
         forme(im, [(43, 29), (47, 29), (47, 35), (45, 37), (42, 35)], PEAU[:4], [(1, (44, 30), (43, 35)), (3, (46, 29), (46, 35))])
-        grille(im, 39, 19, MAIN_HAUT)
+        grille(im, 39, 18, MAIN_HAUT)
     if quoi == 'eau_haut':
         ruban(im, HAUT, ph)
     if quoi == 'buste': grille(im, 22, 25, BUSTE)
@@ -263,7 +266,7 @@ def couches(im, quoi, ph=0):
               [(1, (20, 32), (16, 44), (17, 50), (20, 44), (23, 34)), (1, (26, 33), (21, 49)), (3, (24, 38), (20, 48))])
         galon(im, [(15, 46), (16, 50), (19, 52)])
     if quoi == 'bras_pres':                                  # bras nu, de l'épaule à la main
-        membre(im, BRAS); grille(im, 4, 41, MAIN_BAS)
+        membre(im, BRAS); grille(im, 2, 24, MAIN_BAS); im.load()[19, 41] = im.load()[20, 41] = PEAU[0]
         forme(im, [(20, 26), (24, 25), (27, 27), (27, 30), (24, 32), (20, 31), (18, 29)], BLANC, [(3, (21, 27), (25, 27), (24, 29), (21, 29)), (1, (20, 30), (24, 31))])
         galon(im, [(18, 29), (20, 31), (24, 32), (26, 30)])
     if quoi == 'runes': runes(im, ph)
@@ -298,9 +301,9 @@ def attente(n=8):
 
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia')
-    os.makedirs(os.path.join(d, 'elfe-eau-pieces'), exist_ok=True)
-    dessine().save(os.path.join(d, 'elfe-eau.png'))
-    for c in ORDRE: dessine((c,)).save(os.path.join(d, 'elfe-eau-pieces', c + '.png'))
+    os.makedirs(os.path.join(d, 'naia-pieces'), exist_ok=True)
+    dessine().save(os.path.join(d, 'naia.png'))
+    for c in ORDRE: dessine((c,)).save(os.path.join(d, 'naia-pieces', c + '.png'))
     im = attente(); p = Image.new('RGBA', (len(im) * N, N))
     for i, k in enumerate(im): p.paste(k, (i * N, 0))
-    p.save(os.path.join(d, 'elfe-eau-attente.png'))
+    p.save(os.path.join(d, 'naia-attente.png'))
