@@ -147,8 +147,8 @@ def etendard(im, x, y, t, l, h, c, sens=-1, graine=0, nom=None):
                 if 0 <= a + j < im.shape[0]: im[a + j, X] = (246, 200, 92) if or_ else c[1 + (pente > .35) - (pente < -.5)]
 
 
-# petits signes des drapeaux et des voiles, tirés des blasons (outils/blasons/) : la flamme d'Ardance, le chêne d'Erigne
-SIGNES = {'ardance': ('...#...', '..##...', '..###..', '.####.#', '.######', '##.####', '##..###', '.##.##.', '..###..'), 'erigne': ('..###..', '.#####.', '#######', '#######', '.#####.', '...#...', '...#...', '..###..', '.#.#.#.')}
+# petits signes des drapeaux et des voiles, tirés des blasons (outils/blasons/) : le volcan devant le soleil d'Ardance, le chêne d'Erigne
+SIGNES = {'ardance': ('#..#..#', '.#...#.', '..###..', '.#####.', '.##.##.', '##.#.##', '..###..', '.#####.', '#######'), 'erigne': ('..###..', '.#####.', '#######', '#######', '.#####.', '...#...', '...#...', '..###..', '.#.#.#.')}
 def signe(im, nom, x, y, c, sens=1):
     """Pose un signe de 7 × 9 centré en (x, y)."""
     for j, l in enumerate(SIGNES[nom]):

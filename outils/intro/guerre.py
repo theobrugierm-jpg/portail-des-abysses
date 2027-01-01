@@ -187,7 +187,7 @@ def acte():
     for x in range(196, 284): im0[30:34, x] = (150, 52, 46) if (x * 5) % 9 < 5 else im0[30, x]
     im0[134, 92:388] = (168, 120, 88)
     sys.path.insert(0, os.path.join(ICI, '..', 'blasons')); import blasons
-    for n, x in (('ardance-a', 76), ('erigne-a', 348)): coller(im0, blasons.ecu(n), x, 18)
+    for n, x in ((blasons.RETENUS['ardance'], 76), (blasons.RETENUS['erigne'], 348)): coller(im0, blasons.ecu(n), x, 18)
     CI = {'or': rvb('6a3c14 a86a1c d89a2c f0c050 fce08c'), 'verte': rvb('10302a 1c5040 2c7050 4c9468 84c08c'), 'grise': rvb('6e6a70 8c888c')}; LX = {'or': 150, 'verte': 240, 'grise': 330}; CY = 168; R = 23
     EMB = {'or': lambda a, b: (np.abs(b - 6) < 2.2) & (np.abs(a) < 10.5) | (b <= 4) & (b > -9) & (np.minimum(np.minimum(np.abs(a), np.abs(a + 9)), np.abs(a - 9)) < (b + 9) * .36) & (np.abs(a) < 10.5), 'verte': lambda a, b: (np.hypot(a, b + 3) < 7.5) | ((np.abs(a) < 1.7) & (b > 3) & (b < 11)) | ((np.abs(b - 11) < 1.1) & (np.abs(a) < 5)), 'grise': lambda a, b: (b < 8) & (b > -9) & (np.abs(a + 2) < (b + 9) * .72) | ((b < 8) & (b > -2) & (np.abs(a - 7) < (b + 3) * .6))}
     def vide(im, n, op=1.):

@@ -1,5 +1,5 @@
 """Blasons des royaumes de Varennes, en pixel art 64×64 : écu, bannière et petit emblème pour les drapeaux.
-Deux versions par royaume (A et B) pour Ardance et Erigne.
+Deux versions par royaume (A et B) ; RETENUS = celles choisies par Théo le 01/01/2027, écrites aussi sans lettre (blason-ardance.png).
 Usage : python3 blasons.py DOSSIER      (demande numpy, scipy, Pillow)"""
 import math, os, sys
 import numpy as np
@@ -123,6 +123,7 @@ def erigne_b(im, h):
 COUTURE = poly([(0, 0), (34, 0), (34, 22), (28.5, 36), (34.5, 36), (29, 50), (33, 50), (31.5, 64), (0, 64)])
 CHAMPS = {'ardance-a': uni(CARMIN, losange), 'ardance-b': uni(CARMIN, losange), 'erigne-a': uni(SAPIN, losange), 'erigne-b': parti(SAPIN, ARDOISE, COUTURE)}
 FIGURES = {'ardance-a': ardance_a, 'ardance-b': ardance_b, 'erigne-a': erigne_a, 'erigne-b': erigne_b}
+RETENUS = {'ardance': 'ardance-b', 'erigne': 'erigne-a'}
 def ecu(nom): im, h = support(ECU, CHAMPS[nom]); FIGURES[nom](im, h); return im
 def drapeau(nom): im, h = support(banniere, CHAMPS[nom]); FIGURES[nom](im, h); return im
 
@@ -132,4 +133,6 @@ if __name__ == '__main__':
     for i, n in enumerate(FIGURES):
         for j, (s, f) in enumerate((('', ecu), ('-banniere', drapeau))):
             a = Image.fromarray(f(n)); a.save(f'{d}/blason-{n}{s}.png'); a.resize((512, 512), 0).save(f'{d}/blason-{n}{s}-x8.png'); b = a.resize((384, 384), 0); z.paste(b, (i * 400 + 8, j * 400 + 8), b); z.paste(a, (i * 400 + 2, j * 400 + 334), a)
-    z.save(f'{d}/apercu.png')
+    z.save(f'{d}/blasons-apercu.png')
+    for r, n in RETENUS.items():
+        for s, f in (('', ecu), ('-banniere', drapeau)): a = Image.fromarray(f(n)); a.save(f'{d}/blason-{r}{s}.png'); a.resize((512, 512), 0).save(f'{d}/blason-{r}{s}-x8.png')
