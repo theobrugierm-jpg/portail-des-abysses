@@ -146,27 +146,20 @@ def printemps(): return col_().printemps
 # ---------- L'Île du Serment ----------
 @plan
 def serment():
-    import importlib; importlib.reload(D); h = 'aube'; T = table(h); D.CIEL, D.NUAGE, D.TABLE = rvb(V.HEURES[h]['ciel']), rvb(V.HEURES[h]['nuage']), T; D.MER = rvb('3c4a74 4c6088 6678a0 8890b0 a8a4bc c4b8c8 dccad0 f2dad0 fff4e4'); hz = 128; p = D.Plan(LARGE, H, hz, (300, 102), lambda x: H + 40, 0, nuages=((90, 110, 150, 34, 34), (420, 92, 190, 44, 41), (860, 108, 160, 38, 48)))
-    yy, xx = np.mgrid[0:H, 0:LARGE]; il = np.zeros((H, LARGE), C.INDICE); y = 172 - 26 * np.exp(-(np.abs(X_ - 300) / 104.) ** 2.4) + onde(3, 9, 1.3) + onde(4, 2, .5) + 30 * (np.abs(X_ - 300) > 126); bas = 182 + 2 * np.sin(X_ / 9.) - 8 * np.clip((np.abs(X_ - 300) - 70) / 60., 0, 1); m = (yy >= y) & (yy < bas); g = N.bruit(H, LARGE, 7, 5, 3)
-    il[m] = P.tons('granit', N.taches(2.8 + .7 * g, (1.4, 2.4, 3.4), 7) + 1)[m]; k = m & (yy < y + 12 + 3 * g); il[k] = P.tons('pre', N.taches(3.3 + .6 * g, (2, 3, 4), 8) + 1)[k]
-    for i, a in enumerate(np.linspace(0, math.tau, 12)[:-1] + .2):      # le cercle de pierres
-        x, b, q = int(300 + 52 * math.cos(a)), int(158 + 7 * math.sin(a)), 22 + (i * 7) % 9; w = 4 + i % 2; il[b - q:b, x - w:x + w] = P.i('granit', 2); il[b - q:b, x + 1:x + w] = P.i('granit', 4); il[b - q:b, x - w] = P.i('granit', 0); il[b - q - 1, x - w + 1:x + w - 1] = P.i('granit', 3)
-    il[150:158, 292:309] = P.i('granit', 4); il[149, 290:311] = P.i('granit', 5); il[154:158, 292:309] = P.i('granit', 1)                   # la table de pierre
-    def navire(im, x, y, t, c, s):
-        y = int(y + 1.2 * math.sin(t * 1.1 + s)); x = int(x); co = rvb('2e1e2c 5a3a3c 845648'); d = 1 if s == 0 else -1
-        for j in range(11): w = 44 - int(j * 1.5); im[y - 11 + j, x - w + (3 if d > 0 else 0):x + w] = co[2 if j < 2 else 1 if j < 7 else 0]
-        for j in range(9): q = x + d * 38; im[y - 20 + j, min(q, q + d * (9 - j)):max(q, q + d * (9 - j)) + 1] = co[1]
-        for mx, mh in ((-18, 62), (12, 74)):
-            im[y - 11 - mh:y - 11, x + mx:x + mx + 2] = co[0]
-            for j in range(mh - 22): b = 15 + int(5 * math.sin(math.pi * (j + 4) / (mh - 14))); z = y - 16 - mh + 14 + j; im[z, x + mx - b:x + mx + b] = c[2]; im[z, x + mx - b:x + mx - b + 7] = c[1]; j == (mh - 22) // 2 + 5 and signe(im, 'ardance' if s == 0 else 'erigne', x + mx + 2, z - 4, c[3])
-            etendard(im, x + mx, y - 11 - mh, t, 15, 7, [c[0], c[3], c[3]], -1, mx)
-        for j in range(1, 20): w = 34 - j; q = int(3 * math.sin(j * 1.1 + t * 2.2)); im[y + j, x - w + q:x + w + q] = np.uint8(im[y + j, x - w + q:x + w + q] * .68 + co[1] * .32)
-    a, b = rvb('5e1420 c8a49c ecd0bc a82a28'), rvb('16382e a8b8a4 dce4cc 2c6a44')
+    import importlib, navires as NV; importlib.reload(D); h = 'aube'; T = table(h); D.CIEL, D.NUAGE, D.TABLE = rvb(V.HEURES[h]['ciel']), rvb(V.HEURES[h]['nuage']), T; D.MER = rvb('3c4a74 4c6088 6678a0 8890b0 a8a4bc c4b8c8 dccad0 f2dad0 fff4e4'); hz = 128; p = D.Plan(LARGE, H, hz, (300, 96), lambda x: H + 40, 0, nuages=((90, 110, 150, 34, 34), (420, 92, 190, 44, 41), (860, 108, 160, 38, 48)))
+    il = NV.ile(T); pied = np.array([np.nonzero(c)[0].max() if c.any() else 0 for c in il.T])
     def image(t):
-        im = p.fond(t * .6 + 2, .55)[:, 60:60 + W].copy(); q = int(4 * t); navire(im, 74 + 3.2 * t, 186, t, a, 0); navire(im, 418 - 3.2 * t, 190, t, b, 1); coller(im, T[il], -60, 0, il > 0)
-        for i in range(W):
-            if y[i + 60] < bas[i + 60]: z = int(bas[i + 60] + .9 * math.sin(t * 1.2 + i * .25)); im[z, i] = (255, 244, 232)
-        vol(im, t, -20 + 62 * t, 84 + 10 * math.sin(t * 1.3)); return im
+        im = p.fond(t * .6 + 2, .55)[:, 60:60 + W].copy()
+        for i in range(W):                                     # reflet brisé de l'île
+            b = pied[i + 60]
+            if not b: continue
+            j = np.arange(1, 26); q = np.clip(i + 60 + np.round(1.6 * np.sin(j * .9 + t * 2)).astype(int), 0, LARGE - 1); s = il[np.clip(b - (j * 1.5).astype(int), 0, H - 1), q]; k = (s > 0) & (j % 6 != 5); f = (.46 * (1 - j / 27.))[:, None]; y = b + j; im[y[k], i] = np.uint8(im[y[k], i] * (1 - f[k]) + (T[s[k]] * .7 + np.array((40, 44, 80)) * .3) * f[k])
+        coller(im, T[il], -60, 0, il > 0)
+        for i in range(W):                                     # écume au pied des rochers
+            b = pied[i + 60]
+            if b: z = int(b + .5 + .9 * math.sin(t * 1.2 + i * .25)); im[z, i] = (255, 246, 234); math.sin(i * .7 + t) > .2 and im.__setitem__((z + 1, i), (226, 218, 228))
+        NV.flotter(im, NV.navire_ardance(t, 1), 76 + 1.6 * t, 204, t, 0, True); NV.flotter(im, NV.navire_erigne(t, 1)[:, ::-1], 408 - 1.6 * t, 206, t, 2.1, False)
+        vol(im, t, -20 + 62 * t, 60 + 10 * math.sin(t * 1.3)); return im
     return image
 
 
