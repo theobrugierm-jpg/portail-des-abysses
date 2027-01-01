@@ -68364,8 +68364,8 @@
    "source": "bastien",
    "forme": "F1",
    "fichier": "nos-sprites/bastien/bastien_f1_complet.png",
-   "largeur": 44,
-   "hauteur": 61,
+   "largeur": 45,
+   "hauteur": 62,
    "usage": "Bastien, l'artisan : poseur de clôtures, pieu et marteau (sprite entier, forme 1)"
   },
   {
@@ -68405,7 +68405,7 @@
    "forme": "F1",
    "fichier": "nos-sprites/bastien/bastien_pieu.png",
    "largeur": 11,
-   "hauteur": 61,
+   "hauteur": 62,
    "usage": "Pieu de clôture taillé en pointe, anneau de corde"
   },
   {

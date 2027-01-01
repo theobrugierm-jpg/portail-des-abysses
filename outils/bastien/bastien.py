@@ -159,15 +159,35 @@ def masse(im):
     for x in (49, 50): p[x, 12] = BOIS[3]; p[x, 11] = BOIS[2]
 
 
+CHENE = R('26160e 4a2e1a 6c4628 90643a b48650 d0a670')
+FRAIS = R('7a4c26 b07c44 dcac6c f4d49c')              # bois fraîchement taillé
 def pieu(im):
-    """Pieu de clôture taillé en pointe, avec son anneau de corde."""
-    def bois(x, y, k):
-        if y < 13: return R('b88050 e4bc84')[k > 1]
-        return BOIS[1] if (x * 3 + y // 7) % 5 == 0 else None
-    forme(im, [(48, 2), (51, 9), (47, 62), (41, 62), (45, 9)], [BOIS[0], BOIS[1], BOIS[2], BOIS[3]], motif=bois, sombre=.3, clair=.6)
-    for y in range(17, 22):
-        for x in range(43, 52):
-            if im.getpixel((x, y))[3]: point(im, TERRE[0 if y in (17, 21) else 3 if (x + y) % 3 else 2], (x, y))
+    """Poteau de clôture équarri (repris le 01/01/2027, Théo : « retravaille mieux la poutre ») : droit, deux faces et leur arête,
+    veines longues, un nœud, corde, pointe taillée à la hache, pied noirci contre l'humidité."""
+    p = im.load(); X = 43; L_ = 9                       # colonnes : contour, face à l'ombre (2), arête, face éclairée (4), contour
+    TON = (0, 1, 1, 5, 4, 4, 4, 3, 0)
+    for y in range(12, 63):
+        for i in range(L_): p[X + i, y] = CHENE[TON[i]]
+    # quelques veines longues, jamais côte à côte : (colonne, début, fin, ton)
+    for i, a, b, t in ((5, 15, 19, 3), (6, 28, 30, 3), (5, 37, 41, 3), (6, 51, 57, 3), (4, 50, 54, 3), (7, 33, 40, 2), (7, 54, 58, 2), (1, 28, 37, 2), (2, 42, 52, 2), (1, 55, 58, 2)):
+        for y in range(a, b + 1): p[X + i, y] = CHENE[t]
+    g(im, X + 4, 43, '.bb\nbaab\nbaab\n.bb', dict(a=CHENE[1], b=CHENE[3]))           # nœud
+    for y in (30, 41, 53): p[X + 3, y] = CHENE[3]; p[X + 3, y + 1] = CHENE[4]           # arête ébréchée
+    # pointe : trois facettes claires, limite en dents
+    for y, (a, b) in enumerate(((4, 4), (4, 4), (3, 5), (3, 5), (3, 5), (2, 6), (2, 6), (2, 6), (1, 7), (1, 7), (1, 7), (0, 8), (0, 8)), 1):
+        for i in range(a, b + 1): p[X + i, y] = CHENE[0] if y == 1 or i in (a, b) and b > a else FRAIS[0 if i < 3 else 3 if i == 3 or (i == 4 and y < 7) else 2 if i < 6 else 1]
+    for i, h in ((1, 12), (2, 13), (3, 14), (4, 13), (5, 12), (6, 13), (7, 12)):
+        for y in range(h, 15): p[X + i, y] = CHENE[TON[i]]
+    # corde : deux tours torsadés, un nœud, un bout qui pend
+    for y in range(20, 27):
+        for i in range(-1, L_ + 1):
+            if i in (-1, L_) and y in (20, 23, 26): continue
+            p[X + i, y] = TERRE[0] if y in (20, 23, 26) or i in (-1, L_) else TERRE[1 if i < 3 and (i + y) % 3 else 1 if (i + y) % 3 == 0 else 3 if (i + y) % 3 == 1 else 2]
+    g(im, X + 4, 21, '.aaa.\nacdda\naccda\n.aaa.\n.aca.\n.ada.\n.aca.\n..a..', dict(a=TERRE[0], c=TERRE[2], d=TERRE[3]))
+    for y in range(58, 63):                             # pied passé au feu
+        for i in range(1, L_ - 1):
+            if y > 58 + (i % 3 == 1): p[X + i, y] = R('1a1210 2c201a 3c2c22 54402f')[0 if i < 3 else 3 if i == 3 else 2]
+    for i in range(L_): p[X + i, 62] = CHENE[0]
 
 
 def chope(im):
