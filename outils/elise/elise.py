@@ -1,6 +1,6 @@
 """Elise, mage de la Lumière à Lumen, sprite de combat 64x64 (fiche de Théo et photo d'inspiration, 02/01/2027).
 Trois traits : ondulations brunes et frange rideau, médaillon d'or qu'elle touche quand elle est tendue, tenue taillée.
-Pose : une main sur la hanche (assurance), l'autre au médaillon (pression). Trois tenues au choix : 'manteau', 'robe', 'tailleur'.
+Pose : une main sur la hanche (assurance), l'autre au médaillon (pression). Robe choisie par Théo ; quatre coupes : 'cape', 'epaules', 'redingote', 'longue'.
 Construite par couches (ORDRE) pour pouvoir l'animer. Règles : outils/sprites-ia/GUIDE-STYLE.md. Tout est dessiné ici.
 Usage : python3 outils/elise/elise.py dossier -> elise-<tenue>.png"""
 import math, os, sys
@@ -22,27 +22,26 @@ for r, l in ((CHEV, 'oabhH'), (PEAU, 'lmuCc'), (OR, 'xyz'), (IVOIRE, 'LADFX'), (
     C.update(zip(l, r))
 
 TETE = """
-......ooooo.......
-....oobhhbboo.....
-...obbhhhhhbbbo...
-..obbhHHhhbhhbbo..
-.oabhHHhhbbhHhbbo.
-.oabhHhhbhbbhHhbo.
-oabhhhbhbbhbbhhbo.
-oabhhbhbCbCbabhbo.
-oabhbhbCCbCCbbhbo.
-oabhbbbCcCCCCbbbo.
-oabhbbmmCCCCmmbbo.
-oabhbbnnnCCCnnnbo.
-oabhhuWTtCCCWTabo.
-oabhbuCTtCCCTtabo.
-obhhbhuCCCCuCCabo.
-obhbbhrCCCCCrhabo.
-oabhbbhCCCCClbhbo.
-.oabbbo.uCCl.obbo.
-..oabo...ll...oo..
+.....ooooo......
+...oobhhbboo....
+..obbhHhhbbbo...
+.obbhHhhbbhhbo..
+.obhHhbbabhHhbo.
+.obhHhbaCabhHbo.
+obhhhbaCCCabhhbo
+obhHbbCCcCCabhbo
+obhhbaCCCCCCabbo
+.obhbmmCCCCmmbo.
+.obhbnnnCCCnnno.
+.obhuWTtCCCWTao.
+obhhuCTtCCCTtabo
+obhhhuCCCCuCCbho
+obbhbrCCCCCrhbho
+.obbhbCCCCClhbo.
+..obbo.uCCl.obo.
+..oabo..ll..oo..
 """
-CLIN = {11: 'oabhbbCCCCCCCCCbo.', 12: 'oabhhunnnCCCnnabo.', 13: 'oabhbuCCCCCCCCabo.'}
+CLIN = {10: '.obhbCCCCCCCCbo.', 11: '.obhunnnCCCnnao.', 12: 'obhhuCCCCCCCCabo'}
 COU = """
 .lmml.
 .lmmul
@@ -52,35 +51,35 @@ lCCCCu
 """
 # longueurs ondulées : elles s'arrêtent aux épaules, pointes vers l'extérieur
 MECHE_PRES = """
-.oabhbbo.
-oabhhbao.
-oabhHbao.
-oabbhhbo.
-.oabhhbbo
-.oabbhHbo
-..oabhhbo
-.oabhhbo.
-.oabHbo..
-..oabbo..
-...ooo...
-"""
-MECHE_LOIN = """
-.oabbo.
-..oabho
-..oabHo
-.oabhbo
-.oabho.
-.oabbo.
-..oabo.
+.obhbo.
+obhhbo.
+obhbao.
+obbhbo.
+.obhhbo
+.oabhHo
+..obhbo
+.obhbo.
+.obhao.
+..obbo.
+...obo.
 ...oo..
 """
+MECHE_LOIN = """
+.obbo.
+..obho
+..obHo
+.obhbo
+.obho.
+..obo.
+..obo.
+...o..
+"""
 NUQUE = """
-oaaaaaaaaaaao
-oaaaaaaaaaaao
-.oaaaaaaaaaao
-.oaaaaaaaaaao
-.oaaaaaaaaao.
-..oaaoaaaao..
+oaaaaaaaaaao
+oaaaaaaaaaao
+.oaaaaaaaaao
+.oaaaaaaaao.
+..oaaoaaaao.
 """
 MAIN_HANCHE = """
 .lll..
@@ -158,87 +157,87 @@ def ligne(im, pts, c): ImageDraw.Draw(im).line(pts, fill=c)
 
 BRAS_PRES = [(26, 30, 2.3), (20, 36.5, 2), (23.5, 41, 1.7)]
 BRAS_LOIN = [(36.5, 30, 2.1), (39.5, 36.5, 2.1), (36, 35.5, 1.7)]
-TISSU = {'manteau': IVOIRE, 'robe': NUIT, 'tailleur': ANTHRA}
+LIE, PRUNE = R('1e0812 4a1428 7c2440 ac4660'), R('180c24 38204c 5a3674 8a5ca0')
+TISSU = {'cape': NUIT, 'epaules': NUIT, 'redingote': NUIT, 'longue': NUIT}
 
 
-def jambes(im, r):
-    membre(im, [(33.5, 43, 2.8), (35.5, 49, 2.3), (35.5, 56, 1.7)], r); grille(im, 33, 54, BOTTE)
-    membre(im, [(28.5, 43, 2.9), (27.5, 49, 2.3), (26.5, 56, 1.8)], r); grille(im, 23, 54, BOTTE)
+def buste_robe(im, T):
+    """Corsage cintré : clair à droite, une couture au milieu."""
+    forme(im, [(26, 29), (28, 28), (34, 28), (37, 29), (37, 34), (34, 38), (35, 40), (27, 40), (28, 38), (25, 34)], T,
+          [(1, (26, 30), (28, 39)), (3, (36, 31), (34, 38)), (1, (31, 35), (31, 39))])
 
 
-def couches(im, quoi, tenue, clin=False):
-    p = im.load(); T = TISSU[tenue]; I = IVOIRE
-    if quoi == 'nuque': grille(im, 25, 21, NUQUE)
-    if quoi == 'pan':                                                            # ce qui passe derrière les jambes
-        if tenue == 'manteau':
-            forme(im, [(26, 38), (37, 38), (41, 47), (43, 56), (38, 57), (24, 57), (18, 56), (21, 47)], [I[0], hx('2e2430'), I[1], I[2]], [(1, (28, 42), (35, 42), (40, 56), (22, 56)), (0, (30, 44), (29, 56)), (0, (33, 44), (34, 56))])
-        if tenue == 'tailleur':
-            forme(im, [(26, 38), (36, 38), (37, 46), (34, 48), (27, 48), (23, 47)], [T[0], T[0], T[1], T[2]])
-    if quoi == 'jambes':
-        if tenue == 'robe': grille(im, 32, 54, BOTTE); grille(im, 25, 54, BOTTE)
-        else: jambes(im, ANTHRA if tenue == 'manteau' else T)
+def couches(im, quoi, tenue, clin=False, T=None):
+    p = im.load(); T = T or TISSU[tenue]; I = IVOIRE
+    if quoi == 'nuque': grille(im, 26, 21, NUQUE)
+    if quoi == 'pan' and tenue == 'longue':                                      # longue cape derrière la robe
+        forme(im, [(25, 29), (38, 29), (42, 40), (46, 56), (40, 58), (24, 58), (14, 57), (19, 42)], I,
+              [(1, (23, 36), (18, 55), (22, 56), (26, 38)), (3, (21, 42), (16, 56)), (1, (40, 38), (42, 56)), (3, (41, 42), (44, 55))])
+        ourlet(im, 15, 45)
+    if quoi == 'jambes': grille(im, 32, 54, BOTTE); grille(im, 25, 54, BOTTE)
     if quoi == 'cou': grille(im, 29, 24, COU)
     if quoi == 'buste':
-        if tenue == 'manteau':
-            forme(im, [(28, 28), (35, 28), (35, 42), (27, 42)], ANTHRA, [(3, (33, 31), (33, 40)), (1, (29, 31), (29, 41))])   # gilet
-            for y in (36, 38, 40): p[32, y] = OR[1]
-            grille(im, 29, 27, 'LFXL\n.LFF\n..L.')
-        if tenue == 'robe':
-            forme(im, [(25, 29), (28, 28), (34, 28), (37, 29), (37, 34), (34, 38), (35, 40), (27, 40), (28, 38), (25, 34)], T, [(1, (26, 30), (28, 39)), (3, (36, 31), (34, 38)), (1, (31, 35), (31, 39))])
-            grille(im, 29, 27, 'lCCul\n.lCl.\n..l..')
-        if tenue == 'tailleur':
-            forme(im, [(25, 29), (28, 28), (34, 28), (37, 29), (37, 34), (34, 38), (35, 41), (27, 41), (28, 38), (25, 34)], T, [(1, (26, 30), (28, 40)), (3, (36, 31), (34, 38))])
-            grille(im, 28, 27, 'LFXXFL\n.LFXL.\n.LFDL.\n..LL..')                    # lavallière ivoire
+        buste_robe(im, T)
+        if tenue == 'epaules':                                                   # épaules nues, décolleté droit ourlé d'ivoire
+            forme(im, [(25, 30), (28, 28), (34, 28), (38, 30), (37, 33), (26, 33)], PEAU, [(3, (28, 30), (35, 30)), (2, (27, 31), (36, 31)), (4, (35, 29), (36, 30))])
+            p[29, 29] = p[34, 29] = PEAU[2]; grille(im, 29, 26, 'lCCu\nlCCCu\nlCCCul')
+            ligne(im, [(25, 33), (31, 34), (37, 33)], I[3]); ligne(im, [(26, 34), (31, 35), (36, 34)], I[1])
+        elif tenue == 'redingote': grille(im, 29, 27, 'LFXFL\n.LFL.')
+        else: grille(im, 29, 27, 'lCCul\n.lCl.\n..l..')
     if quoi == 'jupe':
-        if tenue == 'manteau':                                                   # deux pans cintrés, ouverts devant
-            forme(im, [(24, 29), (28, 28), (30, 33), (30, 40), (28, 48), (26, 56), (17, 55), (21, 46), (27, 39), (25, 34)], I,
-                  [(1, (25, 31), (28, 39)), (3, (28, 30), (29, 38)), (1, (26, 41), (22, 54), (19, 54), (23, 46)), (3, (28, 42), (25, 54)), (3, (24, 48), (22, 54))])
-            forme(im, [(35, 28), (38, 29), (37, 34), (35, 39), (40, 46), (43, 55), (37, 56), (35, 48), (34, 40), (33, 33)], I,
-                  [(3, (36, 30), (35, 38)), (3, (37, 43), (41, 54), (39, 54), (36, 46)), (1, (36, 46), (38, 55)), (1, (35, 39), (37, 41))])
-            for pts in ([(28, 29), (30, 33), (30, 40), (28, 48), (26, 56)], [(35, 29), (33, 33), (34, 40), (35, 48), (37, 56)]): ligne(im, pts, OR[1])
-            ourlet(im, 18, 26); ourlet(im, 37, 42)
-            for q in ((29, 31), (29, 44), (27, 52), (34, 31), (34, 44), (36, 52)): p[q] = OR[2]
-        if tenue == 'robe':
+        if tenue == 'epaules':                                                   # fourreau ajusté qui s'évase en corolle
+            forme(im, [(27, 39), (35, 39), (37, 44), (36, 50), (40, 55), (43, 59), (36, 60), (29, 60), (20, 59), (24, 54), (26, 49), (25, 44)], T,
+                  [(1, (26, 42), (27, 50), (22, 58), (26, 58), (29, 49), (28, 42)), (3, (35, 42), (35, 50), (41, 58), (38, 58), (34, 50)), (3, (31, 50), (29, 58)), (1, (33, 50), (34, 59)), (1, (32, 43), (31, 48))])
+            forme(im, [(27, 38), (34, 38), (36, 41), (31, 43), (26, 41)], I, [(1, (28, 40), (31, 41)), (3, (33, 39), (34, 40))])
+            forme(im, [(27, 41), (30, 42), (29, 53), (26, 52)], I, [(1, (27, 43), (27, 51)), (3, (29, 44), (28, 51))]); p[29, 41] = OR[2]; p[30, 41] = OR[1]
+            ourlet(im, 21, 42)
+        else:
             forme(im, [(27, 39), (35, 39), (38, 45), (40, 52), (42, 58), (36, 59), (29, 59), (22, 58), (23, 50), (24, 44)], T,
                   [(1, (26, 42), (24, 57), (27, 57), (28, 44)), (3, (35, 41), (38, 50), (40, 57), (38, 57), (36, 48)), (1, (32, 43), (33, 58)), (3, (30, 46), (29, 57)), (1, (35, 48), (36, 58))])
-            ourlet(im, 23, 41); ligne(im, [(27, 40), (35, 40)], OR[1]); p[31, 40] = p[32, 40] = OR[2]; p[31, 41] = OR[1]
-        if tenue == 'tailleur':                                                  # basque courte, double boutonnage
-            forme(im, [(27, 39), (31, 39), (30, 47), (22, 46), (24, 42)], T, [(1, (25, 42), (24, 45)), (3, (29, 41), (28, 46))])
-            forme(im, [(31, 39), (35, 39), (38, 42), (39, 46), (33, 47)], T, [(3, (36, 42), (37, 45)), (1, (33, 42), (34, 46))])
-            ourlet(im, 23, 29); ourlet(im, 34, 38); ligne(im, [(28, 39), (34, 39)], CUIR[2]); p[31, 39] = p[32, 39] = OR[2]
-            for y in (34, 36, 38): p[29, y] = p[33, y] = OR[1]
-            ligne(im, [(28, 30), (30, 33), (31, 37)], T[3]); ligne(im, [(35, 30), (33, 33)], T[3])
+            if tenue == 'redingote':                                             # jupon ivoire sous la robe ouverte
+                forme(im, [(31, 41), (33, 41), (37, 58), (34, 59), (29, 59), (27, 58)], [I[1]] + I[1:], [(1, (31, 45), (29, 57)), (3, (33, 47), (34, 57)), (1, (32, 50), (32, 58))])
+                ligne(im, [(30, 43), (26, 58)], OR[1]); ligne(im, [(34, 43), (38, 58)], OR[1])
+            ourlet(im, 23, 41); ligne(im, [(28, 40), (34, 40)], OR[1]); p[31, 40] = p[32, 40] = OR[2]
+            if tenue == 'redingote':
+                for y in (33, 35, 37): p[29, y] = p[32, y] = OR[1]
+            else: p[31, 41] = OR[1]
     if quoi == 'bras_loin':
-        membre(im, BRAS_LOIN, T)
-        if tenue != 'robe': ligne(im, [(37, 34), (37, 37)], OR[1])
-        else: ligne(im, [(37, 34), (37, 37)], I[3])
+        if tenue == 'epaules': membre(im, BRAS_LOIN[:2], PEAU); membre(im, [(38.7, 34.5, 2)] + BRAS_LOIN[1:], T)
+        else: membre(im, BRAS_LOIN, T)
+        ligne(im, [(37, 34), (37, 37)], OR[1])
     if quoi == 'bras_pres':
-        membre(im, BRAS_PRES, T); ligne(im, [(21, 40), (22, 38)], OR[1]); grille(im, 22, 39, MAIN_HANCHE)
+        if tenue == 'epaules': membre(im, BRAS_PRES[:2], PEAU); membre(im, [(21.5, 34.8, 2)] + BRAS_PRES[1:], T)   # longs gants du tissu de la robe
+        else: membre(im, BRAS_PRES, T)
+        ligne(im, [(21, 40), (22, 38)], OR[1]); grille(im, 22, 39, MAIN_HANCHE)
     if quoi == 'cape':
-        if tenue == 'robe':
-            forme(im, [(25, 28), (29, 28), (30, 31), (29, 35), (26, 38), (21, 39), (16, 37), (19, 32)], I, [(1, (21, 32), (18, 36)), (3, (26, 29), (23, 37)), (1, (28, 31), (26, 37))])
-            forme(im, [(34, 28), (38, 28), (42, 32), (44, 37), (40, 38), (36, 35), (34, 31)], I, [(3, (38, 30), (42, 36)), (1, (36, 31), (39, 36))])
-            ourlet(im, 17, 28); ourlet(im, 36, 43); p[30, 29] = p[33, 29] = OR[2]; p[31, 30] = p[32, 30] = OR[1]
-        elif tenue == 'manteau':                                                 # col haut, ouvert en V
-            forme(im, [(26, 24), (28, 25), (30, 31), (26, 30)], I, [(3, (28, 27), (28, 29))]); forme(im, [(36, 24), (38, 25), (37, 30), (34, 31)], I, [(3, (36, 26), (36, 29))])
-            ligne(im, [(28, 25), (30, 31)], OR[1]); ligne(im, [(36, 24), (34, 31)], OR[1])
-    if quoi == 'medaillon':
-        
-        if tenue != 'robe': p[30, 31] = p[34, 31] = OR[0]; p[31, 32] = p[33, 32] = OR[1]
+        if tenue == 'cape':
+            forme(im, [(26, 28), (29, 28), (30, 31), (29, 35), (26, 38), (21, 38), (17, 36), (20, 32)], I, [(1, (21, 32), (19, 36)), (3, (26, 29), (23, 37)), (1, (28, 31), (26, 37))])
+            forme(im, [(34, 28), (37, 28), (41, 32), (43, 36), (40, 37), (36, 35), (34, 31)], I, [(3, (37, 30), (41, 35)), (1, (36, 31), (39, 36))])
+            ourlet(im, 18, 28); ourlet(im, 36, 42)
+        if tenue == 'longue':                                                    # épaules drapées, agrafe d'or
+            forme(im, [(25, 28), (29, 28), (30, 30), (27, 33), (22, 34), (22, 31)], I, [(3, (25, 29), (27, 30)), (1, (23, 32), (26, 32))])
+            forme(im, [(34, 28), (37, 28), (40, 31), (40, 34), (36, 32), (33, 30)], I, [(3, (36, 29), (38, 31)), (1, (37, 32), (39, 33))])
+        if tenue == 'redingote':                                                 # manches ballon et col droit
+            membre(im, [(25.5, 30.5, 3.1), (23.5, 32.5, 2.9)], T); membre(im, [(37, 30.5, 2.8), (38.5, 32.5, 2.6)], T)
+            forme(im, [(27, 25), (29, 26), (31, 30), (27, 30)], T); forme(im, [(35, 25), (36, 26), (36, 30), (33, 30)], T)
+            ligne(im, [(28, 26), (31, 30)], OR[1]); ligne(im, [(35, 26), (33, 30)], OR[1])
+        if tenue in ('cape', 'longue'): p[30, 29] = p[33, 29] = OR[2]; p[31, 30] = p[32, 30] = OR[1]
+    if quoi == 'medaillon' and tenue == 'epaules':
+        for q in ((29, 28), (30, 30), (30, 31), (34, 29), (34, 30), (33, 31), (33, 32)): p[q] = OR[1]
     if quoi == 'main_loin': grille(im, 32, 33, MAIN_COEUR); grille(im, 30, 34, 'zy\nyx')
-    if quoi == 'meches': grille(im, 20, 23, MECHE_PRES); grille(im, 35, 23, MECHE_LOIN)
+    if quoi == 'meches': grille(im, 21, 23, MECHE_PRES); grille(im, 35, 23, MECHE_LOIN)
     if quoi == 'tete':
         g = TETE.strip('\n').split('\n')
         if clin: g = [CLIN.get(i, l) for i, l in enumerate(g)]
-        grille(im, 22, 8, '\n'.join(g))
+        grille(im, 23, 9, '\n'.join(g))
     return im
 
 
 ORDRE = ('nuque', 'pan', 'jambes', 'cou', 'buste', 'jupe', 'bras_loin', 'bras_pres', 'cape', 'medaillon', 'main_loin', 'meches', 'tete')
-def dessine(tenue='manteau', quoi=ORDRE, clin=False):
+def dessine(tenue='cape', quoi=ORDRE, clin=False, T=None):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        if c in quoi: im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, clin))
+        if c in quoi: im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, clin, T))
     return im
 
 
