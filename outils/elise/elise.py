@@ -179,8 +179,9 @@ def ligne(im, pts, c): ImageDraw.Draw(im).line(pts, fill=c)
 
 BRAS_PRES = [(26, 30, 2.3), (20, 36.5, 2), (23.5, 41, 1.7)]
 BRAS_LOIN = [(36.5, 30, 2.1), (39.5, 36.5, 2.1), (36, 35.5, 1.7)]
-LIE, PRUNE = R('1e0812 4a1428 7c2440 ac4660'), R('180c24 38204c 5a3674 8a5ca0')
-TISSU = {'cape': NUIT, 'epaules': NUIT, 'redingote': NUIT, 'longue': NUIT}
+ROUGES = {'carmin': R('24060e 6c1020 a81c30 dc4a4c'), 'vermeil': R('2c0a0a 8c1c18 cc3424 f46c48'), 'grenat': R('1e0812 4a1428 7c2440 ac4660')}
+ROUGE = ROUGES['carmin']
+TISSU = {'cape': ROUGE, 'epaules': ROUGE, 'redingote': ROUGE, 'longue': ROUGE}
 
 
 def jambes(im, r):
