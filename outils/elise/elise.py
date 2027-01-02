@@ -1,8 +1,10 @@
 """Elise, mage de la Lumière à Lumen, sprite de combat 64x64 (fiche de Théo et photo d'inspiration, 02/01/2027).
-Trois traits : boucles brunes et frange rideau, médaillon d'or qu'elle touche quand elle est tendue, tenue taillée.
-Pose : une main sur la hanche (assurance), l'autre au médaillon (pression). Robe choisie par Théo ; quatre coupes : 'cape', 'epaules', 'redingote', 'longue'.
+Trois traits : boucles brunes et frange rideau, robe grenat brodée d'or à courte cape ivoire, fil d'or.
+Deux poses : main au médaillon (dialogues) et main levée qui tisse la lumière ('tisse'). L'autre main reste sur la hanche.
 Construite par couches (ORDRE) pour pouvoir l'animer. Règles : outils/sprites-ia/GUIDE-STYLE.md. Tout est dessiné ici.
-Usage : python3 outils/elise/elise.py dossier -> elise-<tenue>.png"""
+Gardés pour plus tard : coupes de robe 'epaules', 'redingote', 'longue', et variations 'voyage', 'fourrure', 'ruban', 'inverse'.
+Usage : python3 outils/elise/elise.py [dossier, par défaut outils/sprites-ia] -> elise.png, elise-fil.png, elise-attente.png,
+        elise-fil-attente.png, elise-pieces/*.png"""
 import math, os, sys
 from PIL import Image, ImageDraw
 N = 64
@@ -180,7 +182,7 @@ def ligne(im, pts, c): ImageDraw.Draw(im).line(pts, fill=c)
 BRAS_PRES = [(26, 30, 2.3), (20, 36.5, 2), (23.5, 41, 1.7)]
 BRAS_LOIN = [(36.5, 30, 2.1), (39.5, 36.5, 2.1), (36, 35.5, 1.7)]
 ROUGES = {'carmin': R('24060e 6c1020 a81c30 dc4a4c'), 'vermeil': R('2c0a0a 8c1c18 cc3424 f46c48'), 'grenat': R('1e0812 4a1428 7c2440 ac4660')}
-ROUGE = ROUGES['carmin']
+ROUGE = ROUGES['grenat']
 TISSU = {'cape': ROUGE, 'epaules': ROUGE, 'redingote': ROUGE, 'longue': ROUGE}
 
 
@@ -347,5 +349,12 @@ def bande(images):
 
 
 if __name__ == '__main__':
-    d = sys.argv[1]; os.makedirs(d, exist_ok=True)
-    for t in TISSU: dessine(t, magie=False).save(os.path.join(d, f'elise-{t}.png')); dessine(t).save(os.path.join(d, f'elise-{t}-fil.png'))
+    d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sprites-ia')
+    os.makedirs(os.path.join(d, 'elise-pieces'), exist_ok=True); f = lambda nom: os.path.join(d, nom + '.png')
+    REPOS, TISSE = dict(var=('brodee',), magie=False), dict(var=('brodee', 'tisse'))
+    dessine(**REPOS).save(f('elise')); dessine(**TISSE).save(f('elise-fil'))
+    bande(attente(**REPOS)).save(f('elise-attente')); bande(attente(**TISSE)).save(f('elise-fil-attente'))
+    for nom, c, k in (('tete', ('tete',), REPOS), ('boucles', ('meches',), REPOS), ('cape', ('cape',), REPOS), ('buste', ('cou', 'buste'), REPOS), ('jupe', ('jupe',), REPOS),
+                      ('bras_hanche', ('bras_pres',), REPOS), ('bras_medaillon', ('bras_loin', 'main_loin'), REPOS), ('bras_leve', ('bras_loin', 'main_loin'), TISSE),
+                      ('bottes', ('jambes',), REPOS), ('fil', ('fil_loin', 'fil_pres'), TISSE)):
+        dessine(quoi=c, **k).save(f('elise-pieces/' + nom))

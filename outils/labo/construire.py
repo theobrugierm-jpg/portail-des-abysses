@@ -85,6 +85,7 @@ PERSOS = [
     ('Bastien', 'bastien', [('bastien-f1', 'Poseur de clôtures'), ('bastien-f2', 'Tenue de combat')]),
     ('Naïa', 'naia', [('naia', 'Mage d\'eau')]),
     ('Léna', 'lena', [('lena', 'Peintre de Morne'), ('lena-ombre', 'Avec sa magie')]),
+    ('Elise', 'elise', [('elise', 'Mage de Lumen'), ('elise-fil', 'Avec sa magie')]),
     ('Les villageois', 'villageois', [('aubergiste', 'Aubergiste'), ('scieur', 'Scieur'), ('marchand', 'Marchand de peaux'), ('lavandiere', 'Lavandière')]),
 ]
 for perso, _, formes in PERSOS:
@@ -122,7 +123,7 @@ for p in EN_COURS['anims']:
 
 # ---------- Nos pièces détachées et nos décors ----------
 CAT = json.load(open(os.path.join(DEPOT, 'pieces/catalogue.json'), encoding='utf-8'))
-NOMS = {'tobie': 'Tobie', 'lisa': 'Lisa', 'elodie': 'Elodie', 'elodie_grand': 'Elodie, grand format', 'robin': 'Robin', 'samson': 'Samson', 'theo': 'Théo le pêcheur', 'bastien': 'Bastien', 'naia': 'Naïa', 'lena': 'Léna', 'etranger': "L'étranger",
+NOMS = {'tobie': 'Tobie', 'lisa': 'Lisa', 'elodie': 'Elodie', 'elodie_grand': 'Elodie, grand format', 'robin': 'Robin', 'samson': 'Samson', 'theo': 'Théo le pêcheur', 'bastien': 'Bastien', 'naia': 'Naïa', 'lena': 'Léna', 'elise': 'Elise', 'etranger': "L'étranger",
         'machefer': 'Mâchefer', 'mere_elodie': 'Christine', 'eris': 'Eris', 'gerard': 'Gérard', 'ormond': 'Ormond', 'exemples': 'Exemples de Théo', 'carte': 'Carte de Varennes', 'village': 'Champirault'}
 faits = set()
 for p in CAT['nos_sprites']:

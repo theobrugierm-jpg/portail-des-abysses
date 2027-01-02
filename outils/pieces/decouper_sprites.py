@@ -687,6 +687,22 @@ def definitions():
             ('lena-pieces/ombre_loin', 'lena_coup_de_pinceau', 'effets', 'Grand coup de pinceau d\'ombre violette'),
             ('lena-pieces/flaque', 'lena_flaque', 'effets', 'Flaque d\'ombre au sol')):
         c = ouvre(f); ajoute('lena', nom, fam, usage, 'F1', c, tout(c, c.load()))
+
+    # ---------------- Elise, mage de la Lumière, robe choisie le 02/01/2027 (dessin : outils/elise/) ----------------
+    for f, nom, fam, usage in (
+            ('elise', 'elise_complet', 'personnages', 'Elise : boucles brunes, robe grenat brodée, main au médaillon (sprite entier)'),
+            ('elise-fil', 'elise_fil', 'personnages', 'Elise tisse la lumière : main levée, fils d\'or (sprite entier)'),
+            ('elise-pieces/tete', 'elise_tete', 'visage', 'Tête d\'Elise : frange rideau, boucles aux tempes, yeux bleu-gris'),
+            ('elise-pieces/boucles', 'elise_boucles', 'cheveux', 'Boucles brunes en spirale, des deux côtés du cou'),
+            ('elise-pieces/cape', 'elise_cape', 'tissus', 'Courte cape ivoire à liseré et broderies d\'or'),
+            ('elise-pieces/buste', 'elise_buste', 'tissus', 'Corsage grenat cintré, cou compris'),
+            ('elise-pieces/jupe', 'elise_jupe', 'tissus', 'Jupe longue grenat, ceinture et rinceaux d\'or'),
+            ('elise-pieces/bras_hanche', 'elise_bras_hanche', 'mains', 'Bras en manche longue, main sur la hanche'),
+            ('elise-pieces/bras_medaillon', 'elise_bras_medaillon', 'mains', 'Bras replié, main serrée sur un médaillon d\'or'),
+            ('elise-pieces/bras_leve', 'elise_bras_leve', 'mains', 'Bras levé, main ouverte, et médaillon sur sa chaîne'),
+            ('elise-pieces/bottes', 'elise_bottes', 'pieds', 'Bottines de cuir à petit talon'),
+            ('elise-pieces/fil', 'elise_fils', 'effets', 'Fils de lumière dorés terminés en aiguille')):
+        c = ouvre(f); ajoute('elise', nom, fam, usage, 'F1', c, tout(c, c.load()))
     return P
 
 
@@ -726,6 +742,8 @@ def main():
                  'note': 'Dessinée par Claude (outils/naia/). Validée par Théo le 01/01/2027.'},
         'lena': {'nom': 'Léna, peintre venue de Morne, et ses dagues-pinceaux',
                  'note': 'Dessinée par Claude (outils/lena/). Tenue choisie par Théo le 02/01/2027.'},
+        'elise': {'nom': 'Elise, mage de la Lumière à Lumen',
+                 'note': 'Dessinée par Claude (outils/elise/). Robe choisie par Théo le 02/01/2027.'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',
