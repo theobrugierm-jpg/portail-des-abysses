@@ -525,6 +525,18 @@ const ATLAS = {
        ]
       },
       {
+       "id": "roc-argens",
+       "nom": "Roc-Argens",
+       "etiquette": "Roc-Argens",
+       "type": "village",
+       "x": 14.72,
+       "y": 68.04,
+       "texte": "Village blanc au pied d'un imposant rocher rouge, qui lui a donné son nom et se voit de toute la côte. Bastien, l'artisan, y vit ; il répare les clôtures et remonte les murs de qui en a besoin. Son meilleur ami, Théo, habite le village voisin.",
+       "persos": [
+        "Bastien"
+       ]
+      },
+      {
        "id": "haute-treille",
        "nom": "Haute-Treille",
        "etiquette": "Haute-Treille",

@@ -216,6 +216,15 @@
   "y_pct": 71.18
  },
  {
+  "id": "roc-argens",
+  "nom": "Roc-Argens",
+  "royaume": "salvene",
+  "region": "La Côte Dorée",
+  "type": "village",
+  "x_pct": 14.72,
+  "y_pct": 68.04
+ },
+ {
   "id": "atelier-marees",
   "nom": "L'Atelier des Marées",
   "royaume": "salvene",

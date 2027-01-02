@@ -244,6 +244,7 @@ PAL_E = ((44, 44, 54), (156, 156, 168), (190, 190, 204), (98, 98, 114), (246, 24
 PAL_L = ((58, 46, 38), (170, 150, 118), (196, 178, 146), (118, 100, 80), (246, 248, 252), (196, 206, 224))
 PAL_MO = ((30, 22, 40), (110, 92, 128), (130, 112, 150), (70, 56, 88), (150, 130, 170), (110, 96, 130))
 PAL_AR = ((70, 34, 22), (214, 132, 70), (232, 160, 88), (160, 84, 44), (0, 0, 0), (0, 0, 0))
+PAL_ROC = ((84, 34, 30), (206, 108, 78), (232, 142, 104), (146, 66, 54), (0, 0, 0), (0, 0, 0))
 PAL_SO = ((90, 46, 20), (246, 178, 74), (255, 214, 120), (196, 112, 44), (0, 0, 0), (0, 0, 0))
 
 TREE_E = ((28, 62, 36), (42, 96, 50), (60, 124, 60), (96, 160, 78))
@@ -436,6 +437,9 @@ def lieu_icone(l):
         for (dx, h) in ((-8, 12), (0, 17), (8, 9)):
             contour_rect(x + dx - 2, y - h, x + dx + 2, y); rect(x + dx - 2, y - h, x + dx + 2, y, (112, 100, 126)); rect(x + dx + 1, y - h, x + dx + 2, y, (80, 70, 96)); put(x + dx - 1, y - h, INK); put(x + dx, y - h + 4, (30, 22, 40)); put(x + dx, y - h + 5, (30, 22, 40))
     elif t == 'abbaye': maison(x - 7, y, (250, 246, 230), (220, 180, 70)); maison(x + 7, y, (250, 246, 230), (220, 180, 70)); tour_b(x, y - 1, 3, 14, (250, 246, 230), (230, 190, 70), 7)
+    elif l['id'] == 'roc-argens':      # le grand rocher rouge à trois pointes, le village blanc à son pied
+        montagne(x - 8, y - 5, 9, 17, PAL_ROC, False, 3); montagne(x + 14, y - 4, 9, 14, PAL_ROC, False, 8); montagne(x + 3, y - 4, 13, 25, PAL_ROC, False, 5)
+        village(x, y, (196, 96, 60), (250, 248, 240))
     elif t == 'inconnu': pass
     else: _v5(dict(l, royaume={'erigne': 'Erigne', 'salvene': 'Salvène', 'ardance': 'Ardance', 'lumen': 'Lumen', 'morne': 'Morne'}.get(roy, 'Erigne')))
 COTE = {'port-salvene', 'port-franc', 'observatoire', 'atelier-marees', 'anse-mouettes', 'salines', 'phare-brumes', 'verrou', 'iles-blanches', 'ile-contrebandiers', 'grande-ile', 'ile-serment'}
@@ -460,6 +464,7 @@ for l in LIEUX:
     rv = RAY.get(l['type'], 13)
     if l['type'] in CACHE or not rv: continue
     if l['id'] in ('ranch', 'bosquet'): rv = 9
+    if l['id'] == 'roc-argens': rv = 27
     px, py = fv(l['x'], l['y']); CLEAR[(xs - px) ** 2 + ((ys - py + 6) * 1.2) ** 2 < rv ** 2] = True
 VOLC = fv(-.95, 5.35); CLEAR[(xs - VOLC[0]) ** 2 + ((ys - VOLC[1] + 20) * 1.1) ** 2 < 42 ** 2] = True
 for (sx, sy) in V.SOLAIRES: px, py = fv(sx, sy); CLEAR[(xs - px) ** 2 + (ys - py) ** 2 < 12 ** 2] = True
