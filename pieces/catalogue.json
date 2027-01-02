@@ -68799,6 +68799,126 @@
    "usage": "Flaque d'ombre au sol"
   },
   {
+   "nom": "elise_complet",
+   "famille": "personnages",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_complet.png",
+   "largeur": 27,
+   "hauteur": 53,
+   "usage": "Elise : boucles brunes, robe grenat brodée, main au médaillon (sprite entier)"
+  },
+  {
+   "nom": "elise_fil",
+   "famille": "personnages",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_fil.png",
+   "largeur": 60,
+   "hauteur": 59,
+   "usage": "Elise tisse la lumière : main levée, fils d'or (sprite entier)"
+  },
+  {
+   "nom": "elise_tete",
+   "famille": "visage",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_tete.png",
+   "largeur": 18,
+   "hauteur": 17,
+   "usage": "Tête d'Elise : frange rideau, boucles aux tempes, yeux bleu-gris"
+  },
+  {
+   "nom": "elise_boucles",
+   "famille": "cheveux",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_boucles.png",
+   "largeur": 22,
+   "hauteur": 15,
+   "usage": "Boucles brunes en spirale, des deux côtés du cou"
+  },
+  {
+   "nom": "elise_cape",
+   "famille": "tissus",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_cape.png",
+   "largeur": 27,
+   "hauteur": 11,
+   "usage": "Courte cape ivoire à liseré et broderies d'or"
+  },
+  {
+   "nom": "elise_buste",
+   "famille": "tissus",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_buste.png",
+   "largeur": 13,
+   "hauteur": 17,
+   "usage": "Corsage grenat cintré, cou compris"
+  },
+  {
+   "nom": "elise_jupe",
+   "famille": "tissus",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_jupe.png",
+   "largeur": 21,
+   "hauteur": 21,
+   "usage": "Jupe longue grenat, ceinture et rinceaux d'or"
+  },
+  {
+   "nom": "elise_bras_hanche",
+   "famille": "mains",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_bras_hanche.png",
+   "largeur": 10,
+   "hauteur": 17,
+   "usage": "Bras en manche longue, main sur la hanche"
+  },
+  {
+   "nom": "elise_bras_medaillon",
+   "famille": "mains",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_bras_medaillon.png",
+   "largeur": 12,
+   "hauteur": 11,
+   "usage": "Bras replié, main serrée sur un médaillon d'or"
+  },
+  {
+   "nom": "elise_bras_leve",
+   "famille": "mains",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_bras_leve.png",
+   "largeur": 20,
+   "hauteur": 16,
+   "usage": "Bras levé, main ouverte, et médaillon sur sa chaîne"
+  },
+  {
+   "nom": "elise_bottes",
+   "famille": "pieds",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_bottes.png",
+   "largeur": 13,
+   "hauteur": 8,
+   "usage": "Bottines de cuir à petit talon"
+  },
+  {
+   "nom": "elise_fils",
+   "famille": "effets",
+   "source": "elise",
+   "forme": "F1",
+   "fichier": "nos-sprites/elise/elise_fils.png",
+   "largeur": 60,
+   "hauteur": 59,
+   "usage": "Fils de lumière dorés terminés en aiguille"
+  },
+  {
    "nom": "carte_varennes_v6",
    "famille": "carte entière",
    "source": "carte",
@@ -70867,6 +70987,10 @@
   "lena": {
    "nom": "Léna, peintre venue de Morne, et ses dagues-pinceaux",
    "note": "Dessinée par Claude (outils/lena/). Tenue choisie par Théo le 02/01/2027."
+  },
+  "elise": {
+   "nom": "Elise, mage de la Lumière à Lumen",
+   "note": "Dessinée par Claude (outils/elise/). Robe choisie par Théo le 02/01/2027."
   },
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
