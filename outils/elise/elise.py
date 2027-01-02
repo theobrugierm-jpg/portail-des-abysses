@@ -27,21 +27,21 @@ TETE = """
 ..obbhHhhbbbo...
 .obbhHhhbbhhbo..
 .obhHhbbabhHhbo.
-.obhHhbaabhhHbo.
-obhhhbaaCabbhhbo
-obhHbbCCCCCabhbo
-obhhbCCcCCCCabbo
-.obhummCCCCmmbo.
-.obhunnnCCCnnno.
-.obhuWTtCCCWTCo.
-obhhuCTtCCCTtCbo
-obhhuCCCCuCCCubo
-obbhrrCCCCCCrubo
-.obbmCCCCCCCuhbo
-.obbomuCCCCumbo.
-..oabo.lmml.obo.
+.obhHhbbaabhHbo.
+obhhhbbaCCabhhbo
+obhHbbaCCcCabhbo
+obhhbaaCCCCCabbo
+.obhbmmCCCCmmbo.
+.obhbnnnCCCnnno.
+.obhuWTtCCCWTao.
+obhhuCTtCCCTtabo
+obhhbuCCCCuCubbo
+obbhbluCCCCulbho
+.obbbaluuuulabho
+..obbo.llll.obo.
+..oabo......oo..
 """
-CLIN = {10: '.obhuCCCCCCCCCo.', 11: '.obhunnnCCCnnCo.', 12: 'obhhuCCCCCCCCCbo'}
+CLIN = {10: '.obhbCCCCCCCCbo.', 11: '.obhunnnCCCnnao.', 12: 'obhhuCCCCCCCCabo'}
 COU = """
 .lmml.
 .lmmul
