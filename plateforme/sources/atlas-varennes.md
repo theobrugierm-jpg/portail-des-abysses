@@ -12,7 +12,7 @@ Les lieux marqués ◇ sont nouveaux : leur nom et leur texte sont des propositi
 | Royaume | Où | Élément | Caractère | Personnages |
 | --- | --- | --- | --- | --- |
 | **Erigne** | Centre | Terre, Foudre | Forêts et montagnes, coupé en deux par l’Échine, stable mais fissuré au sommet | Elodie, Lisa, Robin, Ormond, Mâchefer |
-| **Salvène** | Ouest, côte | Eau, Terre | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Eris, Gérard |
+| **Salvène** | Ouest, côte | Eau, Terre | Nord breton (brumes, granit, sel), sud méditerranéen (soleil, cités blanches) | Théo, Bastien, Eris, Gérard |
 | **Empire d’Ardance** | Sud, rive sud de la Mer Close | Feu, Foudre | Volcans, terres arides, académies, fermé depuis la guerre | Tobie, son frère |
 | **Lumen** | Est, rive nord de la Mer Close | Terre, Lumière | Cité-sanctuaire du savoir, Ordre des Invocateurs | Elise (Robin y a étudié) |
 | **Morne** | Nord, derrière un isthme | Terre, Ténèbres | Englouti par le Portail des Abysses, voilé | Léna |
@@ -116,6 +116,7 @@ Criques turquoise, oliviers, vignes, cités blanches aux toits de tuiles.
 
 - **Port-Salvène** : grande cité marchande blanche à l’embouchure de la Vervonne, carrefour du commerce de l’ouest.
 - **Anse-aux-Mouettes** : village de pêcheurs de Théo, au creux d’une crique. *Théo.*
+- **Roc-Argens** : village blanc au pied d’un imposant rocher rouge, qui lui a donné son nom et se voit de toute la côte. Bastien, l’artisan, y vit ; il répare les clôtures et remonte les murs de qui en a besoin. Son meilleur ami, Théo, habite le village voisin. *Bastien.*
 - **Haute-Treille** ◇ : marché aux vins et aux huiles, à l’intérieur des terres.
 - **Cap-au-Large** ◇ : bourg de marins au bout du cap, d’où partent les capitaines au long cours.
 - **L’Atelier des Marées** : atelier d’un artisan de la côte qui grave des runes marines ; c’est là qu’a été inrunée la lance de Théo. *Théo.*

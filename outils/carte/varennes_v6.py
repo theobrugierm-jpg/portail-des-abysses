@@ -80,6 +80,7 @@ ROUTES = [
   [(3.1, 4.75), (4.15, 5.2), (6, 4.9), (7.6, 4.5), (8.6, 4.0), (9.5, 3.55)],
   [(12.4, -2.9), (11.2, -2.4), (10.4, -2.2)],
   [(-7.75, 0.85), (-7.0, 2), (-6.7, 2.9)],
+  [(-6.7, 2.9), (-6.5, 2.5), (-6.12, 2.3)],
   [(-7.7, -2.75), (-6.6, -1.7), (-5.6, -0.75)],
 ]
 
@@ -109,6 +110,7 @@ LIEUX = [
   ('salines', 'Les Salines', 'salvene', 'salines', -7.0, -3.95),
   ('pierres-levees', 'Pierres-Levées', 'salvene', 'menhirs', -5.9, -4.6),
   ('anse-mouettes', 'Anse-aux-Mouettes', 'salvene', 'village', -6.7, 2.9),
+  ('roc-argens', 'Roc-Argens', 'salvene', 'village', -6.12, 2.24),
   ('atelier-marees', "L'Atelier des Marées", 'salvene', 'atelier', -7.5, 1.95),
   ('haute-treille', 'Haute-Treille', 'salvene', 'village', -5.6, -0.75),
   ('rougecol', 'Rougecol', 'ardance', 'forteresse', 1.55, 2.62),
