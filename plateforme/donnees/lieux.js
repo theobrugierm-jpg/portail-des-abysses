@@ -586,6 +586,12 @@ const INTERIEURS = {
 // Scènes animées : lieu = clé du bâtiment (comme pour les livres). La planche range toutes les images côte à côte, à 30 images par seconde.
 // Une scène longue ne tient pas sur une planche : on donne alors « video » (fichier MP4) à la place de « planche » et « colonnes », et « son: true » si elle a une bande sonore.
 const FILMS = {
+  'elise-lena': {
+    titre: 'Elise face à Léna', sousTitre: 'Une nuit, dans un atelier de Sylvemont', lieu: 'sylvemont',
+    video: 'plateforme/films/elise-lena.mp4', affiche: 'plateforme/films/elise-lena-affiche.png', son: true,
+    largeur: 1600, hauteur: 900, images: 1983,
+    description: 'Dans un atelier, la nuit, Léna peint une porte d’ombre pour faire fuir ses amis. Elise surgit et l’attaque ; un mur d’ombre arrête ses fils d’or. Elodie, Lisa et Tobie passent, puis Elise lance une boule de lumière qui crève le mur et détruit la porte, juste après que Robin y a poussé Léna. Elise le reconnaît et lui demande de rentrer avec elle. Un éclair, et il a disparu.'
+  },
   'theo-plage': {
     titre: 'Théo face à la mer', sousTitre: 'Un soir, sur la plage, le courant pour seule compagnie', lieu: 'anse-mouettes',
     video: 'plateforme/films/theo-plage.mp4', affiche: 'plateforme/films/theo-plage-affiche.png', son: true,
