@@ -1,4 +1,4 @@
-"""Théo, jeune pêcheur de l'Anse-aux-Mouettes (Salvène, Côte Dorée), sprite de combat 64x64. Validé par Théo le 30/12/2026.
+"""Théo, jeune pêcheur de Pugette (Salvène, Côte Dorée), sprite de combat 64x64. Validé par Théo le 30/12/2026.
 Ce script écrit les pièces de la forme 1 ; les sprites des quatre formes sont écrits par lignee.py.
 Mêmes codes que Gérard et Eris (outils/sprites-ia/GUIDE-STYLE.md) ; il tient sa canne à pêche ; `lance` (lance de Théo déjà validée,
 lance-theo-64-endormie.png) sert à la forme 3, dans lignee.py.
