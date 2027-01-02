@@ -1,5 +1,5 @@
 """Léna, peintre et voleuse d'ombre venue de Morne, sprite de combat 64x64 (02/01/2027, fiche de Théo).
-Trois traits : carré noir à frange qui rebique, deux dagues-pinceaux, taches de peinture. Petite : 48 px de haut.
+Trois traits : carré noir à frange qui rebique, deux dagues-pinceaux, taches de peinture. Petite mais adulte : 55 px de haut, un peu plus de 3 têtes.
 Construite par couches (ORDRE) pour pouvoir l'animer. Règles : outils/sprites-ia/GUIDE-STYLE.md. Tout est dessiné ici.
 Usage : python3 outils/lena/lena.py [dossier]"""
 import math, os, sys
@@ -7,85 +7,83 @@ from PIL import Image, ImageDraw
 N = 64
 hx = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 R = lambda s: [hx(c) for c in s.split()]
-CHEV = R('0b0914 1b1729 2f2945 51476e 9384b4')
+CHEV = R('06050b 0e0d16 191823 2c2c3e 666c8c')
 PEAU = R('6e2c34 b0604e e09a78 f6c8a4 fee6cc')
 ACIER = R('1c1830 4a4470 8f8fc0 dcdcf4 ffffff')
 OMBRE = R('140a26 2e1656 5a2c9c 9a5cdc d8b0fc')
-CUIR = R('20121a 47262a 74423a a66c4c')
+CUIR = R('140e16 2c1c24 4c3030 7a5040')
 OR = R('7a4a14 e0a83c fce49c')
 BOIS = R('3c1a1c 8a4a30 c88450')
 NOIR = R('0e0c18 211d33 363050 544c74')
 TACHES = R('f0c030 30b8b0 f06048')
-C = {'q': hx('2e2348')}
+C = {'q': hx('14131e')}
 for r, l in ((CHEV, 'oabhH'), (PEAU, 'lmuCc'), (OR, 'xyz'), (TACHES, 'JQE'), (BOIS, '678'), (CUIR, 'wvVk'),
              (R('120c1e 1c4c9c 4ca8f0 fcfcfc ee9a86'), 'nTtWr')):
     C.update(zip(l, r))
-TENUES = {  # haut (4 tons), accent (4 tons), bas (4 tons)
-    'blouse': dict(haut=R('6a5068 b8a0a8 eadccc fffaf0'), acc=R('3a1038 7a2466 b8408c e87cb8'), bas=NOIR),
-    'veste': dict(haut=R('3a0c2c 7c1c50 b83470 ec6c98'), acc=R('6a5068 b8a0a8 eadccc fffaf0'), bas=NOIR),
-    'manteau': dict(haut=R('221c34 47405e 6e6688 a09ab4'), acc=R('6c2410 b0481c e88030 fcb860'), bas=NOIR),
+TENUES = {  # manteau, accent (écharpe, ceinture), vêtement du dessous
+    'route': dict(haut=R('1c1a2c 3c3a54 62627e 9698b4'), acc=R('6c2410 b0481c e88030 fcb860')),
+    'cape': dict(haut=R('1e1424 42304c 684e70 9c80a0'), acc=R('5c0e1c 9c1c2c d43c40 f88070')),
+    'doublure': dict(haut=R('0e1220 20283e 364460 62789a'), acc=R('0c3c44 14706c 2cb0a4 90e8d0')),
+}
+POSES = {  # main (x, y, angle de la dague), épaule > coude > poignet, jambes : hanche > genou > cheville, coin de la botte
+    'route': dict(loin=(47, 33, 66), bl=[(36, 31, 2.1), (40.5, 37, 1.9), (45, 34.5, 1.6)], pres=(16, 41, 206), bp=[(25, 31, 2.3), (21, 37, 2), (18, 40.5, 1.7)],
+                  jl=[(33, 44, 3.2), (37.5, 50, 2.6), (37, 55, 2)], bo=(34, 52), jp=[(28, 44, 3.4), (25, 50, 2.7), (23.5, 55, 2)], bq=(20, 52)),
+    'cape': dict(loin=(44, 29, 82), bl=[(36, 31, 2.1), (41, 36.5, 1.9), (43.5, 32, 1.6)], pres=(21, 43, 236), bp=[(25, 31, 2.3), (19.5, 37, 2), (21, 41.5, 1.7)],
+                 jl=[(33, 44, 3.2), (36, 50, 2.6), (36, 55, 2)], bo=(33, 52), jp=[(28, 44, 3.4), (28, 50, 2.7), (26.5, 55, 2)], bq=(23, 52)),
+    'doublure': dict(loin=(45, 42, -38), bl=[(36, 31, 2.1), (40, 37, 1.9), (43.5, 40.5, 1.6)], pres=(16, 41, 222), bp=[(25, 31, 2.3), (20.5, 36.5, 2), (17.5, 40.5, 1.7)],
+                     jl=[(33, 44, 3.2), (36.5, 50, 2.6), (37.5, 55, 2)], bo=(34, 52), jp=[(28, 44, 3.4), (26, 50, 2.7), (25, 55, 2)], bq=(21, 52)),
 }
 TETE = """
-.......qq...............
-........qaqqqqqq........
-.......qqbbhhbbbqq......
-......qbbhhhhhhhbbq.....
-.....qbbhhHHhhhhbbq.....
-....qabhhHHHhhHhhbbq....
-....qabhhHhhhhhHhhbq....
-...qabbhhhbhhhbhhhbbq...
-..qaabhhhbhhhbbhhbhbq...
-.o.oabhhbbhhbabhhbhbo...
-...oabhbbahhbabhbabbo...
-..oabbhbaabbaCabbabbo...
-..oabbbaaCabCCaaCCuao...
-..oabbbaunnnCCCnnnuao...
-.ooabbbauWnTCCCWnTCao...
-.oabhbbauWttCCCWttCao...
-.oabhbbauuCCCCuCCCCabo..
-.oabhbbaaurCCCCCCruabo..
-oabhhbbaamuCCCCCCuabbo..
-oabhbbaoaamuCCCCmaabbho.
-oahbbao.oa.llll.oaabhbo.
-ohbbao...o......ooaabbbo
-obao..............ooaabo
-.oo.................ooo.
+......qqqqqq........
+....qqbbhhbbqq......
+...qbbhhhhhbbbq.....
+..qbbhHHhhhhhbbq....
+..qabhHbbhHHhhbq....
+.qabbhhbbhhbhhbbq...
+.oabbhbbabhbbhhbo...
+.oabbhbaabbabbhbo...
+.oabbbauCaaCabaao...
+.oabbaunnnCCnnnao...
+.oabbauWnTCCWnTao...
+.oabbauCtTCCCtTo....
+.oabbauCCCCuCCCo....
+.oabbbauCCCCCCuo....
+..oabbbamCCCCuao....
+..oabbbaaummuaao....
+..oabhbao.lluoabo...
+.oabhbbao.lluoabbo..
+oabhbao......oabbo..
+.oooo.........oaao..
+...............oo...
 """
-CLIN = {13: '..oabbbaunnnCCCCCCuao...', 14: '.ooabbbauWnTCCCCnCCao...', 15: '.oabhbbauWttCCCnCnCao...'}
+CLIN = {9: '.oabbaunnnCCCCCao...', 10: '.oabbauWnTCCCnCao...', 11: '.oabbauCtTCCnCno....'}
 PINCEAU = """
-.EE.....
-EEJE....
-EJEyy...
-.Eyyz...
-..yz78..
-....678.
-.....678
-......67
+.EE....
+EEJE...
+EJEyy..
+.Eyyz..
+..yz78.
+....678
+.....67
 """
 POING = """
-.mmmm.
-mCccCl
-muuCCl
-mCcCul
-muuCul
-.llll.
-"""
-POING_BAS = """
-.mmmm.
-mCcCcl
-mCuCul
-luCuul
-.llll.
+.mmm.
+mCcCl
+muCCl
+mCcul
+.lll.
 """
 BOTTE = """
-.xyyyzx..
-.wVVkkw..
-.wvVVkw..
-..wvVkw..
-..wvVkw..
-..wvVVww.
-.wvVVVkkw
-.wvvVVVVw
+.yxyyz..
+.wvVVk..
+.wvVVw..
+.wvVkw..
+..wvVw..
+..wvVw..
+..wvVw..
+..wvVVw.
+.wvvVVkw
+.wvvVVVkw
 .wwwwwwww
 """
 
@@ -146,7 +144,6 @@ def dague(im, x, y, ang, encre=2, pommeau=True):
             elif -8.5 <= t < -4.5 and abs(s) <= 1.7 * (1 - ((-4.5 - t) / 4.2) ** 2) + .3: pose(t, s, OMBRE[encre if s > 0 else min(encre + 1, 4)])
 
 
-MAIN_LOIN, MAIN_PRES = (48, 36), (15, 44)
 def trait(im, pts, ph=0):
     """Coup de pinceau d'ombre : épais au départ, poils secs à la fin, coulures."""
     p = im.load(); n = 160
@@ -167,84 +164,86 @@ def trait(im, pts, ph=0):
             m += .4
 
 
-def couches(im, quoi, tenue='veste', ph=0, clin=False):
-    T = TENUES[tenue]; H, A, B = T['haut'], T['acc'], T['bas']; p = im.load()
+def couches(im, quoi, tenue='route', ph=0, clin=False):
+    T, P = TENUES[tenue], POSES[tenue]; H, A = T['haut'], T['acc']; p = im.load()
     def taches(*l):
         for x, y, k in l:
             if p[x, y][3]: p[x, y] = TACHES[k]
     if quoi == 'ombre_loin':
-        trait(im, [(12, 50, 1.5), (5, 42, 2.6), (5, 30, 3.2), (12, 20, 3.2), (20, 13, 2.8), (29, 8, 2), (37, 7, 1)], ph)
+        x, y = P['pres'][0] - 5, P['pres'][1] + 5
+        trait(im, [(x, y, 1.2), (5, 38, 2.2), (4, 27, 2.8), (9, 16, 2.8), (17, 8, 2.4), (26, 4, 1.8), (35, 3, .9)], ph)
     if quoi == 'flaque':
-        d = ImageDraw.Draw(im); d.ellipse((12, 59, 50, 63), fill=OMBRE[0]); d.ellipse((17, 60, 46, 62), fill=OMBRE[1])
-        for x, l in ((11, 4), (51, 5), (54, 2)): d.line((x, 61, x + l - 2, 61), fill=OMBRE[1])
-    if quoi == 'pan':
-        if tenue == 'manteau':
-            forme(im, [(25, 42), (34, 43), (32, 52), (27, 56), (24, 54), (19, 59), (17, 55), (11, 57), (16, 50), (21, 46)], H,
-                  [(1, (22, 46), (14, 56), (19, 55), (25, 46)), (3, (28, 45), (24, 53)), (1, (30, 45), (28, 54))])
-        if tenue == 'veste':
-            forme(im, [(23, 41), (28, 43), (24, 48), (19, 53), (19, 49), (13, 50), (18, 45)], A, [(1, (22, 44), (15, 49), (19, 48)), (3, (24, 43), (20, 50))])
-        if tenue == 'blouse':
-            forme(im, [(23, 41), (27, 43), (22, 50), (18, 55), (18, 49), (13, 49), (18, 44)], A, [(1, (21, 44), (15, 48), (19, 48)), (3, (24, 43), (19, 51))])
+        d = ImageDraw.Draw(im); d.ellipse((14, 60, 48, 63), fill=OMBRE[0]); d.ellipse((18, 61, 44, 62), fill=OMBRE[1]); d.line((9, 62, 12, 62), fill=OMBRE[1]); d.line((49, 61, 53, 61), fill=OMBRE[1])
+    if quoi == 'pan':                                                           # basques, derrière les jambes
+        if tenue == 'route':
+            forme(im, [(25, 40), (36, 40), (39, 50), (35, 49), (33, 54), (29, 51), (26, 57), (22, 54), (17, 59), (16, 54), (10, 55), (16, 49), (21, 44)], H[:1] + [H[0]] + [H[1]] + [H[2]],
+                  [(3, (23, 45), (16, 53), (20, 52)), (1, (26, 44), (25, 55)), (1, (22, 47), (18, 57))])
+        if tenue == 'cape':
+            forme(im, [(24, 28), (29, 30), (25, 40), (22, 50), (18, 48), (15, 53), (13, 48), (9, 49), (13, 41), (18, 33)], H,
+                  [(1, (21, 33), (13, 47), (16, 49)), (3, (25, 31), (19, 46)), (1, (26, 33), (21, 48))])
+        if tenue == 'doublure':
+            pts = [(25, 40), (36, 40), (42, 49), (44, 57), (38, 55), (34, 57), (28, 56), (22, 59), (14, 57), (17, 49), (21, 44)]
+            forme(im, pts, OMBRE[:3] + OMBRE[3:4], [(1, (28, 44), (24, 57), (32, 56), (33, 44))])
+            d = ImageDraw.Draw(im)                                                                          # la fresque qu'elle a peinte dedans
+            for c, *l in ((hx('f0c030'), (17, 55), (21, 52), (24, 47)), (hx('f06048'), (18, 57), (23, 54), (25, 49)), (hx('30b8b0'), (18, 51), (22, 47), (24, 44)),
+                          (hx('f06048'), (37, 47), (40, 51), (41, 55)), (hx('f0c030'), (37, 50), (39, 54)), (hx('30b8b0'), (37, 44), (41, 49), (42, 54))): d.line(l, fill=c)
     if quoi == 'bras_loin':
-        dague(im, *MAIN_LOIN, 62)
-        if tenue == 'blouse': membre(im, [(43, 40, 1.9), (47, 37, 1.7)], PEAU)
-        membre(im, [(37, 35, 2.5), (41.5, 41, 2.3), (45.5, 38.5, 2)] if tenue != 'blouse' else [(37, 35, 3), (42, 40, 3.3)], H)
-        grille(im, 45, 33, POING)
-    if quoi == 'jambe_loin':
-        membre(im, [(34, 48, 3.3), (39.5, 51, 2.8), (39, 56, 2.2)], B); grille(im, 35, 54, BOTTE)
-    if quoi == 'jambe_pres':
-        membre(im, [(29, 48, 3.5), (25.5, 51.5, 2.9), (23, 56, 2.3)], B); grille(im, 19, 54, BOTTE)
-        if tenue != 'manteau': p[26, 50] = p[27, 50] = PEAU[3]; p[26, 51] = PEAU[2]                     # accroc au genou
+        x, y, g = P['loin']; dague(im, x, y, g); membre(im, P['bl'], H)
+        if tenue == 'cape': membre(im, [(42, 35.5, 1.8), P['bl'][2]], CUIR)
+        grille(im, x - 2, y - 2, POING)
+    if quoi == 'jambe_loin': membre(im, P['jl'], NOIR); grille(im, *P['bo'], BOTTE)
+    if quoi == 'jambe_pres': membre(im, P['jp'], NOIR); grille(im, *P['bq'], BOTTE)
     if quoi == 'buste':
-        forme(im, [(28, 31), (36, 31), (38, 35), (36, 41), (38, 46), (32, 48), (26, 46), (27, 41), (26, 35)], NOIR, [(1, (28, 34), (28, 46)), (3, (35, 34), (34, 41))])
-        forme(im, [(29, 29), (35, 29), (35, 33), (32, 35), (29, 33)], PEAU, [(1, (29, 30), (35, 30), (35, 31), (29, 31))])
-        if tenue == 'veste':
-            forme(im, [(25, 33), (30, 32), (30, 41), (26, 42), (24, 37)], H, [(1, (26, 35), (26, 41)), (3, (29, 34), (29, 39))])
-            forme(im, [(34, 32), (38, 32), (40, 36), (38, 41), (35, 40)], H, [(3, (37, 34), (37, 39))])
-        if tenue == 'blouse':
-            forme(im, [(25, 33), (29, 33), (32, 36), (35, 33), (39, 33), (39, 38), (37, 42), (40, 48), (36, 49), (32, 48), (28, 50), (24, 48), (26, 42), (24, 37)], H,
-                  [(1, (26, 35), (27, 42), (26, 48)), (1, (30, 38), (30, 42)), (1, (34, 43), (35, 48)), (3, (37, 35), (35, 41)), (3, (30, 44), (29, 48)), (3, (37, 44), (38, 47))])
-        if tenue == 'manteau':
-            forme(im, [(25, 33), (30, 32), (31, 42), (28, 53), (23, 54), (26, 42), (24, 37)], H, [(1, (26, 35), (27, 42), (25, 52)), (3, (29, 35), (29, 42))])
-            forme(im, [(34, 32), (38, 32), (40, 36), (38, 42), (41, 49), (36, 47), (35, 41)], H, [(3, (37, 34), (37, 46))])
+        forme(im, [(28, 24), (33, 24), (33, 30), (30, 32), (27, 30)], PEAU, [(1, (28, 25), (33, 25), (33, 27), (28, 27))])
+        forme(im, [(26, 29), (29, 30), (34, 30), (36, 31), (37, 34), (35, 39), (36, 44), (31, 46), (25, 44), (27, 39), (25, 34)], NOIR, [(1, (27, 33), (28, 43)), (3, (34, 33), (35, 34))])
+        if tenue == 'route':                                                    # long manteau ouvert, cintré
+            forme(im, [(24, 29), (28, 29), (30, 34), (29, 39), (29, 45), (25, 53), (21, 51), (24, 44), (26, 39), (24, 34)], H, [(1, (25, 33), (27, 39), (23, 50)), (3, (28, 32), (28, 37)), (3, (27, 43), (24, 50))])
+            forme(im, [(33, 29), (37, 30), (38, 34), (36, 39), (39, 46), (39, 51), (35, 47), (34, 39), (34, 34)], H, [(3, (37, 32), (35, 38)), (3, (37, 44), (38, 48))])
+        if tenue == 'cape':                                                     # gilet lacé
+            forme(im, [(25, 31), (28, 31), (31, 35), (34, 31), (36, 32), (37, 35), (35, 39), (36, 42), (31, 44), (26, 42), (27, 39), (25, 35)], CUIR, [(1, (26, 33), (27, 41)), (3, (35, 34), (34, 40))])
+            for y in (36, 38, 40): p[30, y] = p[32, y] = OR[1]; p[31, y + 1] = OR[0]
+        if tenue == 'doublure':                                                 # redingote boutonnée
+            forme(im, [(24, 29), (28, 29), (31, 33), (34, 30), (37, 30), (38, 34), (35, 39), (37, 45), (33, 46), (31, 42), (29, 47), (24, 46), (26, 39), (24, 34)], H,
+                  [(1, (25, 33), (27, 39), (25, 45)), (3, (36, 32), (35, 36), (34, 38)), (1, (31, 34), (31, 42)), (3, (28, 41), (27, 45)), (3, (35, 42), (36, 44))])
+            for y in (34, 36, 38): p[33, y] = OR[2]; p[29, y] = OR[1]
     if quoi == 'ceinture':
-        forme(im, [(26, 41), (38, 41), (38, 44), (26, 44)], A if tenue != 'veste' else CUIR, [(3, (31, 42), (36, 42))])
-        grille(im, 31, 41, 'yzy\nyxy\nyyy'); grille(im, 35, 43, 'yy.yy\n55.QQ\nJJ.QQ\nww.ww'.replace('5', 'J'))     # fioles de peinture
-        taches(*((29, 47, 2), (30, 46, 2), (37, 46, 1)) if tenue == 'blouse' else ())
+        forme(im, [(26, 38), (36, 38), (36, 41), (26, 41)], CUIR if tenue != 'cape' else A, [(3, (31, 39), (35, 39))])
+        grille(im, 30, 38, 'yzy\nyxy\nyyy'); grille(im, 34, 40, 'yy.yy\nJJ.QQ\nJE.QQ\nww.ww')                 # fioles de peinture
+        if tenue == 'cape': forme(im, [(26, 40), (29, 41), (28, 48), (25, 53), (24, 47)], A, [(1, (26, 43), (25, 50)), (3, (28, 42), (27, 47))])
     if quoi == 'bras_pres':
-        dague(im, *MAIN_PRES, 205, pommeau=False)
-        if tenue == 'blouse': membre(im, [(20, 41, 2), (16, 44, 1.8)], PEAU)
-        membre(im, [(26, 35, 2.8), (21, 40, 2.4), (18, 43, 2)] if tenue != 'blouse' else [(26, 35, 3.2), (21.5, 39.5, 3.5)], H)
-        grille(im, 12, 42, POING_BAS)
-        taches(*{'blouse': ((22, 38, 1), (23, 38, 1), (22, 39, 1), (20, 41, 0), (25, 36, 2)), 'veste': ((22, 39, 0), (21, 40, 0), (24, 37, 1)), 'manteau': ((22, 39, 1), (23, 37, 2))}[tenue])
+        x, y, g = P['pres']; dague(im, x, y, g, pommeau=False); membre(im, P['bp'], H)
+        if tenue == 'cape': membre(im, [(20, 39, 1.9), P['bp'][2]], CUIR)
+        grille(im, x - 2, y - 2, POING)
+        taches(*{'route': ((21, 37, 1), (22, 36, 1), (20, 39, 0), (24, 32, 2)), 'cape': ((20, 36, 0), (22, 34, 1)), 'doublure': ((19, 39, 2), (20, 38, 2), (21, 36, 0))}[tenue])
     if quoi == 'col':
-        if tenue == 'veste':                                                    # capuche rabattue
-            forme(im, [(23, 31), (28, 30), (31, 34), (28, 36), (23, 35)], H, [(1, (24, 33), (28, 34)), (3, (25, 32), (28, 32))])
-            forme(im, [(34, 33), (36, 30), (40, 31), (39, 34), (36, 35)], H, [(3, (37, 32), (38, 32))])
-        if tenue == 'manteau':                                                  # écharpe
-            forme(im, [(25, 31), (29, 30), (36, 30), (39, 31), (39, 34), (34, 36), (28, 36), (25, 34)], A, [(1, (27, 34), (34, 35)), (3, (30, 32), (37, 32))])
-            forme(im, [(25, 32), (22, 33), (15, 31), (10, 34), (15, 35), (21, 37), (26, 35)], A, [(1, (24, 35), (16, 33)), (3, (23, 34), (16, 32))])
-        if tenue == 'blouse':
-            forme(im, [(27, 31), (30, 32), (32, 34), (35, 32), (37, 31), (38, 33), (34, 36), (33, 39), (31, 36), (26, 34)], A, [(3, (34, 34), (36, 33)), (1, (28, 33), (31, 35))])
+        if tenue == 'route':                                                    # écharpe au vent
+            forme(im, [(25, 29), (20, 28), (14, 27), (7, 31), (11, 32), (8, 36), (15, 35), (20, 32), (26, 32)], A, [(1, (25, 31), (19, 31), (11, 34)), (3, (22, 29), (14, 28), (11, 30))])
+            forme(im, [(25, 28), (28, 26), (34, 26), (37, 28), (36, 31), (31, 33), (26, 32)], A, [(1, (26, 31), (31, 32), (35, 30)), (3, (29, 28), (35, 28))])
+        if tenue == 'cape':                                                     # demi-cape sur l'épaule, col, broche
+            forme(im, [(24, 28), (29, 27), (34, 27), (37, 29), (35, 32), (30, 33), (27, 37), (21, 38), (20, 33)], H, [(1, (23, 34), (26, 35), (29, 31)), (3, (24, 30), (22, 34)), (3, (30, 29), (35, 29))])
+            grille(im, 31, 30, '.z.\nyEy\n.x.')
+        if tenue == 'doublure':                                                 # haut col doublé de turquoise
+            forme(im, [(24, 30), (23, 25), (27, 26), (31, 32), (28, 33)], H, [(A[2], (26, 27), (29, 31)), (A[1], (26, 28), (28, 31))])
+            forme(im, [(37, 30), (38, 25), (35, 26), (32, 32), (34, 33)], H, [(A[2], (36, 27), (34, 30))])
     if quoi == 'tete':
         g = TETE.strip('\n').split('\n')
         if clin: g = [CLIN.get(i, l) for i, l in enumerate(g)]
-        grille(im, 21, 12, '\n'.join(g)); grille(im, 17, 15, PINCEAU)
-        taches((31, 29, 1), (32, 29, 1))
+        grille(im, 20, 8, '\n'.join(g)); grille(im, 16, 11, PINCEAU)
+        taches((28, 21, 1), (29, 21, 1))
     if quoi == 'eclats':
-        for x, y, k in ((9, 54, 2), (3, 50, 3), (41, 9, 2), (44, 12, 3), (2, 24, 2), (56, 40, 2)):
+        for x, y, k in ((9, 54, 2), (3, 47, 3), (41, 5, 2), (45, 9, 3), (2, 20, 2), (57, 40, 2)):
             y += round(math.sin(2 * math.pi * (ph + x / 9)))
             p[x, y] = OMBRE[k]; p[x, y + 1] = OMBRE[1]
     return im
 
 
-ORDRE = ('ombre_loin', 'flaque', 'eclats', 'pan', 'bras_loin', 'jambe_loin', 'jambe_pres', 'buste', 'ceinture', 'col', 'bras_pres', 'tete')
-SOL = ('flaque', 'jambe_loin', 'jambe_pres')        # ce qui ne bouge pas ; le reste est 2 px plus bas : elle est petite et ramassée
+ORDRE = ('ombre_loin', 'flaque', 'eclats', 'pan', 'bras_loin', 'jambe_loin', 'jambe_pres', 'buste', 'ceinture', 'bras_pres', 'col', 'tete')
+SOL = ('flaque', 'jambe_loin', 'jambe_pres')        # ce qui ne bouge pas quand elle respire
 MAGIE = ('ombre_loin', 'flaque', 'eclats')
-def dessine(tenue='veste', magie=True, ph=0, clin=False, quoi=ORDRE):
+def dessine(tenue='route', magie=True, ph=0, clin=False, quoi=ORDRE):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        if c in quoi and (magie or c not in MAGIE): im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, ph, clin), (0, 0 if c in SOL else 2))
+        if c in quoi and (magie or c not in MAGIE): im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, ph, clin))
     return im
 
 
