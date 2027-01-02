@@ -115,8 +115,8 @@ Côtes de granit rose, landes, menhirs, crachin et marais salants.
 Criques turquoise, oliviers, vignes, cités blanches aux toits de tuiles.
 
 - **Port-Salvène** : grande cité marchande blanche à l’embouchure de la Vervonne, carrefour du commerce de l’ouest.
-- **Anse-aux-Mouettes** : village de pêcheurs de Théo, au creux d’une crique. *Théo.*
-- **Roc-Argens** : village blanc au pied d’un imposant rocher rouge, qui lui a donné son nom et se voit de toute la côte. Bastien, l’artisan, y vit ; il répare les clôtures et remonte les murs de qui en a besoin. Son meilleur ami, Théo, habite le village voisin. *Bastien.*
+- **Pugette** : village de pêcheurs de Théo, au creux d’une crique. *Théo.*
+- **Roc-Argens** : village blanc au pied d’un imposant rocher rouge, qui lui a donné son nom et se voit de toute la côte. Bastien, l’artisan, y vit ; il répare les clôtures et remonte les murs de qui en a besoin. Son meilleur ami, Théo, habite Pugette, le village voisin. *Bastien.*
 - **Haute-Treille** ◇ : marché aux vins et aux huiles, à l’intérieur des terres.
 - **Cap-au-Large** ◇ : bourg de marins au bout du cap, d’où partent les capitaines au long cours.
 - **L’Atelier des Marées** : atelier d’un artisan de la côte qui grave des runes marines ; c’est là qu’a été inrunée la lance de Théo. *Théo.*

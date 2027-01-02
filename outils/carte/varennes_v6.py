@@ -109,7 +109,7 @@ LIEUX = [
   ('bouche-orbe', "Bouche-d'Orbe", 'salvene', 'ville', -7.7, -2.75),
   ('salines', 'Les Salines', 'salvene', 'salines', -7.0, -3.95),
   ('pierres-levees', 'Pierres-Levées', 'salvene', 'menhirs', -5.9, -4.6),
-  ('anse-mouettes', 'Anse-aux-Mouettes', 'salvene', 'village', -6.7, 2.9),
+  ('anse-mouettes', 'Pugette', 'salvene', 'village', -6.7, 2.9),  # ancien nom : Anse-aux-Mouettes ; l'identifiant ne change pas (adresses, film)
   ('roc-argens', 'Roc-Argens', 'salvene', 'village', -6.12, 2.24),
   ('atelier-marees', "L'Atelier des Marées", 'salvene', 'atelier', -7.5, 1.95),
   ('haute-treille', 'Haute-Treille', 'salvene', 'village', -5.6, -0.75),

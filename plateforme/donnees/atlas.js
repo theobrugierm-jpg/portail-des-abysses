@@ -514,8 +514,8 @@ const ATLAS = {
       },
       {
        "id": "anse-mouettes",
-       "nom": "Anse-aux-Mouettes",
-       "etiquette": "Anse-aux-Mouettes",
+       "nom": "Pugette",
+       "etiquette": "Pugette",
        "type": "village",
        "x": 12.36,
        "y": 71.18,
@@ -531,7 +531,7 @@ const ATLAS = {
        "type": "village",
        "x": 14.72,
        "y": 68.04,
-       "texte": "Village blanc au pied d'un imposant rocher rouge, qui lui a donné son nom et se voit de toute la côte. Bastien, l'artisan, y vit ; il répare les clôtures et remonte les murs de qui en a besoin. Son meilleur ami, Théo, habite le village voisin.",
+       "texte": "Village blanc au pied d'un imposant rocher rouge, qui lui a donné son nom et se voit de toute la côte. Bastien, l'artisan, y vit ; il répare les clôtures et remonte les murs de qui en a besoin. Son meilleur ami, Théo, habite Pugette, le village voisin.",
        "persos": [
         "Bastien"
        ]

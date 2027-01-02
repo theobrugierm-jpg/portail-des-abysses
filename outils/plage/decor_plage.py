@@ -1,4 +1,4 @@
-"""La plage de l'Anse-aux-Mouettes au soleil couchant : ciel, mer, vagues, sable mouillé qui reflète, dune et herbes au vent.
+"""La plage de Pugette au soleil couchant : ciel, mer, vagues, sable mouillé qui reflète, dune et herbes au vent.
 Tout est calculé à l'instant t (en secondes), pour n'importe quel cadrage (classe Plan). Règles de paysage : GUIDE-LIEUX.md section 12, vallée validée par Théo (outils/moteur/essai_vallee.py).
 Demande numpy, scipy, Pillow."""
 import math, os, random, sys
