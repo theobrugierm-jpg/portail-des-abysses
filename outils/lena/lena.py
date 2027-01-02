@@ -1,5 +1,5 @@
 """Léna, peintre et voleuse d'ombre venue de Morne, sprite de combat 64x64 (02/01/2027, fiche de Théo).
-Trois traits : carré noir à frange qui rebique, deux dagues-pinceaux, taches de peinture. Petite mais adulte : 55 px de haut, un peu plus de 3 têtes.
+Trois traits : carré noir à frange qui rebique, deux dagues-pinceaux, taches de peinture. Petite mais adulte : 48 px de haut, la taille d'Elodie (Théo).
 Construite par couches (ORDRE) pour pouvoir l'animer. Règles : outils/sprites-ia/GUIDE-STYLE.md. Tout est dessiné ici.
 Usage : python3 outils/lena/lena.py [dossier]"""
 import math, os, sys
@@ -27,11 +27,11 @@ TENUES = {  # manteau, accent (écharpe, ceinture), vêtement du dessous
 }
 POSES = {  # main (x, y, angle de la dague), épaule > coude > poignet, jambes : hanche > genou > cheville, coin de la botte
     'route': dict(loin=(47, 33, 66), bl=[(36, 31, 2.1), (40.5, 37, 1.9), (45, 34.5, 1.6)], pres=(16, 41, 206), bp=[(25, 31, 2.3), (21, 37, 2), (18, 40.5, 1.7)],
-                  jl=[(33, 44, 3.2), (37.5, 50, 2.6), (37, 55, 2)], bo=(34, 52), jp=[(28, 44, 3.4), (25, 50, 2.7), (23.5, 55, 2)], bq=(20, 52)),
+                  jl=[(33, 47, 3.2), (37.5, 52, 2.6), (37, 57, 2)], bo=(34, 54), jp=[(28, 47, 3.4), (25, 52, 2.7), (23.5, 57, 2)], bq=(20, 54)),
     'cape': dict(loin=(44, 29, 82), bl=[(36, 31, 2.1), (41, 36.5, 1.9), (43.5, 32, 1.6)], pres=(21, 43, 236), bp=[(25, 31, 2.3), (19.5, 37, 2), (21, 41.5, 1.7)],
-                 jl=[(33, 44, 3.2), (36, 50, 2.6), (36, 55, 2)], bo=(33, 52), jp=[(28, 44, 3.4), (28, 50, 2.7), (26.5, 55, 2)], bq=(23, 52)),
+                 jl=[(33, 47, 3.2), (36, 52, 2.6), (36, 57, 2)], bo=(33, 54), jp=[(28, 47, 3.4), (28, 52, 2.7), (26.5, 57, 2)], bq=(23, 54)),
     'doublure': dict(loin=(45, 42, -38), bl=[(36, 31, 2.1), (40, 37, 1.9), (43.5, 40.5, 1.6)], pres=(16, 41, 222), bp=[(25, 31, 2.3), (20.5, 36.5, 2), (17.5, 40.5, 1.7)],
-                     jl=[(33, 44, 3.2), (36.5, 50, 2.6), (37.5, 55, 2)], bo=(34, 52), jp=[(28, 44, 3.4), (26, 50, 2.7), (25, 55, 2)], bq=(21, 52)),
+                     jl=[(33, 47, 3.2), (36.5, 52, 2.6), (37.5, 57, 2)], bo=(34, 54), jp=[(28, 47, 3.4), (26, 52, 2.7), (25, 57, 2)], bq=(21, 54)),
 }
 TETE = """
 ......qqqqqq........
@@ -39,7 +39,6 @@ TETE = """
 ...qbbhhhhhbbbq.....
 ..qbbhHHhhhhhbbq....
 ..qabhHbbhHHhhbq....
-.qabbhhbbhhbhhbbq...
 .oabbhbbabhbbhhbo...
 .oabbhbaabbabbhbo...
 .oabbbauCaaCabaao...
@@ -56,7 +55,7 @@ oabhbao......oabbo..
 .oooo.........oaao..
 ...............oo...
 """
-CLIN = {9: '.oabbaunnnCCCCCao...', 10: '.oabbauWnTCCCnCao...', 11: '.oabbauCtTCCnCno....'}
+CLIN = {8: '.oabbaunnnCCCCCao...', 9: '.oabbauWnTCCCnCao...', 10: '.oabbauCtTCCnCno....'}
 PINCEAU = """
 .EE....
 EEJE...
@@ -78,8 +77,6 @@ BOTTE = """
 .wvVVk..
 .wvVVw..
 .wvVkw..
-..wvVw..
-..wvVw..
 ..wvVw..
 ..wvVVw.
 .wvvVVkw
@@ -224,12 +221,12 @@ def couches(im, quoi, tenue='route', ph=0, clin=False):
             grille(im, 31, 30, '.z.\nyEy\n.x.')
         if tenue == 'doublure':                                                 # haut col doublé de turquoise
             forme(im, [(24, 30), (23, 25), (27, 26), (31, 32), (28, 33)], H, [(A[2], (26, 27), (29, 31)), (A[1], (26, 28), (28, 31))])
-            forme(im, [(37, 30), (38, 25), (35, 26), (32, 32), (34, 33)], H, [(A[2], (36, 27), (34, 30))])
+            forme(im, [(36, 30), (35, 27), (33, 28), (32, 32), (34, 33)], H, [(A[2], (34, 29), (33, 31))])
     if quoi == 'tete':
         g = TETE.strip('\n').split('\n')
         if clin: g = [CLIN.get(i, l) for i, l in enumerate(g)]
-        grille(im, 20, 8, '\n'.join(g)); grille(im, 16, 11, PINCEAU)
-        taches((28, 21, 1), (29, 21, 1))
+        grille(im, 20, 12, '\n'.join(g)); grille(im, 16, 14, PINCEAU)
+        taches((28, 24, 1), (29, 24, 1))
     if quoi == 'eclats':
         for x, y, k in ((9, 54, 2), (3, 47, 3), (41, 5, 2), (45, 9, 3), (2, 20, 2), (57, 40, 2)):
             y += round(math.sin(2 * math.pi * (ph + x / 9)))
@@ -243,7 +240,7 @@ MAGIE = ('ombre_loin', 'flaque', 'eclats')
 def dessine(tenue='route', magie=True, ph=0, clin=False, quoi=ORDRE):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        if c in quoi and (magie or c not in MAGIE): im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, ph, clin))
+        if c in quoi and (magie or c not in MAGIE): im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, ph, clin), (0, 0 if c in SOL else 3))
     return im
 
 
