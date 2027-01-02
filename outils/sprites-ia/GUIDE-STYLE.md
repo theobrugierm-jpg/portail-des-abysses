@@ -352,6 +352,11 @@ Pour faire marcher une bête : `../combat/GUIDE-COMBAT.md`, partie 11.
   - **Taille d'abord** : 8 à 9 px de large et 7 à 8 px de haut, doigts compris, soit bien moins que le visage. À 12 px et plus, Théo les juge « bien trop grandes ». À cette taille, doigts de 2 à 3 px séparés par un ton moyen, sans contour autour de chacun. [retour de Théo, 01/01/2027]
   - Les deux mains d'un personnage ne sont pas le miroir l'une de l'autre. [M]
   - Le coude se voit : un angle net, une pointe sombre dessous. [retour de Théo, 01/01/2027]
+- **Petite mais adulte** (retours de Théo sur Léna, 02/01/2027). Exemple : `../lena/lena.py`.
+  - Ce n'est pas la hauteur qui fait l'âge, c'est la tête : à 48 px, une tête de 21 px « fait trop enfant », une tête de 16 px convient. Visage étroit, menton en pointe, taille marquée.
+  - **Cou** : plus étroit que la mâchoire, 2 px visibles. À 5 px il est « trop long » ; aussi large que le visage, il est « bizarre ». Intérieur clair, une seule rangée d'ombre sous le menton.
+  - Les épaules commencent sous le menton, pas à sa hauteur, surtout avec une encolure ouverte.
+  - Tenue simple : une couleur, une ceinture, un détail. Le visage et l'arme ressortent mieux.
 - Un personnage corpulent garde des épaules, une taille et des jambes : le ventre avance, le corps ne devient pas un rond. [27/12]
 - Un objet porté à l'épaule passe à côté de la tête : il ne croise ni le cou ni le visage. [27/12]
 - Une arme ne sépare jamais la main de son avant-bras : poignet et manchette restent visibles, dans l'axe du bras.

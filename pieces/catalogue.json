@@ -68639,6 +68639,166 @@
    "usage": "Gouttes d'eau en suspension"
   },
   {
+   "nom": "lena_complet",
+   "famille": "personnages",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_complet.png",
+   "largeur": 54,
+   "hauteur": 55,
+   "usage": "Léna : chignon au pinceau, haut noir, deux dagues (sprite entier)"
+  },
+  {
+   "nom": "lena_ombre",
+   "famille": "personnages",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_ombre.png",
+   "largeur": 57,
+   "hauteur": 57,
+   "usage": "Léna et sa magie : un coup de pinceau d'ombre (sprite entier)"
+  },
+  {
+   "nom": "dague_lena",
+   "famille": "armes",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/dague_lena.png",
+   "largeur": 60,
+   "hauteur": 60,
+   "usage": "Dague-pinceau de Léna, 64x64 : lame en feuille, touffe de poils au pommeau"
+  },
+  {
+   "nom": "dague_lena_eveillee",
+   "famille": "armes",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/dague_lena_eveillee.png",
+   "largeur": 60,
+   "hauteur": 60,
+   "usage": "Dague-pinceau éveillée, 64x64 : l'encre d'ombre coule de la lame"
+  },
+  {
+   "nom": "lena_tete",
+   "famille": "visage",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_tete.png",
+   "largeur": 18,
+   "hauteur": 18,
+   "usage": "Tête de Léna : visage étroit, frange balayée, oreille et boucle, yeux bleus"
+  },
+  {
+   "nom": "lena_chignon",
+   "famille": "cheveux",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_chignon.png",
+   "largeur": 8,
+   "hauteur": 7,
+   "usage": "Petit chignon noir un peu défait"
+  },
+  {
+   "nom": "lena_pinceau",
+   "famille": "accessoires",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_pinceau.png",
+   "largeur": 14,
+   "hauteur": 15,
+   "usage": "Pinceau à poils turquoise, à piquer dans un chignon"
+  },
+  {
+   "nom": "lena_buste",
+   "famille": "tissus",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_buste.png",
+   "largeur": 14,
+   "hauteur": 20,
+   "usage": "Haut noir ajusté à encolure carrée, cou et clavicules"
+  },
+  {
+   "nom": "lena_bras_loin",
+   "famille": "mains",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_bras_loin.png",
+   "largeur": 14,
+   "hauteur": 14,
+   "usage": "Bras nu, manche courte bouffante, poing fermé, côté éloigné"
+  },
+  {
+   "nom": "lena_bras_pres",
+   "famille": "mains",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_bras_pres.png",
+   "largeur": 14,
+   "hauteur": 13,
+   "usage": "Bras nu, manche courte bouffante, poing fermé, côté proche"
+  },
+  {
+   "nom": "lena_dague_loin",
+   "famille": "armes",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_dague_loin.png",
+   "largeur": 15,
+   "hauteur": 13,
+   "usage": "Dague en main, pointe vers l'avant"
+  },
+  {
+   "nom": "lena_dague_pres",
+   "famille": "armes",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_dague_pres.png",
+   "largeur": 15,
+   "hauteur": 13,
+   "usage": "Dague en main, pointe vers l'arrière"
+  },
+  {
+   "nom": "lena_ceinture",
+   "famille": "tissus",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_ceinture.png",
+   "largeur": 10,
+   "hauteur": 3,
+   "usage": "Ceinture de cuir à boucle dorée"
+  },
+  {
+   "nom": "lena_jambes",
+   "famille": "pieds",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_jambes.png",
+   "largeur": 21,
+   "hauteur": 20,
+   "usage": "Pantalon gris et bottes de cuir à revers doré"
+  },
+  {
+   "nom": "lena_coup_de_pinceau",
+   "famille": "effets",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_coup_de_pinceau.png",
+   "largeur": 33,
+   "hauteur": 44,
+   "usage": "Grand coup de pinceau d'ombre violette"
+  },
+  {
+   "nom": "lena_flaque",
+   "famille": "effets",
+   "source": "lena",
+   "forme": "F1",
+   "fichier": "nos-sprites/lena/lena_flaque.png",
+   "largeur": 45,
+   "hauteur": 4,
+   "usage": "Flaque d'ombre au sol"
+  },
+  {
    "nom": "carte_varennes_v6",
    "famille": "carte entière",
    "source": "carte",
@@ -70703,6 +70863,10 @@
   "naia": {
    "nom": "Naïa, mage d'eau de Port-Salvène",
    "note": "Dessinée par Claude (outils/naia/). Validée par Théo le 01/01/2027."
+  },
+  "lena": {
+   "nom": "Léna, peintre venue de Morne, et ses dagues-pinceaux",
+   "note": "Dessinée par Claude (outils/lena/). Tenue choisie par Théo le 02/01/2027."
   },
   "robin": {
    "nom": "Robin, le fromager : formes 1 à 4, bâtons et golems de fromage",
