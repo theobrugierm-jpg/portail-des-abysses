@@ -27,21 +27,21 @@ TETE = """
 ..obbhHhhbbbo...
 .obbhHhhbbhhbo..
 .obhHhbbabhHhbo.
-.obhHhbaCabhHbo.
-obhhhbaCCCabhhbo
-obhHbbCCcCCabhbo
-obhhbaCCCCCCabbo
-.obhbmmCCCCmmbo.
-.obhbnnnCCCnnno.
-.obhuWTtCCCWTao.
-obhhuCTtCCCTtabo
-obhhhuCCCCuCCbho
-obbhbrCCCCCrhbho
-.obbhbCCCCClhbo.
-..obbo.uCCl.obo.
-..oabo..ll..oo..
+.obhHhbaabhhHbo.
+obhhhbaaCabbhhbo
+obhHbbCCCCCabhbo
+obhhbCCcCCCCabbo
+.obhummCCCCmmbo.
+.obhunnnCCCnnno.
+.obhuWTtCCCWTCo.
+obhhuCTtCCCTtCbo
+obhhuCCCCuCCCubo
+obbhrrCCCCCCrubo
+.obbmCCCCCCCuhbo
+.obbomuCCCCumbo.
+..oabo.lmml.obo.
 """
-CLIN = {10: '.obhbCCCCCCCCbo.', 11: '.obhunnnCCCnnao.', 12: 'obhhuCCCCCCCCabo'}
+CLIN = {10: '.obhuCCCCCCCCCo.', 11: '.obhunnnCCCnnCo.', 12: 'obhhuCCCCCCCCCbo'}
 COU = """
 .lmml.
 .lmmul
@@ -78,6 +78,7 @@ NUQUE = """
 oaaaaaaaaaao
 oaaaaaaaaaao
 .oaaaaaaaaao
+.oaaaaaaaao.
 .oaaaaaaaao.
 ..oaaoaaaao.
 """
@@ -233,14 +234,59 @@ def couches(im, quoi, tenue, clin=False, T=None):
     return im
 
 
-ORDRE = ('nuque', 'pan', 'jambes', 'cou', 'buste', 'jupe', 'bras_loin', 'bras_pres', 'cape', 'medaillon', 'main_loin', 'meches', 'tete')
-def dessine(tenue='cape', quoi=ORDRE, clin=False, T=None):
+FIL = R('8a5a18 c88a30 f0c050 fce8a0 ffffff')
+# fils de lumière : quatre points de contrôle, phase de l'éclat, balancement (px) ; les premiers passent derrière elle
+LOIN = [([(24, 42), (-12, 36), (4, 2), (30, 5)], .2, 1), ([(30, 5), (50, 7), (58, 16), (53, 26)], .2, 1),
+        ([(24, 43), (4, 30), (6, 12), (24, 9)], .6, -1), ([(24, 9), (48, -2), (66, 18), (58, 34)], .6, -1)]
+PRES = [([(37, 36), (54, 40), (64, 30), (53, 21)], 0, 1), ([(37, 37), (50, 48), (62, 44), (58, 54)], .5, 1), ([(24, 43), (12, 54), (2, 44), (6, 56)], .7, -1)]
+
+
+def fils(im, brins, ph, aiguilles):
+    """Son timbre : la lumière tissée en fils. Un éclat blanc les parcourt ; il fait un nombre entier de tours par boucle."""
+    p = im.load(); o = math.sin(2 * math.pi * ph); val = {}
+    for P, d, bal in brins:
+        P = [(x + bal * o * (i == 2), y + bal * o * (1.5 if i in (1, 2) else 0)) for i, (x, y) in enumerate(P)]
+        for i in range(500):
+            u = i / 499; v = 1 - u
+            x, y = (round(sum(k * q[j] for k, q in zip((v ** 3, 3 * v * v * u, 3 * v * u * u, u ** 3), P))) for j in (0, 1))
+            k = (u * 3 + d - 2 * ph) % 1; val[x, y] = FIL[4] if k < .1 else FIL[3] if k < .35 else FIL[2] if aiguilles or k < .7 else FIL[1]
+        if aiguilles:                                                            # le fil finit en aiguille, chas compris
+            (xa, ya), (x, y) = P[2:]; g = math.dist((xa, ya), (x, y)) or 1; dx, dy = (x - xa) / g, (y - ya) / g
+            for k in range(7): val[round(x + dx * k), round(y + dy * k)] = FIL[4] if k != 1 else FIL[1]
+    for (x, y), c in val.items():
+        if 0 <= x < N and 0 <= y < N: p[x, y] = c
+        if (x, y + 1) not in val and 0 <= x < N and 0 <= y + 1 < N: p[x, y + 1] = FIL[0][:3] + (70,)
+
+
+ORDRE = ('fil_loin', 'nuque', 'pan', 'jambes', 'cou', 'buste', 'jupe', 'bras_loin', 'bras_pres', 'cape', 'medaillon', 'main_loin', 'meches', 'tete', 'fil_pres')
+FIXE = ('fil_loin', 'fil_pres', 'pan', 'jambes', 'jupe')
+def dessine(tenue='longue', quoi=ORDRE, clin=False, T=None, magie=True, ph=0, souffle=0):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
-        if c in quoi: im.alpha_composite(couches(Image.new('RGBA', (N, N)), c, tenue, clin, T))
+        if c not in quoi: continue
+        k = Image.new('RGBA', (N, N))
+        if c[:3] == 'fil':
+            if magie: fils(k, LOIN if c == 'fil_loin' else PRES, ph, c == 'fil_pres')
+        else: couches(k, c, tenue, clin, T)
+        if c == 'pan' and ph:                                                    # le bas de la cape se balance d'un pixel
+            for y in range(44, N):
+                d = round(1.2 * math.sin(2 * math.pi * ph) * (y - 40) / 18)
+                if d: l = k.crop((0, y, N, y + 1)); k.paste((0, 0, 0, 0), (0, y, N, y + 1)); k.paste(l, (d, y))
+        im.alpha_composite(k, (0, 0 if c in FIXE else souffle))
     return im
+
+
+def attente(tenue='longue', n=16, **k):
+    """Boucle de 16 images : souffle d'un pixel, un clignement, la cape qui balance, l'éclat qui parcourt les fils."""
+    return [dessine(tenue, ph=i / n, clin=i == 11, souffle=1 if n // 4 <= i < 3 * n // 4 else 0, **k) for i in range(n)]
+
+
+def bande(images):
+    w = Image.new('RGBA', (len(images) * N, N))
+    for i, k in enumerate(images): w.paste(k, (i * N, 0))
+    return w
 
 
 if __name__ == '__main__':
     d = sys.argv[1]; os.makedirs(d, exist_ok=True)
-    for t in TISSU: dessine(t).save(os.path.join(d, f'elise-{t}.png'))
+    for t in TISSU: dessine(t, magie=False).save(os.path.join(d, f'elise-{t}.png')); dessine(t).save(os.path.join(d, f'elise-{t}-fil.png'))
