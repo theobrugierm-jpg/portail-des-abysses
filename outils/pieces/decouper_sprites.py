@@ -668,6 +668,25 @@ def definitions():
             ('eau_pres', 'effets', 'Ruban d\'eau qui passe devant le corps'),
             ('gouttes', 'effets', 'Gouttes d\'eau en suspension')):
         c = ouvre('naia-pieces/' + nom); ajoute('naia', 'naia_' + nom, fam, usage, 'F1', c, tout(c, c.load()))
+    # ---------------- Léna, peintre venue de Morne, tenue choisie le 02/01/2027 (dessin : outils/lena/) ----------------
+    for f, nom, fam, usage in (
+            ('lena', 'lena_complet', 'personnages', 'Léna : chignon au pinceau, haut noir, deux dagues (sprite entier)'),
+            ('lena-ombre', 'lena_ombre', 'personnages', 'Léna et sa magie : un coup de pinceau d\'ombre (sprite entier)'),
+            ('dague-lena-endormie', 'dague_lena', 'armes', 'Dague-pinceau de Léna, 64x64 : lame en feuille, touffe de poils au pommeau'),
+            ('dague-lena-eveillee', 'dague_lena_eveillee', 'armes', 'Dague-pinceau éveillée, 64x64 : l\'encre d\'ombre coule de la lame'),
+            ('lena-pieces/tete', 'lena_tete', 'visage', 'Tête de Léna : visage étroit, frange balayée, oreille et boucle, yeux bleus'),
+            ('lena-pieces/chignon', 'lena_chignon', 'cheveux', 'Petit chignon noir un peu défait'),
+            ('lena-pieces/pinceau', 'lena_pinceau', 'accessoires', 'Pinceau à poils turquoise, à piquer dans un chignon'),
+            ('lena-pieces/buste', 'lena_buste', 'tissus', 'Haut noir ajusté à encolure carrée, cou et clavicules'),
+            ('lena-pieces/bras_loin', 'lena_bras_loin', 'mains', 'Bras nu, manche courte bouffante, poing fermé, côté éloigné'),
+            ('lena-pieces/bras_pres', 'lena_bras_pres', 'mains', 'Bras nu, manche courte bouffante, poing fermé, côté proche'),
+            ('lena-pieces/dague_loin', 'lena_dague_loin', 'armes', 'Dague en main, pointe vers l\'avant'),
+            ('lena-pieces/dague_pres', 'lena_dague_pres', 'armes', 'Dague en main, pointe vers l\'arrière'),
+            ('lena-pieces/ceinture', 'lena_ceinture', 'tissus', 'Ceinture de cuir à boucle dorée'),
+            ('lena-pieces/jambes', 'lena_jambes', 'pieds', 'Pantalon gris et bottes de cuir à revers doré'),
+            ('lena-pieces/ombre_loin', 'lena_coup_de_pinceau', 'effets', 'Grand coup de pinceau d\'ombre violette'),
+            ('lena-pieces/flaque', 'lena_flaque', 'effets', 'Flaque d\'ombre au sol')):
+        c = ouvre(f); ajoute('lena', nom, fam, usage, 'F1', c, tout(c, c.load()))
     return P
 
 
@@ -705,6 +724,8 @@ def main():
                     'note': 'Dessiné par Claude (outils/bastien/), sur la carrure de Théo. Validé par Théo le 01/01/2027.'},
         'naia': {'nom': 'Naïa, mage d\'eau de Port-Salvène',
                  'note': 'Dessinée par Claude (outils/naia/). Validée par Théo le 01/01/2027.'},
+        'lena': {'nom': 'Léna, peintre venue de Morne, et ses dagues-pinceaux',
+                 'note': 'Dessinée par Claude (outils/lena/). Tenue choisie par Théo le 02/01/2027.'},
         'robin': {'nom': 'Robin, le fromager : formes 1 à 4, bâtons et golems de fromage',
                   'note': 'Dessiné par Claude à partir du corps de Tobie harmonisé (script de dessin hors dépôt). Meule rendue en volume.'},
         'samson': {'nom': 'Samson, frère de Tobie : forme de base, forme éveillée et épées',

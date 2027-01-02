@@ -34,6 +34,7 @@ Pièces découpées dans nos propres sprites, rangées par personnage (couleurs 
 - `nos-sprites/theo/` : Théo, le pêcheur de Salvène (quatre formes), sa canne, son filet, ses lances, ses pièces d'armure (dessin : `outils/theo/`).
 - `nos-sprites/bastien/` : Bastien, l'artisan (deux formes), sa lance à croc de monstre, son bouclier, son pieu, son marteau, son tabard (dessin : `outils/bastien/`).
 - `nos-sprites/naia/` : Naïa, mage d'eau de Port-Salvène : tête, bras runé, runes seules, manches, tunique, rubans d'eau (dessin : `outils/naia/`).
+- `nos-sprites/lena/` : Léna, peintre venue de Morne : ses dagues-pinceaux, sa tête, son chignon, son pinceau, son haut noir, son coup de pinceau d'ombre (dessin : `outils/lena/`).
 
 Elles sont listées dans `catalogue.json` (clé `nos_sprites`) et visibles sur la page. Planche de contrôle : `nos-sprites/planche.png`.
 Refaire la découpe (ou ajouter un personnage) : modifier puis relancer `python3 outils/pieces/decouper_sprites.py`.
