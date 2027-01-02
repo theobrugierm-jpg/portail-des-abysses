@@ -1,5 +1,5 @@
 """Elise, mage de la Lumière à Lumen, sprite de combat 64x64 (fiche de Théo et photo d'inspiration, 02/01/2027).
-Trois traits : ondulations brunes et frange rideau, médaillon d'or qu'elle touche quand elle est tendue, tenue taillée.
+Trois traits : boucles brunes et frange rideau, médaillon d'or qu'elle touche quand elle est tendue, tenue taillée.
 Pose : une main sur la hanche (assurance), l'autre au médaillon (pression). Robe choisie par Théo ; quatre coupes : 'cape', 'epaules', 'redingote', 'longue'.
 Construite par couches (ORDRE) pour pouvoir l'animer. Règles : outils/sprites-ia/GUIDE-STYLE.md. Tout est dessiné ici.
 Usage : python3 outils/elise/elise.py dossier -> elise-<tenue>.png"""
@@ -18,30 +18,29 @@ CUIR = R('140e14 2e1e22 50342e 805640')
 OR = R('7a4a14 e0a83c fce49c')
 C = {}
 for r, l in ((CHEV, 'oabhH'), (PEAU, 'lmuCc'), (OR, 'xyz'), (IVOIRE, 'LADFX'), (CUIR, 'wvVk'), (ANTHRA, 'RSMK'),
-             (R('1e1418 47604e 9cc0a0 fcfcfc e89888'), 'nTtWr')):
+             (R('1e1418 465870 a0b2c4 fcfcfc e89888'), 'nTtWr')):
     C.update(zip(l, r))
 
 TETE = """
-.....ooooo......
-...oobhhbboo....
-..obbhHhhbbbo...
-.obbhHhhbbhhbo..
-.obhHhbbabhHhbo.
-.obhHhbbaabhHbo.
-obhhhbbaCCabhhbo
-obhHbbaCCcCabhbo
-obhhbaaCCCCCabbo
-.obhbmmCCCCmmbo.
-.obhbnnnCCCnnno.
-.obhuWTtCCCWTao.
-obhhuCTtCCCTtabo
-obhhbuCCCCuCubbo
-obbhbluCCCCulbho
-.obbbaluuuulabho
-..obbo.llll.obo.
-..oabo......oo..
+......ooooo.......
+....oobhhbboo.....
+...obbhHhhbbbo....
+..obbhHhhbbhhbo...
+..obhHhbbabhHhbo..
+.obbhHhbbaabhHbo..
+.obhhhbbaCCabhhbo.
+.obhHbbaCCcCabhbbo
+..obhbaaCCCCCabhbo
+..oabbmmCCCCmmbbo.
+.obbabnnnCCCnnno..
+obhHbuWTtCCCWTabo.
+obHhbuCTtCCCTtbhbo
+obhbabuCCCCuCubHbo
+.obbabluCCCCulbhbo
+..oobbaluuuulabbo.
+...oabo.llll.obo..
 """
-CLIN = {10: '.obhbCCCCCCCCbo.', 11: '.obhunnnCCCnnao.', 12: 'obhhuCCCCCCCCabo'}
+CLIN = {10: '.obbabCCCCCCCCbo..', 11: 'obhHbunnnCCCnnabo.', 12: 'obHhbuCCCCCCCCbhbo'}
 COU = """
 .lmml.
 .lmmul
@@ -51,28 +50,33 @@ lCCCCu
 """
 # longueurs ondulées : elles s'arrêtent aux épaules, pointes vers l'extérieur
 MECHE_PRES = """
-.obhbo.
-obhhbo.
-obhbao.
-obbhbo.
-.obhhbo
-.oabhHo
-..obhbo
-.obhbo.
-.obhao.
-..obbo.
-...obo.
-...oo..
+..obhbo..
+.obHhbo..
+obHhbao..
+obhbaoo..
+.obbobbo.
+..oobhHbo
+...obHhbo
+..oabhbao
+.obbabao.
+obHhboo..
+obhbao...
+.obbobo..
+..oobhbo.
+...obbo..
+....oo...
 """
 MECHE_LOIN = """
-.obbo.
-..obho
-..obHo
-.obhbo
-.obho.
-..obo.
-..obo.
-...o..
+.obho..
+..obHbo
+..abhbo
+.obbao.
+obHbo..
+obhbo..
+.obbbo.
+..obhbo
+..oabo.
+...oo..
 """
 NUQUE = """
 oaaaaaaaaaao
@@ -199,7 +203,7 @@ def couches(im, quoi, tenue, clin=False, T=None, var=()):
     p = im.load(); T = T or TISSU[tenue]; I = IVOIRE
     if 'inverse' in var: T, I = IVOIRE[:4], NUIT + [hx('7c94d8')]
     if quoi == 'nuque':
-        grille(im, 26, 21, NUQUE)
+        grille(im, 24, 21, NUQUE); grille(im, 26, 21, NUQUE)
         if 'ruban' in var: grille(im, 20, 15, RUBAN, dict(zip('RSMK', T)))
     if quoi == 'pan' and tenue == 'longue':                                      # longue cape derrière la robe
         forme(im, [(25, 29), (38, 29), (42, 40), (46, 56), (40, 58), (24, 58), (14, 57), (19, 42)], I,
@@ -279,11 +283,11 @@ def couches(im, quoi, tenue, clin=False, T=None, var=()):
     if quoi == 'main_loin':
         if 'tisse' in var: grille(im, 45, 20, MAIN_LEVEE); grille(im, 31, 31, 'y.y\n.y.\nzyx\nyyx')
         else: grille(im, 32, 33, MAIN_COEUR); grille(im, 30, 34, 'zy\nyx')
-    if quoi == 'meches': grille(im, 21, 23, MECHE_PRES); grille(im, 35, 23, MECHE_LOIN)
+    if quoi == 'meches': grille(im, 20, 23, MECHE_PRES); grille(im, 35, 23, MECHE_LOIN)
     if quoi == 'tete':
         g = TETE.strip('\n').split('\n')
         if clin: g = [CLIN.get(i, l) for i, l in enumerate(g)]
-        grille(im, 23, 9, '\n'.join(g))
+        grille(im, 22, 9, '\n'.join(g))
         if 'ruban' in var: grille(im, 25, 15, '.zy\nzyx\nyx.')                     # barrette d'or : une mèche tirée vers l'arrière
     return im
 
