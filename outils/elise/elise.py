@@ -90,6 +90,23 @@ lCcCCl
 ..lCuC
 ...lll
 """
+MAIN_LEVEE = """
+.l.l.l
+lClClC
+lClClC
+lCCCCl
+lCcCCl
+.lCCl.
+"""
+RUBAN = """
+.RR..R.
+RMMRRMR
+RSMMMKR
+.RSMMR.
+RSMRRMR
+RMR..RR
+.R.....
+"""
 MAIN_COEUR = """
 .lll..
 lCCCl.
@@ -162,20 +179,34 @@ LIE, PRUNE = R('1e0812 4a1428 7c2440 ac4660'), R('180c24 38204c 5a3674 8a5ca0')
 TISSU = {'cape': NUIT, 'epaules': NUIT, 'redingote': NUIT, 'longue': NUIT}
 
 
+def jambes(im, r):
+    """Jambes en pantalon ajusté et bottes fines, visibles quand la jupe est fendue."""
+    for l, x in (([(33.5, 43, 2.8), (35.5, 49, 2.3), (35.5, 56, 1.7)], 33), ([(28.5, 43, 2.9), (27.5, 49, 2.3), (26.5, 56, 1.8)], 24)): membre(im, l, r); grille(im, x, 54, BOTTE)
+
+
+# variations de la robe à courte cape : 'brodee', 'inverse', 'fourrure', 'voyage', 'tisse', 'ruban' (elles se combinent)
+BRAS_TISSE = [(36.5, 30, 2.1), (43, 33.5, 2.1), (47, 27, 1.7)]
+LOIN_TISSE = [([(24, 42), (-12, 36), (4, 2), (30, 5)], .2, 1), ([(30, 5), (42, 7), (46, 12), (46, 20)], .2, 0),
+              ([(24, 43), (4, 30), (6, 12), (24, 9)], .6, -1), ([(24, 9), (42, 1), (56, 8), (50, 21)], .6, 0)]
+PRES_TISSE = [([(50, 22), (66, 24), (63, 42), (55, 50)], .5, 1), ([(24, 43), (12, 54), (2, 44), (6, 56)], .7, -1)]
 def buste_robe(im, T):
     """Corsage cintré : clair à droite, une couture au milieu."""
     forme(im, [(26, 29), (28, 28), (34, 28), (37, 29), (37, 34), (34, 38), (35, 40), (27, 40), (28, 38), (25, 34)], T,
           [(1, (26, 30), (28, 39)), (3, (36, 31), (34, 38)), (1, (31, 35), (31, 39))])
 
 
-def couches(im, quoi, tenue, clin=False, T=None):
+def couches(im, quoi, tenue, clin=False, T=None, var=()):
     p = im.load(); T = T or TISSU[tenue]; I = IVOIRE
-    if quoi == 'nuque': grille(im, 26, 21, NUQUE)
+    if 'inverse' in var: T, I = IVOIRE[:4], NUIT + [hx('7c94d8')]
+    if quoi == 'nuque':
+        grille(im, 26, 21, NUQUE)
+        if 'ruban' in var: grille(im, 20, 15, RUBAN, dict(zip('RSMK', T)))
     if quoi == 'pan' and tenue == 'longue':                                      # longue cape derrière la robe
         forme(im, [(25, 29), (38, 29), (42, 40), (46, 56), (40, 58), (24, 58), (14, 57), (19, 42)], I,
               [(1, (23, 36), (18, 55), (22, 56), (26, 38)), (3, (21, 42), (16, 56)), (1, (40, 38), (42, 56)), (3, (41, 42), (44, 55))])
         ourlet(im, 15, 45)
-    if quoi == 'jambes': grille(im, 32, 54, BOTTE); grille(im, 25, 54, BOTTE)
+    if quoi == 'jambes' and 'voyage' in var: jambes(im, ANTHRA)
+    elif quoi == 'jambes': grille(im, 32, 54, BOTTE); grille(im, 25, 54, BOTTE)
     if quoi == 'cou': grille(im, 29, 24, COU)
     if quoi == 'buste':
         buste_robe(im, T)
@@ -192,6 +223,11 @@ def couches(im, quoi, tenue, clin=False, T=None):
             forme(im, [(27, 38), (34, 38), (36, 41), (31, 43), (26, 41)], I, [(1, (28, 40), (31, 41)), (3, (33, 39), (34, 40))])
             forme(im, [(27, 41), (30, 42), (29, 53), (26, 52)], I, [(1, (27, 43), (27, 51)), (3, (29, 44), (28, 51))]); p[29, 41] = OR[2]; p[30, 41] = OR[1]
             ourlet(im, 21, 42)
+        elif 'voyage' in var:                                                    # jupe plus courte, fendue devant : elle peut courir
+            forme(im, [(27, 39), (33, 39), (32, 46), (30, 54), (21, 53), (23, 46)], T, [(1, (26, 42), (23, 52), (26, 52), (28, 43)), (3, (30, 43), (28, 53)), (1, (31, 42), (30, 48))])
+            forme(im, [(32, 39), (35, 39), (39, 46), (42, 52), (38, 53), (35, 46)], T, [(3, (35, 42), (40, 51)), (1, (34, 42), (37, 51))])
+            ourlet(im, 22, 29); ourlet(im, 39, 41); ligne(im, [(32, 43), (30, 53)], OR[1]); ligne(im, [(34, 43), (38, 52)], OR[1])
+            ligne(im, [(28, 40), (34, 40)], OR[1]); p[31, 40] = p[32, 40] = OR[2]; p[31, 41] = OR[1]
         else:
             forme(im, [(27, 39), (35, 39), (38, 45), (40, 52), (42, 58), (36, 59), (29, 59), (22, 58), (23, 50), (24, 44)], T,
                   [(1, (26, 42), (24, 57), (27, 57), (28, 44)), (3, (35, 41), (38, 50), (40, 57), (38, 57), (36, 48)), (1, (32, 43), (33, 58)), (3, (30, 46), (29, 57)), (1, (35, 48), (36, 58))])
@@ -202,10 +238,16 @@ def couches(im, quoi, tenue, clin=False, T=None):
             if tenue == 'redingote':
                 for y in (33, 35, 37): p[29, y] = p[32, y] = OR[1]
             else: p[31, 41] = OR[1]
+            if 'brodee' in var:                                                  # fil d'or brodé : rinceaux au bas de la jupe
+                for i, x in enumerate(range(24, 41)):
+                    y = 53 + round(1.4 * math.sin(i * 1.05)); p[x, y] = OR[1]
+                    if i % 6 == 1: p[x, y + 1] = p[x, y - 1] = OR[2]
+                for x, y in ((26, 49), (30, 47), (35, 48), (38, 50), (32, 44), (28, 45)): p[x, y] = OR[1]
     if quoi == 'bras_loin':
         if tenue == 'epaules': membre(im, BRAS_LOIN[:2], PEAU); membre(im, [(38.7, 34.5, 2)] + BRAS_LOIN[1:], T)
-        else: membre(im, BRAS_LOIN, T)
-        ligne(im, [(37, 34), (37, 37)], OR[1])
+        else: membre(im, BRAS_TISSE if 'tisse' in var else BRAS_LOIN, T)
+        if 'tisse' in var: ligne(im, [(45, 27), (48, 28)], OR[1])
+        else: ligne(im, [(37, 34), (37, 37)], OR[1])
     if quoi == 'bras_pres':
         if tenue == 'epaules': membre(im, BRAS_PRES[:2], PEAU); membre(im, [(21.5, 34.8, 2)] + BRAS_PRES[1:], T)   # longs gants du tissu de la robe
         else: membre(im, BRAS_PRES, T)
@@ -215,6 +257,15 @@ def couches(im, quoi, tenue, clin=False, T=None):
             forme(im, [(26, 28), (29, 28), (30, 31), (29, 35), (26, 38), (21, 38), (17, 36), (20, 32)], I, [(1, (21, 32), (19, 36)), (3, (26, 29), (23, 37)), (1, (28, 31), (26, 37))])
             forme(im, [(34, 28), (37, 28), (41, 32), (43, 36), (40, 37), (36, 35), (34, 31)], I, [(3, (37, 30), (41, 35)), (1, (36, 31), (39, 36))])
             ourlet(im, 18, 28); ourlet(im, 36, 42)
+            if 'brodee' in var:
+                for q in ((22, 34), (24, 33), (26, 32), (23, 32), (25, 35), (38, 32), (40, 34), (39, 31)): p[q] = OR[1]
+            if 'fourrure' in var:                                                # col de fourrure : touffes claires, creux gris
+                b = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(b)
+                L = [(23, 29), (25, 31), (27, 30), (28, 32), (30, 32), (40, 30), (38, 31), (36, 30), (35, 32), (33, 32)]
+                for x, y in L: d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=IVOIRE[0])
+                for x, y in L: d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=IVOIRE[3])
+                for x, y in L: d.point((x - 1, y + 1), fill=IVOIRE[1]); d.point((x + 1, y - 1), fill=IVOIRE[4])
+                im.alpha_composite(b)
         if tenue == 'longue':                                                    # épaules drapées, agrafe d'or
             forme(im, [(25, 28), (29, 28), (30, 30), (27, 33), (22, 34), (22, 31)], I, [(3, (25, 29), (27, 30)), (1, (23, 32), (26, 32))])
             forme(im, [(34, 28), (37, 28), (40, 31), (40, 34), (36, 32), (33, 30)], I, [(3, (36, 29), (38, 31)), (1, (37, 32), (39, 33))])
@@ -225,12 +276,15 @@ def couches(im, quoi, tenue, clin=False, T=None):
         if tenue in ('cape', 'longue'): p[30, 29] = p[33, 29] = OR[2]; p[31, 30] = p[32, 30] = OR[1]
     if quoi == 'medaillon' and tenue == 'epaules':
         for q in ((29, 28), (30, 30), (30, 31), (34, 29), (34, 30), (33, 31), (33, 32)): p[q] = OR[1]
-    if quoi == 'main_loin': grille(im, 32, 33, MAIN_COEUR); grille(im, 30, 34, 'zy\nyx')
+    if quoi == 'main_loin':
+        if 'tisse' in var: grille(im, 45, 20, MAIN_LEVEE); grille(im, 31, 31, 'y.y\n.y.\nzyx\nyyx')
+        else: grille(im, 32, 33, MAIN_COEUR); grille(im, 30, 34, 'zy\nyx')
     if quoi == 'meches': grille(im, 21, 23, MECHE_PRES); grille(im, 35, 23, MECHE_LOIN)
     if quoi == 'tete':
         g = TETE.strip('\n').split('\n')
         if clin: g = [CLIN.get(i, l) for i, l in enumerate(g)]
         grille(im, 23, 9, '\n'.join(g))
+        if 'ruban' in var: grille(im, 25, 15, '.zy\nzyx\nyx.')                     # barrette d'or : une mèche tirée vers l'arrière
     return im
 
 
@@ -260,14 +314,14 @@ def fils(im, brins, ph, aiguilles):
 
 ORDRE = ('fil_loin', 'nuque', 'pan', 'jambes', 'cou', 'buste', 'jupe', 'bras_loin', 'bras_pres', 'cape', 'medaillon', 'main_loin', 'meches', 'tete', 'fil_pres')
 FIXE = ('fil_loin', 'fil_pres', 'pan', 'jambes', 'jupe')
-def dessine(tenue='longue', quoi=ORDRE, clin=False, T=None, magie=True, ph=0, souffle=0):
+def dessine(tenue='cape', quoi=ORDRE, clin=False, T=None, magie=True, ph=0, souffle=0, var=()):
     im = Image.new('RGBA', (N, N))
     for c in ORDRE:
         if c not in quoi: continue
         k = Image.new('RGBA', (N, N))
         if c[:3] == 'fil':
-            if magie: fils(k, LOIN if c == 'fil_loin' else PRES, ph, c == 'fil_pres')
-        else: couches(k, c, tenue, clin, T)
+            if magie: fils(k, ((LOIN_TISSE, PRES_TISSE) if 'tisse' in var else (LOIN, PRES))[c == 'fil_pres'], ph, c == 'fil_pres')
+        else: couches(k, c, tenue, clin, T, var)
         if c == 'pan' and ph:                                                    # le bas de la cape se balance d'un pixel
             for y in range(44, N):
                 d = round(1.2 * math.sin(2 * math.pi * ph) * (y - 40) / 18)
@@ -276,7 +330,7 @@ def dessine(tenue='longue', quoi=ORDRE, clin=False, T=None, magie=True, ph=0, so
     return im
 
 
-def attente(tenue='longue', n=16, **k):
+def attente(tenue='cape', n=16, **k):
     """Boucle de 16 images : souffle d'un pixel, un clignement, la cape qui balance, l'éclat qui parcourt les fils."""
     return [dessine(tenue, ph=i / n, clin=i == 11, souffle=1 if n // 4 <= i < 3 * n // 4 else 0, **k) for i in range(n)]
 
